@@ -5,7 +5,8 @@ one label per (coarse class, cluster) pair), named so that ImageFolder's class i
 on the square crops), horizontal flip and label dropout (p = 0.1). Training runs whole epochs up to the first one that reaches `dit.steps`;
 DiT saves a checkpoint every `dit.ckpt_every` steps. GPU:
     CONFIG=configs/gen_dit_pilot_maskcon_new.yaml sbatch slurm/train_dit.sh
-One run per seed (`seeds`, or `seed` alone for the pilot: run `dit.name`).
+One run per seed (`seeds`, or `seed` alone for the pilot: run `dit.name`); `--seed` trains only that one (one ~9 h job per seed:
+    CONFIG=configs/gen_dit_coarse_maskcon_new.yaml SEED=0 sbatch slurm/train_dit.sh).
 Output: <derived_root>/generation[_<labels>]/<run>/ with imagefolder/, labels.json (label table and train counts, for sampling) and DiT's
 results/<index>-<model>/{log.txt, checkpoints/<step>.pt}; the checkpoint paths are printed to stdout.
 """
@@ -30,7 +31,9 @@ log = logging.getLogger("train_dit")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/gen_dit_pilot_maskcon_new.yaml")
-    cfg = load_config(ap.parse_args().config)
+    ap.add_argument("--seed", type=int, help="train only this seed of the config (default: every seed)")
+    args = ap.parse_args()
+    cfg = load_config(args.config)
     dcfg = load_config(REPO_ROOT / cfg["data_config"])
     setup_logging()
     D = cfg["dit"]
@@ -41,6 +44,8 @@ def main():
     images = derived / f"{cfg['crop']}_{D['image_size']}"
 
     for seed, run in runs(cfg, "dit"):
+        if args.seed is not None and seed != args.seed:
+            continue
         out = derived / f"generation{sfx}" / run
         label, pairs = image_labels(cfg, derived, ids, coarse, seed)
         write_imagefolder(out / "imagefolder", images, ids, label)

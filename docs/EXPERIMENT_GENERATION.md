@@ -211,7 +211,7 @@ Resolution therefore differs from the 128 px UNet ladder; recorded as `train_ima
 
 | Backbone | Official code | What it trains | Extra pretrained parts (`uses`) | Status |
 |---|---|---|---|---|
-| DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot ready |
+| DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot done 29 Nov 2026; coarse and oracle rungs to run |
 | SiT-B/2 + REPA (Yu et al. 2025) | sihyun-yu/REPA (`67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | next |
 | RAE (Zheng et al. 2025) | bytetriper/RAE (`a4d18c4`, MIT) | DiT-DH on frozen DINOv2-B (registers) features, 16 x 16 x 768; released ImageNet ViT-XL decoder and normalisation statistics | dinov2_b_reg, rae_decoder (ImageNet) | after REPA |
 
@@ -232,3 +232,31 @@ decodes with the SD-VAE and resizes to 128 px. Pilot: `configs/gen_dit_pilot_mas
 |---|---|---|
 | train (one 24 h job; DiT has no resume: check `Train Steps/Sec` in `<run>/results/<index>-DiT-B-2/log.txt`, 150k steps need >= 1.8; 1 GPU gave 0.63, so 4 GPUs by DiT's own DDP, global batch 256 unchanged) | `CONFIG=configs/gen_dit_pilot_maskcon_new.yaml sbatch slurm/train_dit.sh` | GPU |
 | sample every checkpoint, score against val, pilot summary | `CONFIG=configs/gen_dit_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_dit.sh` | GPU |
+
+DiT pilot results (29 Nov 2026; val only, seed 0; `reports/generation_maskcon_new/dit_pilot_coarse_pilot.md`; train git `afbcdcd`/`c992ad8`,
+sampling and scores `04073f7`). Conflicting images excluded (Cars `maskcon_new`: 98 / 12 / 101 train / val / test). The G-0c rules were applied unchanged:
+- **Rule 2, budget: 75k steps** (8.7 h on 4 GPUs). Val KID at DDIM 250 by checkpoint (25k ... 150k): .549 .0096 **.0058** .0081 .0097 .0108;
+  .0096 -> .0058 is a 39% gain, then KID rises. G7 copies at 75k: .047 (real val .134); they grow with training (.021 at 50k, .063 at 150k).
+- **Rule 3, DDIM steps: 25.** KID at 75k for 25 / 50 / 100 / 250 steps: .0060 .0055 .0050 .0058; 25 is within 10% of 250.
+- The 25k checkpoint is degenerate at every DDIM setting (FID ~420, recall 0), most likely DiT's EMA (decay 0.9999) still carrying the
+  initialisation; not checked further, it does not affect the rules.
+
+Against the UNet pilot at its own budget (50k steps, DDIM 25, the same val reference):
+
+| | G1 FID / KID | G1 recall | G2 coarse acc | G3 TV | G4 covered | G5 excess KID / coverage ratio | G7 copies | CAS coarse / subclass |
+|---|---|---|---|---|---|---|---|---|
+| UNet (MONAI, 64M) | 40.3 / .0148 | .548 | .722 | .277 | .519 | 3.24 / .29 | .029 | - |
+| DiT-B/2 | **27.6 / .0060** | **.573** | **.795** | **.262** | **.628** | **1.48 / .76** | .035 | .804 / .072 |
+
+- DiT is the better generator on every G metric, most of all in within-subclass variation (G5) and subclass coverage (G4). G3 barely moves:
+  with coarse labels only it is not expected to. E1 is only scored on the oracle rung.
+- Past the budget it behaves like the UNet: KID and recall worsen (recall .39 at 150k) while copying grows.
+
+Rungs (`configs/gen_dit_{coarse,oracle}_maskcon_new.yaml`: the pilot settings with 75k steps, one checkpoint, DDIM 25, 8,000 samples, test,
+seeds 0-2). Each seed trains in its own job (`SEED`; ~9 h, three in one 24 h job would not fit); `sample_dit.sh` then samples, scores and
+summarises all seeds (`reports/generation_maskcon_new/dit_<rung>.md`). Cluster rungs follow only if the oracle's E1 rises above the UNet's 0.54.
+
+| Step | Command | Node |
+|---|---|---|
+| train, per rung and seed | `CONFIG=configs/gen_dit_<rung>_maskcon_new.yaml SEED=<s> sbatch slurm/train_dit.sh` | 4 GPUs |
+| sample, score on test, rung summary | `CONFIG=configs/gen_dit_<rung>_maskcon_new.yaml sbatch --dependency=afterok:<the 3 jobs> slurm/sample_dit.sh` | GPU |

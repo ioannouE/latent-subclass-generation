@@ -1,6 +1,7 @@
 #!/bin/bash
 # Train the official DiT (external/DiT) on the train split, every seed of the config (scripts/train_dit.py). Submit from the repo root:
 #   CONFIG=configs/gen_dit_pilot_maskcon_new.yaml sbatch slurm/train_dit.sh
+#   CONFIG=configs/gen_dit_coarse_maskcon_new.yaml SEED=0 sbatch slurm/train_dit.sh   (a ladder rung: one job per seed)
 # then sample and score: CONFIG=... sbatch --dependency=afterok:<this job> slurm/sample_dit.sh
 #SBATCH --job-name=lsgen-train-dit
 #SBATCH --partition=rtx
@@ -19,5 +20,6 @@ cd /nvme/h/eioannou/code/latent-subclass-generation
 source activate diffusion
 
 CONFIG=${CONFIG:-configs/gen_dit_pilot_maskcon_new.yaml}
+SEED=${SEED:-}                      # one seed of the config's `seeds` (one job per seed); empty = all
 
-python scripts/train_dit.py --config $CONFIG
+python scripts/train_dit.py --config $CONFIG ${SEED:+--seed $SEED}
