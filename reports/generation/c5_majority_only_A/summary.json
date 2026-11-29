@@ -1,15 +1,23 @@
 {
- "git_hash": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
- "created_utc": "2026-10-07T14:40:59+00:00",
+ "git_hash": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+ "created_utc": "2026-11-26T12:09:02+00:00",
  "config": {
   "data_config": "configs/data.yaml",
+  "labels": "make",
+  "validation_config": "configs/metric_validation.yaml",
   "use_case": "A",
   "samples_dir": "/nvme/h/eioannou/data_p315/Stanford_Cars/lsgen_derived/controls/c5_majority_only_A",
+  "crop": "bbox15",
   "crop_size": 128,
   "tau_target": 0.9,
   "min_samples": 5,
   "copy_threshold": 0.5,
   "prdc_k": 5,
+  "viz": {
+   "max_points": 5000,
+   "umap_neighbors": 15,
+   "tsne_perplexity": 30
+  },
   "coverage_k": 3,
   "n_episodes_images": 16,
   "subsample": 0.632,
@@ -36,22 +44,28 @@
   "g4_g5": 400,
   "g4_g5_per_class": 189,
   "g7": 1,
-  "g7_samples": 7954
+  "g7_samples": 7954,
+  "g6": 250,
+  "cas": 100,
+  "cas_real_train": 100
  },
  "table_git_hash": {
-  "g1": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "g2_make_acc": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "g2_prevalence": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "g3": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "g4_g5": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "g4_g5_per_class": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "g7": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "g7_samples": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty"
+  "g1": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g2_make_acc": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g2_prevalence": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g3": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g4_g5": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g4_g5_per_class": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g7": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g7_samples": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "g6": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "cas": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
+  "cas_real_train": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty"
  },
  "method": {
   "name": "c5_majority_only",
   "uses": [],
-  "git_hash": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
+  "git_hash": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
   "seed": 0
  },
  "same_family_warnings": []

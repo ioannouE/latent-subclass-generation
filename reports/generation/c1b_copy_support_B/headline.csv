@@ -1,0 +1,17 @@
+evaluates,metric,set,value,lo,hi,validated
+subclass identity,B1 hit rate,mixed_k10,,,,False
+"new images, not the support",B2 KID vs T,mixed_k10,0.4047811451611525,0.3972345230238996,0.4122196381910753,True
+independence from the support,B3 ratio to S,mixed_k10,3.566835149641391,3.55391340840481,3.579983250242693,True
+diversity,B4 diversity ratio,mixed_k10,0.9762752393397202,0.9703714577645218,0.9821970893474028,True
+subclass identity,B1 hit rate,single_test_k1,0.8654728604728602,0.8420349018540985,0.8865804366764188,False
+"new images, not the support",B2 KID vs T,single_test_k1,1.924951154224816,1.878360866345542,1.9684815369562976,True
+independence from the support,B3 ratio to S,single_test_k1,7.868700277476526,7.277531611713629,8.55710985321611,True
+diversity,B4 diversity ratio,single_test_k1,0.3142229213145823,0.3063898488370127,0.3221854376510533,True
+subclass identity,B1 hit rate,single_test_k10,0.8766705913134486,0.8686152411576517,0.8848028749524287,False
+"new images, not the support",B2 KID vs T,single_test_k10,0.3179689024964818,0.3083374601645782,0.3279888345193655,True
+independence from the support,B3 ratio to S,single_test_k10,3.247325402292445,3.2278438914246714,3.2664949216503527,True
+diversity,B4 diversity ratio,single_test_k10,1.0255441477279563,1.0140578185779954,1.0369587237246791,True
+subclass identity,B1 hit rate,single_test_k5,0.877083719851577,0.8679259118857335,0.8866212411100802,False
+"new images, not the support",B2 KID vs T,single_test_k5,0.4774876981421034,0.4661780865900393,0.4874038531795773,True
+independence from the support,B3 ratio to S,single_test_k5,3.788186528488308,3.760853869608289,3.814634621039196,True
+diversity,B4 diversity ratio,single_test_k5,0.9443006890014116,0.9317246515470706,0.9584250044928088,True

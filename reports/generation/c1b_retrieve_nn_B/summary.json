@@ -1,15 +1,23 @@
 {
- "git_hash": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
- "created_utc": "2026-10-07T14:54:15+00:00",
+ "git_hash": "cebd55e363086b7e8a032e2a88dff732edba540e-dirty",
+ "created_utc": "2026-11-26T12:34:56+00:00",
  "config": {
   "data_config": "configs/data.yaml",
+  "labels": "make",
+  "validation_config": "configs/metric_validation.yaml",
   "use_case": "B",
   "samples_dir": "/nvme/h/eioannou/data_p315/Stanford_Cars/lsgen_derived/controls/c1b_retrieve_nn_B",
+  "crop": "bbox15",
   "crop_size": 128,
   "tau_target": 0.9,
   "min_samples": 5,
   "copy_threshold": 0.5,
   "prdc_k": 5,
+  "viz": {
+   "max_points": 5000,
+   "umap_neighbors": 15,
+   "tsne_perplexity": 30
+  },
   "coverage_k": 3,
   "n_episodes_images": 16,
   "subsample": 0.632,
@@ -33,15 +41,15 @@
   "by_set": 2353
  },
  "table_git_hash": {
-  "episodes": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "by_set": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty"
+  "episodes": "cebd55e363086b7e8a032e2a88dff732edba540e-dirty",
+  "by_set": "cebd55e363086b7e8a032e2a88dff732edba540e-dirty"
  },
  "method": {
   "name": "c1b_retrieve_nn",
   "uses": [
    "dinov3_base"
   ],
-  "git_hash": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
+  "git_hash": "5a16be42c9c9d8742351a6646ee70e9d3f1dd63a-dirty",
   "seed": 0
  },
  "same_family_warnings": []
