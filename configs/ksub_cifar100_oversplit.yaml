@@ -1,0 +1,35 @@
+# Unknown K, over-split training + re-estimated readout on CIFAR-100 (docs/EXPERIMENT_KSUB.md, "Unknown K: over-split training"). As
+# configs/ksub_cifar100_khat.yaml (re-clustering every epoch, tau_a 0.05: CIFAR-100's own settings; tau_a 0.025 was chosen on Cars only), with
+# training on ceil(k_over x K-hat) prototypes (capped at class size) and the final assignment from K-hat re-estimated on the trained train z (R2's
+# rule, k_max 25) and k-means there. k_over in {1, 1.5, 2}, fixed in advance; chosen on val (highest mean val ACC own; within one seed std:
+# the smaller k_over). Test is not used here.
+#   CONFIG=configs/ksub_cifar100_oversplit.yaml METHODS="frozen a1" sbatch slurm/train_ksub.sh   (and METHODS=a15, METHODS=a2)
+data_config: configs/data_cifar100.yaml
+labels: cifar100               # configs/labels.yaml: also picks the exclusion list
+tag: _large_oversplit          # run names ksub_<method>_large_oversplit_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: native_32
+report_dir: ksub_oversplit_val # under reports_root: R1-R5 on val (configs/eval_repr_ksub_cifar100_oversplit_val.yaml), scripts/summarize_ksub.py
+eval_split: val                # scripts/summarize_ksub.py: ACC own and R1-R5 on val
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat (k_max 25) on train f, nearest centroid
+  a1: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.0}             # plug-in K-hat for training, re-estimated readout
+  a15: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.5}
+  a2: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0}
+seeds: [0, 1, 2]
+classes_per_batch: 20          # P: every superclass in every batch
+per_class: 16                  # m images per class: batch 320
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.05                    # soft-assignment temperature
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # training K-hat search range on frozen f (as configs/ksub_cifar100_khat.yaml)
+readout_k_max: 25              # readout K-hat search range on trained z (= R2's K_MAX)

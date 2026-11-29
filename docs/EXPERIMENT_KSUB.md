@@ -436,3 +436,52 @@ columns are over the 30 makes with K_c >= 2. Baseline rows are from `reports/rep
 - Per make (ACC oracle K, frozen -> final): 10 of 30 rise by more than 0.01 (Acura 0.749 -> 0.962, Spyker 0.631 -> 0.837, Lamborghini +0.13,
   Suzuki and Bentley +0.11, Hyundai +0.08). 6 fall (HUMMER 0.963 -> 0.712, FIAT -0.07, Aston Martin -0.05, Dodge, Honda, Land Rover -0.01 to -0.02).
   The large swings are makes with 2-4 models and few test images.
+
+## Unknown K: over-split training + re-estimated readout (`configs/ksub_{maskcon_new,cifar100}_oversplit.yaml`; val, DINOv3-L, seeds 0-2)
+Follows from the plug-in K-hat result above. A wrong K fails in two separate ways. Under-estimating K during training merges subclasses in z (Cab,
+aquatic_mammals, trees, small_mammals). Over-estimating it leaves z intact but ruins the final assignment (people K-hat 20: ACC own 0.29;
+vehicles_1 12: 0.50 at ACC oracle K 0.98). So the K for training and the K for the readout are decoupled, and K_c is never read:
+- **Training K** = ceil(k_over x K-hat), capped at the class's train size (`oversplit_k`). K-hat is estimated per seed on the frozen train features
+  (`estimate_k`, k_max 60, as before). k_over in {1, 1.5, 2} (arms `a1`, `a15`, `a2`); k_over 1 is the plug-in K-hat with the new readout.
+- **Readout**: after training, K-hat is re-estimated on the trained train z (`estimate_k`, `readout_k_max` 25 = R2's K_MAX), k-means with it
+  on train z, and every image goes to its nearest centroid ("ACC own"). `frozen` = the same readout on f.
+- Everything else is each dataset's own setting: Cars as the final configuration (refresh every epoch, tau_a 0.025, lambda_coarse 0.1); CIFAR-100
+  as `configs/ksub_cifar100_khat.yaml` (refresh every epoch, tau_a 0.05, lambda_coarse 0.1). Batch 256 / 320.
+- **Choice rule, fixed before any result:** highest mean val ACC own; if arms are within one seed std of each other, the smaller k_over. Test is
+  scored once afterwards for the chosen arm, `a1` and `frozen`, against the plug-in K-hat runs, geosub and the known-K ksub.
+Conflicting images excluded: Stanford Cars 211 (`maskcon_new` list), CIFAR-100 90. `repr_models/<run>.pt` stores both K (`k_train`, `k_c` = readout);
+`scripts/summarize_ksub.py` reports both per class, and K err for the readout K.
+```
+CONFIG=configs/ksub_maskcon_new_oversplit.yaml METHODS="frozen a1" sbatch slurm/train_ksub.sh   # and METHODS=a15, METHODS=a2; cifar100 alike
+CONFIG=configs/eval_repr_ksub_maskcon_new_oversplit_val.yaml sbatch slurm/eval_representation.sh
+python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_oversplit.yaml    # reports/ksub_maskcon_new_oversplit_val/summary.md
+```
+Results (val; training git `5a16be4-dirty` / `cebd55e-dirty`, R1-R5 and summary `c992ad8-dirty`; `reports/ksub_maskcon_new_oversplit_val/summary.md`,
+`reports/cifar100/ksub_oversplit_val/summary.md`, per class `per_class.csv` there). Mean ± std over seeds 0-2. Conflicting images excluded
+(Cars 211: 98 / 12 / 101 train / val / test; CIFAR-100 90: 68 / 5 / 17).
+
+| | ACC own | ACC oracle K | ARI boot | kNN coarse | probe coarse | K err (readout) |
+|---|---|---|---|---|---|---|
+| Cars frozen | **0.687 ± 0.031** | 0.810 | 0.772 | 0.954 | 0.974 | 8.75 |
+| Cars `a1` | 0.674 ± 0.025 | 0.799 ± 0.016 | 0.750 | 0.961 | 0.958 | 8.58 |
+| Cars `a15` | 0.674 ± 0.044 | 0.810 ± 0.027 | 0.747 | 0.960 | 0.961 | 9.04 |
+| Cars `a2` | 0.670 ± 0.020 | **0.821 ± 0.018** | 0.756 | 0.958 | 0.967 | 9.42 |
+| CIFAR frozen | 0.725 ± 0.008 | 0.893 | 0.846 | 0.964 | 0.967 | 2.75 |
+| CIFAR `a1` | **0.791 ± 0.010** | 0.854 ± 0.000 | 0.905 | 0.966 | 0.953 | 1.37 |
+| CIFAR `a15` | 0.754 ± 0.015 | 0.888 ± 0.004 | 0.955 | 0.962 | 0.922 | 1.98 |
+| CIFAR `a2` | 0.774 ± 0.007 | **0.900 ± 0.008** | 0.974 | 0.960 | 0.911 | 1.87 |
+
+- **Choice rule: `a1` on both datasets.** Cars: the three arms are within one seed std (0.670-0.674), so the smallest k_over wins. CIFAR-100:
+  `a1` is highest by more than one std (0.791 vs `a2` 0.774 ± 0.007). Over-splitting does not improve the final assignment.
+- **Over-splitting protects z, as intended.** ACC oracle K rises with k_over on both datasets and `a2` is above frozen (Cars +0.011, CIFAR
+  +0.007). The classes that `a1` merges recover: CIFAR aquatic_mammals 0.433 -> 0.761 (`a1` -> `a2`; frozen 0.907), trees 0.455 -> 0.677
+  (0.755), small_mammals 0.573 -> 0.919 (0.712); Cars Cab 0.547 -> 0.649 (0.693).
+- **The readout is now the bottleneck.** Re-estimating K on the trained z gives back too small a K in the classes that were under-estimated
+  (aquatic_mammals and trees: 4 at `a2` vs K_c 5), and too large a K where K-hat was right, so ACC own falls there (CIFAR large_omnivores
+  0.993 -> 0.671, reptiles 0.977 -> 0.720; Cars Wagon 0.833 -> 0.569).
+- **On CIFAR-100 the re-estimated readout alone helps.** `a1` trains with the plug-in K-hat and only changes the readout. It halves the K error
+  of frozen (1.37 vs 2.75) and fixes the classes where frozen over-estimates K (people K 14 -> 4: ACC own 0.363 -> 0.718; insects 0.576 ->
+  0.912; household_furniture 0.481 -> 0.745; vehicles_1 0.532 -> 0.627). On Cars no trained arm beats frozen ACC own. There R2's readout cap of
+  25 keeps Sedan (K_c 50) at K ≈ 24 and ACC own ≈ 0.48 in every arm, and K err stays at about 9.
+- Test (once, `a1` and `frozen` against the plug-in K-hat runs, geosub and the known-K ksub): to do. Val is not comparable with the plug-in
+  K-hat table above (test), but val frozen ACC own (CIFAR 0.725) is close to test frozen (0.720).

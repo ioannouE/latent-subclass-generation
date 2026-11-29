@@ -40,6 +40,12 @@ def estimate_k(f, coarse, n_coarse, k_max, seed):
     return torch.tensor([select_k(z[c == k], k_max, seed) for k in range(n_coarse)])
 
 
+def oversplit_k(k_hat, alpha, n_c):
+    """(n_coarse,) training K per class: ceil(alpha * K-hat), capped at the class size n_c. Under-estimating K merges subclasses in z,
+    over-estimating is roughly harmless (docs/EXPERIMENT_KSUB.md, unknown K), so training errs high; alpha 1 = plug-in K-hat."""
+    return torch.minimum(torch.ceil(alpha * k_hat.double()).long(), n_c)
+
+
 def soft_assign(z, coarse, mu, k_c, tau_a=0.05):
     """(B, K) r_i = softmax_g cos(z_i, mu_{c_i, g}) / tau_a over the K_c prototypes of the image's own class; 0 on the padding."""
     cos = torch.einsum("bd,bkd->bk", z, mu[coarse])

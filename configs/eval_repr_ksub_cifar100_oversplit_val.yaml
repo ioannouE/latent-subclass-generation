@@ -1,0 +1,17 @@
+# R1-R5 on val (fit on train) for configs/ksub_cifar100_oversplit.yaml; frozen = dinov3_large. Val only: the k_over choice.
+# Run: CONFIG=configs/eval_repr_ksub_cifar100_oversplit_val.yaml sbatch slurm/eval_representation.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+report_dir: ksub_oversplit_val  # = report_dir in configs/ksub_cifar100_oversplit.yaml
+split: val
+encoders: [dinov3_large,
+           ksub_a1_large_oversplit_s0, ksub_a1_large_oversplit_s1, ksub_a1_large_oversplit_s2,
+           ksub_a15_large_oversplit_s0, ksub_a15_large_oversplit_s1, ksub_a15_large_oversplit_s2,
+           ksub_a2_large_oversplit_s0, ksub_a2_large_oversplit_s1, ksub_a2_large_oversplit_s2]
+crop_sizes: [32]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 16            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0

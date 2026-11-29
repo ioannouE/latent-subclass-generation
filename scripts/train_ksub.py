@@ -2,7 +2,8 @@
 K_c non-learnable prototypes per coarse class (k-means on frozen train features, then EMA); L = L_coarse (SupCon) + lambda_sub L_sub
 (soft within-class contrastive) + lambda_var L_var (within-subclass variance floor). Coarse labels plus K_c per class: the true K_c
 (coarse_classes, `k: oracle`, the default: "uses K"), or a label-free K-hat estimated per seed on the frozen train features (`k: khat`, estimate_k
-with `k_max`; fixed for the whole run). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
+with `k_max`; fixed for the whole run). With `k: khat`, a method's `k_over` = alpha trains with ceil(alpha * K-hat) prototypes per class
+(oversplit_k), and `readout_k_max` re-estimates K on the trained train z (estimate_k) for the final assignment (k-means on train z). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
 entry (e.g. diffusion maps, lsgen/eval/clustering.py). A method may set `var_floor` (L_var floor, default 1), and its own `momentum`,
 `recluster_every` and `tau_a` (default: the config's). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
     CONFIG=configs/ksub_cifar100.yaml sbatch slurm/train_ksub.sh
@@ -10,7 +11,7 @@ Input: <derived_root>/features/<backbone>_<size>/{train,val,test}.csv (scripts/e
 Output per method and seed (run = ksub_<method><tag>_s<seed>):
     <derived_root>/features/<run>_<size>/{train,val,test}.csv (+ .json)  z, scored by scripts/eval_representation.py (not for "frozen": z = f)
     <derived_root>/ksub_clusters/<run>.csv   per image: split, coarse class, final assignment argmax_g r_ig (scripts/summarize_ksub.py)
-    <derived_root>/repr_models/<run>.pt      head, prototypes and the K_c used
+    <derived_root>/repr_models/<run>.pt      head, prototypes and the K_c of the final assignment (k_c) and of training (k_train)
     <derived_root>/ksub_ari/<run>.csv        with ari_every: per epoch and coarse class, train ARI of the current assignments vs fresh / initial k-means,
                                              and the mean assignment entropy / log K_c (all before that epoch's refresh)
 """
@@ -29,7 +30,8 @@ from lsgen.eval.clustering import fitter
 from lsgen.eval.representation import knn_accuracy
 from lsgen.features.extract import write_csv
 from lsgen.methods.repr.ksub.losses import ksub_loss
-from lsgen.methods.repr.ksub.model import assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, soft_assign
+from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, oversplit_k,
+                                           soft_assign)
 from lsgen.utils import REPO_ROOT, load_config, provenance, setup_logging, sha256_file, write_json
 from train_geosub import load_features
 from train_repr import lr_factor
@@ -118,12 +120,16 @@ def main():
     size = cfg["crop"].split("_")[-1]
     feats = {s: load_features(derived / "features" / f"{cfg['backbone']}_{size}" / f"{s}.csv", ids[s]) for s in ids}
     coarse = {s: torch.from_numpy(coarse_of[ids[s]].to_numpy()) for s in ids}
-    if cfg.get("k", "oracle") == "oracle":  # uses K: the only fine-label information
+    khat = cfg.get("k", "oracle") == "khat"
+    if not khat:  # uses K: the only fine-label information
         k_of_seed = {seed: torch.tensor(classes.K_c.to_numpy()) for seed in cfg["seeds"]}
         k_note = "K_c per class: uses K"
     else:  # label-free: coarse labels only
         k_of_seed = {seed: estimate_k(feats["train"], coarse["train"], len(classes), cfg["k_max"], seed) for seed in cfg["seeds"]}
         k_note = f"label-free K-hat per class (estimate_k on frozen train features, k_max {cfg['k_max']})"
+        if cfg.get("readout_k_max"):
+            k_note += f"; final assignment with K-hat re-estimated on trained train z (k_max {cfg['readout_k_max']})"
+    n_train = torch.bincount(coarse["train"], minlength=len(classes))
     for seed, k in k_of_seed.items():
         log.info("seed %d: K_c %s", seed, k.tolist())
 
@@ -131,12 +137,21 @@ def main():
         if args.methods and method not in args.methods:
             continue
         for seed in cfg["seeds"]:
-            run, k_c = f"ksub_{method}{cfg.get('tag', '')}_s{seed}", k_of_seed[seed]
-            log.info("%s: weights %s, seed %d", run, weights, seed)
-            net, mu, final_loss, ari_rows = train(cfg, weights, seed, feats["train"], coarse["train"], k_c, device,
+            run, k_train = f"ksub_{method}{cfg.get('tag', '')}_s{seed}", k_of_seed[seed]
+            if khat:
+                k_train = oversplit_k(k_train, weights.get("k_over", 1.0), n_train)
+            log.info("%s: weights %s, seed %d, training K %s", run, weights, seed, k_train.tolist())
+            net, mu, final_loss, ari_rows = train(cfg, weights, seed, feats["train"], coarse["train"], k_train, device,
                                         val=(feats["val"], coarse["val"].numpy()))
+            k_c = k_train
+            if khat and cfg.get("readout_k_max"):  # final assignment: K-hat and k-means on the trained train z (coarse labels only)
+                with torch.no_grad():
+                    z_train = net(feats["train"].to(device)).cpu()
+                k_c = estimate_k(z_train, coarse["train"], len(classes), cfg["readout_k_max"], seed)
+                mu = init_prototypes(z_train, coarse["train"], k_c.tolist(), seed).to(device)
+                log.info("%s: readout K %s", run, k_c.tolist())
             (derived / "repr_models").mkdir(exist_ok=True)
-            torch.save({"head": net.state_dict(), "prototypes": mu.cpu(), "k_c": k_c}, derived / "repr_models" / f"{run}.pt")
+            torch.save({"head": net.state_dict(), "prototypes": mu.cpu(), "k_c": k_c, "k_train": k_train}, derived / "repr_models" / f"{run}.pt")
             clusters = []
             for split, split_ids in ids.items():
                 with torch.no_grad():
@@ -151,7 +166,7 @@ def main():
                 write_json(out / f"{split}.json", {
                     **provenance(cfg, seed, dataset_hash), "encoder": run, "family": "ksub", "backbone": cfg["backbone"],
                     "method": weights, "final_train_loss": final_loss, "crop": cfg["crop"], "split": split, "n": len(split_ids),
-                    "dim": z.shape[1], "labels": f"coarse ({cfg['labels']} scheme) + {k_note}", "k_c": k_c.tolist(), "exclude_sha256": exclude_sha})
+                    "dim": z.shape[1], "labels": f"coarse ({cfg['labels']} scheme) + {k_note}", "k_c": k_c.tolist(), "k_train": k_train.tolist(), "exclude_sha256": exclude_sha})
                 log.info("%s %s: %s", run, split, tuple(z.shape))
             (derived / "ksub_clusters").mkdir(exist_ok=True)
             pd.concat(clusters).to_csv(derived / "ksub_clusters" / f"{run}.csv", index=False)

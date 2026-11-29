@@ -4,7 +4,8 @@ import torch.nn.functional as F
 
 from lsgen.data.labels import coarse_classes
 from lsgen.methods.repr.ksub.losses import ksub_loss, pair_weights, sub_loss, var_loss
-from lsgen.methods.repr.ksub.model import assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, soft_assign
+from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, oversplit_k,
+                                           soft_assign)
 from lsgen.methods.repr.losses import supcon_loss
 from lsgen.utils import REPO_ROOT
 
@@ -121,3 +122,9 @@ def test_estimate_k_recovers_blobs_per_class():
             coarse += [c] * 60
     k_hat = estimate_k(F.normalize(torch.cat(rows), dim=1), torch.tensor(coarse), 2, k_max=8, seed=0)
     assert k_hat.tolist() == [2, 4]
+
+
+def test_oversplit_k_rounds_up_and_caps_at_class_size():
+    k_hat, n_c = torch.tensor([2, 5, 7, 40]), torch.tensor([100, 100, 100, 60])
+    assert oversplit_k(k_hat, 1.0, n_c).tolist() == [2, 5, 7, 40]  # alpha 1: the plug-in K-hat
+    assert oversplit_k(k_hat, 1.5, n_c).tolist() == [3, 8, 11, 60]  # ceil, and never more prototypes than images

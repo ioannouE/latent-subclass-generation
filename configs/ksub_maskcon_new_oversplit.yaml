@@ -1,0 +1,35 @@
+# Unknown K, over-split training + re-estimated readout (docs/EXPERIMENT_KSUB.md, "Unknown K: over-split training"). The final Cars configuration
+# (configs/ksub_maskcon_new_final.yaml: refresh every epoch, tau_a 0.025, lambda_coarse 0.1) with K_c never read: K-hat per class on the frozen
+# train features (estimate_k, k_max 60, as configs/ksub_maskcon_new_khat.yaml); training uses ceil(k_over x K-hat) prototypes (capped at class
+# size); the final assignment re-estimates K-hat on the trained train z (R2's rule, k_max 25) and runs k-means there. k_over in {1, 1.5, 2},
+# fixed in advance; chosen on val (highest mean val ACC own; within one seed std: the smaller k_over). Test is not used here.
+#   CONFIG=configs/ksub_maskcon_new_oversplit.yaml METHODS="frozen a1" sbatch slurm/train_ksub.sh   (and METHODS=a15, METHODS=a2)
+data_config: configs/data.yaml
+labels: maskcon_new            # configs/labels.yaml: also picks the exclusion list
+tag: _bodytype_new_large_oversplit  # run names ksub_<method>_bodytype_new_large_oversplit_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: bbox15_256
+report_dir: ksub_maskcon_new_oversplit_val  # under reports_root: R1-R5 on val (configs/eval_repr_ksub_maskcon_new_oversplit_val.yaml), scripts/summarize_ksub.py
+eval_split: val                # scripts/summarize_ksub.py: ACC own and R1-R5 on val
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat (k_max 25) on train f, nearest centroid
+  a1: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.0}             # plug-in K-hat for training, re-estimated readout
+  a15: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.5}
+  a2: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0}
+seeds: [0, 1, 2]
+classes_per_batch: 8           # P: every body type in every batch
+per_class: 32                  # m images per class: batch 256
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.025                   # soft-assignment temperature (val choice, configs/ksub_maskcon_new_tau.yaml)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # training K-hat search range on frozen f (as configs/ksub_maskcon_new_khat.yaml)
+readout_k_max: 25              # readout K-hat search range on trained z (= R2's K_MAX)
