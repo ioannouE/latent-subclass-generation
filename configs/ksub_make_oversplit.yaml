@@ -1,0 +1,34 @@
+# Unknown K, over-split ksub on the make scheme: coarse = 49 makes, hidden subclass = make-model (189). The `a1` arm of
+# configs/ksub_maskcon_new_oversplit.yaml (val choice on maskcon_new and CIFAR-100, docs/EXPERIMENT_KSUB.md), carried over unchanged with the
+# make-scheme batching of configs/ksub_make_final.yaml. K_c is never read: K-hat per make on the frozen train features (k_max 60), training with
+# ceil(1 x K-hat) prototypes, readout K-hat re-estimated on the trained train z (k_max 25, above the largest K_c of 22). Nothing is chosen on this
+# scheme: test is scored once (known-K reference: configs/ksub_make_final.yaml).
+#   CONFIG=configs/ksub_make_oversplit.yaml sbatch slurm/train_ksub.sh
+#   CONFIG=configs/eval_repr_ksub_make_oversplit.yaml sbatch slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_make_oversplit.yaml
+data_config: configs/data.yaml
+labels: make                   # configs/labels.yaml: also picks the exclusion list
+tag: _make_large_oversplit     # run names ksub_<method>_make_large_oversplit_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: bbox15_256
+report_dir: ksub_make_oversplit  # under reports_root: R1-R5 on test and scripts/summarize_ksub.py
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat (k_max 25) on train f, nearest centroid
+  a1: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.0}             # plug-in K-hat for training, re-estimated readout
+seeds: [0, 1, 2]
+classes_per_batch: 16          # P makes per batch (of 49)
+per_class: 16                  # m images per class: batch 256
+hidden: 2048
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.025                   # soft-assignment temperature (maskcon_new val choice)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # training K-hat search range on frozen f
+readout_k_max: 25              # readout K-hat search range on trained z (= R2's K_MAX)

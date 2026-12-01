@@ -483,5 +483,51 @@ Results (val; training git `5a16be4-dirty` / `cebd55e-dirty`, R1-R5 and summary 
   of frozen (1.37 vs 2.75) and fixes the classes where frozen over-estimates K (people K 14 -> 4: ACC own 0.363 -> 0.718; insects 0.576 ->
   0.912; household_furniture 0.481 -> 0.745; vehicles_1 0.532 -> 0.627). On Cars no trained arm beats frozen ACC own. There R2's readout cap of
   25 keeps Sedan (K_c 50) at K ≈ 24 and ACC own ≈ 0.48 in every arm, and K err stays at about 9.
-- Test (once, `a1` and `frozen` against the plug-in K-hat runs, geosub and the known-K ksub): to do. Val is not comparable with the plug-in
-  K-hat table above (test), but val frozen ACC own (CIFAR 0.725) is close to test frozen (0.720).
+- Val is not comparable with the plug-in K-hat table above (test), but val frozen ACC own (CIFAR 0.725) is close to test frozen (0.720).
+
+Test, scored once for the val choice `a1` and `frozen` (`configs/eval_repr_ksub_{maskcon_new,cifar100}_oversplit_test.yaml`, R1-R5 and summary at
+git `7d92fbc`; training runs as on val; summaries `reports/ksub_maskcon_new_oversplit_test/summary.md`,
+`reports/cifar100/ksub_oversplit_test/summary.md`, per class `per_class.csv` there). Mean ± std over seeds 0-2. Reference rows on test: plug-in K-hat
+(`sub_var_coarse01` of the table above: K-hat with k_max 60 for training and final assignment), known-K ksub (Cars: final configuration; CIFAR-100:
+`sub_var_coarse01` re-cluster), geosub `geo_sub` (L) (`reports/repr_maskcon_new/summary.md`; not run on CIFAR-100). ACC K-hat = R2's own label-free
+k-means on z (K-hat cap 25). Conflicting images excluded (Cars 211, CIFAR-100 90).
+
+| | ACC own | ACC K-hat (R2) | ACC oracle K | NMI oracle K | Recall@1 / fine probe | d0/d1 | d1/d2 | var ratio | ARI boot | kNN / probe coarse | K err |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cars frozen DINOv3-L (readout cap 25) | 0.659 ± 0.034 | 0.660 | **0.800** | 0.886 | **0.935 / 0.950** | **0.415** | 0.877 | **0.429** | 0.874 | 0.944 / **0.973** | 8.75 |
+| Cars `a1` | 0.657 ± 0.029 | 0.667 ± 0.018 | 0.773 ± 0.026 | 0.865 | 0.926 / 0.945 | 0.479 | 0.921 | 0.492 | 0.877 | **0.976** / 0.972 | 8.58 |
+| Cars plug-in K-hat (cap 60) | 0.721 ± 0.023 | | 0.767 ± 0.024 | 0.862 | | 0.488 | 0.912 | 0.502 | 0.861 | 0.978 / | 5.42 |
+| Cars geosub `geo_sub` (L) | 0.713 (prototypes) | **0.724** | 0.795 | **0.889** | 0.934 / 0.949 | 0.402 | | 0.416 | **0.896** | 0.947 / | |
+| Cars known-K ksub (uses K) | 0.813 | | 0.820 | 0.887 | | 0.473 | 0.937 | 0.487 | 0.951 | 0.974 / 0.971 | 0 |
+| CIFAR frozen DINOv3-L (readout cap 25) | 0.725 ± 0.007 | 0.778 | **0.892** | **0.800** | **0.923 / 0.961** | 0.733 | **0.921** | 0.773 | 0.891 | 0.964 / **0.966** | 2.75 |
+| CIFAR `a1` | **0.789 ± 0.009** | **0.829 ± 0.001** | 0.853 ± 0.001 | 0.782 | 0.917 / 0.944 | **0.689** | 0.959 | **0.734** | **0.914** | **0.965** / 0.949 | **1.37** |
+| CIFAR plug-in K-hat (cap 60) | 0.725 ± 0.004 | | 0.850 ± 0.004 | 0.781 | | 0.688 | 0.956 | 0.732 | 0.912 | 0.965 / | 3.05 |
+| CIFAR known-K ksub (uses K) | 0.911 | | 0.911 | | | 0.685 | 0.996 | 0.730 | 0.991 | 0.968 / | 0 |
+
+- **CIFAR-100: the val result holds on test.** `a1` is the best label-free row: ACC own +0.064 over frozen DINOv3-L (0.789 vs 0.725) and over the
+  plug-in K-hat run, ACC K-hat +0.051 (0.829 vs 0.778), K err halved (1.37 vs 2.75), and stabler, slightly tighter subclasses (ARI boot 0.914, var ratio
+  0.734). The gain is in the classes where K-hat on f over-estimates: people (K 14 -> 4) ACC own 0.348 -> 0.702, insects (12.7 -> 5.7) 0.585 -> 0.917,
+  household_furniture (14.3 -> 7.3) 0.457 -> 0.731, vehicles_1 (12.3 -> 9.3) 0.515 -> 0.607.
+- **CIFAR-100: under-estimated classes still merge.** ACC oracle K is -0.039 below frozen, all in the classes trained with too few prototypes
+  (aquatic_mammals and trees K 2, small_mammals 3, vs K_c 5): 0.830 -> 0.420, 0.603 -> 0.450, 0.844 -> 0.596. The re-estimated readout cannot split
+  them again. Still 0.12 below the known-K ksub.
+- **Stanford Cars: no gain.** `a1` is level with frozen DINOv3-L on ACC own (0.657 vs 0.659) and ACC K-hat (0.667 vs 0.660), and -0.027 on ACC
+  oracle K (Cab K 6.7 vs K_c 18: 0.718 -> 0.528). Both are below the plug-in K-hat run (ACC own 0.721) and geosub (0.713 / 0.724): the readout cap of
+  25 leaves Sedan (K_c 50) at K ≈ 24 (ACC own 0.47) and SUV / Convertible / Coupe at the cap, so K err rises from 5.4 (cap 60) to 8.6. The cap,
+  not the trained head, sets the Cars result.
+- **Summary: estimating K costs most of the known-K gain.** Best label-free ACC own vs known-K ksub: CIFAR-100 0.789 vs 0.911, Cars 0.721 (plug-in) vs
+  0.813. Training K should err high (over-splitting protects z, val above), and the readout needs an estimator whose range covers the
+  largest K_c; neither is chosen here on test.
+
+## Unknown K on the make scheme (`configs/ksub_make_oversplit.yaml`; test, DINOv3-L, seeds 0-2)
+The `a1` arm above (the val choice on `maskcon_new` and CIFAR-100) carried over unchanged to the make scheme (coarse = 49 makes, subclass = 189
+make-models, K_c 1-22), with the make-scheme batching of `configs/ksub_make_final.yaml` (16 makes x 16 images). Nothing is chosen on this scheme;
+test is scored once against `frozen` (same readout on f) and the known-K run (`reports/ksub_make_final/`: ACC oracle K 0.803, ACC own 0.801).
+The readout cap of 25 lies above every K_c here, so this also checks the Cars result without the Sedan cap. Conflicting images excluded (make
+scheme: 154).
+```
+CONFIG=configs/ksub_make_oversplit.yaml sbatch slurm/train_ksub.sh
+CONFIG=configs/eval_repr_ksub_make_oversplit.yaml sbatch slurm/eval_representation.sh
+python scripts/summarize_ksub.py --config configs/ksub_make_oversplit.yaml    # reports/ksub_make_oversplit/summary.md
+```
+Results: pending.
