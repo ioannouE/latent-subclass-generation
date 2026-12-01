@@ -211,7 +211,7 @@ Resolution therefore differs from the 128 px UNet ladder; recorded as `train_ima
 
 | Backbone | Official code | What it trains | Extra pretrained parts (`uses`) | Status |
 |---|---|---|---|---|
-| DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot done 29 Nov 2026; coarse and oracle rungs to run |
+| DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot 29 Nov 2026; coarse and oracle rungs 30 Nov 2026; frozen DINOv3-L cluster rungs next |
 | SiT-B/2 + REPA (Yu et al. 2025) | sihyun-yu/REPA (`67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | next |
 | RAE (Zheng et al. 2025) | bytetriper/RAE (`a4d18c4`, MIT) | DiT-DH on frozen DINOv2-B (registers) features, 16 x 16 x 768; released ImageNet ViT-XL decoder and normalisation statistics | dinov2_b_reg, rae_decoder (ImageNet) | after REPA |
 
@@ -260,3 +260,26 @@ summarises all seeds (`reports/generation_maskcon_new/dit_<rung>.md`). Cluster r
 |---|---|---|
 | train, per rung and seed | `CONFIG=configs/gen_dit_<rung>_maskcon_new.yaml SEED=<s> sbatch slurm/train_dit.sh` | 4 GPUs |
 | sample, score on test, rung summary | `CONFIG=configs/gen_dit_<rung>_maskcon_new.yaml sbatch --dependency=afterok:<the 3 jobs> slurm/sample_dit.sh` | GPU |
+
+DiT coarse and oracle rungs (30 Nov 2026; test, 3 seeds; git `7d92fbc` for training, sampling and scores; tables
+`reports/generation_maskcon_new/dit_{coarse,oracle}.md`). Conflicting images excluded (Cars `maskcon_new`: 98 / 12 / 101 train / val / test).
+Mean over seeds (seed sd at most 0.008, except G4 covered on the coarse rung, 0.04); UNet rungs of the same name for comparison.
+
+| | G1 FID / KID | G1 recall | G2 coarse acc | G3 TV | G4 covered / rare | G5 excess KID / cov. ratio | G6 purity | G7 copies (real) | CAS coarse / subclass (real train) | E1 fine acc (real val) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| UNet coarse | 22.5 / .0158 | .419 | .720 | .265 | .68 / .58 | 3.09 / .009 | | .031 (.130) | | |
+| DiT coarse | **11.1 / .0063** | .450 | .803 | .253 | .78 / .72 | 1.47 / .106 | | .038 | .807 / .067 (.873) | |
+| UNet oracle | 21.2 / .0146 | .485 | .720 | .130 | .97 / .94 | 2.82 / .017 | .70 | .164 | | .54 (.85) |
+| DiT oracle | **11.9 / .0068** | .414 | .847 | **.056** | **1.00 / 1.00** | **1.03 / .274** | **.89** | .115 | .866 / .747 | **.81** (.85) |
+
+- The oracle's E1 rises from 0.54 to 0.81 (real val 0.85), above the bar set for the cluster rungs, so they run on DiT. Its G3 TV (0.056) is
+  close to the C2 real-test floor (0.049), and G5 (1.03) is now better than the C4 prototype-collapse control (2.09).
+- The coarse-to-oracle gap is wide on DiT (G3 TV 0.253 -> 0.056, CAS subclass 0.07 -> 0.75; UNet 0.265 -> 0.130): room for cluster labels
+  to differ.
+- Copying stays below the real rate on both rungs (oracle 0.115 vs 0.130; the UNet oracle was above it, 0.164). Recall falls from coarse to
+  oracle on DiT (0.450 -> 0.414), while it rose on the UNet.
+- Not like for like with the UNet in resolution (DiT trains at 256 px, samples resized to 128) or cost (~8.7 h on 4 GPUs per seed vs 0.4 GPU-h).
+
+Next: the frozen DINOv3-L cluster rungs on DiT, `configs/gen_dit_cluster_dinov3_large{,_khat}_maskcon_new.yaml` (the UNet rungs' cluster
+files; DINOv3-B is left out: it matched -L within ~0.01 on every UNet metric), with the same commands as above. Then ksub and geosub
+cluster rungs.
