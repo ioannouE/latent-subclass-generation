@@ -3,7 +3,8 @@ K_c non-learnable prototypes per coarse class (k-means on frozen train features,
 (soft within-class contrastive) + lambda_var L_var (within-subclass variance floor). Coarse labels plus K_c per class: the true K_c
 (coarse_classes, `k: oracle`, the default: "uses K"), or a label-free K-hat estimated per seed on the frozen train features (`k: khat`, estimate_k
 with `k_max`; fixed for the whole run). With `k: khat`, a method's `k_over` = alpha trains with ceil(alpha * K-hat) prototypes per class
-(oversplit_k), and `readout_k_max` re-estimates K on the trained train z (estimate_k) for the final assignment (k-means on train z). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
+(oversplit_k), and `readout_k_max` re-estimates K on the trained train z (estimate_k) for the final assignment (k-means on train z). Both
+K-hats use the estimate_k arguments in `k_estimator` (e.g. {criterion: stability}; default: silhouette on the class's PCA-50). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
 entry (e.g. diffusion maps, lsgen/eval/clustering.py). A method may set `var_floor` (L_var floor, default 1), and its own `momentum`,
 `recluster_every` and `tau_a` (default: the config's). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
     CONFIG=configs/ksub_cifar100.yaml sbatch slurm/train_ksub.sh
@@ -125,8 +126,9 @@ def main():
         k_of_seed = {seed: torch.tensor(classes.K_c.to_numpy()) for seed in cfg["seeds"]}
         k_note = "K_c per class: uses K"
     else:  # label-free: coarse labels only
-        k_of_seed = {seed: estimate_k(feats["train"], coarse["train"], len(classes), cfg["k_max"], seed) for seed in cfg["seeds"]}
-        k_note = f"label-free K-hat per class (estimate_k on frozen train features, k_max {cfg['k_max']})"
+        est = cfg.get("k_estimator", {})
+        k_of_seed = {seed: estimate_k(feats["train"], coarse["train"], len(classes), cfg["k_max"], seed, **est) for seed in cfg["seeds"]}
+        k_note = f"label-free K-hat per class (estimate_k {est or 'silhouette'} on frozen train features, k_max {cfg['k_max']})"
         if cfg.get("readout_k_max"):
             k_note += f"; final assignment with K-hat re-estimated on trained train z (k_max {cfg['readout_k_max']})"
     n_train = torch.bincount(coarse["train"], minlength=len(classes))
@@ -147,7 +149,7 @@ def main():
             if khat and cfg.get("readout_k_max"):  # final assignment: K-hat and k-means on the trained train z (coarse labels only)
                 with torch.no_grad():
                     z_train = net(feats["train"].to(device)).cpu()
-                k_c = estimate_k(z_train, coarse["train"], len(classes), cfg["readout_k_max"], seed)
+                k_c = estimate_k(z_train, coarse["train"], len(classes), cfg["readout_k_max"], seed, **est)
                 mu = init_prototypes(z_train, coarse["train"], k_c.tolist(), seed).to(device)
                 log.info("%s: readout K %s", run, k_c.tolist())
             (derived / "repr_models").mkdir(exist_ok=True)

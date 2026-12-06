@@ -7,7 +7,8 @@ import torch.nn.functional as F
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
 
-from lsgen.eval.representation import cluster_space, select_k
+from lsgen.eval.clustering import eigengap_k
+from lsgen.eval.representation import cluster_space, select_k, stability_k
 from lsgen.methods.geosub.model import GeoSub
 
 
@@ -32,12 +33,16 @@ def init_prototypes(f, coarse, k_c, seed, fit=None):
     return mu
 
 
-def estimate_k(f, coarse, n_coarse, k_max, seed):
-    """(n_coarse,) label-free K-hat per class: R2's estimator (select_k: silhouette sweep over 2..k_max, gap-statistic fallback) on the
-    class's own PCA-50 of the features f (N, d), as R2's "ACC K-hat" (lsgen/eval/representation.py). Uses coarse labels only."""
+CRITERIA = {"silhouette": select_k, "stability": stability_k, "eigengap": eigengap_k}  # label-free K-hat rules, (z, k_max, seed, **params)
+
+
+def estimate_k(f, coarse, n_coarse, k_max, seed, criterion="silhouette", pcs=50, **params):
+    """(n_coarse,) label-free K-hat per class on the features f (N, d). Default: R2's estimator (select_k: silhouette sweep over 2..k_max,
+    gap-statistic fallback) on the class's own PCA-50, as R2's "ACC K-hat" (lsgen/eval/representation.py); pcs None = the full L2-normalised
+    features. Uses coarse labels only."""
     c = coarse.numpy()
-    z = cluster_space(f.numpy(), c, seed=seed)
-    return torch.tensor([select_k(z[c == k], k_max, seed) for k in range(n_coarse)])
+    z = cluster_space(f.numpy(), c, pcs, seed)
+    return torch.tensor([CRITERIA[criterion](z[c == k], k_max, seed, **params) for k in range(n_coarse)])
 
 
 def oversplit_k(k_hat, alpha, n_c):

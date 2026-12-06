@@ -1,0 +1,16 @@
+# Frozen SimCLR clusters for the DiT encoder comparison (docs/EXPERIMENT_GENERATION.md): k-means only, no training, true K_c per class
+# ("uses K"), one clustering per seed, on the SimCLR fine-tune of DINOv3-B (configs/repr_baselines_maskcon_new.yaml, seed 0; label-free).
+# A copy of configs/ksub_maskcon_new_base_frozen.yaml with only the backbone and tag changed.
+# Run: CONFIG=configs/ksub_maskcon_new_simclr_frozen.yaml sbatch slurm/train_ksub.sh
+# Output: <derived_root>/ksub_clusters/ksub_frozen_bodytype_new_simclr_s<seed>.csv
+data_config: configs/data.yaml
+labels: maskcon_new
+tag: _bodytype_new_simclr
+backbone: simclr_bodytype_new_s0   # cached features <derived_root>/features/simclr_bodytype_new_s0_256
+crop: bbox15_256
+methods:
+  frozen: {}                   # k-means on f (z = f)
+seeds: [0, 1, 2]
+hidden: 2048                   # unused without training (head built, not trained)
+k: oracle
+k_max: 60                      # unused with k: oracle

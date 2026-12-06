@@ -72,7 +72,7 @@ def main():
     wide = names.join(per_class.xs(next(iter(cfg["methods"])), level="method")[["n_test"]]).join(wide)
 
     k_note = ("**Uses K**: every run is given the true number of subclasses K_c per coarse class" if cfg.get("k", "oracle") == "oracle" else
-              f"**K unknown**: every run uses a label-free K-hat per coarse class, estimated per seed on the frozen train features (k_max {cfg['k_max']})"
+              f"**K unknown**: every run uses a label-free K-hat per coarse class, estimated per seed on the frozen train features (estimate_k {cfg.get('k_estimator') or 'silhouette'}, k_max {cfg['k_max']})"
               + (f"; trained with ceil(k_over x K-hat) prototypes (K train), final assignment with K-hat re-estimated on the trained train z "
                  f"(k_max {cfg['readout_k_max']}; K)" if cfg.get("readout_k_max") else ""))
     removed = exclusion_note(splits_dir, labels=cfg["labels"])["excluded_conflicting_images"]

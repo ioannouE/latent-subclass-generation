@@ -1,8 +1,9 @@
 import numpy as np
+from sklearn.metrics import silhouette_score
 
-from lsgen.eval.representation import (cluster_space, deltas_per_make, distance_matrix, hungarian_acc, khat_error,
+from lsgen.eval.representation import (cluster, cluster_space, deltas_per_make, distance_matrix, hungarian_acc, khat_error,
                                        knn_accuracy, knn_correct, l2norm, participation_ratio, probe_correct, r2_metric,
-                                       r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, select_k, trace_cov)
+                                       r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, select_k, stability_k, trace_cov)
 
 
 def hierarchy(seed=0, d=32, n=40):
@@ -70,6 +71,16 @@ def test_select_k_recovers_blobs_and_single_cluster():
     assert select_k(l2norm(x - x.mean(0))) == 3
     one = np.random.default_rng(0).normal(size=(300, 50))
     assert khat_error(one) == 0  # single Gaussian: gap-statistic fallback returns K = 1
+
+
+def test_select_k_upward_tolerance_and_stability_k():
+    """tol: the largest K whose silhouette is >= (1 - tol) x the best (tol 0: the best K). Stability: three equidistant blobs are
+    reproducible only at K = 3 (K = 2 merges an arbitrary pair, K > 3 splits an arbitrary blob)."""
+    x = l2norm(blobs(3)[0] - blobs(3)[0].mean(0))
+    sil = {k: silhouette_score(x, cluster(x, k, 0, n_init=3)) for k in range(2, 11)}
+    assert select_k(x, k_max=10) == max(sil, key=sil.get) == 3
+    assert select_k(x, k_max=10, tol=0.5) == max(k for k in sil if sil[k] >= 0.5 * max(sil.values()))
+    assert stability_k(blobs(3)[0], k_max=8) == 3
 
 
 def test_r2_metric_on_separated_subclasses():

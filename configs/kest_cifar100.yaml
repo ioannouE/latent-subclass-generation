@@ -1,0 +1,20 @@
+# Label-free K estimators on frozen DINOv3-L, CIFAR-100 (scripts/compare_k_estimators.py, docs/EXPERIMENT_KSUB.md "K estimators"). K-hat per
+# coarse class on the frozen train features, scored with K_c (evaluation only) and by the val ACC of ksub's frozen readout. Test is not used.
+# Choice rule, fixed before any result: lowest mean K err; estimators within one seed std of the lowest -> the lower share of under-estimated
+# classes; then the higher val ACC own. The winner becomes ksub's K estimator (training and readout) in the next step.
+#   CONFIG=configs/kest_cifar100.yaml sbatch slurm/compare_k_estimators.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+backbone: dinov3_large
+crop: native_32
+report_dir: kest_val
+seeds: [0, 1, 2]
+k_max: 60                       # search range of every estimator unless set (above the largest K_c, 50)
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  sil_pca50_k25: {k_max: 25}    # ksub's current readout (R2's K-hat): reproduces the val frozen ACC own of the over-split runs
+  sil_pca50: {}                 # ksub's current training K-hat (plug-in, k_max 60)
+  sil_full: {pcs: null}         # silhouette on the full L2-normalised features instead of the class's PCA-50
+  sil_up: {tol: 0.1}            # largest K with silhouette >= 0.9 x the best: biased upwards
+  stability: {criterion: stability, n_splits: 10}  # normalised subsample stability (Lange et al. 2004)
+  eigengap: {criterion: eigengap}                  # diffusion-map eigengap (R2's diffusion K-hat), kNN graph on PCA-50
+n_jobs: 16                      # = --cpus-per-task in slurm/compare_k_estimators.sh

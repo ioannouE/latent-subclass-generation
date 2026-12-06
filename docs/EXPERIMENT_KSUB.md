@@ -519,6 +519,48 @@ k-means on z (K-hat cap 25). Conflicting images excluded (Cars 211, CIFAR-100 90
   0.813. Training K should err high (over-splitting protects z, val above), and the readout needs an estimator whose range covers the
   largest K_c; neither is chosen here on test.
 
+## K estimators (`configs/kest_{maskcon_new,cifar100}.yaml`; val, frozen DINOv3-L, seeds 0-2)
+Follows from the over-split test result: training K and readout K both come from the silhouette K-hat on the class's PCA-50, which
+under-estimates (Cab, aquatic_mammals, trees, small_mammals) and, with R2's cap of 25, cannot reach Sedan's K_c of 50. Before retraining,
+label-free estimators are compared on the frozen features alone (`scripts/compare_k_estimators.py`, no training). Per estimator, seed and coarse
+class: K-hat on the frozen train features (`estimate_k`, coarse labels only), then ksub's frozen readout (k-means with K-hat on train f, each val
+image to its nearest centroid). Estimators, all fixed in advance, k_max 60 unless stated:
+- `sil_pca50_k25`: the current readout (silhouette, PCA-50, k_max 25); reproduces the val frozen ACC own of the over-split runs (Cars 0.687, CIFAR-100 0.725).
+- `sil_pca50`: the current training K-hat (plug-in).
+- `sil_full`: silhouette on the full L2-normalised features instead of PCA-50.
+- `sil_up`: the largest K whose silhouette is >= 0.9 x the best (`select_k(tol=0.1)`): biased upwards, since under-estimating K is the costlier error.
+- `stability`: normalised subsample stability (Lange et al. 2004, `stability_k`): per K, k-means on two disjoint halves, the second half labelled by
+  its own clustering and by the first half's nearest centroid; instability = 1 - Hungarian agreement of the two, averaged over 10 splits and divided
+  by the same quantity for two random K-labellings. Argmin over K.
+- `eigengap`: the largest eigengap of the diffusion-map spectrum on the kNN graph of the PCA-50 (`eigengap_k`, R2's diffusion K-hat).
+
+Scored with the true K_c and the val fine labels (evaluation only): K err = mean |K-hat - K_c|, under = share of classes with K-hat < K_c, bias =
+mean K-hat - K_c, val ACC own. **Choice rule, fixed before any result, per dataset:** lowest mean K err; estimators within one seed std of the
+lowest -> the lower under share; then the higher val ACC own. The winner becomes ksub's estimator for training and readout in the next step. Test is
+not used. Conflicting images excluded (Cars 211, CIFAR-100 90).
+```
+CONFIG=configs/kest_maskcon_new.yaml sbatch slurm/compare_k_estimators.sh    # and configs/kest_cifar100.yaml
+```
+Results (1 Dec 2026; val; git `be67263`-dirty; `reports/kest_maskcon_new_val/summary.md`, `reports/cifar100/kest_val/summary.md`, per class
+`per_class.csv` there). Mean ± std over seeds of means over classes with K_c >= 2. Conflicting images excluded (Cars 211, CIFAR-100 90).
+
+| estimator | Cars K err | Cars under | Cars bias | Cars ACC own | CIFAR K err | CIFAR under | CIFAR bias | CIFAR ACC own |
+|---|---|---|---|---|---|---|---|---|
+| `sil_pca50_k25` (current readout) | 8.75 ± 0.70 | 0.875 | -6.75 | 0.687 ± 0.031 | 2.75 ± 0.27 | 0.20 | +1.85 | 0.725 ± 0.008 |
+| `sil_pca50` | 5.50 ± 0.33 | **0.500** | +0.67 | **0.748 ± 0.034** | 3.05 ± 0.10 | 0.20 | +2.15 | 0.721 ± 0.007 |
+| `sil_full` | **5.33 ± 0.26** | 0.667 | -3.00 | 0.731 ± 0.011 | 4.80 ± 0.67 | 0.15 | +4.00 | 0.700 ± 0.013 |
+| `sil_up` | 11.67 ± 0.29 | 0.083 | +11.50 | 0.734 ± 0.004 | 5.93 ± 0.93 | 0.10 | +5.40 | 0.623 ± 0.020 |
+| `stability` | 14.83 ± 1.42 | 0.792 | -14.42 | 0.463 ± 0.022 | **0.85 ± 0.05** | 0.38 | -0.75 | **0.792 ± 0.014** |
+| `eigengap` | 7.46 ± 1.16 | 0.125 | +6.71 | 0.745 ± 0.012 | 12.38 ± 1.17 | 0.10 | +11.85 | 0.508 ± 0.003 |
+
+- **Choice by the fixed rule: Cars `sil_pca50` (k_max 60), CIFAR-100 `stability`.** Cars: `sil_full` has the lowest K err, `sil_pca50` is within one
+  seed std (5.50 vs 5.33 ± 0.26) with the lower under share (0.50 vs 0.67). CIFAR-100: `stability` is lowest by far.
+- **Cars: the cap of 25 was the main loss.** `sil_pca50` vs the current readout is +0.061 val ACC own, almost all from Sedan (K-hat 23 -> 47, K_c 50:
+  ACC own 0.48 -> 0.74). **CIFAR-100: stability fixes the over-estimates** (people 14 -> 3.7, household_furniture 14.3 -> 4.7, insects 12.7 -> 5),
+  +0.067 val ACC own.
+- **No estimator works on both.** Stability collapses on Cars (Sedan 2, Coupe 2.3: ACC own 0.463); eigengap over-estimates on CIFAR-100 (12.4 K err).
+  The rule picks per dataset, as fixed in advance; a single label-free estimator is not established.
+
 ## Unknown K on the make scheme (`configs/ksub_make_oversplit.yaml`; test, DINOv3-L, seeds 0-2)
 The `a1` arm above (the val choice on `maskcon_new` and CIFAR-100) carried over unchanged to the make scheme (coarse = 49 makes, subclass = 189
 make-models, K_c 1-22), with the make-scheme batching of `configs/ksub_make_final.yaml` (16 makes x 16 images). Nothing is chosen on this scheme;
@@ -530,4 +572,60 @@ CONFIG=configs/ksub_make_oversplit.yaml sbatch slurm/train_ksub.sh
 CONFIG=configs/eval_repr_ksub_make_oversplit.yaml sbatch slurm/eval_representation.sh
 python scripts/summarize_ksub.py --config configs/ksub_make_oversplit.yaml    # reports/ksub_make_oversplit/summary.md
 ```
-Results: pending.
+Results (3 Dec 2026; test; training git `12b2a23`-dirty, R1-R5 and summary `be67263`-dirty; `reports/ksub_make_oversplit/summary.md`, per make
+`per_class.csv`). Mean ± std over seeds 0-2, macro over makes with K_c >= 2. Conflicting images excluded (make scheme: 154).
+
+| | ACC own | ACC K-hat (R2) | ACC oracle K | NMI oracle K | d0/d1 | var ratio | ARI boot | kNN / probe coarse | K err |
+|---|---|---|---|---|---|---|---|---|---|
+| frozen DINOv3-L | 0.706 ± 0.004 | 0.698 | **0.782** | **0.703** | **0.570** | **0.635** | **0.886** | **0.973 / 0.983** | 1.95 |
+| `a1` | **0.709 ± 0.002** | **0.710 ± 0.007** | 0.760 ± 0.005 | 0.653 | 0.671 | 0.723 | 0.827 | 0.971 / 0.979 | **1.74** |
+| known-K ksub (`ksub_make_final`, uses K) | 0.801 | | 0.803 | | | | | | 0 |
+
+- **No gain, as on Cars `maskcon_new`, now without the readout cap binding:** `a1` is level with frozen on ACC own (+0.003) and ACC K-hat
+  (+0.012), and below it on ACC oracle K (-0.022), NMI and cluster stability (ARI boot 0.827 vs 0.886).
+- **The loss is K, not z:** ACC own is 0.09 below the known-K run. Silhouette K-hat collapses to 2 in several makes (Audi K_c 13: ACC own 0.22;
+  Acura 6: 0.37; Aston Martin 4: 0.30), for both frozen and `a1`; re-estimating K on z lowers K err only slightly (1.95 -> 1.74).
+- With the K-estimator result above, the unknown-K ksub gains only where frozen K-hat over-estimates (CIFAR-100); on both Cars schemes the
+  estimator, not the trained head, is what limits ACC own.
+
+## Unknown K with the chosen K estimator (`configs/ksub_{maskcon_new,cifar100}_kest_test.yaml`; test, DINOv3-L, seeds 0-2)
+The val-chosen estimators above replace the silhouette K-hat in both places it is used, training K and readout K (`k_estimator`, the
+`estimate_k` arguments): Cars `maskcon_new` `sil_pca50` with the readout cap raised from 25 to 60, CIFAR-100 `stability` (k_max 60 for both).
+Everything else is the over-split test configuration (`a1`, k_over 1, and frozen). Nothing is chosen here, so it runs once, on test.
+Conflicting images excluded (Cars 211, CIFAR-100 90).
+```
+CONFIG=configs/ksub_maskcon_new_kest_test.yaml sbatch slurm/train_ksub.sh                   # and configs/ksub_cifar100_kest_test.yaml
+CONFIG=configs/eval_repr_ksub_maskcon_new_kest_test.yaml sbatch slurm/eval_representation.sh # after training; and ..._cifar100_kest_test.yaml
+python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_kest_test.yaml           # reports/ksub_maskcon_new_kest_test/summary.md
+python scripts/summarize_ksub.py --config configs/ksub_cifar100_kest_test.yaml              # reports/cifar100/ksub_kest_test/summary.md
+```
+**Analysis, fixed before any result.** Primary metric ACC own; secondary ACC oracle K (z quality with K fixed) and K err. A difference counts if
+it exceeds twice the larger seed std of the two runs compared. (1) Does the estimator help? Each method against itself in the over-split test
+table above (Cars frozen 0.659 ± 0.034, `a1` 0.657 ± 0.029; CIFAR-100 frozen 0.725 ± 0.007, `a1` 0.789 ± 0.009). Expected from val: about
++0.06 for frozen on both. (2) Does training help, once K is better? `a1` against frozen with the new estimator. R2's "ACC K-hat" column keeps
+its own fixed estimator (silhouette, k_max 25): it is an evaluation protocol, not ksub's readout.
+
+Results (6 Dec 2026; test; training, R1-R5 and summary git `be67263`-dirty; `reports/ksub_maskcon_new_kest_test/summary.md`,
+`reports/cifar100/ksub_kest_test/summary.md`, per class `per_class.csv` there). Mean ± std over seeds 0-2, macro over classes. Conflicting images
+excluded (Cars 211, CIFAR-100 90). "old" = the over-split test runs above (silhouette K-hat, readout cap 25).
+
+| | ACC own | old ACC own | ACC oracle K | NMI oracle K | var ratio | ARI boot | kNN / probe coarse | K err (readout) |
+|---|---|---|---|---|---|---|---|---|
+| Cars frozen (`sil_pca50`, k_max 60) | **0.719 ± 0.034** | 0.659 ± 0.034 | **0.800** | **0.886** | **0.429** | 0.874 | 0.944 / **0.973** | **5.42** |
+| Cars `a1` | 0.715 ± 0.032 | 0.657 ± 0.029 | 0.774 ± 0.017 | 0.863 | 0.492 | 0.873 | **0.976** / 0.970 | 5.58 ± 1.38 |
+| CIFAR frozen (`stability`) | 0.791 ± 0.015 | 0.725 ± 0.007 | **0.892** | **0.800** | 0.773 | **0.891** | 0.964 / **0.966** | 0.85 |
+| CIFAR `a1` | **0.796 ± 0.011** | 0.789 ± 0.009 | 0.809 ± 0.012 | 0.751 | **0.753** | 0.880 | **0.968** / 0.945 | 0.85 |
+
+- **(1) The estimator lifts frozen by about the val amount on both datasets: +0.060 Cars, +0.066 CIFAR-100.** On CIFAR-100 that passes the rule
+  (bar 0.030). On Cars it falls just short (bar 0.068): the Cars seed std is 0.034, so 3 seeds can't resolve +0.06 there. `a1` gains +0.058 on
+  Cars (bar 0.064, not resolved) and +0.007 on CIFAR-100 (bar 0.022, none): the new estimator gives frozen what over-split training used to give `a1`.
+- **(2) Once K is better, training adds nothing to ACC own:** `a1` vs frozen -0.004 on Cars, +0.005 on CIFAR-100 (bars 0.068 and 0.030).
+- **Training with an under-estimated K damages z.** ACC oracle K for `a1` is below frozen on both (Cars -0.026, within the bar of 0.034; CIFAR-100
+  -0.083, beyond the bar of 0.024, and -0.044 below the old `a1`). The loss is in the classes where K-hat is far too low: CIFAR-100 aquatic_mammals
+  (K-hat 2, K_c 5) 0.83 -> 0.42, food_containers (2.3) 0.85 -> 0.50, small_mammals (2.7) 0.84 -> 0.54, non-insect_invertebrates (3.7) 0.89 -> 0.68;
+  Cars Cab (6.7, K_c 18) 0.72 -> 0.51. Stability's lower K-hat on CIFAR-100 (K err 0.85, but biased low) is what turns this on, in line with
+  "training K should err high" above.
+- **On Cars the readout re-estimate on z under-shoots:** `a1` readout K on Sedan is 33 against 47 on f (K_c 50): ACC own 0.613 vs 0.723 frozen.
+  Coupe, Hatchback and Van gain under `a1` and offset it.
+- What is left is K under-estimation in a few classes that no estimator recovers (Cab, aquatic_mammals, trees, small_mammals, food_containers;
+  ACC own 0.36-0.52). The known-K ceiling stays at 0.813 / 0.911.

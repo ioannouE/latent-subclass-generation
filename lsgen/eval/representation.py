@@ -97,12 +97,31 @@ def gap_k(z, k_max=K_MAX, seed=0, n_ref=10):
     return next((i + 1 for i in range(len(gap) - 1) if gap[i] >= gap[i + 1] - s[i + 1]), len(gap))
 
 
-def select_k(z, k_max=K_MAX, seed=0):
+def select_k(z, k_max=K_MAX, seed=0, tol=0.0):
     """Label-free K-hat: silhouette sweep over K = 2..k_max (silhouette is undefined at K = 1); the gap statistic, which can
-    return 1, decides if the best silhouette < SIL_MIN, i.e. when there is no evidence of more than one cluster."""
+    return 1, decides if the best silhouette < SIL_MIN, i.e. when there is no evidence of more than one cluster. tol > 0 biases K-hat
+    upwards: the largest K whose silhouette is >= (1 - tol) x the best (under-estimating K is the costlier error for ksub)."""
     ks = list(range(2, min(k_max, len(z) - 1) + 1))
-    sil = [silhouette_score(z, cluster(z, k, seed, n_init=3)) for k in ks]
-    return ks[int(np.argmax(sil))] if max(sil) >= SIL_MIN else gap_k(z, k_max, seed)
+    sil = np.array([silhouette_score(z, cluster(z, k, seed, n_init=3)) for k in ks])
+    if sil.max() < SIL_MIN:
+        return gap_k(z, k_max, seed)
+    return ks[int(np.flatnonzero(sil >= (1 - tol) * sil.max())[-1])] if tol else ks[int(np.argmax(sil))]
+
+
+def stability_k(z, k_max=K_MAX, seed=0, n_splits=10):
+    """Label-free K-hat by normalised subsample stability (Lange et al. 2004), K = 2..k_max. Per K and split: k-means on two disjoint halves
+    A and B, B labelled by its own clustering and by A's nearest centroid; instability = 1 - Hungarian agreement of the two labellings,
+    averaged over splits and divided by the same quantity for two uniform random K-labellings of B (which grows with K). Argmin."""
+    rng = np.random.default_rng(seed)
+    ks = list(range(2, min(k_max, len(z) // 2 - 1) + 1))
+    halves = [np.array_split(rng.permutation(len(z)), 2) for _ in range(n_splits)]
+    score = []
+    for k in ks:
+        d = np.mean([1 - hungarian_acc(cluster(z[b], k, seed, n_init=3), KMeans(k, n_init=3, random_state=seed).fit(z[a]).predict(z[b]))
+                     for a, b in halves])
+        d_rand = np.mean([1 - hungarian_acc(rng.integers(k, size=len(b)), rng.integers(k, size=len(b))) for _, b in halves])
+        score.append(d / d_rand)
+    return ks[int(np.argmin(score))]
 
 
 def kmeans_fit(z, k=None, seed=0):

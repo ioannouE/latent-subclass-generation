@@ -128,7 +128,9 @@ reference images, and the generated set alone), and `g7_nn_grid.png` (the 64 sam
 | cluster_dinov3_{large,base} | coarse + cluster id: frozen DINOv3-L / -B k-means within each class, true K_c ("uses K") | done 22 Nov 2026 |
 | cluster_dinov3_{large,base}_khat | the same with the label-free K-hat per class (coarse labels only) | done 22 Nov 2026 |
 | oracle | fine class (upper bound; uses fine labels) | done 22 Nov 2026 |
-| next | coarse + cluster id from the ksub encoders; then geosub; support tokens (IP-Adapter-style) for use case B | to do |
+| DiT rungs | coarse, oracle, frozen DINOv3-L clusters (true K, K-hat) on DiT-B/2 | done 30 Nov / 3 Dec 2026 (below, DiT) |
+| DiT encoder comparison | DiT cluster rungs from SimCLR, DINOv3-B and ksub clusters (true K) | done 5 Dec 2026 (below) |
+| next | geosub clusters; support tokens (IP-Adapter-style) for use case B | to do |
 
 Cluster rungs (`conditioning` in the config): one label per (coarse class, cluster) pair (`condition_labels`), read from a per-image
 cluster file; the generator and its budget are unchanged. Cluster files are the frozen runs of `scripts/train_ksub.py`
@@ -280,6 +282,75 @@ Mean over seeds (seed sd at most 0.008, except G4 covered on the coarse rung, 0.
   oracle on DiT (0.450 -> 0.414), while it rose on the UNet.
 - Not like for like with the UNet in resolution (DiT trains at 256 px, samples resized to 128) or cost (~8.7 h on 4 GPUs per seed vs 0.4 GPU-h).
 
-Next: the frozen DINOv3-L cluster rungs on DiT, `configs/gen_dit_cluster_dinov3_large{,_khat}_maskcon_new.yaml` (the UNet rungs' cluster
-files; DINOv3-B is left out: it matched -L within ~0.01 on every UNet metric), with the same commands as above. Then ksub and geosub
-cluster rungs.
+DiT frozen DINOv3-L cluster rungs (3 Dec 2026; test, seeds 0-2; `configs/gen_dit_cluster_dinov3_large{,_khat}_maskcon_new.yaml`, the UNet
+rungs' cluster files; training git `12b2a23`, sampling and scores `be67263`-dirty; `reports/generation_maskcon_new/dit_cluster_dinov3_large{,_khat}.md`).
+Conflicting images excluded (98 / 12 / 101). Label ACC = Hungarian ACC of the train cluster file against the fine classes, macro over classes
+with K_c >= 2 (the quality of the conditioning labels; evaluation only).
+
+| | label ACC (train) | G1 FID | G1 recall | G2 coarse acc | G3 TV | G4 covered / rare | G5 cov. ratio | G6 purity | G6 unmatched real | G7 copies | CAS subclass |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| DiT coarse | | **11.1** | **.450** | .803 | .253 | .78 / .72 | .106 | | | .038 | .067 |
+| DiT DINOv3-L K-hat | .720 | 11.7 | .418 | .852 | .096 ± .012 | .99 / .99 | .272 | .775 ± .032 | 2.4 | .109 | .618 ± .027 |
+| DiT DINOv3-L true K | .794 | 11.9 | .411 | .851 | .084 ± .002 | 1.00 / .99 | .277 | .805 ± .005 | 0.04 | .110 | .662 ± .012 |
+| DiT oracle | 1 | 11.9 | .414 | .847 | **.056** | **1.00 / 1.00** | .274 | **.886** | 0 | .115 | **.747** |
+
+- **Frozen clusters close most of the coarse-to-oracle gap on DiT, but a gap remains** (UNet: almost none). Share closed, true K / K-hat: CAS
+  subclass 88% / 81%, G3 TV 86% / 79%. The remainder follows the labels: G6 purity 0.805 vs 0.886, and K-hat leaves 2.4 of 196 real
+  subclasses unmatched. The stronger generator makes the conditioning labels' quality visible; the UNet's "generator bounds the ladder" no
+  longer holds.
+- **FID does not see subclass conditioning:** coarse has the best FID and recall; every subclass metric ranks coarse < K-hat < true K < oracle.
+- Copying stays below the real rate (0.11 vs 0.13) on every DiT rung.
+
+### Encoder comparison on DiT (Cars `maskcon_new`, test, seeds 0-2)
+Does a better (or different) encoder give better subclass generation? Only the cluster file changes; true K_c on every rung, so K is held
+fixed and only the encoder's partition varies. Rungs, with label ACC (train, seeds 0-2) and R2 ACC oracle K (test) of the encoder:
+
+| rung | cluster file | encoder | label ACC | R2 ACC oracle K | status |
+|---|---|---|---|---|---|
+| `cluster_simclr` | `ksub_frozen_bodytype_new_simclr` (`configs/ksub_maskcon_new_simclr_frozen.yaml`) | SimCLR fine-tune of DINOv3-B (no labels) | .500 | 0.480 | done |
+| `cluster_dinov3_base` | `ksub_frozen_bodytype_new_base` | frozen DINOv3-B | .724 | 0.727 | done |
+| `cluster_dinov3_large` | `ksub_frozen_bodytype_new_large` | frozen DINOv3-L | .794 | 0.800 | done |
+| `cluster_ksub` | `ksub_tau0025_bodytype_new_large_refresh` | final Cars ksub (DINOv3-L, own assignment) | .814 | 0.819 | done |
+| oracle / coarse | fine classes / none | | 1 / - | | done |
+
+All encoders are DINOv3-derived (CLIP-L is an evaluator; the fine-tuned baselines are DINOv3-B). `cluster_dinov3_base` (true K, label ACC .724)
+also matches the label ACC of the done DINOv3-L K-hat rung (.720) with a different K: whether label ACC alone predicts generation.
+**Analysis, fixed before any result.** Primary metrics CAS subclass and G3 TV; G6 purity secondary. (1) Dose-response: over the five cluster rungs
+(including K-hat) and the oracle, Spearman rank correlation of label ACC with each primary metric, and a least-squares line (coarse is reported,
+not fitted). (2) "A better encoder helps" only if `cluster_ksub` beats
+`cluster_dinov3_large` on a primary metric by more than twice the larger seed std of the two rungs; otherwise "no detectable difference at 3
+seeds". From the done rungs (CAS .618 / .662 / .747 at label ACC .720 / .794 / 1) the expected ksub gain is about +0.01 CAS, near the seed std
+(0.012): the likely outcome of (2) is "no detectable difference", which is itself the answer for encoder gains of this size.
+```
+CONFIG=configs/ksub_maskcon_new_simclr_frozen.yaml sbatch slurm/train_ksub.sh                       # SimCLR cluster files (minutes)
+for r in simclr dinov3_base ksub; do                                                                 # simclr after the job above
+  for s in 0 1 2; do CONFIG=configs/gen_dit_cluster_${r}_maskcon_new.yaml SEED=$s sbatch --parsable slurm/train_dit.sh; done
+done
+CONFIG=configs/gen_dit_cluster_<r>_maskcon_new.yaml sbatch --dependency=afterok:<its three jobs> slurm/sample_dit.sh   # per rung
+```
+Cost: 9 train jobs of ~9 h on 4 GPUs, 3 sampling jobs.
+
+Results (5 Dec 2026; test, seeds 0-2; training, sampling and scores git `be67263`-dirty; `reports/generation_maskcon_new/dit_cluster_{simclr,dinov3_base,ksub}.md`,
+the DINOv3-L rungs from above). Conflicting images excluded (98 / 12 / 101). Mean ± seed std; G3 TV lower is better.
+
+| rung | label ACC (train) | CAS subclass | G3 TV | G6 purity | G6 unmatched real | G1 FID | G1 recall | G2 coarse acc | G7 copies |
+|---|---|---|---|---|---|---|---|---|---|
+| DiT coarse | | .067 | .253 | | | **11.1** | **.450** | .803 | .038 |
+| `cluster_simclr` | .500 | .485 ± .002 | .128 ± .003 | .632 ± .004 | 0 | 11.4 | .400 | .864 | .116 |
+| `cluster_dinov3_large_khat` | .720 | .618 ± .027 | .096 ± .012 | .775 ± .032 | 2.4 | 11.7 | .418 | .852 | .109 |
+| `cluster_dinov3_base` | .724 | .617 ± .002 | .096 ± .004 | .769 ± .014 | 0 | 11.8 | .411 | .852 | .111 |
+| `cluster_dinov3_large` | .794 | .662 ± .012 | .084 ± .002 | .805 ± .005 | 0.04 | 11.9 | .411 | .851 | .110 |
+| `cluster_ksub` | .814 | .666 ± .012 | .079 ± .002 | .808 ± .012 | 0 | 11.9 | .414 | .840 | .100 |
+| DiT oracle | 1 | **.747** | **.056** | **.886** | 0 | 11.9 | .414 | .847 | .115 |
+
+- **(1) Dose-response: generation follows label quality.** Over the five cluster rungs and the oracle, Spearman rho of label ACC with CAS subclass
+  0.94, with G3 TV -0.94 (G6 purity 0.94); the one swap is between the two rungs at label ACC .720 / .724. Least-squares: CAS subclass = 0.231 +
+  0.529 x label ACC, G3 TV = 0.201 - 0.147 x label ACC. DINOv3-B (true K) and DINOv3-L K-hat have the same label ACC with different K and
+  generate alike (CAS .617 vs .618, TV .096 vs .096): label ACC, not the encoder or K as such, predicts generation.
+- **(2) ksub vs frozen DINOv3-L (the fixed rule: difference > 2 x the larger seed std).** CAS subclass +0.004 (bar 0.024): no detectable difference.
+  G3 TV -0.0047 (bar 0.0043): passes, by a margin of 0.0004, i.e. borderline. G6 purity +0.004 (std 0.012). Reading: the ksub encoder's +0.02
+  label ACC moves generation by about what the dose-response line predicts (+0.01 CAS, -0.003 TV), which is at the edge of what 3 seeds resolve.
+- A weak encoder costs a lot: SimCLR's labels (.500) lose 0.18 CAS and 0.044 TV against DINOv3-L, and SimCLR still beats coarse by far
+  (CAS .485 vs .067).
+- FID and recall do not see conditioning quality (11.4-11.9 over all cluster rungs; SimCLR has the best FID of them). Copying stays below the
+  real rate (0.130) on every rung.

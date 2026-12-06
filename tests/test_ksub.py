@@ -120,8 +120,9 @@ def test_estimate_k_recovers_blobs_per_class():
         for b in range(k):
             rows.append(10.0 * torch.eye(20)[5 * c + b] + torch.randn(60, 20, generator=g))
             coarse += [c] * 60
-    k_hat = estimate_k(F.normalize(torch.cat(rows), dim=1), torch.tensor(coarse), 2, k_max=8, seed=0)
-    assert k_hat.tolist() == [2, 4]
+    f, coarse = F.normalize(torch.cat(rows), dim=1), torch.tensor(coarse)
+    for criterion, pcs in (("silhouette", 50), ("silhouette", None), ("stability", 50), ("eigengap", 50)):
+        assert estimate_k(f, coarse, 2, k_max=8, seed=0, criterion=criterion, pcs=pcs).tolist() == [2, 4], criterion
 
 
 def test_oversplit_k_rounds_up_and_caps_at_class_size():

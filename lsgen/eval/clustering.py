@@ -48,17 +48,30 @@ def leiden_fit(z, k=None, seed=0, n_neighbors=15, resolution=1.0, steps=30):
     return best
 
 
-def diffusion_fit(z, k=None, seed=0, n_neighbors=15, t=1):
-    """Diffusion-map spectral clustering: right eigenvectors psi_i of the random walk P = D^-1 A on the kNN graph scaled by lambda_i^t
-    (diffusion coordinates), k-means with k clusters on the first k - 1 non-trivial ones. Label-free k: the largest eigengap
-    lambda_k - lambda_{k+1} over k = 2..K_MAX (von Luxburg 2007), the search range of the k-means K-hat."""
+def diffusion_spectrum(z, n_neighbors=15):
+    """Eigenvalues (descending) and right eigenvectors psi_i of the random walk P = D^-1 A on the kNN graph of z."""
     a = knn_graph(z, n_neighbors).toarray()
     d = a.sum(1)
     lam, v = np.linalg.eigh(a / np.sqrt(np.outer(d, d)))  # symmetric conjugate of P: same eigenvalues, deterministic
-    lam, psi = lam[::-1], v[:, ::-1] / np.sqrt(d)[:, None]
-    if k is None:
-        k_max = min(K_MAX, len(z) - 2)
-        k = 2 + int(np.argmax(lam[1:k_max] - lam[2:k_max + 1]))
+    return lam[::-1], v[:, ::-1] / np.sqrt(d)[:, None]
+
+
+def eigengap(lam, k_max=K_MAX):
+    """Label-free k: the largest eigengap lambda_k - lambda_{k+1} over k = 2..k_max (von Luxburg 2007)."""
+    k_max = min(k_max, len(lam) - 2)
+    return 2 + int(np.argmax(lam[1:k_max] - lam[2:k_max + 1]))
+
+
+def eigengap_k(z, k_max=K_MAX, seed=0, n_neighbors=15):
+    """K-hat of diffusion_fit (seed unused: the spectrum is deterministic), with its own search range k_max."""
+    return eigengap(diffusion_spectrum(z, n_neighbors)[0], k_max)
+
+
+def diffusion_fit(z, k=None, seed=0, n_neighbors=15, t=1):
+    """Diffusion-map spectral clustering: diffusion coordinates psi_i lambda_i^t, k-means with k clusters on the first k - 1 non-trivial
+    ones. Label-free k: the eigengap over k = 2..K_MAX, the search range of the k-means K-hat."""
+    lam, psi = diffusion_spectrum(z, n_neighbors)
+    k = eigengap(lam) if k is None else k
     return cluster(psi[:, 1:k] * lam[1:k] ** t, k, seed)
 
 
