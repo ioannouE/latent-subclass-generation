@@ -54,3 +54,8 @@ def ksub_loss(z, f, coarse, r, weights, tau=0.1, temperature=0.1):
              "var": lambda: var_loss(z, f, coarse, r, weights.get("var_floor", 1.0))}
     terms = {k: terms[k]() for k in TERMS if weights.get(k, 0)}
     return sum(weights[k] * v for k, v in terms.items()), terms
+
+
+def trains(weights):
+    """Whether a method has a loss term to train; without one (e.g. "frozen"), z = f and only the readout runs."""
+    return any(weights.get(k, 0) for k in TERMS)

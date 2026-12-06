@@ -17,6 +17,7 @@ import torch
 from lsgen.data.labels import coarse_classes, load_labels
 from lsgen.eval.report import exclusion_note, macro_row, per_make_table
 from lsgen.eval.representation import hungarian_acc
+from lsgen.methods.repr.ksub.losses import trains
 from lsgen.utils import REPO_ROOT, git_hash, load_config
 
 COLUMNS = {"knn_make": "kNN coarse", "probe_make": "probe coarse", "acc_oracle": "ACC oracle K", "nmi_oracle": "NMI oracle K", "d0/d1": "d0/d1", "d1/d2": "d1/d2",
@@ -46,7 +47,7 @@ def main():
     for method, weights in cfg["methods"].items():
         for seed in cfg["seeds"]:
             run = f"ksub_{method}{cfg.get('tag', '')}_s{seed}"
-            repr_dir = reports / (f"{run}_{size}" if weights else f"{cfg['backbone']}_{size}")  # no loss term: z = f
+            repr_dir = reports / (f"{run}_{size}" if trains(weights) else f"{cfg['backbone']}_{size}")  # no loss term: z = f
             own = own_accuracy(pd.read_csv(derived / "ksub_clusters" / f"{run}.csv"), fine, split)
             model = torch.load(derived / "repr_models" / f"{run}.pt", map_location="cpu")
             k_used = pd.Series(model["k_c"].numpy(), index=names.index)  # the K of the run's final assignment
@@ -56,7 +57,7 @@ def main():
                          "k_err": (k_used - names.K_c).abs().mean()})
             per_class.append(per_make_table(repr_dir).assign(acc_own=own, k=k_used, k_train=k_train, method=method, seed=seed))
             git["eval"].add(json.loads((repr_dir / "summary.json").read_text())["git_hash"])
-            if weights:
+            if trains(weights):
                 git["train"].add(json.loads((derived / "features" / f"{run}_{size}" / f"{split}.json").read_text())["git_hash"])
 
     runs = pd.DataFrame(rows)
@@ -74,7 +75,9 @@ def main():
     k_note = ("**Uses K**: every run is given the true number of subclasses K_c per coarse class" if cfg.get("k", "oracle") == "oracle" else
               f"**K unknown**: every run uses a label-free K-hat per coarse class, estimated per seed on the frozen train features (estimate_k {cfg.get('k_estimator') or 'silhouette'}, k_max {cfg['k_max']})"
               + (f"; trained with ceil(k_over x K-hat) prototypes (K train), final assignment with K-hat re-estimated on the trained train z "
-                 f"(k_max {cfg['readout_k_max']}; K)" if cfg.get("readout_k_max") else ""))
+                 f"(k_max {cfg['readout_k_max']}; K)" if cfg.get("readout_k_max") else "")
+              + ("; methods with `readout: merge` instead merge their over-split clusters on the trained train z (split test, merge_clusters)"
+                 if any(w.get("readout") == "merge" for w in cfg["methods"].values()) else ""))
     removed = exclusion_note(splits_dir, labels=cfg["labels"])["excluded_conflicting_images"]
     manifest = json.loads((splits_dir.parent / "manifests" / "raw_manifest.json").read_text())["manifest_hash"]
     (reports / "summary.md").write_text(f"""\

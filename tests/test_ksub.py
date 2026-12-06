@@ -4,8 +4,8 @@ import torch.nn.functional as F
 
 from lsgen.data.labels import coarse_classes
 from lsgen.methods.repr.ksub.losses import ksub_loss, pair_weights, sub_loss, var_loss
-from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, oversplit_k,
-                                           soft_assign)
+from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, merge_clusters,
+                                           oversplit_k, soft_assign)
 from lsgen.methods.repr.losses import supcon_loss
 from lsgen.utils import REPO_ROOT
 
@@ -129,3 +129,14 @@ def test_oversplit_k_rounds_up_and_caps_at_class_size():
     k_hat, n_c = torch.tensor([2, 5, 7, 40]), torch.tensor([100, 100, 100, 60])
     assert oversplit_k(k_hat, 1.0, n_c).tolist() == [2, 5, 7, 40]  # alpha 1: the plug-in K-hat
     assert oversplit_k(k_hat, 1.5, n_c).tolist() == [3, 8, 11, 60]  # ceil, and never more prototypes than images
+
+
+def test_merge_clusters_undoes_a_random_split_but_keeps_separate_blobs():
+    """Three well-separated blobs, each cut into two random halves (no two-cluster structure inside a blob): the six clusters merge back
+    into exactly the three blobs. Labelled by blob from the start, nothing merges."""
+    rng = np.random.default_rng(0)
+    blob = np.repeat(np.arange(3), 80)
+    x = 10.0 * np.eye(50)[blob] + rng.normal(size=(240, 50))
+    merged = merge_clusters(x, 2 * blob + rng.integers(2, size=240))
+    assert merged.max() == 2 and all(len(set(merged[blob == b])) == 1 for b in range(3))
+    assert merge_clusters(x, blob).tolist() == blob.tolist()

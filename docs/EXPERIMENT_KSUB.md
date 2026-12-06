@@ -629,3 +629,23 @@ excluded (Cars 211, CIFAR-100 90). "old" = the over-split test runs above (silho
   Coupe, Hatchback and Van gain under `a1` and offset it.
 - What is left is K under-estimation in a few classes that no estimator recovers (Cab, aquatic_mammals, trees, small_mammals, food_containers;
   ACC own 0.36-0.52). The known-K ceiling stays at 0.813 / 0.911.
+
+## Over-split and merge (`configs/ksub_{maskcon_new,cifar100}_merge.yaml`; val, DINOv3-L, seeds 0-2)
+Follows from the result above: the unknown-K loss is K, mostly under-estimates (Cab, aquatic_mammals, food_containers, small_mammals, trees:
+K-hat 2-7), which training then locks in, and the re-estimated readout shrinks K further (Sedan 47 -> 33). Two ways to let training err high,
+on top of the val-chosen K estimators (`k_estimator` as in the test configs above):
+- `a2`: train with 2 x K-hat prototypes (`k_over: 2`, existing code), readout K re-estimated on the trained z as before.
+- `m2`: train with 2 x K-hat prototypes, then merge (`readout: merge`, `merge_prototypes`): per class, train images go to their nearest trained
+  prototype, and the closest pair of clusters (centroid distance on the class's PCA-50 of z) is merged while the silhouette of the pair's own
+  split is below SIL_MIN = 0.10 (R2's existing "no evidence of more than one cluster" level, not tuned), until every pair passes. The data
+  decides the final K, which can end above K-hat.
+- `frozen_m2`: the same merge on k-means with 2 x K-hat on the frozen features (no training): whether a gain comes from training or from the merge.
+- `frozen`, `a1`: references (the test configuration above, now on val).
+**Choice, fixed before any result:** highest mean val ACC own; arms within one seed std of it -> the simpler (a1 < a2 < m2). The chosen trained arm
+and frozen are then scored once on test. Conflicting images excluded (Cars 211, CIFAR-100 90).
+```
+CONFIG=configs/ksub_maskcon_new_merge.yaml METHODS="frozen frozen_m2 a1" sbatch slurm/train_ksub.sh   # and METHODS=a2, METHODS=m2; cifar100 alike
+CONFIG=configs/eval_repr_ksub_maskcon_new_merge_val.yaml sbatch slurm/eval_representation.sh          # after the three training jobs
+python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_merge.yaml                         # reports/ksub_maskcon_new_merge_val/summary.md
+```
+Results: pending.

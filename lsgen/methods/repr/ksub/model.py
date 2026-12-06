@@ -5,10 +5,10 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from sklearn.cluster import KMeans
-from sklearn.metrics import adjusted_rand_score
+from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from lsgen.eval.clustering import eigengap_k
-from lsgen.eval.representation import cluster_space, select_k, stability_k
+from lsgen.eval.representation import SIL_MIN, cluster_space, select_k, stability_k
 from lsgen.methods.geosub.model import GeoSub
 
 
@@ -49,6 +49,41 @@ def oversplit_k(k_hat, alpha, n_c):
     """(n_coarse,) training K per class: ceil(alpha * K-hat), capped at the class size n_c. Under-estimating K merges subclasses in z,
     over-estimating is roughly harmless (docs/EXPERIMENT_KSUB.md, unknown K), so training errs high; alpha 1 = plug-in K-hat."""
     return torch.minimum(torch.ceil(alpha * k_hat.double()).long(), n_c)
+
+
+def merge_clusters(x, labels, sil_min=SIL_MIN):
+    """Label-free K after over-split training: repeatedly merge the closest pair of clusters (squared centroid distance) whose union shows
+    no two-cluster structure, i.e. the silhouette of the pair's own split is below sil_min (R2's "no evidence of more than one cluster"
+    level), until every pair passes. x (n, d) in the class's cluster space, labels (n,) -> (n,) labels 0..K'-1."""
+    labels, kept = np.unique(labels, return_inverse=True)[1], set()  # kept: pairs that passed and are unchanged since
+    while True:
+        ids = np.unique(labels)
+        cent = np.stack([x[labels == i].mean(0) for i in ids])
+        d = ((cent[:, None] - cent[None]) ** 2).sum(-1)
+        for _, i, j in sorted((d[a, b], ids[a], ids[b]) for a in range(len(ids)) for b in range(a + 1, len(ids))):
+            if (i, j) in kept:
+                continue
+            m = (labels == i) | (labels == j)
+            if min((labels == i).sum(), (labels == j).sum()) < 2 or silhouette_score(x[m], labels[m]) < sil_min:
+                labels[labels == j] = i
+                kept = {p for p in kept if i not in p and j not in p}
+                break
+            kept.add((i, j))
+        else:
+            return np.unique(labels, return_inverse=True)[1]
+
+
+def merge_prototypes(z, coarse, mu, k_c, seed):
+    """Merge readout: per class, each train embedding z (N, d) goes to its nearest of the k_c[c] trained prototypes mu, and the clusters are
+    merged by merge_clusters on the class's PCA-50 (as estimate_k). Returns the merged K per class and the merged prototypes (normalised
+    cluster means of z), padded as init_prototypes."""
+    labels, c = soft_assign(z, coarse, mu, k_c).argmax(1).numpy(), coarse.numpy()
+    merged = [merge_clusters(cluster_space(z[c == k].numpy(), np.zeros((c == k).sum()), seed=seed), labels[c == k]) for k in range(len(k_c))]
+    k_new = [int(m.max()) + 1 for m in merged]
+    out = torch.zeros(len(k_c), max(k_new), z.shape[1])
+    for k, m in enumerate(merged):
+        out[k, :k_new[k]] = F.normalize(torch.zeros(k_new[k], z.shape[1]).index_add_(0, torch.from_numpy(m), z[coarse == k]), dim=1)
+    return torch.tensor(k_new), out
 
 
 def soft_assign(z, coarse, mu, k_c, tau_a=0.05):

@@ -3,7 +3,8 @@ K_c non-learnable prototypes per coarse class (k-means on frozen train features,
 (soft within-class contrastive) + lambda_var L_var (within-subclass variance floor). Coarse labels plus K_c per class: the true K_c
 (coarse_classes, `k: oracle`, the default: "uses K"), or a label-free K-hat estimated per seed on the frozen train features (`k: khat`, estimate_k
 with `k_max`; fixed for the whole run). With `k: khat`, a method's `k_over` = alpha trains with ceil(alpha * K-hat) prototypes per class
-(oversplit_k), and `readout_k_max` re-estimates K on the trained train z (estimate_k) for the final assignment (k-means on train z). Both
+(oversplit_k), and `readout_k_max` re-estimates K on the trained train z (estimate_k) for the final assignment (k-means on train z); a method
+with `readout: merge` instead merges its over-split clusters on the trained train z (merge_prototypes, split test). Both
 K-hats use the estimate_k arguments in `k_estimator` (e.g. {criterion: stability}; default: silhouette on the class's PCA-50). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
 entry (e.g. diffusion maps, lsgen/eval/clustering.py). A method may set `var_floor` (L_var floor, default 1), and its own `momentum`,
 `recluster_every` and `tau_a` (default: the config's). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
@@ -30,9 +31,9 @@ from lsgen.data.splits import load_split
 from lsgen.eval.clustering import fitter
 from lsgen.eval.representation import knn_accuracy
 from lsgen.features.extract import write_csv
-from lsgen.methods.repr.ksub.losses import ksub_loss
-from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, oversplit_k,
-                                           soft_assign)
+from lsgen.methods.repr.ksub.losses import ksub_loss, trains
+from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, merge_prototypes,
+                                           oversplit_k, soft_assign)
 from lsgen.utils import REPO_ROOT, load_config, provenance, setup_logging, sha256_file, write_json
 from train_geosub import load_features
 from train_repr import lr_factor
@@ -55,7 +56,7 @@ def train(cfg, weights, seed, f, coarse, k_c, device, val=None):
     mu = init_prototypes(f, coarse, k_c.tolist(), seed, fit).to(device)
     mu0 = mu.clone()  # initial k-means, for the optional assignment ARI (ari_every)
     net = head(f.shape[1], cfg["hidden"]).to(device)
-    if not weights:
+    if not trains(weights):
         return net.eval(), mu, float("nan"), []
     momentum, refresh = weights.get("momentum", cfg["momentum"]), weights.get("recluster_every", cfg.get("recluster_every"))
     tau_a = weights.get("tau_a", cfg["tau_a"])
@@ -146,11 +147,15 @@ def main():
             net, mu, final_loss, ari_rows = train(cfg, weights, seed, feats["train"], coarse["train"], k_train, device,
                                         val=(feats["val"], coarse["val"].numpy()))
             k_c = k_train
-            if khat and cfg.get("readout_k_max"):  # final assignment: K-hat and k-means on the trained train z (coarse labels only)
+            if khat and (weights.get("readout") == "merge" or cfg.get("readout_k_max")):  # final assignment on the trained train z (coarse labels only)
                 with torch.no_grad():
                     z_train = net(feats["train"].to(device)).cpu()
-                k_c = estimate_k(z_train, coarse["train"], len(classes), cfg["readout_k_max"], seed, **est)
-                mu = init_prototypes(z_train, coarse["train"], k_c.tolist(), seed).to(device)
+                if weights.get("readout") == "merge":  # merge the over-split clusters (split test)
+                    k_c, mu = merge_prototypes(z_train, coarse["train"], mu.cpu(), k_train, seed)
+                else:  # K-hat and k-means
+                    k_c = estimate_k(z_train, coarse["train"], len(classes), cfg["readout_k_max"], seed, **est)
+                    mu = init_prototypes(z_train, coarse["train"], k_c.tolist(), seed)
+                mu = mu.to(device)
                 log.info("%s: readout K %s", run, k_c.tolist())
             (derived / "repr_models").mkdir(exist_ok=True)
             torch.save({"head": net.state_dict(), "prototypes": mu.cpu(), "k_c": k_c, "k_train": k_train}, derived / "repr_models" / f"{run}.pt")
@@ -160,7 +165,7 @@ def main():
                     z, c = net(feats[split].to(device)), coarse[split].to(device)
                     clusters.append(pd.DataFrame({"id": split_ids, "split": split, "make_id": c.cpu().numpy(),
                                                   "cluster": soft_assign(z, c, mu, k_c.to(device)).argmax(1).cpu().numpy()}))
-                if not weights:
+                if not trains(weights):
                     continue  # frozen: z = f, scored as the backbone itself
                 out = derived / "features" / f"{run}_{size}"
                 out.mkdir(parents=True, exist_ok=True)

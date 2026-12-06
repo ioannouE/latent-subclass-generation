@@ -1,0 +1,35 @@
+# Unknown K, over-split then merge (docs/EXPERIMENT_KSUB.md, "Over-split and merge"): configs/ksub_cifar100_kest_test.yaml (the val-chosen K
+# estimator for training and readout) with five arms, fixed in advance; val only, test is not used. Choice: highest mean val ACC own; arms within
+# one seed std of it -> the simpler (a1 < a2 < m2). The chosen trained arm and frozen are then scored once on test.
+#   CONFIG=configs/ksub_cifar100_merge.yaml METHODS="frozen frozen_m2 a1" sbatch slurm/train_ksub.sh   (then METHODS=a2, METHODS=m2)
+data_config: configs/data_cifar100.yaml
+labels: cifar100               # configs/labels.yaml: also picks the exclusion list
+tag: _large_merge              # run names ksub_<method>_large_merge_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: native_32
+report_dir: ksub_merge_val  # under reports_root: R1-R5 on val and scripts/summarize_ksub.py
+eval_split: val                # scripts/summarize_ksub.py: ACC own and R1-R5 on val
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat on train f
+  frozen_m2: {k_over: 2.0, readout: merge}                       # control: k-means with 2 x K-hat on f, then merged (no training)
+  a1: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.0}             # current: K-hat, re-estimated readout
+  a2: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0}             # trains with 2 x K-hat, re-estimated readout
+  m2: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: merge}  # trains with 2 x K-hat, then merges (split test)
+seeds: [0, 1, 2]
+classes_per_batch: 20          # P: every superclass in every batch
+per_class: 16                  # m images per class: batch 320
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.05                    # soft-assignment temperature
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # training K-hat search range on frozen f
+readout_k_max: 60              # readout K-hat search range on trained z (was 25, as R2)
+k_estimator: {criterion: stability, n_splits: 10}  # estimate_k arguments, training and readout: stability (val choice, configs/kest_cifar100.yaml)

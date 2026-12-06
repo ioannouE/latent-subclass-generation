@@ -1,0 +1,17 @@
+# R1-R5 on val (fit on train) for configs/ksub_maskcon_new_merge.yaml; frozen and frozen_m2 = dinov3_large. Val only: the arm choice.
+# Run: CONFIG=configs/eval_repr_ksub_maskcon_new_merge_val.yaml sbatch slurm/eval_representation.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: ksub_maskcon_new_merge_val  # = report_dir in configs/ksub_maskcon_new_merge.yaml
+split: val
+encoders: [dinov3_large,
+           ksub_a1_bodytype_new_large_merge_s0, ksub_a1_bodytype_new_large_merge_s1, ksub_a1_bodytype_new_large_merge_s2,
+           ksub_a2_bodytype_new_large_merge_s0, ksub_a2_bodytype_new_large_merge_s1, ksub_a2_bodytype_new_large_merge_s2,
+           ksub_m2_bodytype_new_large_merge_s0, ksub_m2_bodytype_new_large_merge_s1, ksub_m2_bodytype_new_large_merge_s2]
+crop_sizes: [256]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 16            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0
