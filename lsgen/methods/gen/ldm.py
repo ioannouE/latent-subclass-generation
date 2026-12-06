@@ -148,7 +148,10 @@ def image_labels(cfg, derived, ids, coarse, seed):
 
 def write_imagefolder(out, images, ids, label):
     """Training data for the official generators that read a torchvision ImageFolder (scripts/train_dit.py): out/<label>/<id>.png, a
-    symlink to images/<id>.png. Folder names are zero-padded to 4 digits, so ImageFolder's sorted class index is the label itself."""
+    symlink to images/<id>.png. Folder names are zero-padded to 4 digits, so ImageFolder's sorted class index is the label itself, which
+    needs every label 0..n-1 present (a gap would shift the later classes)."""
+    if sorted(set(label)) != list(range(max(label) + 1)):
+        raise ValueError("labels must cover 0..n-1 without gaps: ImageFolder would renumber them")
     shutil.rmtree(out, ignore_errors=True)
     for i, y in zip(ids, label):
         (out / f"{y:04d}").mkdir(parents=True, exist_ok=True)
