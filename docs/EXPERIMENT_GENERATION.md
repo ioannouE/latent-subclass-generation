@@ -132,6 +132,7 @@ reference images, and the generated set alone), and `g7_nn_grid.png` (the 64 sam
 | DiT encoder comparison | DiT cluster rungs from SimCLR, DINOv3-B and ksub clusters (true K) | done 5 Dec 2026 (below) |
 | DiT guidance sweep | w in {1, 1.5, 2, 3, 4} on the trained coarse, SimCLR, DINOv3-L, ksub and oracle checkpoints (val) | to run (below) |
 | next | geosub clusters; support tokens (IP-Adapter-style) for use case B | to do |
+| to revisit | embedding-conditioned (RCG-style) and global-cluster (Self-Guided Diffusion) rungs; see the note below | idea, not planned |
 
 Cluster rungs (`conditioning` in the config): one label per (coarse class, cluster) pair (`condition_labels`), read from a per-image
 cluster file; the generator and its budget are unchanged. Cluster files are the frozen runs of `scripts/train_ksub.py`
@@ -142,6 +143,17 @@ classes and is written by `scripts/oracle_labels.py` (on the fine-label allow li
 draws labels in train prevalence, so clusters in proportion to their train size within each class; samples.csv carries the requested
 coarse class, cluster and `group` (G6). For the oracle, the evaluator also reports E1 (fine accuracy on the samples against the requested
 fine class). Train label counts (seed 0): Cars 196 (true K) / 192 (K-hat, DINOv3-L), CIFAR-100 100 / 143.
+
+Note to revisit (7 Dec 2026, not planned yet):
+- **Self-Guided Diffusion** (Hu et al., CVPR 2023) is the nearest published work to the cluster rungs: CFG on self-supervised cluster ids,
+  but clustered over the whole dataset (no coarse class, one global K) and scored by FID only. As a rung: frozen DINOv3-L k-means over all
+  train images at matched total K (196), no coarse label, on DiT; tests whether the coarse-then-cluster hierarchy matters. Check the
+  paper's details before citing or reproducing it.
+- **Embedding-conditioned (RCG-style, Li, Katabi & He 2024; docs/PLAN.md A6 tier 3)**: DiT with `y_embedder` replaced by a linear map of the
+  frozen DINOv3-L embedding plus the coarse embedding (dropped together, p = 0.1, for CFG), as a subclass in `lsgen/` (external/DiT unchanged).
+  Use case A needs sampled embeddings: main arm a small coarse-conditioned embedding generator (no K at all: tests whether the K
+  bottleneck exists for generation); control arm real train embeddings (instance conditioning, watch G7). Open before building: CAS
+  subclass and G6 need a group per sample; proposed: the train cluster of the conditioning embedding (K used for scoring only).
 
 ### Coarse rung results (21 Nov 2026, test, 3 seeds; conflicting images excluded as in every split)
 
