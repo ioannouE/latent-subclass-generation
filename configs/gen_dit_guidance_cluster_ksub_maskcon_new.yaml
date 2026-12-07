@@ -1,0 +1,36 @@
+# DiT guidance sweep, rung `cluster_ksub`: the trained checkpoints of configs/gen_dit_cluster_ksub_maskcon_new.yaml (seeds 0-2, 75k steps) re-sampled
+# at each guidance scale w and scored against val (docs/EXPERIMENT_GENERATION.md, "Guidance sweep"). Only `sampling` differs. No training:
+#   CONFIG=configs/gen_dit_guidance_cluster_ksub_maskcon_new.yaml sbatch slurm/guidance_dit.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+crop: bbox15
+image_size: 128                # scored size: samples are resized to it
+seed: 0
+seeds: [0, 1, 2]               # one run per seed: <dit.name>_s<seed>
+
+dit:
+  name: dit_cluster_ksub  # output directory and set names
+  repo: external/DiT
+  model: DiT-B/2
+  image_size: 256              # official choices 256 / 512: the bbox15_256 crops, 32 x 32 x 4 SD-VAE latents
+  vae: ema                     # stabilityai/sd-vae-ft-ema, as the UNet ladder
+  global_batch_size: 256       # official default, split over the GPUs by DiT's DDP
+  gpus: 4                      # = --gres in slurm/train_dit.sh; 1 GPU ran 0.63 steps/s (SD-VAE encoding every batch in fp32, as published)
+  steps: 75000                 # DiT pilot, G-0c rule 2 (~8.7 h on 4 GPUs); training stops after the epoch that reaches it
+  ckpt_every: 75000            # one checkpoint: the budget
+  num_workers: 8               # per GPU; gpus x num_workers = --cpus-per-task in slurm/train_dit.sh
+
+autoencoders:                  # decoding of the samples (lsgen.methods.gen.ldm.Latents)
+  sd_vae: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
+
+sampling:
+  n: 8000                      # use case A, labels in train prevalence (~ test size), as the UNet ladder
+  ddim_steps: [25]             # DiT pilot, G-0c rule 3 (DiT's ddim_sample_loop, eta = 0)
+  guidance: [1, 1.5, 2, 3, 4]   # the sweep (w = 1: conditional model, no guidance); DiT forward_with_cfg, first 3 latent channels as published
+  batch_size: 250
+  reference_split: val        # choosing w is tuning: val only
+
+conditioning:                  # one label per (coarse, cluster) pair (lsgen.methods.gen.ldm.condition_labels)
+  kind: cluster
+  labels: ksub_clusters/ksub_tau0025_bodytype_new_large_refresh_s{seed}.csv   # seed = generator seed
+  uses: [dinov3_large]

@@ -4,6 +4,7 @@ deviation across seeds, from <reports_root>/generation[_<labels>]/<name>_s<seed>
 Output: <reports_root>/generation[_<labels>]/<name>.{csv,md}, with links to the seed-0 figures.
 """
 import argparse
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -24,7 +25,7 @@ def main():
     cfg = load_config(ap.parse_args().config)
     dcfg = load_config(REPO_ROOT / cfg["data_config"])
     reports, name = Path(dcfg["reports_root"]) / f"generation{suffix(cfg['labels'], dcfg)}", cfg["ldm" if "ldm" in cfg else "dit"]["name"]
-    dirs = sorted(reports.glob(f"{name}_s*_step*_A"))
+    dirs = sorted(d for d in reports.glob(f"{name}_s*_A") if re.fullmatch(rf"{name}_s\d+_step\d+_ddim\d+_A", d.name))  # not the guidance sweep
     rows = pd.DataFrame([generation_row(d) for d in dirs])
     metrics = METRICS + [m for m in OPTIONAL if m in rows]
     per_seed = rows[[c for c in ("seed", "step", "train_hours", "ddim_steps", "guidance", "n_labels") if c in rows] + metrics]

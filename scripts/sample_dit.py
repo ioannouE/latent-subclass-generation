@@ -3,7 +3,8 @@
 use case A needs them in train prevalence (lsgen.methods.gen.ldm.prevalence_labels, from the run's labels.json). The initial and the sampler
 noise are seeded by the run's seed, the same for every set. Latents are decoded by the same SD-VAE and resized to `image_size` (the scored
 size). Sets are scored against `sampling.reference_split` (default val). Every checkpoint of every run in the config is sampled with each
-number of steps in `sampling.ddim_steps`. GPU:
+number of steps in `sampling.ddim_steps` and, if `sampling.guidance` is a list (a guidance sweep), each guidance scale (set name suffix
+`_w<w>`). GPU:
     sbatch slurm/sample_dit.sh
 Output: <derived_root>/generation[_<labels>]/<run>/step<step>_ddim<steps>/ with samples.csv + method.json, as scripts/sample_ldm.py
 (paths printed to stdout).
@@ -14,6 +15,7 @@ import logging
 import re
 import sys
 import time
+from itertools import product
 from datetime import datetime
 from pathlib import Path
 
@@ -61,6 +63,8 @@ def main():
     device, derived, sfx = torch.device("cuda"), Path(dcfg["derived_root"]), suffix(cfg["labels"], dcfg)
     ae = load_latents("sd_vae", cfg["autoencoders"]["sd_vae"], cfg["image_size"], None).to(device)
     cond = cfg.get("conditioning", {"kind": "coarse"})
+    sweep = isinstance(s["guidance"], list)
+    ws = s["guidance"] if sweep else [s["guidance"]]
 
     for seed, run in runs(cfg, "dit"):
         out_run = derived / f"generation{sfx}" / run
@@ -76,15 +80,15 @@ def main():
             model = DiT_models[D["model"]](input_size=D["image_size"] // 8, num_classes=n_classes)
             model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=False)["ema"])
             model = model.to(device).eval()
-            for steps in s["ddim_steps"]:
-                name = f"step{step:06d}_ddim{steps}"
+            for steps, w in product(s["ddim_steps"], ws):
+                name = f"step{step:06d}_ddim{steps}" + (f"_w{w:g}" if sweep else "")
                 out = out_run / name
                 out.mkdir(parents=True, exist_ok=True)
                 diffusion = create_diffusion(str(steps))
                 torch.manual_seed(seed)
                 t0 = time.time()
                 for b in range(0, s["n"], s["batch_size"]):
-                    x = ae.decode(sample(model, diffusion, labels[b:b + s["batch_size"]], D["image_size"] // 8, s["guidance"], n_classes, device))
+                    x = ae.decode(sample(model, diffusion, labels[b:b + s["batch_size"]], D["image_size"] // 8, w, n_classes, device))
                     for i, im in enumerate((x * 255).round().to(torch.uint8).permute(0, 2, 3, 1).cpu().numpy()):
                         Image.fromarray(im).save(out / f"{b + i:06d}.png")
                 seconds = time.time() - t0
@@ -93,7 +97,7 @@ def main():
                     "name": f"{run}_{name}", "generator": f"official {D['model']} ({D['repo']})", "uses": cfg["autoencoders"]["sd_vae"]["uses"] + cond.get("uses", []),
                     "reference_split": s.get("reference_split", "val"), "conditioning": cond, "n_labels": n_classes, "autoencoder": "sd_vae",
                     "train_image_size": D["image_size"], "step": step, "train_hours": train_hours(latest / "log.txt", step), "ddim_steps": steps,
-                    "guidance": s["guidance"], "sampling_seconds": seconds, "git_hash": git_hash(), "seed": seed}, indent=1))
+                    "guidance": w, "sampling_seconds": seconds, "git_hash": git_hash(), "seed": seed}, indent=1))
                 log.info("%s/%s: %d samples in %.0f s", run, name, s["n"], seconds)
                 print(out, flush=True)
 

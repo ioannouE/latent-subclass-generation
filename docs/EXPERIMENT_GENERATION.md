@@ -130,6 +130,7 @@ reference images, and the generated set alone), and `g7_nn_grid.png` (the 64 sam
 | oracle | fine class (upper bound; uses fine labels) | done 22 Nov 2026 |
 | DiT rungs | coarse, oracle, frozen DINOv3-L clusters (true K, K-hat) on DiT-B/2 | done 30 Nov / 3 Dec 2026 (below, DiT) |
 | DiT encoder comparison | DiT cluster rungs from SimCLR, DINOv3-B and ksub clusters (true K) | done 5 Dec 2026 (below) |
+| DiT guidance sweep | w in {1, 1.5, 2, 3, 4} on the trained coarse, SimCLR, DINOv3-L, ksub and oracle checkpoints (val) | to run (below) |
 | next | geosub clusters; support tokens (IP-Adapter-style) for use case B | to do |
 
 Cluster rungs (`conditioning` in the config): one label per (coarse class, cluster) pair (`condition_labels`), read from a per-image
@@ -354,3 +355,30 @@ the DINOv3-L rungs from above). Conflicting images excluded (98 / 12 / 101). Mea
   (CAS .485 vs .067).
 - FID and recall do not see conditioning quality (11.4-11.9 over all cluster rungs; SimCLR has the best FID of them). Copying stays below the
   real rate (0.130) on every rung.
+
+### Guidance sweep on DiT (Cars `maskcon_new`, val, seeds 0-2)
+
+Every rung so far samples at one classifier-free guidance scale, w = 1.5, fixed before the pilots and never tuned (label dropout 0.1 in
+training on both generators). Guidance could change how much the conditioning label's quality shows: a higher w pulls samples towards
+their label (subclass fidelity: CAS, G3, G6, E1) at the cost of diversity (G1 recall, G5). The sweep re-samples the trained 75k checkpoints
+of five DiT rungs (coarse, SimCLR, DINOv3-L and ksub clusters at true K, oracle; label ACC .50 to 1) at w in {1, 1.5, 2, 3, 4}, with the
+same seeds, labels and initial noise per seed, so sets differ only in w. w = 1 is the conditional model without guidance (DiT's
+`forward_with_cfg`: uncond + w (cond - uncond), on the first 3 latent channels as published). No training; choosing w is tuning, so every
+set is scored against val (`configs/gen_dit_guidance_<rung>_maskcon_new.yaml`: the rung configs with only `sampling` changed).
+
+Questions, fixed before any result:
+1. Does guidance matter at all: w = 1 vs 1.5 per rung (difference > 2 x the larger seed std).
+2. Does guidance widen or narrow the label-quality gap: the slope of CAS subclass (and G3 TV) on label ACC over the four cluster rungs and the
+   oracle, per w.
+3. The fidelity-diversity trade-off: CAS subclass, G3 TV, E1 against G1 recall, G5 excess KID and G7 copies (real val rate 0.134), per w.
+
+Choice rule, if a w is taken to test: w* = the w with the highest mean CAS subclass on `cluster_dinov3_large` (the reference cluster rung)
+whose G1 FID is within 10% of its FID at w = 1.5; ties go to the smaller w. The test rungs are re-sampled at w* only if w* != 1.5.
+
+| step | command | node |
+|---|---|---|
+| sample, score (val), summarise; one job per rung (~15 sets, ~4.5 h) | `for r in coarse cluster_simclr cluster_dinov3_large cluster_ksub oracle; do CONFIG=configs/gen_dit_guidance_${r}_maskcon_new.yaml sbatch slurm/guidance_dit.sh; done` | GPU |
+
+Output: `<derived_root>/generation_maskcon_new/dit_<rung>_s<seed>/step075000_ddim25_w<w>/`, scores in
+`reports/generation_maskcon_new/dit_<rung>_s<seed>_step075000_ddim25_w<w>_A/`, summary `reports/generation_maskcon_new/dit_guidance.{csv,md,png}`
+(`scripts/summarize_guidance.py`; the last job to finish summarises all rungs). `scripts/summarize_generation.py` ignores the sweep sets.
