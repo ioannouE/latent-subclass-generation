@@ -675,3 +675,9 @@ one seed std. Conflicting images excluded (Cars 211, CIFAR-100 90).
 ```
 CONFIG=configs/ksub_maskcon_new_merge.yaml METHODS=a2f sbatch slurm/train_ksub.sh   # cifar100 alike; then the eval configs above (now with a2f)
 ```
+
+**a2f result (val, 7 Dec):** ACC own Cars 0.743 ± 0.040 (frozen 0.749 ± 0.033, a1 0.733), CIFAR-100 0.793 ± 0.017 (frozen 0.792 ± 0.014, a1
+0.800): level with frozen, as expected, so it does not go to test. Per class it removes a2's over-shoot (fish 0.91, vehicles_2 0.96; Cars Sedan
+0.79, best of all arms) but keeps K-hat's under-estimates (aquatic_mammals 0.40, trees 0.39, Cab 0.35). The embedding itself is no worse than
+frozen any more: ACC oracle K 0.817 / 0.894 (frozen 0.810 / 0.893, a1 0.797 / 0.815), ARI boot on CIFAR 0.96 (frozen 0.85). Over-split
+training is harmless to the representation; ACC own with unknown K is limited by the K estimate on frozen features, not by training.
