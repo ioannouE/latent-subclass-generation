@@ -1,0 +1,12 @@
+# Gate 2a of the coarse-contrastive spectrum (docs/EXPERIMENT_CSPEC.md), CIFAR-100: as configs/cspec_gate_maskcon_new.yaml.
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+report_dir: cspec_gate_val        # under reports_root = reports/cifar100
+encoders: [dinov3_large, dinov3_large_clspatch]
+crop_size: 32
+gammas: [.inf, 1, 0.1, 0.01]
+m: 50
+n_boot: 1000
+subsample: 0.632
+n_jobs: 16
+seed: 0

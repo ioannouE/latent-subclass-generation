@@ -1,0 +1,46 @@
+{
+ "git_hash": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty",
+ "created_utc": "2026-12-07T17:57:42+00:00",
+ "config": {
+  "data_config": "configs/data.yaml",
+  "labels": "maskcon_new",
+  "report_dir": "cspec_gate_maskcon_new_val",
+  "encoders": [
+   "dinov3_large",
+   "dinov3_large_clspatch"
+  ],
+  "crop_size": 256,
+  "gammas": [
+   Infinity,
+   1,
+   0.1,
+   0.01
+  ],
+  "m": 50,
+  "n_boot": 1000,
+  "subsample": 0.632,
+  "n_jobs": 16,
+  "seed": 0
+ },
+ "config_path": "configs/cspec_gate_maskcon_new.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "053a42cff21ab0f03c69b2c250be3e71672b9ba87740686f3e78d7fd75912fea",
+ "excluded_conflicting_images": {
+  "train": 98,
+  "val": 12,
+  "test": 101
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "r4": 72,
+  "spectrum": 1600
+ },
+ "table_git_hash": {
+  "r4": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty",
+  "spectrum": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty"
+ },
+ "encoder": "dinov3_large_clspatch_256",
+ "split": "val",
+ "n_train": 7231,
+ "n_val": 803
+}

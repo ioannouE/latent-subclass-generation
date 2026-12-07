@@ -1,0 +1,46 @@
+{
+ "git_hash": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty",
+ "created_utc": "2026-12-07T17:58:09+00:00",
+ "config": {
+  "data_config": "configs/data_cifar100.yaml",
+  "labels": "cifar100",
+  "report_dir": "cspec_gate_val",
+  "encoders": [
+   "dinov3_large",
+   "dinov3_large_clspatch"
+  ],
+  "crop_size": 32,
+  "gammas": [
+   Infinity,
+   1,
+   0.1,
+   0.01
+  ],
+  "m": 50,
+  "n_boot": 1000,
+  "subsample": 0.632,
+  "n_jobs": 16,
+  "seed": 0
+ },
+ "config_path": "configs/cspec_gate_cifar100.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "1cf015739e9b592dcee9dfbf0050118bced8343b8aa77ea080a6f27d1c394038",
+ "excluded_conflicting_images": {
+  "train": 68,
+  "val": 5,
+  "test": 17
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "r4": 168,
+  "spectrum": 4000
+ },
+ "table_git_hash": {
+  "r4": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty",
+  "spectrum": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty"
+ },
+ "encoder": "dinov3_large_32",
+ "split": "val",
+ "n_train": 44932,
+ "n_val": 4995
+}

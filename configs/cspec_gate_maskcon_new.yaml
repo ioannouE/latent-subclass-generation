@@ -1,0 +1,13 @@
+# Gate 2a of the coarse-contrastive spectrum (docs/EXPERIMENT_CSPEC.md): R4 var_ratio of z on val per gamma vs gamma = inf.
+# Encoders: CLS (leading step 1) and CLS + patch mean (the only pooling step 1 can still choose); fit = train, coarse labels only.
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: cspec_gate_maskcon_new_val
+encoders: [dinov3_large, dinov3_large_clspatch]
+crop_size: 256
+gammas: [.inf, 1, 0.1, 0.01]
+m: 50
+n_boot: 1000
+subsample: 0.632
+n_jobs: 16
+seed: 0
