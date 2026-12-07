@@ -7,7 +7,8 @@ split: val
 encoders: [dinov3_large,
            ksub_a1_large_merge_s0, ksub_a1_large_merge_s1, ksub_a1_large_merge_s2,
            ksub_a2_large_merge_s0, ksub_a2_large_merge_s1, ksub_a2_large_merge_s2,
-           ksub_m2_large_merge_s0, ksub_m2_large_merge_s1, ksub_m2_large_merge_s2]
+           ksub_m2_large_merge_s0, ksub_m2_large_merge_s1, ksub_m2_large_merge_s2,
+           ksub_a2f_large_merge_s0, ksub_a2f_large_merge_s1, ksub_a2f_large_merge_s2]
 crop_sizes: [32]
 knn_k: 20
 n_boot: 1000

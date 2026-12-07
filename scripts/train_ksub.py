@@ -4,7 +4,8 @@ K_c non-learnable prototypes per coarse class (k-means on frozen train features,
 (coarse_classes, `k: oracle`, the default: "uses K"), or a label-free K-hat estimated per seed on the frozen train features (`k: khat`, estimate_k
 with `k_max`; fixed for the whole run). With `k: khat`, a method's `k_over` = alpha trains with ceil(alpha * K-hat) prototypes per class
 (oversplit_k), and `readout_k_max` re-estimates K on the trained train z (estimate_k) for the final assignment (k-means on train z); a method
-with `readout: merge` instead merges its over-split clusters on the trained train z (merge_prototypes, split test). Both
+with `readout: merge` instead merges its over-split clusters on the trained train z (merge_prototypes, split test), and one with `readout:
+frozen` keeps the K-hat of the frozen features (k-means on train z). Both
 K-hats use the estimate_k arguments in `k_estimator` (e.g. {criterion: stability}; default: silhouette on the class's PCA-50). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
 entry (e.g. diffusion maps, lsgen/eval/clustering.py). A method may set `var_floor` (L_var floor, default 1), and its own `momentum`,
 `recluster_every` and `tau_a` (default: the config's). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
@@ -152,6 +153,9 @@ def main():
                     z_train = net(feats["train"].to(device)).cpu()
                 if weights.get("readout") == "merge":  # merge the over-split clusters (split test)
                     k_c, mu = merge_prototypes(z_train, coarse["train"], mu.cpu(), k_train, seed)
+                elif weights.get("readout") == "frozen":  # the frozen-feature K-hat, k-means on z
+                    k_c = k_of_seed[seed]
+                    mu = init_prototypes(z_train, coarse["train"], k_c.tolist(), seed)
                 else:  # K-hat and k-means
                     k_c = estimate_k(z_train, coarse["train"], len(classes), cfg["readout_k_max"], seed, **est)
                     mu = init_prototypes(z_train, coarse["train"], k_c.tolist(), seed)

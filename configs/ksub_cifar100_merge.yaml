@@ -1,7 +1,7 @@
 # Unknown K, over-split then merge (docs/EXPERIMENT_KSUB.md, "Over-split and merge"): configs/ksub_cifar100_kest_test.yaml (the val-chosen K
 # estimator for training and readout) with five arms, fixed in advance; val only, test is not used. Choice: highest mean val ACC own; arms within
 # one seed std of it -> the simpler (a1 < a2 < m2). The chosen trained arm and frozen are then scored once on test.
-#   CONFIG=configs/ksub_cifar100_merge.yaml METHODS="frozen frozen_m2 a1" sbatch slurm/train_ksub.sh   (then METHODS=a2, METHODS=m2)
+#   CONFIG=configs/ksub_cifar100_merge.yaml METHODS="frozen frozen_m2 a1" sbatch slurm/train_ksub.sh   (then METHODS=a2, METHODS=m2, METHODS=a2f)
 data_config: configs/data_cifar100.yaml
 labels: cifar100               # configs/labels.yaml: also picks the exclusion list
 tag: _large_merge              # run names ksub_<method>_large_merge_s<seed>
@@ -15,6 +15,7 @@ methods:
   a1: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.0}             # current: K-hat, re-estimated readout
   a2: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0}             # trains with 2 x K-hat, re-estimated readout
   m2: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: merge}  # trains with 2 x K-hat, then merges (split test)
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # added after the first five: trains with 2 x K-hat, frozen K-hat readout
 seeds: [0, 1, 2]
 classes_per_batch: 20          # P: every superclass in every batch
 per_class: 16                  # m images per class: batch 320

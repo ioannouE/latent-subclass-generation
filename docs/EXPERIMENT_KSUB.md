@@ -648,4 +648,30 @@ CONFIG=configs/ksub_maskcon_new_merge.yaml METHODS="frozen frozen_m2 a1" sbatch 
 CONFIG=configs/eval_repr_ksub_maskcon_new_merge_val.yaml sbatch slurm/eval_representation.sh          # after the three training jobs
 python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_merge.yaml                         # reports/ksub_maskcon_new_merge_val/summary.md
 ```
-Results: pending.
+
+**Results (val, 7 Dec; `reports/ksub_maskcon_new_merge_val/`, `reports/cifar100/ksub_merge_val/`; mean ± seed std):**
+
+| arm | Cars ACC own | Cars K err | Cars ACC oracle K | CIFAR ACC own | CIFAR K err | CIFAR ACC oracle K |
+|---|---|---|---|---|---|---|
+| frozen | 0.749 ± 0.033 | 5.4 | 0.810 | 0.792 ± 0.014 | 0.85 | 0.893 |
+| frozen_m2 | 0.666 ± 0.010 | 26.4 | 0.810 | 0.657 ± 0.007 | 3.90 | 0.893 |
+| a1 | 0.733 ± 0.033 | 6.0 | 0.797 | 0.800 ± 0.012 | 0.83 | 0.815 |
+| a2 | 0.714 ± 0.021 | 7.4 | 0.813 | 0.816 ± 0.054 | 1.15 | 0.898 |
+| m2 | 0.669 ± 0.011 | 23.8 | 0.816 | 0.702 ± 0.010 | 2.92 | 0.893 |
+
+- **Choice by the fixed rule: a1 on both** (Cars: a1 highest trained arm; CIFAR: a2 highest, a1 within one seed std of it (0.054) -> simpler).
+- **The merge does not merge**: the split test at SIL_MIN 0.10 keeps almost every over-split cluster (Sedan 87-100 for K_c 50, Coupe ~71 for
+  29); frozen_m2 alike, so the rule, not training, fails. SIL_MIN is not re-tuned on these results.
+- **Training with 2 x K-hat (a2) mends the embedding where K-hat is too small**: CIFAR ACC oracle K 0.898 vs a1 0.815, ARI boot 0.96 vs 0.86;
+  ACC own aquatic_mammals 0.40 -> 0.76, food_containers 0.46 -> 0.81, small_mammals 0.53 -> 0.82, trees 0.40 -> 0.68, Cars Cab 0.37 -> 0.54.
+  But the readout re-estimated on the trained z now over-shoots where K-hat was right (fish 0.93 -> 0.77, vehicles_2 0.96 -> 0.78, household
+  electrical devices K 8; Cars Wagon K 10 for 6, 0.85 -> 0.57; Hatchback K 34 for 14), and seeds disagree (CIFAR 0.814 / 0.872 / 0.763).
+- Diagnosis: over-split training helps the representation; the final-K step (re-estimate or merge) throws it away.
+
+**Follow-up arm `a2f` (added after the results above, so it is not a pre-registered choice):** a2's training with the frozen-feature K-hat kept
+for the readout (`readout: frozen`). Expected before running: it removes a2's over-shoot but keeps K-hat ~2 where it was under-estimated, which
+caps ACC own there near 0.4-0.5, so roughly frozen's level overall. It goes to test only if its mean val ACC own beats a1 and frozen by more than
+one seed std. Conflicting images excluded (Cars 211, CIFAR-100 90).
+```
+CONFIG=configs/ksub_maskcon_new_merge.yaml METHODS=a2f sbatch slurm/train_ksub.sh   # cifar100 alike; then the eval configs above (now with a2f)
+```

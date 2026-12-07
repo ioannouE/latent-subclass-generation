@@ -77,7 +77,9 @@ def main():
               + (f"; trained with ceil(k_over x K-hat) prototypes (K train), final assignment with K-hat re-estimated on the trained train z "
                  f"(k_max {cfg['readout_k_max']}; K)" if cfg.get("readout_k_max") else "")
               + ("; methods with `readout: merge` instead merge their over-split clusters on the trained train z (split test, merge_clusters)"
-                 if any(w.get("readout") == "merge" for w in cfg["methods"].values()) else ""))
+                 if any(w.get("readout") == "merge" for w in cfg["methods"].values()) else "")
+              + ("; methods with `readout: frozen` keep the frozen-feature K-hat (k-means on the trained train z)"
+                 if any(w.get("readout") == "frozen" for w in cfg["methods"].values()) else ""))
     removed = exclusion_note(splits_dir, labels=cfg["labels"])["excluded_conflicting_images"]
     manifest = json.loads((splits_dir.parent / "manifests" / "raw_manifest.json").read_text())["manifest_hash"]
     (reports / "summary.md").write_text(f"""\

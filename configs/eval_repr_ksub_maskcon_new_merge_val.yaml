@@ -7,7 +7,8 @@ split: val
 encoders: [dinov3_large,
            ksub_a1_bodytype_new_large_merge_s0, ksub_a1_bodytype_new_large_merge_s1, ksub_a1_bodytype_new_large_merge_s2,
            ksub_a2_bodytype_new_large_merge_s0, ksub_a2_bodytype_new_large_merge_s1, ksub_a2_bodytype_new_large_merge_s2,
-           ksub_m2_bodytype_new_large_merge_s0, ksub_m2_bodytype_new_large_merge_s1, ksub_m2_bodytype_new_large_merge_s2]
+           ksub_m2_bodytype_new_large_merge_s0, ksub_m2_bodytype_new_large_merge_s1, ksub_m2_bodytype_new_large_merge_s2,
+           ksub_a2f_bodytype_new_large_merge_s0, ksub_a2f_bodytype_new_large_merge_s1, ksub_a2f_bodytype_new_large_merge_s2]
 crop_sizes: [256]
 knn_k: 20
 n_boot: 1000
