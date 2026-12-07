@@ -1,5 +1,5 @@
 """Summary of the ksub runs on test (scripts/train_ksub.py, then R1-R5 by scripts/eval_representation.py with configs/eval_repr_ksub_*.yaml):
-one table run x {kNN coarse, probe coarse, ACC oracle K, NMI, d0/d1, d1/d2, var ratio, ARI boot, ACC own, K err}, mean ± std over seeds, and a per-class table.
+one table run x {kNN coarse, probe coarse, Recall@1, fine probe, ACC / NMI oracle K, ACC / NMI K-hat, d0/d1, d1/d2, var ratio, ARI boot, ACC own, K err}, mean ± std over seeds, and a per-class table.
 ACC own = Hungarian accuracy of the model's own final assignments (argmax_g r_ig) per class with K_c >= 2, macro mean, with the run's own K
 (the true K_c, or its label-free K-hat with `k: khat`); K err = mean |K - K_c| over classes (0 when the run uses K). A method with no loss
 term ("frozen") is the backbone itself: its R1-R5 do not depend on the seed (std 0), its own assignment is the nearest k-means centroid. CPU, seconds:
@@ -20,7 +20,8 @@ from lsgen.eval.representation import hungarian_acc
 from lsgen.methods.repr.ksub.losses import trains
 from lsgen.utils import REPO_ROOT, git_hash, load_config
 
-COLUMNS = {"knn_make": "kNN coarse", "probe_make": "probe coarse", "acc_oracle": "ACC oracle K", "nmi_oracle": "NMI oracle K", "d0/d1": "d0/d1", "d1/d2": "d1/d2",
+COLUMNS = {"knn_make": "kNN coarse", "probe_make": "probe coarse", "recall1": "Recall@1", "probe_fine": "fine probe", "acc_oracle": "ACC oracle K",
+           "nmi_oracle": "NMI oracle K", "acc_khat": "ACC K-hat (R2)", "nmi_khat": "NMI K-hat (R2)", "d0/d1": "d0/d1", "d1/d2": "d1/d2",
            "var_ratio": "var ratio", "ari_boot": "ARI boot", "acc_own": "ACC own", "k_err": "K err"}
 
 
@@ -68,7 +69,7 @@ def main():
 
     per_class = pd.concat(per_class).reset_index().groupby(["method", "make_id"], sort=False).mean(numeric_only=True).drop(columns="seed")
     per_class.join(names, on="make_id").to_csv(reports / "per_class.csv")
-    wide = per_class[["acc_oracle", "acc_own", "k", "k_train"]].unstack("method")
+    wide = per_class[["acc_oracle", "acc_khat", "acc_own", "k", "k_train"]].unstack("method")
     wide.columns = [f"{m} {COLUMNS.get(k, {'k': 'K', 'k_train': 'K train'}.get(k))}" for k, m in wide.columns]
     wide = names.join(per_class.xs(next(iter(cfg["methods"])), level="method")[["n_test"]]).join(wide)
 
@@ -90,8 +91,8 @@ Provenance: summary written at git `{git_hash()}` from `{cfg['_config_path']}`; 
 seeds {cfg['seeds']}; dataset manifest `{manifest}`. **{sum(removed.values())} conflicting images ({removed}) are excluded from every split**
 (the `{cfg['labels']}` exclusion list, configs/labels.yaml). Per-run R1-R5 (with CIs): `<run>_{size}/`; per seed: `summary.csv`.
 
-Mean ± std over seeds of macro means over coarse classes. kNN coarse / probe coarse = R1 kNN@20 / linear probe; ACC / NMI oracle K = R2 k-means with K_c on z (per-class
-PCA-50); d0/d1, d1/d2 = R3; var ratio = R4; ARI boot = R5; ACC own = Hungarian ACC of the model's own assignment argmax_g r_ig (frozen:
+Mean ± std over seeds of macro means over coarse classes. kNN coarse / probe coarse = R1 kNN@20 / linear probe; Recall@1 / fine probe = R2 within class; ACC / NMI oracle K = R2 k-means with K_c on z (per-class
+PCA-50); ACC / NMI K-hat (R2) = R2's own label-free k-means (silhouette K-hat, k_max 25; not the run's readout); d0/d1, d1/d2 = R3; var ratio = R4; ARI boot = R5; ACC own = Hungarian ACC of the model's own assignment argmax_g r_ig (frozen:
 nearest k-means centroid of the train features), with the run's own K; K err = mean |K - K_c| over classes; K (per class) = mean over seeds. Classes with K_c = 1 are left out of the clustering columns.
 
 {table.to_markdown()}

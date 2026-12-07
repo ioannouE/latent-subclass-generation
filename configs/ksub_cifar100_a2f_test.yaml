@@ -1,0 +1,31 @@
+# Unknown K, a2f on test (docs/EXPERIMENT_KSUB.md, "a2f on test"): the a2f and frozen runs of configs/ksub_cifar100_merge.yaml (same tag), which
+# already wrote their test embeddings; no new training. Scored once on test, primary metric R2 ACC K-hat, fixed before any test result.
+#   CONFIG=configs/eval_repr_ksub_cifar100_a2f_test.yaml sbatch slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_cifar100_a2f_test.yaml
+data_config: configs/data_cifar100.yaml
+labels: cifar100               # configs/labels.yaml: also picks the exclusion list
+tag: _large_merge              # run names ksub_<method>_large_merge_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: native_32
+report_dir: ksub_a2f_test  # under reports_root: R1-R5 on test and scripts/summarize_ksub.py
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat on train f
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # trains with 2 x K-hat, frozen K-hat readout
+seeds: [0, 1, 2]
+classes_per_batch: 20          # P: every superclass in every batch
+per_class: 16                  # m images per class: batch 320
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.05                    # soft-assignment temperature
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # training K-hat search range on frozen f
+readout_k_max: 60              # readout K-hat search range on trained z (was 25, as R2)
+k_estimator: {criterion: stability, n_splits: 10}  # estimate_k arguments, training and readout: stability (val choice, configs/kest_cifar100.yaml)

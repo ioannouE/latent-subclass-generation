@@ -681,3 +681,27 @@ CONFIG=configs/ksub_maskcon_new_merge.yaml METHODS=a2f sbatch slurm/train_ksub.s
 0.79, best of all arms) but keeps K-hat's under-estimates (aquatic_mammals 0.40, trees 0.39, Cab 0.35). The embedding itself is no worse than
 frozen any more: ACC oracle K 0.817 / 0.894 (frozen 0.810 / 0.893, a1 0.797 / 0.815), ARI boot on CIFAR 0.96 (frozen 0.85). Over-split
 training is harmless to the representation; ACC own with unknown K is limited by the K estimate on frozen features, not by training.
+
+## a2f on test (`configs/ksub_{cifar100,maskcon_new}_a2f_test.yaml`, `configs/ksub_make_a2f.yaml`; test, DINOv3-L, seeds 0-2)
+Follows from the a2f val result above. ACC own with unknown K is limited by the K estimate on the frozen features, but the over-split embedding
+itself is better than frozen on val CIFAR-100 on R1-R5: R2 ACC K-hat 0.872 ± 0.009 vs 0.679, R5 ARI boot 0.959 vs 0.846, R4 var ratio 0.735 vs
+0.773. On val Cars `maskcon_new` it is level (R2 ACC K-hat 0.691 vs 0.686) and better only on kNN coarse. a2f was added after the val results and
+failed its own go-to-test rule (on ACC own); it goes to test now on a different criterion, chosen after seeing val. Test is scored once, and nothing is chosen on it.
+- CIFAR-100 and Cars `maskcon_new`: the a2f and frozen runs of `configs/ksub_{cifar100,maskcon_new}_merge.yaml`, unchanged. They already wrote their
+  test embeddings, so there is no new training.
+- Stanford Cars make scheme (49 makes / 189 make-models): a2f carried over unchanged (k_over 2, `readout: frozen`, Cars' val-chosen estimator
+  `sil_pca50`, k_max 60), with the batching of `configs/ksub_make_oversplit.yaml`. Nothing is chosen on this scheme.
+
+**Analysis, fixed before any test result.** Primary metric: R2 ACC K-hat, R2's own label-free k-means on z (silhouette, k_max 25, the same for
+every encoder; not ksub's readout). Secondary: R5 ARI boot and R4 var ratio. Reported alongside: R2 ACC / NMI oracle K, NMI K-hat, Recall@1 /
+fine probe, R3 d0/d1 and d1/d2, R1 kNN / probe coarse, ACC own and K err. a2f is compared with frozen DINOv3-L on each dataset. A difference counts if it exceeds twice the
+larger seed std of the two (frozen's R1-R5 have no seed std, so the bar is 2 × a2f's std). Expected from val: a clear R2 ACC K-hat and R5 gain on CIFAR-100, none
+on either Cars scheme. Each dataset is reported as it comes out, with no per-dataset changes afterwards. Reference rows: a1 on test
+(`reports/cifar100/ksub_kest_test/`, `reports/ksub_maskcon_new_kest_test/`, `reports/ksub_make_oversplit/`) and the known-K ksub.
+Conflicting images excluded (Cars `maskcon_new` 211, make scheme 154, CIFAR-100 90).
+```
+CONFIG=configs/eval_repr_ksub_cifar100_a2f_test.yaml sbatch slurm/eval_representation.sh       # and ..._maskcon_new_a2f_test.yaml
+CONFIG=configs/ksub_make_a2f.yaml sbatch slurm/train_ksub.sh                                   # make scheme only; then:
+CONFIG=configs/eval_repr_ksub_make_a2f.yaml sbatch slurm/eval_representation.sh
+python scripts/summarize_ksub.py --config configs/ksub_cifar100_a2f_test.yaml                  # and ..._maskcon_new_a2f_test.yaml, ksub_make_a2f.yaml
+```
