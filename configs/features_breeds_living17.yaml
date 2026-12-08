@@ -1,0 +1,10 @@
+# BREEDS Living-17 (docs/DATA_BREEDS.md, milestone 1 of docs/EXPERIMENT_BREEDS.md): frozen-encoder embeddings of the 224 px centre crops (each
+# encoder resizes to its own input size). Copy of configs/features_cifar100.yaml with only data_config / crop / encoders / crop_sizes changed.
+# Run: CONFIG=configs/features_breeds_living17.yaml sbatch slurm/extract_features.sh
+data_config: configs/data_breeds_living17.yaml
+crop: center                     # <derived_root>/center_224/{id}.png
+encoders: [dinov3_base, dinov3_large, clip_l, sscd]
+crop_sizes: [224]
+splits: [train, val, test]       # conflicting images (data/breeds_living17/splits/exclude.txt) are dropped
+batch_size: 128
+num_workers: 8                   # = --cpus-per-task in slurm/extract_features.sh
