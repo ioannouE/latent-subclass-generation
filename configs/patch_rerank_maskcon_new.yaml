@@ -1,0 +1,27 @@
+# Part-correspondence re-ranking gate (docs/EXPERIMENT_PATCHMATCH.md), Stanford Cars maskcon_new, train split (as the identity check).
+# Primary arm: DINOv3-L patch tokens at 448 px (28 x 28 grid). Rules fixed before any result. Run: sbatch slurm/patch_rerank.sh
+data_config: configs/data.yaml
+labels: maskcon_new            # also picks data/splits/exclude_maskcon_new.txt
+report_dir: patch_rerank_maskcon_new
+split: train
+encoder: dinov3_large          # CLS candidates: features/dinov3_large_256; view proxy: features/dinov3_large_256_flip
+crop_size: 256                 # stored bbox15 crops
+input_size: 448                # patch tokens: 448 px -> 28 x 28 patches of 16 px
+batch_size: 32
+num_workers: 8                 # = --cpus-per-task in slurm/patch_rerank.sh
+k_candidates: 30               # re-ranked DINO neighbours per image (the clustering graph keeps n_graph of them)
+top_n: 5
+n_graph: 15                    # neighbours per node in the clustering graph (knn_graph's default)
+ransac:                        # fixed in advance, not tuned; positions in [0, 1] crop coordinates
+  n_hyp: 128
+  tol: 0.05                    # 1.4 patches at 28 x 28
+  max_scale: 1.5
+  max_angle: 20.0
+cluster_seeds: [0, 1, 2]
+n_boot: 200
+n_jobs: 8
+seed: 0
+decision:
+  min_target_share: 0.25       # diagnostic: share of DINO's wrong top-5 neighbours that are other-make siblings in the same view
+  min_gain_p5: 0.02            # re-ranking: fused_verified - dino p@5, and its CI lower bound > 0 (the identity check's rule)
+  min_gain_acc: 0.02           # clustering on the re-ranked graph: macro ACC oracle K gain over the DINO graph (decisive)

@@ -1,0 +1,68 @@
+{
+ "git_hash": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty",
+ "created_utc": "2026-12-07T23:31:56+00:00",
+ "config": {
+  "data_config": "configs/data.yaml",
+  "labels": "maskcon_new",
+  "report_dir": "patch_rerank_maskcon_new",
+  "split": "train",
+  "encoder": "dinov3_large",
+  "crop_size": 256,
+  "input_size": 448,
+  "batch_size": 32,
+  "num_workers": 8,
+  "k_candidates": 30,
+  "top_n": 5,
+  "n_graph": 15,
+  "ransac": {
+   "n_hyp": 128,
+   "tol": 0.05,
+   "max_scale": 1.5,
+   "max_angle": 20.0
+  },
+  "cluster_seeds": [
+   0,
+   1,
+   2
+  ],
+  "n_boot": 200,
+  "n_jobs": 8,
+  "seed": 0,
+  "decision": {
+   "min_target_share": 0.25,
+   "min_gain_p5": 0.02,
+   "min_gain_acc": 0.02
+  }
+ },
+ "config_path": "configs/patch_rerank_maskcon_new.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "053a42cff21ab0f03c69b2c250be3e71672b9ba87740686f3e78d7fd75912fea",
+ "excluded_conflicting_images": {
+  "train": 98,
+  "val": 12,
+  "test": 101
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "errors": 99,
+  "rerank": 360,
+  "clustering": 90
+ },
+ "table_git_hash": {
+  "errors": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty",
+  "rerank": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty",
+  "clustering": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty"
+ },
+ "n_images": 7231,
+ "decision": {
+  "min_target_share": 0.25,
+  "min_gain_p5": 0.02,
+  "min_gain_acc": 0.02
+ },
+ "verdict": {
+  "diagnostic": "too few errors of the targeted kind (wrong_other_make_same_view 0.224, threshold 0.25)",
+  "rerank": "stop (gain p5 -0.026 [-0.028, -0.023], rule >= 0.02 and lo > 0)",
+  "layout": "the layout check adds nothing (verified - match -0.007 [-0.009, -0.005])",
+  "clustering": "stop (ACC oracle K gain -0.031, rule >= 0.02)"
+ }
+}

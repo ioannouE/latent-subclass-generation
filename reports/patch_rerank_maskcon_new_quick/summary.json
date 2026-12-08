@@ -1,0 +1,68 @@
+{
+ "git_hash": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty",
+ "created_utc": "2026-12-07T23:28:59+00:00",
+ "config": {
+  "data_config": "configs/data.yaml",
+  "labels": "maskcon_new",
+  "report_dir": "patch_rerank_maskcon_new_quick",
+  "split": "train",
+  "max_per_class": 60,
+  "cache_tag": "_quick",
+  "encoder": "dinov3_large",
+  "crop_size": 256,
+  "input_size": 224,
+  "batch_size": 64,
+  "num_workers": 8,
+  "k_candidates": 30,
+  "top_n": 5,
+  "n_graph": 15,
+  "ransac": {
+   "n_hyp": 128,
+   "tol": 0.05,
+   "max_scale": 1.5,
+   "max_angle": 20.0
+  },
+  "cluster_seeds": [
+   0
+  ],
+  "n_boot": 10,
+  "n_jobs": 8,
+  "seed": 0,
+  "decision": {
+   "min_target_share": 0.25,
+   "min_gain_p5": 0.02,
+   "min_gain_acc": 0.02
+  }
+ },
+ "config_path": "configs/patch_rerank_maskcon_new_quick.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "053a42cff21ab0f03c69b2c250be3e71672b9ba87740686f3e78d7fd75912fea",
+ "excluded_conflicting_images": {
+  "train": 98,
+  "val": 12,
+  "test": 101
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "errors": 99,
+  "rerank": 360,
+  "clustering": 90
+ },
+ "table_git_hash": {
+  "errors": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty",
+  "rerank": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty",
+  "clustering": "ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty"
+ },
+ "n_images": 480,
+ "decision": {
+  "min_target_share": 0.25,
+  "min_gain_p5": 0.02,
+  "min_gain_acc": 0.02
+ },
+ "verdict": {
+  "diagnostic": "targets enough errors (wrong_other_make_same_view 0.307, threshold 0.25)",
+  "rerank": "stop (gain p5 -0.107 [-0.114, -0.097], rule >= 0.02 and lo > 0)",
+  "layout": "the layout check adds nothing (verified - match -0.039 [-0.044, -0.031])",
+  "clustering": "stop (ACC oracle K gain -0.048, rule >= 0.02)"
+ }
+}

@@ -1,0 +1,29 @@
+# Smoke test of scripts/patch_rerank.py: 60 train images per body type, 224 px, few resamples. Numbers are not results.
+# Run: CONFIG=configs/patch_rerank_maskcon_new_quick.yaml sbatch slurm/patch_rerank.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: patch_rerank_maskcon_new_quick
+split: train
+max_per_class: 60
+cache_tag: _quick              # own token cache, so the full run's is not overwritten
+encoder: dinov3_large
+crop_size: 256
+input_size: 224
+batch_size: 64
+num_workers: 8
+k_candidates: 30
+top_n: 5
+n_graph: 15
+ransac:
+  n_hyp: 128
+  tol: 0.05
+  max_scale: 1.5
+  max_angle: 20.0
+cluster_seeds: [0]
+n_boot: 10
+n_jobs: 8
+seed: 0
+decision:
+  min_target_share: 0.25
+  min_gain_p5: 0.02
+  min_gain_acc: 0.02
