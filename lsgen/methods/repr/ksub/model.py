@@ -8,7 +8,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from lsgen.eval.clustering import eigengap_k
-from lsgen.eval.representation import SIL_MIN, cluster_space, select_k, stability_k
+from lsgen.eval.representation import SIL_MIN, cluster_space, select_k, split_k, stability_k
 from lsgen.methods.geosub.model import GeoSub
 
 
@@ -33,7 +33,7 @@ def init_prototypes(f, coarse, k_c, seed, fit=None):
     return mu
 
 
-CRITERIA = {"silhouette": select_k, "stability": stability_k, "eigengap": eigengap_k}  # label-free K-hat rules, (z, k_max, seed, **params)
+CRITERIA = {"silhouette": select_k, "stability": stability_k, "eigengap": eigengap_k, "split": split_k}  # label-free K-hat rules, (z, k_max, seed, **params)
 
 
 def estimate_k(f, coarse, n_coarse, k_max, seed, criterion="silhouette", pcs=50, **params):

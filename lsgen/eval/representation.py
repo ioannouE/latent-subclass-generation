@@ -8,16 +8,19 @@ import itertools
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
+from scipy.stats import anderson
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import adjusted_rand_score as ari
 from sklearn.metrics import normalized_mutual_info_score as nmi
 from sklearn.metrics import silhouette_score
+from sklearn.mixture import GaussianMixture
 from sklearn.neighbors import KNeighborsClassifier
 
 K_MAX = 25      # K-hat search range
 SIL_MIN = 0.10  # best silhouette below this -> K-hat falls back to the gap statistic (fixed, not tuned)
+AD_CRIT = 1.8692  # G-means' Anderson-Darling critical value for the corrected A*^2 at alpha = 1e-4 (Hamerly & Elkan 2003)
 
 
 def l2norm(x):
@@ -122,6 +125,42 @@ def stability_k(z, k_max=K_MAX, seed=0, n_splits=10):
         d_rand = np.mean([1 - hungarian_acc(rng.integers(k, size=len(b)), rng.integers(k, size=len(b))) for _, b in halves])
         score.append(d / d_rand)
     return ks[int(np.argmin(score))]
+
+
+def two_groups(p, test="ad"):
+    """Split test on a 1-D projection p: "ad" = G-means' Anderson-Darling test, p is not one Gaussian (corrected A*^2 > AD_CRIT);
+    "bic" = a two-component Gaussian mixture has a lower BIC than one Gaussian."""
+    if test == "ad":
+        n = len(p)
+        return anderson((p - p.mean()) / p.std()).statistic * (1 + 4 / n - 25 / n ** 2) > AD_CRIT
+    q = p[:, None].astype(np.float64)
+    return GaussianMixture(2, n_init=3, random_state=0).fit(q).bic(q) < GaussianMixture(1).fit(q).bic(q)
+
+
+def split_k(z, k_max=K_MAX, seed=0, test="ad", min_size=10, n_test=None):
+    """Label-free K-hat by recursive bisection with a split test (G-means, Hamerly & Elkan 2003, bisecting form; the "split only with
+    evidence" rule of single-cell sub-clustering). Starting from one cluster, each cluster is cut in two by 2-means and kept split if both
+    halves have >= min_size points and the points project on the axis joining the two centres as two groups (two_groups). Sample splitting
+    against double dipping: the axis is fitted on a random half of the cluster and tested on the other half (testing on the points that chose
+    the axis splits even a single Gaussian); on a random subset of n_test of them if set, so the test's power does not grow with the class
+    size. Ends when no cluster splits, or at k_max."""
+    rng = np.random.default_rng(seed)
+    todo, k = [np.arange(len(z))], 1
+    while todo and k < k_max:
+        idx = todo.pop(0)
+        if len(idx) < 4 * min_size:
+            continue
+        fit, held = np.array_split(rng.permutation(idx), 2)
+        km = KMeans(2, n_init=3, random_state=seed).fit(z[fit])
+        lab = km.predict(z[idx])
+        if np.bincount(lab, minlength=2).min() < min_size:
+            continue
+        if n_test and len(held) > n_test:
+            held = rng.choice(held, n_test, replace=False)
+        if two_groups(z[held] @ (km.cluster_centers_[0] - km.cluster_centers_[1]), test):
+            todo += [idx[lab == 0], idx[lab == 1]]
+            k += 1
+    return k
 
 
 def kmeans_fit(z, k=None, seed=0):

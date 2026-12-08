@@ -1,0 +1,18 @@
+# Split-test K estimators (G-means-style bisection, lsgen/eval/representation.py split_k) against the current estimators, on frozen DINOv3-L,
+# CIFAR-100 (20 / 100) (scripts/compare_k_estimators.py, docs/EXPERIMENT_KSUB.md "Split-test K estimators"). K-hat per coarse class on the frozen train
+# features, scored with K_c (evaluation only) and by the val ACC own of ksub's frozen readout. Test is not used. Rule fixed before any result: see the doc.
+#   CONFIG=configs/kest_split_cifar100.yaml sbatch slurm/compare_k_estimators.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+backbone: dinov3_large
+crop: native_32
+report_dir: kest_split_val
+seeds: [0, 1, 2]
+k_max: 60                       # search range of every estimator (above the largest K_c, 50)
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  sil_pca50: {}                                    # reference: the Cars choice (silhouette sweep, gap fallback)
+  stability: {criterion: stability, n_splits: 10}  # reference: the CIFAR-100 choice (Lange et al. 2004)
+  split_ad: {criterion: split}                     # G-means: Anderson-Darling at alpha 1e-4 on the held-out half
+  split_ad_n500: {criterion: split, n_test: 500}   # the same, tested on at most 500 held-out points (power independent of class size)
+  split_bic: {criterion: split, test: bic}         # 1-D two-Gaussian mixture beats one Gaussian by BIC
+n_jobs: 15                      # one worker per (estimator, seed); --cpus-per-task in slurm/compare_k_estimators.sh is 16

@@ -561,6 +561,30 @@ Results (1 Dec 2026; val; git `be67263`-dirty; `reports/kest_maskcon_new_val/sum
 - **No estimator works on both.** Stability collapses on Cars (Sedan 2, Coupe 2.3: ACC own 0.463); eigengap over-estimates on CIFAR-100 (12.4 K err).
   The rule picks per dataset, as fixed in advance; a single label-free estimator is not established.
 
+## Split-test K estimators (`configs/kest_split_*.yaml`; val, frozen DINOv3-L, seeds 0-2; spec 8 Dec 2026, before any result)
+Follows from the K-estimator comparison above: no estimator works on every dataset, and estimating K costs most of the known-K gain (the failure
+analysis: under-split near-twin subclasses). Idea from single-cell sub-clustering: split a cluster only when there is evidence of two groups,
+instead of scoring every K globally. `split_k` (`lsgen/eval/representation.py`) bisects each coarse class recursively on its PCA-50: 2-means is
+fitted on a random half of the cluster, the other half is projected on the axis joining the two centres, and the cluster is kept split if that
+projection shows two groups and both parts have >= 10 points; it stops when nothing splits or at k_max 60. Fitting the axis and testing on the same
+points splits even a single Gaussian ("double dipping"; checked on synthetic data, `tests/test_representation.py`), so the test always uses held-out
+points. Arms, all fixed in advance, next to the two current choices (`sil_pca50`, the Cars choice; `stability`, the CIFAR-100 choice):
+- `split_ad`: G-means' Anderson-Darling normality test at alpha 1e-4 (Hamerly & Elkan 2003, corrected A*^2 > 1.8692).
+- `split_ad_n500`: the same on at most 500 held-out points, so the test's power does not grow with the class size (BREEDS classes are 40x Cars').
+- `split_bic`: a two-component 1-D Gaussian mixture has a lower BIC than one Gaussian.
+
+Datasets: Cars `maskcon_new` and `make`, CIFAR-100, BREEDS Living-17 and Entity-30 (frozen features only; the BREEDS ksub milestones in
+docs/EXPERIMENT_BREEDS.md are separate). Scored as above: K err, under, bias, val ACC own of ksub's frozen readout (k-means with K-hat on train f,
+val images to the nearest centroid). Test is not used. Conflicting images excluded on every dataset (counts in each summary).
+**Rules, fixed before any result.** (1) Per dataset, the rule above (lowest mean K err; within one seed std -> lower under share; then higher
+val ACC own). (2) One estimator for all: a split arm replaces the per-dataset choices if on every dataset its mean val ACC own is at least the
+better reference's (`sil_pca50`, `stability`) minus one seed std of that reference; if several qualify, the highest mean ACC own over datasets.
+A qualifying arm then becomes ksub's K estimator for the unknown-K runs (training and readout) on all benchmarks.
+```
+for d in maskcon_new make cifar100 breeds_living17; do CONFIG=configs/kest_split_$d.yaml sbatch slurm/compare_k_estimators.sh; done
+CONFIG=configs/kest_split_breeds_entity30.yaml sbatch --mem=128G --time=24:00:00 slurm/compare_k_estimators.sh   # ~290k train images
+```
+
 ## Unknown K on the make scheme (`configs/ksub_make_oversplit.yaml`; test, DINOv3-L, seeds 0-2)
 The `a1` arm above (the val choice on `maskcon_new` and CIFAR-100) carried over unchanged to the make scheme (coarse = 49 makes, subclass = 189
 make-models, K_c 1-22), with the make-scheme batching of `configs/ksub_make_final.yaml` (16 makes x 16 images). Nothing is chosen on this scheme;

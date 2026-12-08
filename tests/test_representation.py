@@ -3,7 +3,8 @@ from sklearn.metrics import silhouette_score
 
 from lsgen.eval.representation import (cluster, cluster_space, deltas_per_make, distance_matrix, hungarian_acc, khat_error,
                                        knn_accuracy, knn_correct, l2norm, participation_ratio, probe_correct, r2_metric,
-                                       r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, select_k, stability_k, trace_cov)
+                                       r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, select_k, split_k, stability_k,
+                                       trace_cov)
 
 
 def hierarchy(seed=0, d=32, n=40):
@@ -81,6 +82,18 @@ def test_select_k_upward_tolerance_and_stability_k():
     assert select_k(x, k_max=10) == max(sil, key=sil.get) == 3
     assert select_k(x, k_max=10, tol=0.5) == max(k for k in sil if sil[k] >= 0.5 * max(sil.values()))
     assert stability_k(blobs(3)[0], k_max=8) == 3
+
+
+def test_split_k_finds_blobs_and_keeps_one_gaussian_whole():
+    """Bisection with a split test: three separated blobs give K = 3; one Gaussian stays whole (K = 1) because the axis is tested on held-out
+    points (tested on the points that chose it, a 20-d Gaussian is split)."""
+    x = blobs(3)[0]
+    one = np.random.default_rng(0).normal(size=(600, 20))
+    for test in ("ad", "bic"):
+        assert split_k(x, k_max=10, test=test) == 3
+        assert split_k(one, k_max=10, test=test) == 1
+    assert split_k(x, k_max=2) == 2  # stops at k_max
+    assert split_k(x, k_max=10, n_test=50) == 3
 
 
 def test_r2_metric_on_separated_subclasses():
