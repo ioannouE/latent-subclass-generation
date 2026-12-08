@@ -706,6 +706,27 @@ CONFIG=configs/eval_repr_ksub_make_a2f.yaml sbatch slurm/eval_representation.sh
 python scripts/summarize_ksub.py --config configs/ksub_cifar100_a2f_test.yaml                  # and ..._maskcon_new_a2f_test.yaml, ksub_make_a2f.yaml
 ```
 
+**Result (8 Dec 2026; summaries job 495417, git `ba1a68a`-dirty; test, seeds 0-2; conflicting images excluded as above).** `reports/cifar100/ksub_a2f_test/`,
+`reports/ksub_maskcon_new_a2f_test/`, `reports/ksub_make_a2f/` (`summary.md`). Mean ± seed std; frozen DINOv3-L has no seed std, so the bar is 2 x a2f's std.
+
+| dataset | run | ACC K-hat (R2) | NMI K-hat (R2) | ARI boot (R5) | var ratio (R4, lower better) | ACC oracle K | Recall@1 / fine probe | ACC own |
+|---|---|---|---|---|---|---|---|---|
+| CIFAR-100 | frozen | 0.778 | 0.764 | 0.891 | 0.773 | 0.892 | 0.923 / 0.961 | 0.791 ± 0.015 |
+| | a2f | **0.858 ± 0.008** | **0.809 ± 0.006** | **0.978 ± 0.004** | **0.737 ± 0.004** | 0.886 ± 0.012 | 0.922 / 0.949 | 0.788 ± 0.017 |
+| Cars `maskcon_new` | frozen | 0.660 | 0.848 | 0.874 | **0.429** | 0.800 | 0.935 / 0.950 | 0.719 ± 0.034 |
+| | a2f | 0.679 ± 0.046 | 0.858 ± 0.011 | 0.890 ± 0.022 | 0.462 ± 0.009 | 0.810 ± 0.026 | 0.929 / 0.947 | 0.713 ± 0.042 |
+| Cars make | frozen | 0.698 | 0.650 | 0.886 | **0.635** | 0.782 | 0.948 / 0.967 | 0.705 ± 0.004 |
+| | a2f | **0.715 ± 0.006** | **0.706 ± 0.009** | 0.849 ± 0.025 | 0.692 ± 0.001 | **0.802 ± 0.004** | 0.938 / 0.963 | 0.705 ± 0.016 |
+
+- **CIFAR-100: as expected from val.** a2f beats frozen on the primary metric (+0.080 R2 ACC K-hat) and on both secondaries (R5 +0.087,
+  R4 -0.036). The cost: fine probe -0.012 and coarse probe 0.966 to 0.915. ACC own is level, because it is limited by the K estimate (K err 0.85 for both).
+- **Cars `maskcon_new`: no difference, as expected.** R2 ACC K-hat +0.019 and R5 +0.016 lie well within the seed noise (bars 0.092 / 0.044);
+  R4 is worse (+0.033). Only kNN coarse improves (0.944 to 0.974).
+- **Cars make: a small gain on the primary metric, not expected from val.** R2 ACC K-hat +0.017 (bar 0.012), NMI K-hat +0.056, ACC oracle K
+  +0.020. R5 is level (-0.037, bar 0.050), and R4, Recall@1 and fine probe are worse. This is reported as it came out, and nothing is changed for it.
+- Reading: a2f's over-split training makes z easier for a label-free k-means to cut when the subclasses are coarse-grained and distinct (CIFAR-100).
+  On Cars, the frozen space is already as good, and a2f spreads the subclasses (higher var ratio). With the run's own K-hat readout (ACC own) it is level with frozen on all three.
+
 ## Failure analysis on test (`configs/ksub_failures_*.yaml`; diagnostic, nothing chosen)
 Where the best ksub runs fail against frozen DINOv3-L, from each run's own clusters and cached embeddings (`scripts/ksub_failures.py`,
 CPU, minutes). Known K: maskcon_new (ksub final + the three highest test ACC own rows; references DINOv3-L k-means and diffusion maps),
