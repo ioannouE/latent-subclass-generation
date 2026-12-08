@@ -584,6 +584,27 @@ A qualifying arm then becomes ksub's K estimator for the unknown-K runs (trainin
 for d in maskcon_new make cifar100 breeds_living17; do CONFIG=configs/kest_split_$d.yaml sbatch slurm/compare_k_estimators.sh; done
 CONFIG=configs/kest_split_breeds_entity30.yaml sbatch --mem=128G --time=24:00:00 slurm/compare_k_estimators.sh   # ~290k train images
 ```
+Results (8 Dec 2026; val; git `285a58f`-dirty; `reports/kest_split_maskcon_new_val/`, `reports/kest_split_make_val/`,
+`reports/{cifar100,breeds_living17,breeds_entity30}/kest_split_val/`). K err / val ACC own, mean ± std over seeds 0-2, macro over coarse classes
+with K_c >= 2. Conflicting images excluded on every dataset (counts in each summary).
+
+| | Cars maskcon_new | Cars make | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|---|
+| sil_pca50 | 5.50 / 0.748 ± 0.034 | 2.08 / 0.727 ± 0.003 | 3.05 / 0.721 ± 0.007 | 1.96 / **0.778 ± 0.009** | 1.56 / 0.855 ± 0.008 |
+| stability | 14.83 / 0.463 ± 0.022 | 2.49 / 0.644 ± 0.026 | **0.85 / 0.792 ± 0.014** | **1.00** / 0.746 ± 0.038 | **0.93** / 0.850 ± 0.016 |
+| split_ad | **1.67 / 0.806 ± 0.008** | **0.91 / 0.759 ± 0.003** | 9.90 / 0.485 ± 0.011 | 22.18 / 0.283 ± 0.009 | 46.80 / 0.264 ± 0.002 |
+| split_ad_n500 | 2.25 / 0.798 ± 0.002 | 0.91 / 0.759 ± 0.003 | 10.10 / 0.483 ± 0.006 | 21.88 / 0.279 ± 0.009 | 47.83 / 0.261 ± 0.002 |
+| split_bic | 3.88 / 0.803 ± 0.006 | 1.22 / 0.764 ± 0.007 | 18.13 / 0.352 ± 0.013 | 36.82 / 0.200 ± 0.004 | 51.94 / 0.246 ± 0.001 |
+
+- **Rule 2 fails:** no split arm comes near the references on CIFAR-100 or BREEDS, so there is no single estimator for all benchmarks.
+- **Rule 1 (per dataset):** Cars maskcon_new -> `split_ad` (K err 5.50 -> 1.67, val ACC own +0.058 over `sil_pca50`); Cars make -> `split_ad`
+  (2.08 -> 0.91, +0.032); CIFAR-100 -> `stability` (unchanged); Living-17 -> `stability` (lowest K err, though `sil_pca50` has the higher
+  ACC own); Entity-30 -> `stability` (0.93 vs 1.56; ACC own tied within one std).
+- **Reading:** where subclasses have few images (Cars, ~40 per make-model / body type split over many models), a split needs real evidence and
+  K comes out close to the label count. With hundreds of images per subclass (CIFAR-100 ~400, ImageNet ~1,000) the test finds real
+  structure *inside* labelled subclasses and over-splits, on BREEDS up to the k_max of 60. Capping the test at 500 points does not help, so it is not
+  only the test's power growing with n: DINOv3 sees non-Gaussian structure below the labelled level. A significance test answers "is there
+  any structure?", not "is it at the labels' granularity?"; an effect-size criterion (e.g. Ashman's D) would be the next arm, fixed in advance.
 
 ## Unknown K on the make scheme (`configs/ksub_make_oversplit.yaml`; test, DINOv3-L, seeds 0-2)
 The `a1` arm above (the val choice on `maskcon_new` and CIFAR-100) carried over unchanged to the make scheme (coarse = 49 makes, subclass = 189

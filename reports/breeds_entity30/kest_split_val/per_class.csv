@@ -1,0 +1,451 @@
+make_id,coarse_name,K_c,estimator,seed,k,acc_own,err,under,bias
+0,serpentes,8,sil_pca50,0,8,0.8398009950248756,0,False,0
+1,"passerine, passeriform bird",8,sil_pca50,0,8,0.973051010587103,0,False,0
+2,saurian,8,sil_pca50,0,7,0.8404669260700389,1,True,-1
+3,"arachnid, arachnoid",8,sil_pca50,0,8,0.8905038759689923,0,False,0
+4,aquatic bird,8,sil_pca50,0,9,0.8865384615384615,1,False,1
+5,crustacean,8,sil_pca50,0,8,0.896551724137931,0,False,0
+6,carnivore,8,sil_pca50,0,8,0.9857142857142858,0,False,0
+7,insect,8,sil_pca50,0,9,0.9259615384615385,1,False,1
+8,"ungulate, hoofed mammal",8,sil_pca50,0,9,0.9479768786127167,1,False,1
+9,primate,8,sil_pca50,0,9,0.8748787584869059,1,False,1
+10,bony fish,8,sil_pca50,0,10,0.9013091641490433,2,False,2
+11,barrier,8,sil_pca50,0,8,0.933589990375361,0,False,0
+12,"building, edifice",8,sil_pca50,0,11,0.8125,3,False,3
+13,electronic equipment,8,sil_pca50,0,9,0.8649706457925636,1,False,1
+14,"footwear, legwear",8,sil_pca50,0,8,0.916015625,0,False,0
+15,garment,8,sil_pca50,0,8,0.925,0,False,0
+16,"headdress, headgear",8,sil_pca50,0,8,0.93488824101069,0,False,0
+17,"home appliance, household appliance",8,sil_pca50,0,12,0.7273652085452695,4,False,4
+18,kitchen utensil,8,sil_pca50,0,10,0.7895266868076536,2,False,2
+19,"measuring instrument, measuring system, measuring device",8,sil_pca50,0,6,0.7404343329886246,2,True,-2
+20,"motor vehicle, automotive vehicle",8,sil_pca50,0,10,0.7639691714836223,2,False,2
+21,"musical instrument, instrument",8,sil_pca50,0,9,0.9191530317613089,1,False,1
+22,neckwear,8,sil_pca50,0,8,0.9351669941060904,0,False,0
+23,sports equipment,8,sil_pca50,0,10,0.8546679499518768,2,False,2
+24,tableware,8,sil_pca50,0,10,0.8142444658325313,2,False,2
+25,tool,8,sil_pca50,0,7,0.8535402521823472,1,True,-1
+26,"vessel, watercraft",8,sil_pca50,0,11,0.7202729044834308,3,False,3
+27,dish,8,sil_pca50,0,9,0.8673870333988212,1,False,1
+28,"vegetable, veggie, veg",8,sil_pca50,0,17,0.5650446871896723,9,False,9
+29,fruit,8,sil_pca50,0,7,0.8663414634146341,1,True,-1
+0,serpentes,8,sil_pca50,1,8,0.8398009950248756,0,False,0
+1,"passerine, passeriform bird",8,sil_pca50,1,9,0.9181905678537055,1,False,1
+2,saurian,8,sil_pca50,1,7,0.8443579766536965,1,True,-1
+3,"arachnid, arachnoid",8,sil_pca50,1,8,0.8905038759689923,0,False,0
+4,aquatic bird,8,sil_pca50,1,11,0.8413461538461539,3,False,3
+5,crustacean,8,sil_pca50,1,7,0.7931034482758621,1,True,-1
+6,carnivore,8,sil_pca50,1,8,0.9857142857142858,0,False,0
+7,insect,8,sil_pca50,1,9,0.9163461538461538,1,False,1
+8,"ungulate, hoofed mammal",8,sil_pca50,1,9,0.9479768786127167,1,False,1
+9,primate,8,sil_pca50,1,9,0.8748787584869059,1,False,1
+10,bony fish,8,sil_pca50,1,10,0.9013091641490433,2,False,2
+11,barrier,8,sil_pca50,1,8,0.933589990375361,0,False,0
+12,"building, edifice",8,sil_pca50,1,10,0.8557692307692307,2,False,2
+13,electronic equipment,8,sil_pca50,1,8,0.9334637964774951,0,False,0
+14,"footwear, legwear",8,sil_pca50,1,8,0.916015625,0,False,0
+15,garment,8,sil_pca50,1,9,0.9259615384615385,1,False,1
+16,"headdress, headgear",8,sil_pca50,1,8,0.93488824101069,0,False,0
+17,"home appliance, household appliance",8,sil_pca50,1,10,0.7843336724313327,2,False,2
+18,kitchen utensil,8,sil_pca50,1,12,0.7260825780463243,4,False,4
+19,"measuring instrument, measuring system, measuring device",8,sil_pca50,1,7,0.8252326783867632,1,True,-1
+20,"motor vehicle, automotive vehicle",8,sil_pca50,1,9,0.8092485549132948,1,False,1
+21,"musical instrument, instrument",8,sil_pca50,1,8,0.958614051973051,0,False,0
+22,neckwear,8,sil_pca50,1,8,0.9361493123772102,0,False,0
+23,sports equipment,8,sil_pca50,1,7,0.8431183830606352,1,True,-1
+24,tableware,8,sil_pca50,1,9,0.8373435996150145,1,False,1
+25,tool,8,sil_pca50,1,7,0.8535402521823472,1,True,-1
+26,"vessel, watercraft",8,sil_pca50,1,12,0.6812865497076024,4,False,4
+27,dish,8,sil_pca50,1,8,0.9567779960707269,0,False,0
+28,"vegetable, veggie, veg",8,sil_pca50,1,22,0.48361469712015887,14,False,14
+29,fruit,8,sil_pca50,1,7,0.8663414634146341,1,True,-1
+0,serpentes,8,sil_pca50,2,9,0.7910447761194029,1,False,1
+1,"passerine, passeriform bird",8,sil_pca50,2,9,0.9181905678537055,1,False,1
+2,saurian,8,sil_pca50,2,7,0.8433852140077821,1,True,-1
+3,"arachnid, arachnoid",8,sil_pca50,2,10,0.8430232558139535,2,False,2
+4,aquatic bird,8,sil_pca50,2,10,0.8615384615384616,2,False,2
+5,crustacean,8,sil_pca50,2,7,0.7921182266009852,1,True,-1
+6,carnivore,8,sil_pca50,2,8,0.9857142857142858,0,False,0
+7,insect,8,sil_pca50,2,9,0.9163461538461538,1,False,1
+8,"ungulate, hoofed mammal",8,sil_pca50,2,9,0.9479768786127167,1,False,1
+9,primate,8,sil_pca50,2,9,0.8748787584869059,1,False,1
+10,bony fish,8,sil_pca50,2,10,0.9013091641490433,2,False,2
+11,barrier,8,sil_pca50,2,8,0.933589990375361,0,False,0
+12,"building, edifice",8,sil_pca50,2,9,0.8932692307692308,1,False,1
+13,electronic equipment,8,sil_pca50,2,8,0.9334637964774951,0,False,0
+14,"footwear, legwear",8,sil_pca50,2,8,0.916015625,0,False,0
+15,garment,8,sil_pca50,2,11,0.8346153846153846,3,False,3
+16,"headdress, headgear",8,sil_pca50,2,9,0.8950437317784257,1,False,1
+17,"home appliance, household appliance",8,sil_pca50,2,11,0.8179043743641913,3,False,3
+18,kitchen utensil,8,sil_pca50,2,10,0.7925478348439073,2,False,2
+19,"measuring instrument, measuring system, measuring device",8,sil_pca50,2,7,0.8252326783867632,1,True,-1
+20,"motor vehicle, automotive vehicle",8,sil_pca50,2,13,0.6290944123314065,5,False,5
+21,"musical instrument, instrument",8,sil_pca50,2,9,0.9191530317613089,1,False,1
+22,neckwear,8,sil_pca50,2,8,0.9351669941060904,0,False,0
+23,sports equipment,8,sil_pca50,2,10,0.8546679499518768,2,False,2
+24,tableware,8,sil_pca50,2,9,0.836381135707411,1,False,1
+25,tool,8,sil_pca50,2,7,0.8535402521823472,1,True,-1
+26,"vessel, watercraft",8,sil_pca50,2,12,0.6812865497076024,4,False,4
+27,dish,8,sil_pca50,2,11,0.775049115913556,3,False,3
+28,"vegetable, veggie, veg",8,sil_pca50,2,21,0.5044687189672294,13,False,13
+29,fruit,8,sil_pca50,2,7,0.8663414634146341,1,True,-1
+0,serpentes,8,stability,0,2,0.25870646766169153,6,True,-6
+1,"passerine, passeriform bird",8,stability,0,8,0.973051010587103,0,False,0
+2,saurian,8,stability,0,8,0.8511673151750972,0,False,0
+3,"arachnid, arachnoid",8,stability,0,8,0.8905038759689923,0,False,0
+4,aquatic bird,8,stability,0,8,0.9653846153846154,0,False,0
+5,crustacean,8,stability,0,6,0.7073891625615764,2,True,-2
+6,carnivore,8,stability,0,8,0.9857142857142858,0,False,0
+7,insect,8,stability,0,8,0.9682692307692308,0,False,0
+8,"ungulate, hoofed mammal",8,stability,0,8,0.9836223506743738,0,False,0
+9,primate,8,stability,0,8,0.9136760426770126,0,False,0
+10,bony fish,8,stability,0,2,0.2618328298086606,6,True,-6
+11,barrier,8,stability,0,8,0.933589990375361,0,False,0
+12,"building, edifice",8,stability,0,10,0.8682692307692308,2,False,2
+13,electronic equipment,8,stability,0,8,0.9334637964774951,0,False,0
+14,"footwear, legwear",8,stability,0,8,0.916015625,0,False,0
+15,garment,8,stability,0,8,0.925,0,False,0
+16,"headdress, headgear",8,stability,0,8,0.93488824101069,0,False,0
+17,"home appliance, household appliance",8,stability,0,9,0.8341810783316378,1,False,1
+18,kitchen utensil,8,stability,0,8,0.905337361530715,0,False,0
+19,"measuring instrument, measuring system, measuring device",8,stability,0,8,0.8221302998965874,0,False,0
+20,"motor vehicle, automotive vehicle",8,stability,0,8,0.8439306358381503,0,False,0
+21,"musical instrument, instrument",8,stability,0,8,0.958614051973051,0,False,0
+22,neckwear,8,stability,0,8,0.9351669941060904,0,False,0
+23,sports equipment,8,stability,0,9,0.8912415784408084,1,False,1
+24,tableware,8,stability,0,7,0.8123195380173244,1,True,-1
+25,tool,8,stability,0,10,0.8506304558680893,2,False,2
+26,"vessel, watercraft",8,stability,0,9,0.8031189083820662,1,False,1
+27,dish,8,stability,0,8,0.9567779960707269,0,False,0
+28,"vegetable, veggie, veg",8,stability,0,2,0.2571996027805363,6,True,-6
+29,fruit,8,stability,0,7,0.8663414634146341,1,True,-1
+0,serpentes,8,stability,1,8,0.8398009950248756,0,False,0
+1,"passerine, passeriform bird",8,stability,1,8,0.973051010587103,0,False,0
+2,saurian,8,stability,1,8,0.8511673151750972,0,False,0
+3,"arachnid, arachnoid",8,stability,1,8,0.8905038759689923,0,False,0
+4,aquatic bird,8,stability,1,8,0.9653846153846154,0,False,0
+5,crustacean,8,stability,1,6,0.7073891625615764,2,True,-2
+6,carnivore,8,stability,1,8,0.9857142857142858,0,False,0
+7,insect,8,stability,1,8,0.9682692307692308,0,False,0
+8,"ungulate, hoofed mammal",8,stability,1,8,0.9836223506743738,0,False,0
+9,primate,8,stability,1,8,0.9136760426770126,0,False,0
+10,bony fish,8,stability,1,9,0.9103726082578046,1,False,1
+11,barrier,8,stability,1,8,0.933589990375361,0,False,0
+12,"building, edifice",8,stability,1,6,0.7403846153846154,2,True,-2
+13,electronic equipment,8,stability,1,8,0.9334637964774951,0,False,0
+14,"footwear, legwear",8,stability,1,8,0.916015625,0,False,0
+15,garment,8,stability,1,8,0.925,0,False,0
+16,"headdress, headgear",8,stability,1,9,0.8950437317784257,1,False,1
+17,"home appliance, household appliance",8,stability,1,9,0.8341810783316378,1,False,1
+18,kitchen utensil,8,stability,1,10,0.7895266868076536,2,False,2
+19,"measuring instrument, measuring system, measuring device",8,stability,1,8,0.8221302998965874,0,False,0
+20,"motor vehicle, automotive vehicle",8,stability,1,7,0.7755298651252408,1,True,-1
+21,"musical instrument, instrument",8,stability,1,8,0.958614051973051,0,False,0
+22,neckwear,8,stability,1,8,0.9361493123772102,0,False,0
+23,sports equipment,8,stability,1,9,0.8912415784408084,1,False,1
+24,tableware,8,stability,1,7,0.8123195380173244,1,True,-1
+25,tool,8,stability,1,7,0.8535402521823472,1,True,-1
+26,"vessel, watercraft",8,stability,1,8,0.847953216374269,0,False,0
+27,dish,8,stability,1,8,0.9567779960707269,0,False,0
+28,"vegetable, veggie, veg",8,stability,1,2,0.2571996027805363,6,True,-6
+29,fruit,8,stability,1,7,0.8663414634146341,1,True,-1
+0,serpentes,8,stability,2,8,0.8398009950248756,0,False,0
+1,"passerine, passeriform bird",8,stability,2,8,0.973051010587103,0,False,0
+2,saurian,8,stability,2,8,0.8511673151750972,0,False,0
+3,"arachnid, arachnoid",8,stability,2,9,0.8624031007751938,1,False,1
+4,aquatic bird,8,stability,2,8,0.9653846153846154,0,False,0
+5,crustacean,8,stability,2,6,0.7073891625615764,2,True,-2
+6,carnivore,8,stability,2,8,0.9857142857142858,0,False,0
+7,insect,8,stability,2,8,0.9682692307692308,0,False,0
+8,"ungulate, hoofed mammal",8,stability,2,8,0.9836223506743738,0,False,0
+9,primate,8,stability,2,8,0.9136760426770126,0,False,0
+10,bony fish,8,stability,2,9,0.9113796576032226,1,False,1
+11,barrier,8,stability,2,10,0.836381135707411,2,False,2
+12,"building, edifice",8,stability,2,6,0.7403846153846154,2,True,-2
+13,electronic equipment,8,stability,2,8,0.9334637964774951,0,False,0
+14,"footwear, legwear",8,stability,2,8,0.916015625,0,False,0
+15,garment,8,stability,2,8,0.9259615384615385,0,False,0
+16,"headdress, headgear",8,stability,2,9,0.8950437317784257,1,False,1
+17,"home appliance, household appliance",8,stability,2,8,0.9074262461851476,0,False,0
+18,kitchen utensil,8,stability,2,10,0.7925478348439073,2,False,2
+19,"measuring instrument, measuring system, measuring device",8,stability,2,8,0.8221302998965874,0,False,0
+20,"motor vehicle, automotive vehicle",8,stability,2,8,0.8439306358381503,0,False,0
+21,"musical instrument, instrument",8,stability,2,8,0.958614051973051,0,False,0
+22,neckwear,8,stability,2,9,0.8939096267190569,1,False,1
+23,sports equipment,8,stability,2,9,0.8912415784408084,1,False,1
+24,tableware,8,stability,2,7,0.8123195380173244,1,True,-1
+25,tool,8,stability,2,10,0.8709990300678953,2,False,2
+26,"vessel, watercraft",8,stability,2,2,0.25146198830409355,6,True,-6
+27,dish,8,stability,2,8,0.9567779960707269,0,False,0
+28,"vegetable, veggie, veg",8,stability,2,20,0.5183714001986097,12,False,12
+29,fruit,8,stability,2,7,0.8663414634146341,1,True,-1
+0,serpentes,8,split_ad,0,54,0.2527363184079602,46,False,46
+1,"passerine, passeriform bird",8,split_ad,0,60,0.2579403272377286,52,False,52
+2,saurian,8,split_ad,0,40,0.30739299610894943,32,False,32
+3,"arachnid, arachnoid",8,split_ad,0,53,0.2916666666666667,45,False,45
+4,aquatic bird,8,split_ad,0,60,0.275,52,False,52
+5,crustacean,8,split_ad,0,52,0.2620689655172414,44,False,44
+6,carnivore,8,split_ad,0,43,0.29285714285714287,35,False,35
+7,insect,8,split_ad,0,60,0.24615384615384617,52,False,52
+8,"ungulate, hoofed mammal",8,split_ad,0,60,0.24277456647398843,52,False,52
+9,primate,8,split_ad,0,41,0.3171677982541222,33,False,33
+10,bony fish,8,split_ad,0,60,0.2980866062437059,52,False,52
+11,barrier,8,split_ad,0,60,0.2492781520692974,52,False,52
+12,"building, edifice",8,split_ad,0,48,0.27692307692307694,40,False,40
+13,electronic equipment,8,split_ad,0,60,0.2710371819960861,52,False,52
+14,"footwear, legwear",8,split_ad,0,54,0.28515625,46,False,46
+15,garment,8,split_ad,0,59,0.2586538461538462,51,False,51
+16,"headdress, headgear",8,split_ad,0,60,0.2575315840621963,52,False,52
+17,"home appliance, household appliance",8,split_ad,0,57,0.23601220752797558,49,False,49
+18,kitchen utensil,8,split_ad,0,60,0.25579053373615307,52,False,52
+19,"measuring instrument, measuring system, measuring device",8,split_ad,0,49,0.27197518097207857,41,False,41
+20,"motor vehicle, automotive vehicle",8,split_ad,0,60,0.2514450867052023,52,False,52
+21,"musical instrument, instrument",8,split_ad,0,60,0.24639076034648702,52,False,52
+22,neckwear,8,split_ad,0,51,0.25638506876227896,43,False,43
+23,sports equipment,8,split_ad,0,60,0.23965351299326276,52,False,52
+24,tableware,8,split_ad,0,58,0.2252165543792108,50,False,50
+25,tool,8,split_ad,0,53,0.29000969932104753,45,False,45
+26,"vessel, watercraft",8,split_ad,0,50,0.23196881091617932,42,False,42
+27,dish,8,split_ad,0,58,0.2730844793713163,50,False,50
+28,"vegetable, veggie, veg",8,split_ad,0,60,0.25521350546176763,52,False,52
+29,fruit,8,split_ad,0,60,0.23609756097560974,52,False,52
+0,serpentes,8,split_ad,1,50,0.2656716417910448,42,False,42
+1,"passerine, passeriform bird",8,split_ad,1,60,0.2848893166506256,52,False,52
+2,saurian,8,split_ad,1,42,0.2704280155642023,34,False,34
+3,"arachnid, arachnoid",8,split_ad,1,51,0.28488372093023256,43,False,43
+4,aquatic bird,8,split_ad,1,60,0.24326923076923077,52,False,52
+5,crustacean,8,split_ad,1,44,0.3044334975369458,36,False,36
+6,carnivore,8,split_ad,1,37,0.3357142857142857,29,False,29
+7,insect,8,split_ad,1,55,0.26826923076923076,47,False,47
+8,"ungulate, hoofed mammal",8,split_ad,1,56,0.24470134874759153,48,False,48
+9,primate,8,split_ad,1,35,0.3511154219204656,27,False,27
+10,bony fish,8,split_ad,1,60,0.27391742195367574,52,False,52
+11,barrier,8,split_ad,1,60,0.27045235803657364,52,False,52
+12,"building, edifice",8,split_ad,1,56,0.27307692307692305,48,False,48
+13,electronic equipment,8,split_ad,1,60,0.2328767123287671,52,False,52
+14,"footwear, legwear",8,split_ad,1,50,0.294921875,42,False,42
+15,garment,8,split_ad,1,60,0.2173076923076923,52,False,52
+16,"headdress, headgear",8,split_ad,1,60,0.2730806608357629,52,False,52
+17,"home appliance, household appliance",8,split_ad,1,60,0.22278738555442523,52,False,52
+18,kitchen utensil,8,split_ad,1,60,0.256797583081571,52,False,52
+19,"measuring instrument, measuring system, measuring device",8,split_ad,1,55,0.22130299896587383,47,False,47
+20,"motor vehicle, automotive vehicle",8,split_ad,1,60,0.22254335260115607,52,False,52
+21,"musical instrument, instrument",8,split_ad,1,60,0.2271414821944177,52,False,52
+22,neckwear,8,split_ad,1,50,0.27013752455795675,42,False,42
+23,sports equipment,8,split_ad,1,57,0.2906641000962464,49,False,49
+24,tableware,8,split_ad,1,58,0.24446583253128007,50,False,50
+25,tool,8,split_ad,1,60,0.23666343355965083,52,False,52
+26,"vessel, watercraft",8,split_ad,1,60,0.20955165692007796,52,False,52
+27,dish,8,split_ad,1,52,0.2917485265225933,44,False,44
+28,"vegetable, veggie, veg",8,split_ad,1,60,0.2571996027805363,52,False,52
+29,fruit,8,split_ad,1,60,0.23512195121951218,52,False,52
+0,serpentes,8,split_ad,2,51,0.2606965174129353,43,False,43
+1,"passerine, passeriform bird",8,split_ad,2,55,0.28007699711260825,47,False,47
+2,saurian,8,split_ad,2,48,0.25778210116731515,40,False,40
+3,"arachnid, arachnoid",8,split_ad,2,45,0.29069767441860467,37,False,37
+4,aquatic bird,8,split_ad,2,60,0.2846153846153846,52,False,52
+5,crustacean,8,split_ad,2,42,0.32807881773399017,34,False,34
+6,carnivore,8,split_ad,2,46,0.2724489795918367,38,False,38
+7,insect,8,split_ad,2,60,0.24903846153846154,52,False,52
+8,"ungulate, hoofed mammal",8,split_ad,2,51,0.27842003853564545,43,False,43
+9,primate,8,split_ad,2,37,0.33365664403491757,29,False,29
+10,bony fish,8,split_ad,2,60,0.25579053373615307,52,False,52
+11,barrier,8,split_ad,2,56,0.26179018286814243,48,False,48
+12,"building, edifice",8,split_ad,2,55,0.2846153846153846,47,False,47
+13,electronic equipment,8,split_ad,2,60,0.22407045009784735,52,False,52
+14,"footwear, legwear",8,split_ad,2,49,0.283203125,41,False,41
+15,garment,8,split_ad,2,60,0.2375,52,False,52
+16,"headdress, headgear",8,split_ad,2,58,0.2857142857142857,50,False,50
+17,"home appliance, household appliance",8,split_ad,2,59,0.2278738555442523,51,False,51
+18,kitchen utensil,8,split_ad,2,53,0.2799597180261833,45,False,45
+19,"measuring instrument, measuring system, measuring device",8,split_ad,2,47,0.265770423991727,39,False,39
+20,"motor vehicle, automotive vehicle",8,split_ad,2,60,0.21098265895953758,52,False,52
+21,"musical instrument, instrument",8,split_ad,2,60,0.23195380173243504,52,False,52
+22,neckwear,8,split_ad,2,52,0.27111984282907664,44,False,44
+23,sports equipment,8,split_ad,2,60,0.27526467757459094,52,False,52
+24,tableware,8,split_ad,2,60,0.21944177093359,52,False,52
+25,tool,8,split_ad,2,53,0.27837051406401553,45,False,45
+26,"vessel, watercraft",8,split_ad,2,50,0.2543859649122807,42,False,42
+27,dish,8,split_ad,2,57,0.2770137524557957,49,False,49
+28,"vegetable, veggie, veg",8,split_ad,2,60,0.27805362462760674,52,False,52
+29,fruit,8,split_ad,2,60,0.24780487804878049,52,False,52
+0,serpentes,8,split_ad_n500,0,52,0.24776119402985075,44,False,44
+1,"passerine, passeriform bird",8,split_ad_n500,0,60,0.2579403272377286,52,False,52
+2,saurian,8,split_ad_n500,0,47,0.26653696498054474,39,False,39
+3,"arachnid, arachnoid",8,split_ad_n500,0,47,0.3013565891472868,39,False,39
+4,aquatic bird,8,split_ad_n500,0,60,0.275,52,False,52
+5,crustacean,8,split_ad_n500,0,45,0.2827586206896552,37,False,37
+6,carnivore,8,split_ad_n500,0,44,0.3081632653061224,36,False,36
+7,insect,8,split_ad_n500,0,60,0.24615384615384617,52,False,52
+8,"ungulate, hoofed mammal",8,split_ad_n500,0,60,0.24277456647398843,52,False,52
+9,primate,8,split_ad_n500,0,43,0.2987390882638215,35,False,35
+10,bony fish,8,split_ad_n500,0,60,0.2980866062437059,52,False,52
+11,barrier,8,split_ad_n500,0,59,0.26756496631376325,51,False,51
+12,"building, edifice",8,split_ad_n500,0,60,0.2375,52,False,52
+13,electronic equipment,8,split_ad_n500,0,60,0.2710371819960861,52,False,52
+14,"footwear, legwear",8,split_ad_n500,0,54,0.28515625,46,False,46
+15,garment,8,split_ad_n500,0,58,0.24134615384615385,50,False,50
+16,"headdress, headgear",8,split_ad_n500,0,60,0.2575315840621963,52,False,52
+17,"home appliance, household appliance",8,split_ad_n500,0,60,0.2299084435401831,52,False,52
+18,kitchen utensil,8,split_ad_n500,0,55,0.24169184290030213,47,False,47
+19,"measuring instrument, measuring system, measuring device",8,split_ad_n500,0,49,0.27197518097207857,41,False,41
+20,"motor vehicle, automotive vehicle",8,split_ad_n500,0,60,0.2514450867052023,52,False,52
+21,"musical instrument, instrument",8,split_ad_n500,0,60,0.24639076034648702,52,False,52
+22,neckwear,8,split_ad_n500,0,50,0.27406679764243613,42,False,42
+23,sports equipment,8,split_ad_n500,0,55,0.24735322425409048,47,False,47
+24,tableware,8,split_ad_n500,0,56,0.22329162656400384,48,False,48
+25,tool,8,split_ad_n500,0,56,0.2696411251212415,48,False,48
+26,"vessel, watercraft",8,split_ad_n500,0,59,0.2037037037037037,51,False,51
+27,dish,8,split_ad_n500,0,54,0.275049115913556,46,False,46
+28,"vegetable, veggie, veg",8,split_ad_n500,0,60,0.25521350546176763,52,False,52
+29,fruit,8,split_ad_n500,0,60,0.23609756097560974,52,False,52
+0,serpentes,8,split_ad_n500,1,55,0.27562189054726366,47,False,47
+1,"passerine, passeriform bird",8,split_ad_n500,1,60,0.2848893166506256,52,False,52
+2,saurian,8,split_ad_n500,1,56,0.24124513618677043,48,False,48
+3,"arachnid, arachnoid",8,split_ad_n500,1,49,0.29457364341085274,41,False,41
+4,aquatic bird,8,split_ad_n500,1,60,0.24326923076923077,52,False,52
+5,crustacean,8,split_ad_n500,1,54,0.270935960591133,46,False,46
+6,carnivore,8,split_ad_n500,1,43,0.3010204081632653,35,False,35
+7,insect,8,split_ad_n500,1,60,0.25769230769230766,52,False,52
+8,"ungulate, hoofed mammal",8,split_ad_n500,1,54,0.2745664739884393,46,False,46
+9,primate,8,split_ad_n500,1,28,0.4015518913676043,20,False,20
+10,bony fish,8,split_ad_n500,1,60,0.27391742195367574,52,False,52
+11,barrier,8,split_ad_n500,1,47,0.28103946102021177,39,False,39
+12,"building, edifice",8,split_ad_n500,1,60,0.23173076923076924,52,False,52
+13,electronic equipment,8,split_ad_n500,1,60,0.2328767123287671,52,False,52
+14,"footwear, legwear",8,split_ad_n500,1,45,0.3154296875,37,False,37
+15,garment,8,split_ad_n500,1,60,0.2173076923076923,52,False,52
+16,"headdress, headgear",8,split_ad_n500,1,60,0.2730806608357629,52,False,52
+17,"home appliance, household appliance",8,split_ad_n500,1,60,0.22278738555442523,52,False,52
+18,kitchen utensil,8,split_ad_n500,1,60,0.256797583081571,52,False,52
+19,"measuring instrument, measuring system, measuring device",8,split_ad_n500,1,52,0.2781799379524302,44,False,44
+20,"motor vehicle, automotive vehicle",8,split_ad_n500,1,60,0.22254335260115607,52,False,52
+21,"musical instrument, instrument",8,split_ad_n500,1,60,0.2271414821944177,52,False,52
+22,neckwear,8,split_ad_n500,1,58,0.2544204322200393,50,False,50
+23,sports equipment,8,split_ad_n500,1,60,0.2897016361886429,52,False,52
+24,tableware,8,split_ad_n500,1,60,0.2358036573628489,52,False,52
+25,tool,8,split_ad_n500,1,60,0.23666343355965083,52,False,52
+26,"vessel, watercraft",8,split_ad_n500,1,60,0.20955165692007796,52,False,52
+27,dish,8,split_ad_n500,1,48,0.2907662082514735,40,False,40
+28,"vegetable, veggie, veg",8,split_ad_n500,1,60,0.2571996027805363,52,False,52
+29,fruit,8,split_ad_n500,1,60,0.23512195121951218,52,False,52
+0,serpentes,8,split_ad_n500,2,54,0.25771144278606967,46,False,46
+1,"passerine, passeriform bird",8,split_ad_n500,2,60,0.27237728585178056,52,False,52
+2,saurian,8,split_ad_n500,2,39,0.29474708171206226,31,False,31
+3,"arachnid, arachnoid",8,split_ad_n500,2,48,0.32073643410852715,40,False,40
+4,aquatic bird,8,split_ad_n500,2,60,0.2846153846153846,52,False,52
+5,crustacean,8,split_ad_n500,2,53,0.2522167487684729,45,False,45
+6,carnivore,8,split_ad_n500,2,54,0.24285714285714285,46,False,46
+7,insect,8,split_ad_n500,2,60,0.24903846153846154,52,False,52
+8,"ungulate, hoofed mammal",8,split_ad_n500,2,60,0.2504816955684008,52,False,52
+9,primate,8,split_ad_n500,2,45,0.2812803103782735,37,False,37
+10,bony fish,8,split_ad_n500,2,60,0.25579053373615307,52,False,52
+11,barrier,8,split_ad_n500,2,60,0.2627526467757459,52,False,52
+12,"building, edifice",8,split_ad_n500,2,60,0.23653846153846153,52,False,52
+13,electronic equipment,8,split_ad_n500,2,60,0.22407045009784735,52,False,52
+14,"footwear, legwear",8,split_ad_n500,2,54,0.2958984375,46,False,46
+15,garment,8,split_ad_n500,2,58,0.23365384615384616,50,False,50
+16,"headdress, headgear",8,split_ad_n500,2,60,0.2536443148688047,52,False,52
+17,"home appliance, household appliance",8,split_ad_n500,2,60,0.23296032553407936,52,False,52
+18,kitchen utensil,8,split_ad_n500,2,59,0.24471299093655588,51,False,51
+19,"measuring instrument, measuring system, measuring device",8,split_ad_n500,2,46,0.28955532574974147,38,False,38
+20,"motor vehicle, automotive vehicle",8,split_ad_n500,2,60,0.21098265895953758,52,False,52
+21,"musical instrument, instrument",8,split_ad_n500,2,60,0.23195380173243504,52,False,52
+22,neckwear,8,split_ad_n500,2,60,0.24263261296660119,52,False,52
+23,sports equipment,8,split_ad_n500,2,60,0.27526467757459094,52,False,52
+24,tableware,8,split_ad_n500,2,60,0.21944177093359,52,False,52
+25,tool,8,split_ad_n500,2,59,0.26479146459747815,51,False,51
+26,"vessel, watercraft",8,split_ad_n500,2,51,0.2387914230019493,43,False,43
+27,dish,8,split_ad_n500,2,53,0.325147347740668,45,False,45
+28,"vegetable, veggie, veg",8,split_ad_n500,2,60,0.27805362462760674,52,False,52
+29,fruit,8,split_ad_n500,2,60,0.24780487804878049,52,False,52
+0,serpentes,8,split_bic,0,60,0.21990049751243781,52,False,52
+1,"passerine, passeriform bird",8,split_bic,0,60,0.2579403272377286,52,False,52
+2,saurian,8,split_bic,0,55,0.23929961089494164,47,False,47
+3,"arachnid, arachnoid",8,split_bic,0,60,0.24806201550387597,52,False,52
+4,aquatic bird,8,split_bic,0,60,0.275,52,False,52
+5,crustacean,8,split_bic,0,60,0.25024630541871923,52,False,52
+6,carnivore,8,split_bic,0,60,0.23877551020408164,52,False,52
+7,insect,8,split_bic,0,60,0.24615384615384617,52,False,52
+8,"ungulate, hoofed mammal",8,split_bic,0,60,0.24277456647398843,52,False,52
+9,primate,8,split_bic,0,60,0.21144519883608148,52,False,52
+10,bony fish,8,split_bic,0,60,0.2980866062437059,52,False,52
+11,barrier,8,split_bic,0,60,0.2492781520692974,52,False,52
+12,"building, edifice",8,split_bic,0,60,0.2375,52,False,52
+13,electronic equipment,8,split_bic,0,60,0.2710371819960861,52,False,52
+14,"footwear, legwear",8,split_bic,0,60,0.2412109375,52,False,52
+15,garment,8,split_bic,0,60,0.22596153846153846,52,False,52
+16,"headdress, headgear",8,split_bic,0,60,0.2575315840621963,52,False,52
+17,"home appliance, household appliance",8,split_bic,0,60,0.2299084435401831,52,False,52
+18,kitchen utensil,8,split_bic,0,60,0.25579053373615307,52,False,52
+19,"measuring instrument, measuring system, measuring device",8,split_bic,0,60,0.22854188210961737,52,False,52
+20,"motor vehicle, automotive vehicle",8,split_bic,0,60,0.2514450867052023,52,False,52
+21,"musical instrument, instrument",8,split_bic,0,60,0.24639076034648702,52,False,52
+22,neckwear,8,split_bic,0,60,0.24165029469548133,52,False,52
+23,sports equipment,8,split_bic,0,60,0.23965351299326276,52,False,52
+24,tableware,8,split_bic,0,60,0.22425409047160733,52,False,52
+25,tool,8,split_bic,0,60,0.2667313288069835,52,False,52
+26,"vessel, watercraft",8,split_bic,0,60,0.22319688109161792,52,False,52
+27,dish,8,split_bic,0,60,0.2554027504911591,52,False,52
+28,"vegetable, veggie, veg",8,split_bic,0,60,0.25521350546176763,52,False,52
+29,fruit,8,split_bic,0,60,0.23609756097560974,52,False,52
+0,serpentes,8,split_bic,1,60,0.20497512437810944,52,False,52
+1,"passerine, passeriform bird",8,split_bic,1,60,0.2848893166506256,52,False,52
+2,saurian,8,split_bic,1,60,0.23638132295719844,52,False,52
+3,"arachnid, arachnoid",8,split_bic,1,60,0.24806201550387597,52,False,52
+4,aquatic bird,8,split_bic,1,60,0.24326923076923077,52,False,52
+5,crustacean,8,split_bic,1,60,0.2334975369458128,52,False,52
+6,carnivore,8,split_bic,1,60,0.22959183673469388,52,False,52
+7,insect,8,split_bic,1,60,0.25769230769230766,52,False,52
+8,"ungulate, hoofed mammal",8,split_bic,1,60,0.24277456647398843,52,False,52
+9,primate,8,split_bic,1,60,0.2492725509214355,52,False,52
+10,bony fish,8,split_bic,1,60,0.27391742195367574,52,False,52
+11,barrier,8,split_bic,1,60,0.27045235803657364,52,False,52
+12,"building, edifice",8,split_bic,1,60,0.23173076923076924,52,False,52
+13,electronic equipment,8,split_bic,1,60,0.2328767123287671,52,False,52
+14,"footwear, legwear",8,split_bic,1,60,0.2958984375,52,False,52
+15,garment,8,split_bic,1,60,0.2173076923076923,52,False,52
+16,"headdress, headgear",8,split_bic,1,60,0.2730806608357629,52,False,52
+17,"home appliance, household appliance",8,split_bic,1,60,0.22278738555442523,52,False,52
+18,kitchen utensil,8,split_bic,1,60,0.256797583081571,52,False,52
+19,"measuring instrument, measuring system, measuring device",8,split_bic,1,60,0.22750775594622544,52,False,52
+20,"motor vehicle, automotive vehicle",8,split_bic,1,60,0.22254335260115607,52,False,52
+21,"musical instrument, instrument",8,split_bic,1,60,0.2271414821944177,52,False,52
+22,neckwear,8,split_bic,1,60,0.2504911591355599,52,False,52
+23,sports equipment,8,split_bic,1,60,0.2897016361886429,52,False,52
+24,tableware,8,split_bic,1,60,0.2358036573628489,52,False,52
+25,tool,8,split_bic,1,60,0.23666343355965083,52,False,52
+26,"vessel, watercraft",8,split_bic,1,60,0.20955165692007796,52,False,52
+27,dish,8,split_bic,1,60,0.2770137524557957,52,False,52
+28,"vegetable, veggie, veg",8,split_bic,1,60,0.2571996027805363,52,False,52
+29,fruit,8,split_bic,1,60,0.23512195121951218,52,False,52
+0,serpentes,8,split_bic,2,60,0.23283582089552238,52,False,52
+1,"passerine, passeriform bird",8,split_bic,2,60,0.27237728585178056,52,False,52
+2,saurian,8,split_bic,2,60,0.23540856031128404,52,False,52
+3,"arachnid, arachnoid",8,split_bic,2,60,0.2596899224806202,52,False,52
+4,aquatic bird,8,split_bic,2,60,0.2846153846153846,52,False,52
+5,crustacean,8,split_bic,2,60,0.2571428571428571,52,False,52
+6,carnivore,8,split_bic,2,60,0.22040816326530613,52,False,52
+7,insect,8,split_bic,2,60,0.24903846153846154,52,False,52
+8,"ungulate, hoofed mammal",8,split_bic,2,60,0.2504816955684008,52,False,52
+9,primate,8,split_bic,2,60,0.23375363724539283,52,False,52
+10,bony fish,8,split_bic,2,60,0.25579053373615307,52,False,52
+11,barrier,8,split_bic,2,60,0.2627526467757459,52,False,52
+12,"building, edifice",8,split_bic,2,60,0.23653846153846153,52,False,52
+13,electronic equipment,8,split_bic,2,60,0.22407045009784735,52,False,52
+14,"footwear, legwear",8,split_bic,2,60,0.255859375,52,False,52
+15,garment,8,split_bic,2,60,0.2375,52,False,52
+16,"headdress, headgear",8,split_bic,2,60,0.2536443148688047,52,False,52
+17,"home appliance, household appliance",8,split_bic,2,60,0.23296032553407936,52,False,52
+18,kitchen utensil,8,split_bic,2,60,0.24370594159113795,52,False,52
+19,"measuring instrument, measuring system, measuring device",8,split_bic,2,60,0.22750775594622544,52,False,52
+20,"motor vehicle, automotive vehicle",8,split_bic,2,60,0.21098265895953758,52,False,52
+21,"musical instrument, instrument",8,split_bic,2,60,0.23195380173243504,52,False,52
+22,neckwear,8,split_bic,2,60,0.24263261296660119,52,False,52
+23,sports equipment,8,split_bic,2,60,0.27526467757459094,52,False,52
+24,tableware,8,split_bic,2,60,0.21944177093359,52,False,52
+25,tool,8,split_bic,2,60,0.2618816682832202,52,False,52
+26,"vessel, watercraft",8,split_bic,2,60,0.2212475633528265,52,False,52
+27,dish,8,split_bic,2,60,0.29273084479371314,52,False,52
+28,"vegetable, veggie, veg",8,split_bic,2,60,0.27805362462760674,52,False,52
+29,fruit,8,split_bic,2,60,0.24780487804878049,52,False,52
