@@ -6,8 +6,8 @@ Output in <reports_root>/<out_dir>/ (every number a mean over seeds unless state
   coarse.png          kNN@20 coarse confusion of the reference embedding, and each ksub run's change of it
   coarse_errors.png   the main (first ksub) run's most frequent coarse confusions: misclassified test images over their nearest train image
   subclasses.png      per coarse class, each subclass's matched share (recall in its own Hungarian-matched cluster) under every run
-  cards_<run>.png     the run's lowest-recall subclasses; cards_<run>_vs_ref.png its largest losses against the reference. Each card: images
-                      of subclass A in A's largest own cluster, next to the images of B, the other subclass with most images there
+  cards_<run>.png     the run's lowest-recall subclasses; cards_<run>_vs_ref.png its largest losses against the reference. Each row:
+                      images of subclass A in A's largest own cluster, next to B's images there (a merge) or A's other images (a split)
   contingency.png     subclass x own cluster shares of the weakest coarse classes, reference vs main run
   classes.csv, subclasses.csv, coarse_pairs.csv, summary.md (provenance, exclusion note, tables).
 Fine labels are read for evaluation only (lsgen/eval).
@@ -201,15 +201,22 @@ def show(ax, path, colour=None):
 
 
 def figure_coarse_errors(pairs, main, res, ctx, names, path, n_img):
-    """For the main run's most frequent confusions (seed 0): test images classified as the wrong coarse class, over their nearest train
-    image (which belongs to the predicted class in most cases)."""
+    """For the main run's most frequent confusions (seed 0): test images classified as the wrong coarse class (top), each over its
+    nearest train image (bottom). The class is predicted by a vote of the 20 nearest train images, so the nearest one can still be of
+    the true class."""
     lab, true = ctx["labels"], ctx["test_coarse"]
-    fig = plt.figure(figsize=(1.45 * n_img, 3.4 * len(pairs) + 0.3), constrained_layout=True)
-    fig.suptitle(f"{main}, seed 0: misclassified test image (blue) over its nearest train image (orange)", fontsize=9, color=INK2)
+    wrap = lambda s: textwrap.fill(s, 22)  # noqa: E731
+    fig = plt.figure(figsize=(1.6 * n_img + 0.9, 3.9 * len(pairs) + 0.6), constrained_layout=True)
+    fig.suptitle(f"{main}, seed 0: test images put in the wrong coarse class.\nTop: the test image and its true subclass. "
+                 "Bottom: its nearest train image. The class is a vote of the 20 nearest train images; only the nearest is shown.",
+                 fontsize=9, color=INK2)
     for sf, row in zip(np.atleast_1d(fig.subfigures(len(pairs), 1)), pairs.itertuples()):
-        sf.suptitle(f"{names.coarse_name[row.true]} → {names.coarse_name[row.pred]}: {row.rate:.1%} of {names.coarse_name[row.true]} "
-                    f"({row.rate_ref:.1%} with the reference)", fontsize=8, fontweight="bold", x=0.02, ha="left")
+        t_name, p_name = names.coarse_name[row.true], names.coarse_name[row.pred]
+        sf.suptitle(f"{t_name} classified as {p_name}: {row.rate:.1%} of {t_name} test images ({row.rate_ref:.1%} with the reference)",
+                    fontsize=9, fontweight="bold", x=0.02, ha="left")
         axes = sf.subplots(2, n_img, squeeze=False)
+        axes[0, 0].set_ylabel(f"test image\n(true: {t_name})", fontsize=7.5, color=A_COL)
+        axes[1, 0].set_ylabel("nearest\ntrain image", fontsize=7.5, color=B_COL)
         idx = np.flatnonzero((true == row.true) & (res["pred"] == row.pred))[:n_img]
         for j in range(n_img):
             if j >= len(idx):
@@ -218,8 +225,8 @@ def figure_coarse_errors(pairs, main, res, ctx, names, path, n_img):
             test_id, nn_id = ctx["test_ids"][idx[j]], ctx["train_ids"][res["nn"][idx[j]]]
             show(axes[0, j], ctx["images"] / f"{test_id}.png", A_COL)
             show(axes[1, j], ctx["images"] / f"{nn_id}.png", B_COL)
-            axes[0, j].set_title(lab.fine_name[test_id][:20], fontsize=5.5, fontweight="normal")
-            axes[1, j].set_title(f"{lab.coarse_name[nn_id]}\n{lab.fine_name[nn_id][:20]}", fontsize=5.5, fontweight="normal")
+            axes[0, j].set_title(wrap(lab.fine_name[test_id]), fontsize=6.5, fontweight="normal")
+            axes[1, j].set_title(wrap(f"{lab.coarse_name[nn_id]}: {lab.fine_name[nn_id]}"), fontsize=6.5, fontweight="normal")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
 
@@ -272,14 +279,19 @@ def figure_subclasses(subs, names, runs, refs, main, order, path):
     plt.close(fig)
 
 
+CATEGORY_TEXT = {"run only": "fails only with this run", "shared": "fails with the reference too",
+                 "fixed": "fixed by this run", "ok": "recovered by both"}
+
+
 def figure_cards(cards, run, res, refs, ctx, names, path, n_img, title):
-    """One row per failing subclass A (seed 0): A's images in A's largest own cluster, then B's images in that cluster."""
+    """One row per failing subclass A (seed 0): A's images in A's largest own cluster (blue) and, if that cluster also holds another
+    subclass B, B's images there (orange: a merge); otherwise A's images in its other clusters (grey: a split)."""
     if cards.empty:
         return
-    fig = plt.figure(figsize=(3.6 + 2.1 * n_img * 0.95, 1.25 * len(cards) + 0.6))
-    height = 1.25 * len(cards) + 0.6
-    gs = fig.add_gridspec(len(cards), 2 * n_img + 2, width_ratios=[3.6] + [1] * n_img + [0.15] + [1] * n_img, wspace=0.05, hspace=0.45,
-                          top=1 - 0.45 / height, bottom=0.1 / height, left=0.01, right=0.99)
+    height = 1.7 * len(cards) + 0.9
+    fig = plt.figure(figsize=(4.4 + 2.0 * n_img, height))
+    gs = fig.add_gridspec(len(cards), 2 * n_img + 2, width_ratios=[4.4] + [1] * n_img + [0.2] + [1] * n_img, wspace=0.05, hspace=0.75,
+                          top=1 - 0.8 / height, bottom=0.1 / height, left=0.01, right=0.99)
     fine = ctx["labels"].fine_id.loc[ctx["test_ids"]].to_numpy()
     for r, card in enumerate(cards.itertuples()):
         in_class = ctx["test_coarse"] == card.make_id
@@ -287,37 +299,41 @@ def figure_cards(cards, run, res, refs, ctx, names, path, n_img, title):
         a_idx = np.flatnonzero(in_class & (fine == card.fine_id))
         top = pd.Series(cl[a_idx]).mode().iloc[0]
         a_in = a_idx[cl[a_idx] == top]
-        if card.partner >= 0:  # merged: B's images in A's largest cluster
-            right, right_col, b_name = np.flatnonzero(in_class & (fine == card.partner) & (cl == top)), B_COL, FINE_NAMES[card.partner]
-            where = f"in a cluster with {len(right)} B"
-        else:  # split: A has its largest cluster to itself; show A's images in its other clusters
+        merged = card.partner >= 0
+        if merged:  # B's images in A's largest cluster
+            right, right_col = np.flatnonzero(in_class & (fine == card.partner) & (cl == top)), B_COL
+            what = f"merged with B: {FINE_NAMES[card.partner]}"
+            right_head = f"B in the same cluster ({len(right)} images)"
+        else:  # A has its largest cluster to itself; show A's images in its other clusters
             right, right_col = a_idx[cl[a_idx] != top], INK2
-            b_name = f"none: A split over {len(np.unique(cl[a_idx]))} clusters (grey: A elsewhere)"
-            where = "alone in its largest cluster"
-        means = res["means"]
-        cos = float(means[card.fine_id] @ means[card.partner]) if card.partner >= 0 else np.nan
-        cos_ref = float(ctx["ref_means"][card.fine_id] @ ctx["ref_means"][card.partner]) if card.partner >= 0 else np.nan
-        text = (f"{names.coarse_name[card.make_id]} (K_c {names.K_c[card.make_id]}, run K {ctx['k'][(run, card.make_id)]:.1f}) · "
-                f"{card.category}\n"
-                f"A  {FINE_NAMES[card.fine_id][:34]}  (n {card.n:.0f})\n"
-                f"B  {b_name[:60]}\n"
-                f"recall A: {refs[0].split(' ')[-1]} {card.ref:.2f}"
-                + (f", {refs[1].split(' ')[-1]} {card.ref2:.2f}" if len(refs) > 1 else "")
-                + f"\n           run {card.matched:.2f}  (seeds {card.seeds})\n"
-                f"seed 0: {len(a_in)}/{len(a_idx)} A {where}\n"
-                f"cos(mean A, mean B): run {cos:.2f}, DINOv3-L {cos_ref:.2f}")
+            what = f"split over {len(np.unique(cl[a_idx]))} clusters"
+            right_head = f"A's other {len(right)} images, in other clusters"
+        recall = f"{refs[0]} {card.ref:.0%}" + (f", {refs[1]} {card.ref2:.0%}" if len(refs) > 1 else "")
+        seeds = " / ".join(f"{float(v):.0%}" for v in card.seeds.split())
         ax = fig.add_subplot(gs[r, 0])
         ax.axis("off")
-        ax.text(0, 0.5, text, va="center", fontsize=6.3, family="monospace")
-        for j in range(n_img):
-            for k, (idx, colour) in enumerate([(a_in, A_COL), (right, right_col)]):
+        ax.text(0, 1.0, textwrap.fill(f"A: {FINE_NAMES[card.fine_id]}", 52), va="top", fontsize=8, fontweight="bold", color=A_COL)
+        lines = [what,
+                 f"{names.coarse_name[card.make_id]} (K {names.K_c[card.make_id]}): {CATEGORY_TEXT[card.category]}",
+                 f"A's images grouped correctly: {recall}; this run {card.matched:.0%} (seeds {seeds})"]
+        if merged:
+            cos = float(res["means"][card.fine_id] @ res["means"][card.partner])
+            cos_ref = float(ctx["ref_means"][card.fine_id] @ ctx["ref_means"][card.partner])
+            lines.append(f"similarity of A and B: DINOv3-L {cos_ref:.2f} -> this run {cos:.2f}")
+        ax.text(0, 0.62, "\n".join(textwrap.fill(s, 62) for s in lines), va="top", fontsize=7, color=INK, linespacing=1.35)
+        for k, (idx, colour, head) in enumerate([(a_in, A_COL, f"A in its largest cluster ({len(a_in)} of {len(a_idx)} images)"),
+                                                 (right, right_col, right_head)]):
+            for j in range(n_img):
                 axi = fig.add_subplot(gs[r, 1 + j + k * (n_img + 1)])
                 if j < len(idx):
                     show(axi, ctx["images"] / f"{ctx['test_ids'][idx[j]]}.png", colour)
                 else:
                     axi.axis("off")
-    fig.suptitle(f"{run}: {title}. Blue = A in A's largest own cluster (seed 0), orange = B in the same cluster", fontsize=9, color=INK2,
-                 y=1 - 0.1 / height)
+                if j == 0:
+                    axi.text(0, 1.06, head, transform=axi.transAxes, fontsize=7, color=colour, fontweight="bold", va="bottom")
+    fig.suptitle(f"{run}: {title}\nEach row is one subclass A that fails (under half of its test images in its own cluster; seed 0). "
+                 "Orange: the cluster mixes A with B (a merge). Grey: A is spread over several clusters (a split).",
+                 fontsize=9, color=INK2, y=1 - 0.08 / height)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
 
@@ -447,7 +463,7 @@ def main():
                      cfg["n_images"], "lowest-recall subclasses")
         drops = sub[(sub.run == r) & (sub.category == "run only")].assign(d=lambda d: d.matched - d.ref).nsmallest(cfg["n_cards"], "d")
         figure_cards(drops, r, results[r][0], refs, ctx, names, out / f"cards_{slug(r)}_vs_ref.png", cfg["n_images"],
-                     f"largest losses against {refs[0]} (run fails, reference does not)")
+                     f"subclasses this run loses that {refs[0]} recovers")
     figure_contingency(list(order[:cfg["n_contingency"]]), results, refs, main_run, ctx, names, out / "contingency.png")
 
     # summary
