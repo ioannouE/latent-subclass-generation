@@ -1,0 +1,279 @@
+\input{updates/preamble}
+\usepackage{xcolor}
+\usepackage{graphicx}
+% Red marker for facts that still need to be checked against the code.
+\newcommand{\ksubcheck}[1]{\textcolor{red}{[check: #1]}}
+% Best and second-best values per table column.
+\newcommand{\tbest}[1]{\textcolor{blue}{\textbf{#1}}}
+\definecolor{tsecondpurple}{RGB}{112,48,160}
+\newcommand{\tsecond}[1]{\textcolor{tsecondpurple}{\underline{#1}}}
+\newcommand{\updatedate}{31 October 2026}
+\newcommand{\updatetitle}{ksub, a known-$K$ subclass baseline on frozen DINOv3-L: method and results}
+
+\begin{document}
+\updateheader
+
+\section*{Summary}
+ksub is the simple known-$K$ baseline agreed on 22 October: frozen DINOv3-L~\cite{simeoni2025dinov3}, a small residual head, soft
+assignments to $K_c$ prototypes per coarse class, and three loss terms, one per objective. On CIFAR-100 it is the best method in the
+comparison: oracle-$K$ ACC 0.919, against 0.892 for frozen DINOv3-L and 0.884 for the best fine-tuned baseline (MaskCon), and ACC with the
+label-free $\hat K$ rule 0.918, against 0.788 (FALCON). On Stanford Cars (\texttt{maskcon\_new}), at batch 1024, it matches frozen DINOv3-L
+with $K$ known (0.796 vs 0.800; diffusion maps remain best at 0.812) and gives the best ACC with $\hat K$ (0.743 vs 0.660); at batch 256 it
+degrades (0.65). ksub is trained with the true $K_c$, so its $\hat K$ results are not label-free.
+
+% ==================================================================
+\section{Method}
+\begin{figure}[ht]
+\centering
+    \includegraphics[width=\linewidth]{experiments/figures/ksub_overview.pdf}
+    \caption{Overview of ksub. Frozen, cached DINOv3-L features $f$ pass through a residual head $g_\theta$, the only trained part, which is
+    initialised so that $z = f$. The prototypes $\mu_{c,g}$ ($K_c$ per coarse class) are set once by $k$-means on the training features and then
+    follow the embeddings by EMA. The soft assignments $r$ (no gradient) weight the subclass and variance losses. Outputs: the embedding $z$,
+    evaluated with R1--R5, and the subclass prediction $\hat g_i = \arg\max_g r_{ig}$.}
+\label{fig:ksub}
+\end{figure}
+
+Figure~\ref{fig:ksub} summarises the method.
+
+\paragraph{Setting.} Coarse labels $c_i$ and the true number of subclasses $K_c$ of every coarse class are given; fine labels are used only
+for evaluation. ksub therefore belongs to the \emph{uses $K$} comparison, with FALCON~\cite{grcic2024falcon}.
+
+\paragraph{Embedding.} Frozen, L2-normalised DINOv3-L features $f_i$ are cached. Only a residual head is trained:
+\begin{equation}
+  z_i = \frac{f_i + g_\theta(f_i)}{\lVert f_i + g_\theta(f_i)\rVert_2},
+  \qquad g_\theta(f) = W_2\,\mathrm{ReLU}(W_1 f + b_1) + b_2 ,
+\end{equation}
+with hidden width 2048 and $W_2 = 0$, $b_2 = 0$ at initialisation, so that training starts at $z = f$.
+
+\paragraph{Prototypes and soft assignments.} Before training, $k$-means with $K_c$ centres on the training features of each class gives the
+prototypes $\mu_{c,g}$; there is no later re-clustering. Each image is softly assigned to the prototypes of its own class (no gradient):
+\begin{equation}
+  r_{ig} = \operatorname{softmax}_{g}\!\big(\cos(z_i, \mu_{c_i,g}) / \tau_a\big), \qquad g = 1,\dots,K_{c_i}.
+\end{equation}
+After each step the prototypes follow the embeddings by an exponential moving average with momentum $\beta$:
+\begin{equation}
+  \mu_{c,g} \leftarrow \operatorname{normalize}\!\Big(\beta\,\mu_{c,g} + (1-\beta)\,
+      \tfrac{\sum_{i:\,c_i=c} r_{ig}\, z_i}{\sum_{i:\,c_i=c} r_{ig}}\Big).
+\end{equation}
+
+\paragraph{Losses.} Let $S(i) = \{j \neq i : c_j = c_i\}$ be the other batch images of $i$'s class.
+\begin{enumerate}
+  \item \textbf{Coarse (Objective~1).} SupCon~\cite{khosla2020supcon} on coarse labels, temperature $T$:
+  \begin{equation}
+    \mathcal{L}_\text{coarse} = \frac{1}{B}\sum_i \frac{-1}{|S(i)|}\sum_{j\in S(i)}
+    \log\frac{\exp(z_i^\top z_j / T)}{\sum_{k\neq i}\exp(z_i^\top z_k / T)} .
+  \end{equation}
+  \item \textbf{Subclass (Objective~2).} A within-class soft contrastive loss. Pairs are weighted by the probability of sharing a subclass,
+  and the softmax runs only over the same coarse class, so same-subclass pairs are pulled together and other subclasses of the class pushed
+  apart:
+  \begin{equation}
+    \mathcal{L}_\text{sub} = \frac{1}{B}\sum_i
+    \left(-\frac{\sum_{j\in S(i)} w_{ij}\log p_{ij}}{\sum_{j\in S(i)} w_{ij}}\right),
+    \quad w_{ij} = r_i^\top r_j,
+    \quad p_{ij} = \frac{\exp(z_i^\top z_j/\tau)}{\sum_{k\in S(i)}\exp(z_i^\top z_k/\tau)} .
+  \end{equation}
+  \item \textbf{Variance floor (Objective~3).} For each soft subclass $(c,g)$ with weights $a_i = r_{ig}\mathbf{1}[c_i = c]$ and
+  $\sum_i a_i \geq 2$ (set $\mathcal{G}$), the weighted trace covariance of $z$ may not fall below that of $f$:
+  \begin{equation}
+    \mathcal{L}_\text{var} = \frac{1}{|\mathcal{G}|}\sum_{(c,g)\in\mathcal{G}}
+    \max\!\Big(0,\; 1 - \frac{\operatorname{tr}\operatorname{Cov}_a(z)}{\operatorname{tr}\operatorname{Cov}_a(f)}\Big).
+  \end{equation}
+  This sets the lower bound of Eq.~(3) of the problem statement to the frozen within-subclass spread and does not reward spreading beyond it.
+\end{enumerate}
+The total loss is $\mathcal{L} = \lambda_\text{coarse}\mathcal{L}_\text{coarse} + \lambda_\text{sub}\mathcal{L}_\text{sub}
++ \lambda_\text{var}\mathcal{L}_\text{var}$, with the configurations of Table~\ref{tab:configs}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{ksub configurations.}
+\label{tab:configs}
+\begin{tabular}{lccc}
+\hline
+Configuration & $\lambda_\text{coarse}$ & $\lambda_\text{sub}$ & $\lambda_\text{var}$ \\
+\hline
+\texttt{frozen} & \multicolumn{3}{c}{no training; $k$-means on $f$} \\
+\texttt{coarse} / \texttt{sub} / \texttt{full} & 1 & 0 / 1 / 1 & 0 / 0 / 1 \\
+\texttt{sub\_only} / \texttt{sub\_var} & 0 & 1 & 0 / 1 \\
+\texttt{sub\_var\_coarse01} & 0.1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Training.} $\tau_a = 0.05$, $T = \tau = 0.1$, $\beta = 0.99$; AdamW (learning rate $10^{-3}$, weight decay 0.05), 5 warm-up
+epochs then cosine, 100 epochs at the default batch; class-balanced batches of $P$ coarse classes $\times$ $m$ images; seeds 0, 1, 2.
+Batch sizes: CIFAR-100 $20 \times 16 = 320$ (default) and $20 \times 64 = 1280$; Stanford Cars $8 \times 32 = 256$ (default) and
+$8 \times 128 = 1024$. The larger batches keep the same number of optimiser steps.
+
+\paragraph{Relation to prior work.} ksub is closest to Prototypical Contrastive Learning~\cite{li2021pcl}, which alternates $k$-means
+clustering with contrastive training towards prototypes. ksub instead clusters within each coarse class with the given $K_c$, uses a pairwise
+loss weighted by $r_i^\top r_j$, updates prototypes by EMA, and adds the variance floor. MaskCon~\cite{feng2023maskcon} also restricts soft
+positives to the coarse class, but derives them from sample distances.
+
+% ==================================================================
+\section{Evaluation}
+\textbf{Data.} CIFAR-100~\cite{krizhevsky2009cifar} (native 32 px): 20 superclasses, $K_c = 5$; 90 conflicting images excluded,
+44{,}932 train and 9{,}983 test images.
+Stanford Cars~\cite{krause2013cars}, \texttt{maskcon\_new}: 8 body types, 196 classes, $K_c$ 6--50 (mean 24.5); 211 conflicting images
+excluded, 7{,}231 train and 7{,}940 test images. Train is the fit / reference set; all scores are on test.
+
+\textbf{Metrics} (test, per coarse class, macro mean). R1: coarse 20-NN accuracy and linear-probe accuracy. R2 ACC / NMI: $k$-means with
+the true $K_c$ on $z$ (per-class PCA-50) against the true subclasses; R2 $\hat K$: the same with the label-free $\hat K$ (silhouette sweep,
+gap-statistic fallback). ACC own: Hungarian accuracy of ksub's own assignment $\arg\max_g r_{ig}$ (for
+\texttt{frozen}, the nearest train $k$-means centroid, i.e.\ ksub's starting partition). R3 $\Delta_0/\Delta_1$, $\Delta_1/\Delta_2$:
+ratios of mean squared distances within subclass / between subclasses / between classes ($< 1$ respects the hierarchy). R4: within-subclass
+over within-class variance. R5: bootstrap ARI of the oracle-$K$ clustering.
+
+% ==================================================================
+\section{Results}
+Both tables use the same R1--R5 pipeline and test sets. Frozen and baseline rows are seed 0; the baselines fine-tune the last 4 blocks of
+DINOv3-B, so their reference is frozen DINOv3-B. ksub and geosub train a head on frozen DINOv3-L; ksub rows are means over seeds 0--2.
+ksub is trained with the true $K_c$, so its $\hat K$ column applies the label-free rule to an embedding that was trained knowing $K$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{CIFAR-100 (test, macro mean over the 20 superclasses). ksub std over seeds $\leq 0.009$, except \texttt{sub\_only} (up to 0.371).
+\tbest{Blue bold}: best; \tsecond{purple underlined}: second best per column over all rows (ties share a rank).}
+\label{tab:cifar}
+\begin{tabular}{l|cc|cc|c|cc|c|c}
+\hline
+ & \multicolumn{2}{c|}{R1 coarse} & \multicolumn{2}{c|}{R2 oracle $K$} & R2 $\hat K$ & \multicolumn{2}{c|}{R3} & R4 & R5 \\
+Method & kNN$\uparrow$ & probe$\uparrow$ & ACC$\uparrow$ & NMI$\uparrow$ & ACC$\uparrow$
+ & $\Delta_0/\Delta_1\downarrow$ & $\Delta_1/\Delta_2\downarrow$ & var.$\downarrow$ & ARI$\uparrow$ \\
+\hline
+\multicolumn{10}{l}{\textit{Frozen encoders}} \\
+DINOv3-B & 0.943 & 0.938 & 0.849 & 0.727 & 0.738 & 0.790 & 0.916 & 0.824 & 0.857 \\
+DINOv3-L & 0.964 & 0.966 & 0.892 & 0.800 & 0.778 & 0.733 & 0.921 & 0.773 & 0.891 \\
+CLIP-L & 0.874 & 0.910 & 0.547 & 0.365 & 0.426 & 0.835 & 0.872 & 0.863 & 0.659 \\
+\hline
+\multicolumn{10}{l}{\textit{Trained baselines (DINOv3-B)}} \\
+SupCon & 0.966 & 0.963 & 0.879 & 0.778 & 0.772 & 0.733 & 0.900 & 0.773 & 0.897 \\
+SimCLR & 0.893 & 0.923 & 0.697 & 0.529 & 0.630 & 0.829 & 0.918 & 0.858 & 0.729 \\
+SupCon + SimCLR & 0.959 & 0.959 & 0.856 & 0.738 & 0.773 & 0.788 & 0.924 & 0.822 & 0.846 \\
+MaskCon & 0.965 & 0.960 & 0.884 & 0.789 & 0.775 & 0.723 & 0.916 & 0.764 & 0.902 \\
+FALCON (uses $K$) & 0.967 & 0.966 & 0.876 & 0.781 & 0.788 & 0.694 & 0.861 & 0.737 & 0.902 \\
+GEORGE & 0.966 & 0.964 & 0.862 & 0.763 & 0.761 & 0.705 & 0.786 & 0.747 & 0.888 \\
+LeJEPA (no labels) & 0.946 & 0.952 & 0.838 & 0.716 & 0.733 & 0.733 & 0.927 & 0.773 & 0.869 \\
+\hline
+\multicolumn{10}{l}{\textit{ksub (uses $K$), frozen DINOv3-L + head}} \\
+\texttt{coarse}, batch 320 & \tsecond{0.970} & \tsecond{0.970} & 0.224 & 0.038 & 0.217 & 0.974 & \tsecond{0.063} & 0.979 & 0.845 \\
+\texttt{sub}, batch 320 & \tsecond{0.970} & 0.969 & 0.224 & 0.039 & 0.217 & 0.974 & \tbest{0.062} & 0.979 & 0.850 \\
+\texttt{full}, batch 320 & \tbest{0.971} & \tbest{0.971} & 0.269 & 0.045 & 0.231 & 0.992 & 0.556 & 0.994 & 0.212 \\
+\texttt{sub\_only}, batch 320 & 0.865 & 0.579 & 0.575 & 0.410 & 0.460 & \tsecond{0.662} & 0.452 & \tsecond{0.698} & 0.738 \\
+\texttt{sub\_var}, batch 320 & 0.960 & 0.338 & \tsecond{0.917} & 0.833 & \tsecond{0.917} & \tbest{0.649} & 1.074 & \tbest{0.697} & \tbest{0.994} \\
+\texttt{sub\_var\_coarse01}, batch 320 & 0.968 & 0.951 & \tbest{0.919} & \tbest{0.840} & \tbest{0.918} & 0.683 & 0.998 & 0.728 & 0.990 \\
+\texttt{sub\_var}, batch 1280 & 0.954 & 0.478 & 0.912 & 0.831 & 0.912 & 0.691 & 1.062 & 0.735 & \tsecond{0.992} \\
+\texttt{sub\_var\_coarse01}, batch 1280 & 0.967 & 0.909 & 0.912 & \tsecond{0.834} & 0.911 & 0.725 & 0.994 & 0.766 & 0.988 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Stanford Cars \texttt{maskcon\_new} (test, macro mean over the 8 body types). ksub std over seeds $\leq 0.023$, except
+\texttt{sub\_only} (up to 0.070). $^\dagger$From the 22 October update; diffusion maps change only the clustering, so R1, R3 and R4 equal
+those of frozen DINOv3-L. \tbest{Blue bold}: best; \tsecond{purple underlined}: second best per column over all rows (ties share a rank).}
+\label{tab:cars}
+\begin{tabular}{l|cc|cc|c|cc|c|c}
+\hline
+ & \multicolumn{2}{c|}{R1 coarse} & \multicolumn{2}{c|}{R2 oracle $K$} & R2 $\hat K$ & \multicolumn{2}{c|}{R3} & R4 & R5 \\
+Method & kNN$\uparrow$ & probe$\uparrow$ & ACC$\uparrow$ & NMI$\uparrow$ & ACC$\uparrow$
+ & $\Delta_0/\Delta_1\downarrow$ & $\Delta_1/\Delta_2\downarrow$ & var.$\downarrow$ & ARI$\uparrow$ \\
+\hline
+\multicolumn{10}{l}{\textit{Frozen encoders}} \\
+DINOv3-B & 0.932 & 0.953 & 0.727 & 0.830 & 0.659 & 0.507 & 0.858 & 0.521 & 0.829 \\
+DINOv3-L & 0.944 & 0.973 & \tsecond{0.800} & 0.886 & 0.660 & 0.415 & 0.877 & 0.429 & 0.874 \\
+DINOv3-L + diffusion maps$^\dagger$ & 0.944 & 0.973 & \tbest{0.812} & \tbest{0.890} & 0.703 & 0.415 & 0.877 & 0.429 & 0.864 \\
+CLIP-L & 0.890 & 0.928 & 0.674 & 0.771 & 0.510 & 0.668 & 0.857 & 0.678 & 0.701 \\
+\hline
+\multicolumn{10}{l}{\textit{Trained baselines (DINOv3-B)}} \\
+SupCon & 0.967 & 0.967 & 0.728 & 0.830 & 0.656 & 0.551 & 0.812 & 0.565 & 0.814 \\
+SimCLR & 0.826 & 0.897 & 0.480 & 0.606 & 0.409 & 0.712 & 0.888 & 0.723 & 0.582 \\
+SupCon + SimCLR & 0.928 & 0.942 & 0.664 & 0.766 & 0.553 & 0.677 & 0.891 & 0.689 & 0.706 \\
+MaskCon & 0.954 & 0.961 & 0.692 & 0.798 & 0.575 & 0.558 & 0.856 & 0.572 & 0.796 \\
+FALCON (uses $K$) & 0.963 & 0.972 & 0.702 & 0.810 & 0.613 & 0.595 & 0.811 & 0.609 & 0.785 \\
+GEORGE & 0.973 & 0.971 & 0.690 & 0.804 & 0.597 & 0.593 & \tsecond{0.642} & 0.606 & 0.764 \\
+NHP ($z_\text{sub}$) & 0.972 & 0.976 & 0.469 & 0.632 & 0.393 & 0.440 & 0.856 & 0.454 & 0.749 \\
+NHP ($z_\text{make}+z_\text{sub}$) & \tsecond{0.983} & \tsecond{0.982} & 0.462 & 0.629 & 0.396 & 0.463 & \tbest{0.452} & 0.477 & 0.758 \\
+LeJEPA (no labels) & 0.916 & 0.943 & 0.688 & 0.793 & 0.549 & 0.553 & 0.893 & 0.567 & 0.779 \\
+\hline
+\multicolumn{10}{l}{\textit{geosub, frozen DINOv3-L + head}} \\
+\texttt{geo\_sub} & 0.947 & 0.948 & 0.795 & \tsecond{0.889} & 0.724 & 0.402 & 0.886 & 0.416 & 0.896 \\
+\texttt{full} & 0.953 & \tbest{0.983} & 0.799 & 0.887 & 0.704 & 0.486 & 0.834 & 0.500 & 0.889 \\
+\hline
+\multicolumn{10}{l}{\textit{ksub (uses $K$), frozen DINOv3-L + head}} \\
+\texttt{sub\_only}, batch 256 & 0.935 & 0.550 & 0.605 & 0.793 & 0.515 & \tbest{0.063} & 0.990 & \tbest{0.067} & 0.815 \\
+\texttt{sub\_var}, batch 256 & 0.908 & 0.445 & 0.653 & 0.819 & 0.580 & \tsecond{0.396} & 1.029 & \tsecond{0.409} & 0.805 \\
+\texttt{sub\_var\_coarse01}, batch 256 & 0.973 & 0.979 & 0.652 & 0.806 & 0.548 & 0.503 & 0.851 & 0.517 & 0.741 \\
+\texttt{sub\_var}, batch 1024 & 0.951 & 0.498 & 0.796 & \tbest{0.890} & \tbest{0.743} & 0.485 & 1.026 & 0.500 & \tbest{0.973} \\
+\texttt{sub\_var\_coarse01}, batch 1024 & \tbest{0.985} & 0.925 & 0.788 & 0.887 & \tsecond{0.734} & 0.564 & 0.918 & 0.579 & \tsecond{0.953} \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{CIFAR-100 (Table~\ref{tab:cifar}).}
+\begin{itemize}
+  \item \textbf{Baselines do not beat frozen DINOv3-L on subclass recovery.} With $K$ known, the best baseline is MaskCon (0.884 vs 0.892);
+        with $\hat K$, FALCON is slightly ahead (0.788 vs 0.778). The supervised baselines raise coarse kNN over frozen DINOv3-B
+        (0.959--0.967 vs 0.943), but not subclass accuracy.
+  \item \textbf{ksub \texttt{sub\_var\_coarse01} (batch 320) is the best row on subclass recovery:} oracle-$K$ ACC 0.919, NMI 0.840, ACC with
+        $\hat K$ 0.918 (mean $\hat K = 5.0$, the true value), bootstrap ARI 0.990; ACC own 0.918. It keeps the coarse classes (kNN 0.968,
+        probe 0.951). Costs: fine probe 0.949 vs 0.961, and $\Delta_1/\Delta_2 \approx 1$.
+  \item \texttt{sub\_var} has the same subclass numbers but loses linear coarse structure (probe 0.338) and has $\Delta_1/\Delta_2 = 1.074$.
+  \item With $\lambda_\text{coarse} = 1$ (\texttt{coarse}, \texttt{sub}, \texttt{full}) each superclass collapses and subclass ACC is near chance
+        (0.22--0.27); without the variance floor (\texttt{sub\_only}) training is unstable (ACC $0.575 \pm 0.117$).
+  \item Batch 1280 is slightly worse than 320 on every subclass metric ($-0.005$ to $-0.007$ ACC), and for \texttt{sub\_var\_coarse01} also on
+        the coarse probe (0.909 vs 0.951).
+\end{itemize}
+
+\paragraph{Stanford Cars (Table~\ref{tab:cars}).}
+\begin{itemize}
+  \item \textbf{With $K$ known, nothing beats the frozen encoder.} Diffusion maps on frozen DINOv3-L give the best partition (0.812); ksub at
+        batch 1024 (0.796 / 0.788) and geosub (0.795 / 0.799) match frozen DINOv3-L (0.800). The DINOv3-B baselines reach at most 0.728
+        (SupCon; frozen DINOv3-B 0.727), NHP 0.46--0.47.
+  \item \textbf{With $\hat K$, ksub \texttt{sub\_var} (batch 1024) is best:} ACC 0.743 against 0.724 (geosub), 0.703 (diffusion maps) and
+        0.660 (frozen DINOv3-L), with the highest bootstrap ARI (0.973). Mean $\hat K$ is 18.5 against a true 24.5.
+  \item \textbf{ksub needs a large batch here.} At batch 256 (32 images per body type, up to 50 subclasses) it falls to 0.652--0.653, and
+        \texttt{sub\_only} collapses the subclasses ($\Delta_0/\Delta_1 = 0.063$). Batch 1024 keeps the same number of optimiser steps.
+  \item As on CIFAR-100, without the coarse term ksub keeps coarse kNN but loses linear coarse structure (probe 0.498) and has
+        $\Delta_1/\Delta_2 > 1$; \texttt{sub\_var\_coarse01} has the highest coarse kNN of the table (0.985).
+\end{itemize}
+
+\paragraph{Interpretation (opinion).}
+\begin{itemize}
+  \item With $K$ known, ksub's own assignment and $k$-means on its embedding coincide after training, and ksub improves on the frozen encoder
+        only where its starting $k$-means partition was already better than $k$-means on test: on CIFAR-100 (0.902 vs 0.892) but not on
+        Stanford Cars (0.792 vs 0.800).
+  \item The large gains with $\hat K$ (CIFAR-100 0.918 vs 0.778; Stanford Cars 0.743 vs 0.660) show that ksub makes the $K_c$-cluster structure
+        easy for a label-free rule to find. Because the embedding was trained with $K_c$, this is not yet a label-free result.
+\end{itemize}
+
+\paragraph{Caveats.} ksub uses $K$, including in its $\hat K$ column. Baselines are single-seed on DINOv3-B; ksub is three-seed on frozen
+DINOv3-L. $\lambda_\text{coarse} = 0.1$ was fixed in advance, but the Stanford Cars batch size was chosen after seeing test results; it should
+be fixed on val.
+
+\section{Next steps}
+\begin{itemize}
+  \item Train ksub with an estimated $\hat K_c$ (e.g.\ the silhouette rule on frozen features) instead of the true $K_c$, so that its $\hat K$
+        results become a label-free comparison.
+  \item Initialise the prototypes from diffusion maps~\cite{coifman2006diffusion} instead of $k$-means, to test whether the starting
+        partition limits ksub when $K$ is known.
+  \item Choose the batch size on val; a per-class memory queue would remove the dependence of $\mathcal{L}_\text{sub}$ on it.
+  \item Two more seeds for the baselines, so that differences of about 0.01 can be judged.
+
+
+  \item Try k-means clustering again (maybe end of each epoch)?
+
+  \item find optimal count of clusters
+  \item generation?
+    
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

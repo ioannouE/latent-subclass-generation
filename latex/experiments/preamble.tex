@@ -1,0 +1,78 @@
+% Shared preamble for the documents in experiments/.
+% Each document defines three values (plus an optional subtitle) and then inputs this file:
+%   \newcommand{\doclabel}{Experiments}          % footer, PDF subject, and default subtitle
+%   \newcommand{\documentversion}{1.0}
+%   \newcommand{\documentdate}{8 October 2026}
+%   \newcommand{\docsubtitle}{...}               % optional: subtitle under the title (default: \doclabel)
+%   \input{experiments/preamble}
+% Then, after \begin{document}, write \maketitle.
+% Paths are relative to the project root, because documents are compiled through main.tex.
+\documentclass[11pt,a4paper]{article}
+
+% ---- Fonts and encoding (amsmath before newtxmath) ----
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+
+% ---- Layout ----
+\usepackage[margin=21mm,headheight=14pt,footskip=10mm]{geometry}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% ---- Figures, tables, captions ----
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---- Citations (natbib only: the cite package is incompatible with natbib) ----
+\usepackage[numbers]{natbib}
+
+% ---- Hyperlinks (load last) ----
+\usepackage[hidelinks]{hyperref}
+
+% ---- Project-wide values ----
+\newcommand{\projecttitle}{Learning Latent Subclasses for\\[2pt] Distribution-Preserving Image Generation}
+\newcommand{\projectauthors}{Lefteris and Constantine}
+\providecommand{\docsubtitle}{\doclabel}
+
+\hypersetup{pdftitle={Learning Latent Subclasses for Distribution-Preserving Image Generation: \doclabel},
+            pdfauthor={\projectauthors},
+            pdfsubject={\doclabel, Version \documentversion}}
+
+% ---- Title block: \maketitle prints title, subtitle and the author/version/date line ----
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \projecttitle\par}
+    \vspace{3pt}
+    {\large\itshape \docsubtitle\par}
+    \vspace{3pt}
+    {\small\itshape \projectauthors\enspace|\enspace Version \documentversion\enspace|\enspace \documentdate\par}
+  \end{center}
+  \vspace{2pt}}
+
+% ---- Macros ----
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+
+% ---- Spacing and style ----
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{1.5em}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+% ---- Footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize \doclabel\enspace|\enspace Version \documentversion}
+\fancyfoot[R]{\footnotesize\thepage}

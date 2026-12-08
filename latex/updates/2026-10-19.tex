@@ -1,0 +1,244 @@
+\input{updates/preamble}
+\newcommand{\updatedate}{19 October 2026}
+\newcommand{\updatetitle}{Nuisance-factored hierarchical prototypes (NHP), Representation Baselines, Perceptual Similarity as a subclass signal}
+
+\begin{document}
+\updateheader
+
+\section{Nuisance-factored Hierarchical Prototypes}
+Tested a new representation approach, NHP (nuisance-factored hierarchical prototypes), which assumes that nuisance factors (viewpoint, colour, background) dominate the within-make geometry of the frozen embedding and tries to factor them out. A check of this premise (Gate~0), with a decision rule fixed before the run, did not support it: simple pixel proxies explain essentially none of the within-make variance. NHP trained anyway keeps make information but recovers subclasses clearly worse than frozen DINOv3-B and SupCon, and no ablation closes the gap. Both results point the same way: there is little linear nuisance to remove.
+
+\subsection*{The method}
+\textbf{Idea.} If nuisance factors dominate the within-make geometry, factoring them out should let the hidden subclasses show. NHP is trained with make labels and augmentations only.
+ 
+\textbf{Architecture.} DINOv3-B with the last 4 blocks fine-tuned, followed by a head (2-layer MLP, 2048 hidden units) that outputs three codes:
+\begin{itemize}
+  \item $z_{\text{make}}$ (128-d): SupCon on make labels.
+  \item $z_{\text{sub}}$ (128-d): a per-make mixture of 24 learnable prototypes with cosine soft assignment (24 is the upper bound on number of subclasses in any make). It is trained by DINO-style self-distillation between two views (EMA teacher, sharpened targets) under nuisance-heavy augmentation (colour permutation, strong jitter, background swap or mask, flip, crop), so that the assignment becomes nuisance-invariant. Three further terms act on it:
+  \begin{itemize}
+    \item a hierarchy hinge (same prototype $<$ same make, other prototype $<$ other make);
+    \item hard-concrete gates with an $L_0$ penalty, for sparse prototype use;
+    \item a weak entropy anti-collapse term (no equipartition).
+  \end{itemize}
+  \item $z_{\text{nuis}}$ (64-d): within-subclass variation, kept from collapsing by the VICReg variance and covariance terms. It is not evaluated here.
+\end{itemize}
+The evaluated embeddings are $z_{\text{sub}}$ (128-d) and the concatenation $z_{\text{make}}+z_{\text{sub}}$ (256-d).
+
+
+\subsection*{Gate 0: does the premise hold?}
+\textbf{Setup.} Frozen DINOv3-B, 256\,px crops, \texttt{train} split (7{,}270 images, 48 makes; makes with fewer than 30 images are skipped). For each make we take the top 5 principal components of the L2-normalised embeddings and regress them on label-free proxies:
+colour (13: mean RGB, saturation, value, 8-bin hue histogram of the bbox),
+shape (2: log aspect ratio, bbox area fraction),
+background (2: mean and std of grey value outside the bbox), and
+pose (2: cosine to the mirror image's embedding, and the facing direction).
+The score is the eigenvalue-weighted, out-of-fold (5-fold) $R^2$ of a ridge regression, i.e.\ the share of the top-5 subspace's variance the proxies predict. A shuffled-proxy control should be near zero. Pose is derived from the embedding itself and is reported separately from the pixel proxies.
+
+\textbf{Decision rule (fixed beforehand), on macro \texttt{pixel\_explained}:} below 0.15, premise weak, stop; 0.15--0.30 inconclusive; 0.30 or more, premise supported.
+
+\begin{table}[h]
+\centering
+\caption{Gate 0: share of within-make top-5 PC variance explained by the proxies (macro over 48 makes, out-of-fold $R^2$). Negative values mean worse than predicting the mean.}
+\label{tab:gate0}
+\begin{tabular}{lc}
+\toprule
+Proxies & Variance explained \\
+\midrule
+Pixel (all) & $-0.015$ [$-0.16$, $0.08$] \\
+\quad Colour & $-0.10$ \\
+\quad Background & $-0.04$ \\
+\quad Shape & $0.07$ \\
+Pose & $0.01$ \\
+Pixel + pose & $0.05$ \\
+Shuffled (control) & $-0.05$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Verdict:} weak, far below the 0.15 cut-off; by the rule, NHP is not expected to help. No proxy group carries the variance. \textit{Caveat:} the proxies are crude and linear, so this does not rule out non-linear or unmeasured nuisance.
+
+\subsection*{NHP training run}
+Run despite the Gate~0 verdict, to check the prediction. Single seed, 256\,px, untuned loss weights, evaluation as in the Experiments document (R1, R2, R4).
+
+\begin{table}[h]
+\centering
+\caption{NHP against the baselines of Table 7 in the Experiments document. Macro means over makes. ACC (oracle $K$) uses the true number of subclasses; ACC ($\hat K$) is label-free.}
+\label{tab:nhp}
+    \begin{tabular}{lcccc}
+        \toprule
+        Encoder & kNN make & ACC (oracle $K$) & ACC ($\hat K$) & Var.\ ratio \\
+        \midrule
+        Frozen DINOv3-B & 0.949 & 0.717 & 0.619 & 0.690 \\
+        SupCon (make labels) & 0.968 & 0.718 & 0.634 & 0.703 \\
+        \midrule
+        NHP ($z_{\text{sub}}$, 128-d) & 0.965 & 0.580 & 0.541 & 0.679 \\
+        NHP ($z_{\text{make}}+z_{\text{sub}}$, 256-d) & 0.983 & 0.578 & 0.541 & 0.701 \\
+        \quad w/o invariance & 0.951 & 0.590 & 0.553 & 0.680 \\
+        \quad w/o hierarchy & 0.963 & 0.591 & 0.550 & 0.674 \\
+        \quad w/o sparsity & 0.966 & 0.611 & 0.539 & 0.694 \\
+        \quad w/o nuisance branch & 0.964 & 0.590 & 0.547 & 0.676 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Interpretation}
+\begin{itemize}
+  \item \textbf{Make level (O1):} NHP is as good as SupCon; the concatenated embedding is best (0.983).
+  \item \textbf{Subclass discovery (O2):} clearly worse, about 0.58 vs.\ 0.72 with oracle $K$, and 0.54 vs.\ 0.62--0.63 with $\hat K$.
+  \item \textbf{Variance ratio:} unchanged (0.67--0.70), so NHP did not reduce the non-subclass share of within-make variance.
+  \item \textbf{Ablations:} none recovers the gap (0.58--0.61). With one seed and no CIs on these macro values they cannot be told apart, so no component can be called useful or harmful.
+  \item \textbf{Consistent with Gate~0:} if nuisance does not dominate the within-make geometry, factoring it out has nothing to remove.
+\end{itemize}
+
+\textbf{Limits.} One seed; untuned loss weights; NHP is evaluated on a 128-d or 256-d head while the baselines use the 768-d backbone CLS, so dimensionality is a confound; CIs are in the CSVs but not in Table~\ref{tab:nhp}.
+
+\newpage
+
+
+\section{A Comprehensive View on Representation Baselines}
+
+Table~\ref{tab:repr-baselines} gives an overview of the representation learning baseline approaches scores and where they success/fail.
+
+
+\begin{table*}[htb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Representation metrics R1--R5 on the test split (macro mean over makes, single seed, 256\,px crops; conflicting images excluded). Bold: best value per column, SSCD and the oracle excluded. $\uparrow$/$\downarrow$: higher/lower is better; the true mean number of subclasses is 5.7. The oracle is trained with the subclass labels and is a reference, not a baseline.}
+\label{tab:repr-baselines}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c ccccc cc ccc c c@{}}
+\toprule
+ & R1 & \multicolumn{5}{c}{R2 clustering} & \multicolumn{2}{c}{R2 within make} & \multicolumn{3}{c}{R3 geometry} & R4 & R5 \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-9}\cmidrule(lr){10-12}
+Method & kNN$\uparrow$ & ACC$_K$$\uparrow$ & NMI$_K$$\uparrow$ & ACC$_{\hat K}$$\uparrow$ & $\hat K$ & $\hat K$ err$\downarrow$ & R@1$\uparrow$ & Probe$\uparrow$ & $\Delta_0/\Delta_1$$\downarrow$ & $\Delta_1/\Delta_2$$\downarrow$ & Eq.(2)\,\%$\uparrow$ & Var.\ ratio$\downarrow$ & ARI$_{\text{boot}}$$\uparrow$ \\
+\midrule
+DINOv3-L (frozen)  & 0.973 & \textbf{0.782} & \textbf{0.703} & \textbf{0.698} & \textbf{5.43} & 1.58 & \textbf{0.948} & 0.967 & \textbf{0.570} & 0.709 & 96.7 & \textbf{0.635} & \textbf{0.886} \\
+CLIP-L (frozen)    & 0.921 & 0.717 & 0.612 & 0.581 & 3.07 & \textbf{0.42} & 0.856 & 0.928 & 0.767 & 0.743 & 96.7 & 0.813 & 0.664 \\
+SSCD (frozen)      & 0.242 & 0.452 & 0.170 & 0.333 & 1.47 & 1.00 & 0.650 & 0.729 & 0.966 & 0.985 & 86.7 & 0.974 & 0.321 \\
+\midrule
+SimCLR             & 0.813 & 0.583 & 0.423 & 0.478 & 7.30 & 2.68 & 0.869 & 0.945 & 0.778 & 0.847 & 90.0 & 0.821 & 0.709 \\
+SupCon             & 0.968 & 0.718 & 0.604 & 0.634 & 6.30 & 1.26 & 0.946 & 0.969 & 0.645 & 0.719 & 96.7 & 0.703 & 0.830 \\
+SupCon+SimCLR      & 0.942 & 0.695 & 0.568 & 0.595 & 6.57 & 3.68 & 0.924 & 0.961 & 0.738 & 0.813 & 96.7 & 0.787 & 0.758 \\
+MaskCon            & 0.953 & 0.705 & 0.592 & 0.582 & 6.33 & 1.47 & 0.946 & \textbf{0.971} & 0.648 & 0.744 & 96.7 & 0.707 & 0.830 \\
+LeJEPA             & 0.938 & 0.683 & 0.568 & 0.593 & 7.70 & 1.58 & 0.942 & 0.966 & 0.670 & 0.780 & \textbf{100} & 0.727 & 0.800 \\
+FALCON             & 0.967 & 0.698 & 0.589 & 0.613 & 6.53 & 1.47 & 0.941 & 0.967 & 0.700 & 0.710 & \textbf{100} & 0.754 & 0.812 \\
+GEORGE             & 0.977 & 0.746 & 0.652 & 0.638 & 6.47 & 1.42 & 0.938 & 0.968 & 0.678 & 0.653 & \textbf{100} & 0.734 & 0.829 \\
+GEORGE (ERM)       & 0.978 & 0.743 & 0.652 & 0.640 & 5.33 & 1.42 & 0.940 & 0.966 & 0.682 & 0.644 & \textbf{100} & 0.739 & 0.834 \\
+NHP                & 0.965 & 0.580 & 0.437 & 0.541 & 4.33 & 1.32 & 0.912 & 0.930 & 0.614 & 0.727 & \textbf{100} & 0.679 & 0.881 \\
+NHP (concat)       & \textbf{0.983} & 0.578 & 0.428 & 0.541 & 4.50 & 1.47 & 0.910 & 0.922 & 0.638 & \textbf{0.391} & \textbf{100} & 0.701 & 0.879 \\
+\midrule
+\textit{Oracle (fine classifier)} & \textit{0.901} & \textit{0.928} & \textit{0.827} & \textit{0.849} & \textit{5.17} & \textit{1.42} & \textit{0.922} & \textit{0.929} & \textit{0.526} & \textit{0.824} & \textit{96.7} & \textit{0.601} & \textit{0.921} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\textbf{Where the general gap is}
+
+\begin{itemize}
+    \item Subclass discovery is the gap; make recognition is not. Every learned method reaches $R1 kNN \geq 0.94$ (the oracle gets 0.90) and 96.7–100\% on R3 Eq.(2), so those two metrics no longer separate methods. The gap shows in R2 clustering with the true K. The best trained baseline, GEORGE, reaches ACC 0.746 and NMI 0.652, against 0.928 and 0.827 for the oracle. Most methods sit at ACC 0.58–0.72. So the R2 ACC and NMI with K known show it most clearly.
+    
+    \item $\hat{K}$ and stability repeat the gap. The label-free $\hat{K}$ ACC is at most 0.698 against 0.849 for the oracle. The $\hat{K}$ error on the single-subclass makes is $ \geq 1.26$ for every method except CLIP, which only avoids it by under-clustering. R5 ARI is at most 0.886 (NHP is 0.881), still below the oracle's 0.921.
+
+\end{itemize}
+
+
+\begin{table*}[htb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Representation metrics R1--R5 on the test split under the MaskCon label scheme (coarse label = 8 body types, hidden subclass = 196 classes; macro mean over body types, single seed, 256\,px crops; conflicting images excluded). Bold: best value per column, SSCD excluded; for $\hat K$, closest to the true mean number of subclasses (24.5). $\uparrow$/$\downarrow$: higher/lower is better. DINOv3-B is the backbone the fine-tuned methods start from. All 8 body types have more than one subclass, so the $\hat K$ error on single-subclass classes is undefined and omitted. NHP is not included (not yet run on this scheme).}
+\label{tab:repr-baselines-maskcon}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c ccccc cc ccc c c@{}}
+\toprule
+ & R1 & \multicolumn{4}{c}{R2 clustering} & \multicolumn{2}{c}{R2 within type} & \multicolumn{3}{c}{R3 geometry} & R4 & R5 \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
+Method & kNN$\uparrow$ & ACC$_K$$\uparrow$ & NMI$_K$$\uparrow$ & ACC$_{\hat K}$$\uparrow$ & $\hat K$ & R@1$\uparrow$ & Probe$\uparrow$ & $\Delta_0/\Delta_1$$\downarrow$ & $\Delta_1/\Delta_2$$\downarrow$ & Eq.(2)\,\%$\uparrow$ & Var.\ ratio$\downarrow$ & ARI$_{\text{boot}}$$\uparrow$ \\
+\midrule
+DINOv3-B (frozen)  & 0.931 & 0.725 & 0.830 & 0.634 & 21.1 & 0.928 & 0.948 & 0.507 & 0.857 & \textbf{100} & 0.521 & 0.831 \\
+DINOv3-L (frozen)  & 0.944 & \textbf{0.794} & \textbf{0.882} & \textbf{0.656} & 17.0 & \textbf{0.930} & 0.947 & \textbf{0.414} & 0.876 & \textbf{100} & \textbf{0.429} & \textbf{0.880} \\
+CLIP-L (frozen)    & 0.892 & 0.672 & 0.769 & 0.511 & 13.8 & 0.821 & 0.911 & 0.667 & 0.856 & \textbf{100} & 0.678 & 0.703 \\
+SSCD (frozen)      & 0.414 & 0.210 & 0.218 & 0.118 & 5.0 & 0.441 & 0.580 & 0.961 & 0.988 & 87.5 & 0.962 & 0.285 \\
+\midrule
+SimCLR             & 0.826 & 0.483 & 0.599 & 0.400 & 15.5 & 0.827 & 0.923 & 0.711 & 0.888 & \textbf{100} & 0.723 & 0.598 \\
+SupCon             & 0.966 & 0.720 & 0.827 & 0.651 & 19.3 & 0.924 & \textbf{0.949} & 0.549 & 0.813 & \textbf{100} & 0.563 & 0.802 \\
+SupCon+SimCLR      & 0.928 & 0.654 & 0.760 & 0.575 & 20.1 & 0.893 & 0.939 & 0.677 & 0.890 & \textbf{100} & 0.689 & 0.719 \\
+MaskCon            & 0.956 & 0.703 & 0.808 & 0.609 & 20.1 & 0.924 & 0.947 & 0.560 & 0.858 & \textbf{100} & 0.574 & 0.797 \\
+LeJEPA             & 0.918 & 0.680 & 0.781 & 0.577 & \textbf{21.5} & 0.918 & 0.944 & 0.554 & 0.896 & \textbf{100} & 0.569 & 0.765 \\
+FALCON             & 0.965 & 0.718 & 0.816 & 0.608 & 19.5 & 0.922 & 0.945 & 0.591 & 0.798 & \textbf{100} & 0.606 & 0.788 \\
+GEORGE             & 0.971 & 0.700 & 0.805 & 0.611 & 18.9 & 0.910 & 0.944 & 0.595 & 0.647 & \textbf{100} & 0.608 & 0.767 \\
+GEORGE (ERM)       & \textbf{0.973} & 0.698 & 0.802 & 0.611 & 19.6 & 0.908 & 0.942 & 0.600 & \textbf{0.630} & \textbf{100} & 0.613 & 0.768 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\section{Perceptual similarity as a subclass signal (on top of DINO)}
+\label{sec:identity-check}
+
+\paragraph{Hypothesis.}
+Two cars of the same make can look similar to frozen DINOv3 for two different reasons: they are the same model (the hidden subclass we want), or they merely share appearance, such as colour, viewpoint or background. A perceptual similarity metric such as DreamSim is designed to measure the second kind of similarity, how alike two images \emph{look}. The hypothesis is that subtracting the perceptual similarity from the DINOv3 similarity leaves an \emph{identity score}, high for pairs that are similar for reasons other than appearance, which could then serve as a soft target for a subclass head trained alongside a make-level SupCon head. For example, a red Audi seen from the front and a blue Audi seen from behind that DINOv3 still finds similar would get a high score; two red Audis seen from the front would get a low one.
+
+\paragraph{Test.}
+Before building the training method, we checked whether the identity score ranks same-subclass pairs better than DINOv3 alone. For every make with at least two subclasses (30 of 49 makes; 7{,}270 \texttt{train} images, with the conflicting images excluded), we computed the cosine similarity of every pair of images under frozen DINOv3-B and under the DreamSim ensemble. Each similarity was standardised over the make's pairs (z-score), so that the two metrics are on the same scale, and the identity score is
+$s_{ij} = z\!\left(\mathrm{DINO}_{ij}\right) - z\!\left(\mathrm{DreamSim}_{ij}\right)$.
+A raw difference can also be high for pairs that DINOv3 finds dissimilar but DreamSim finds even more dissimilar, so a \emph{gated} variant uses the score only to re-order each image's 20 nearest same-make DINOv3 neighbours.
+Fine labels were used only to score these rankings, with two measures: the AUROC for separating same-subclass from different-subclass pairs, and precision@5, the share of each image's five top-ranked neighbours that belong to its subclass. The decision rule, fixed before the run, was to proceed to training only if the gated score improved precision@5 over DINOv3 by at least $0.02$, with the lower end of the 95\% confidence interval above zero.
+
+\begin{table}[t]
+  \centering
+  \caption{Identity check (\texttt{train}, 256\,px crops, 30 makes, macro mean over makes). Chance is the expected
+  precision@5 of a random ranking.}
+  \label{tab:identity-check}
+  \begin{tabular}{lcc}
+    \toprule
+    Score & AUROC & Precision@5 \\
+    \midrule
+    DINOv3-B alone                                 & \textbf{0.799} & \textbf{0.903} \\
+    DreamSim alone                                 & 0.714 & 0.700 \\
+    Identity score (DINOv3 $-$ DreamSim)           & 0.619 & 0.557 \\
+    Identity score, gated to DINOv3 top 20         & --    & 0.795 \\
+    Chance                                         & 0.500 & 0.274 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Result.}
+The identity score is clearly worse than DINOv3 alone (Table~\ref{tab:identity-check}): the gated variant loses $0.11$ in precision@5, and the score lowers the AUROC in all 30 makes. By the pre-registered rule the
+training method was not built. We then tried other ways of combining the two signals, and Gram-matrix (style)
+statistics in place of DreamSim (Table~\ref{tab:identity-variants}); these are exploratory point estimates on the same data. None of them beats DINOv3 alone. Even with a small subtraction weight $\alpha$ in
+$z(\mathrm{DINO}) - \alpha\, z(\cdot)$, the best case (Gram of DINOv3 features, $\alpha = 0.1$) gains less than $0.005$ in either measure.
+
+\begin{table}[t]
+  \centering
+  \caption{Other combinations (exploratory point estimates, \texttt{train}, no confidence intervals). Gram
+  embeddings exist only for 128\,px crops, so they are compared with DINOv3 at the same resolution.}
+  \label{tab:identity-variants}
+  \begin{tabular}{lcc}
+    \toprule
+    Score & AUROC & Precision@5 \\
+    \midrule
+    \multicolumn{3}{l}{\emph{256\,px crops}} \\
+    DINOv3-B alone                                   & \textbf{0.799} & \textbf{0.903} \\
+    DINOv3 $-$ 0.5\,DreamSim                         & 0.754 & 0.771 \\
+    DINOv3 $+$ DreamSim                              & 0.787 & 0.852 \\
+    $\min$(DINOv3, DreamSim)                         & 0.758 & 0.851 \\
+    DreamSim re-ranking the DINOv3 top 20            & --    & 0.853 \\
+    \midrule
+    \multicolumn{3}{l}{\emph{128\,px crops}} \\
+    DINOv3-B alone                                   & 0.794 & 0.900 \\
+    DINOv3 $-$ Gram (VGG16), gated                   & --    & 0.815 \\
+    DINOv3 $-$ Gram (DINOv3), gated                  & --    & 0.842 \\
+    DINOv3 $-$ 0.1\,Gram (DINOv3)                    & 0.798 & 0.902 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Why it does not work.}
+The hypothesis assumes that perceptual similarity measures only nuisance. It does not. On its own, DreamSim finds same-subclass neighbours far above chance (precision@5 $0.70$ against $0.27$), because cars of the same model share body shape, grille and lights, which are part of ``looking alike''. Subtracting it removes subclass signal together with nuisance. Gram statistics are less tied to the subclass, but subtracting them still adds mostly noise. The underlying reason is consistent with our earlier nuisance diagnostic (Gate~0): colour, background and viewpoint explain almost none of the within-make variation of DINOv3, so there is little appearance-driven similarity to remove. DINOv3's own same-make neighbours already share the subclass 90\% of the time, so the remaining gap lies in how these local neighbourhoods are organised into subclasses, not in nuisance contaminating them.
+
+
+\section*{Open questions}
+R4 says most within-make variance (var ratio $\approx 0.69$) is not subclass, and Gate~0 says it is not explained by colour, shape, background or pose proxies either. What is it?
+
+\end{document}

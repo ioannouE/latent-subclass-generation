@@ -1,0 +1,277 @@
+\newcommand{\doclabel}{Related Work}
+\newcommand{\documentversion}{1.0}
+\newcommand{\documentdate}{20 September 2026}
+\input{sections/preamble}
+
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Learning Latent Subclasses for\\[2pt]
+Distribution-Preserving Image Generation\par}
+\vspace{5pt}
+{\small\itshape Related Work \enspace |\enspace Version \documentversion\enspace |\enspace \documentdate}
+\end{center}
+\vspace{-4pt}
+
+\section{Comparison with closest methods}
+\textbf{Generative approaches} (Table~\ref{tab:generative-comparison}). None of the closest generative baselines combine a coarse label with a (real) user-supplied support set to infer a subclass distribution at generation time. \textit{TreeVAE}~\citep{manduchi2023treevae} and \textit{TreeDiffusion}~\citep{goncalves2026treediffusion} generate by sampling directly from a learned cluster's prior once training is complete, without observing any real image at generation time. \textit{FineGAN}~\citep{singh2019finegan} samples from randomly drawn latent factor codes with no real-image input; \textit{OneGAN}~\citep{benny2020onegan} does the same but additionally allows the generated foreground to be conditioned on a single real image, or on a chosen cluster index. \textit{C3-GAN}~\citep{kim2022c3gan} takes a real image as an inference-time query specifically to infer a cluster/subclass, and it is limited to one exemplar. Retrieval-augmented diffusion methods (\textit{KNN-Diffusion}~\citep{sheynin2023knndiffusion}, \textit{RDM}~\citep{blattmann2022rdm}, \textit{DP-RDM}~\citep{lebensold2024dp}) condition on neighbours retrieved from a large external database indexed from the training set, given a text or class prompt -- not on an arbitrary support set supplied at inference. \textit{RCG}~\citep{li2024rcg} samples representations from noise; \textit{RCDM}~\citep{bordes2022rcdm} reconstructs variants of a single real image's representation, functioning as a probing tool rather than a subclass generator. \textit{DataDream}~\citep{kim2024datadream} and the few-shot GAN-adaptation literature~\citep{zhao2022closerlook} take several real images as input, but use them to fine-tune the generator's weights to a class or domain, rather than to select among distributions already learned in a single training run. The image-conditioned privacy-preserving diffusion approach~\citep{yayastupp2026privacy} maps each real image to one synthetic counterpart, a fixed 1:1 transformation rather than distributional sampling. None of these methods infer a subclass distribution from a multi-image support set without retraining.
+
+\textbf{Representation-learning approaches} (Table~\ref{tab:representation-comparison}). Among methods that exploit coarse labels at the representation level, \textit{FALCON}~\citep{grcic2024falcon}, \textit{SCGM}~\citep{ni2022scgm}, and \textit{MaskCon}~\citep{feng2023maskcon} train on the entire coarsely-labeled dataset at once and output either fine-grained class predictions or discriminative embeddings (FALCON and MaskCon train with coarse labels only; SCGM additionally requires a small number of fine-grained labels during training), with no support set involved at inference. \textit{TFB}~\citep{zhao2025tfb} differs from the other three: after coarse-label pretraining, it does accept a small \emph{fine-labeled} support set at test time to perform few-shot fine-grained classification -- but this support set selects among class labels for a classifier, not among learned generative distributions, and TFB does not generate images. None of the four methods generates images, and their evaluation protocols also differ structurally from ours: each measures how well recovered fine-grained groupings (or few-shot classifications) match already-known ground-truth fine labels, not the distributional fidelity, rare-subclass coverage, or exemplar-independence properties Section 5 requires of a generator.
+
+
+
+\begin{table*}[thb]
+\centering
+\footnotesize
+\caption{Comparison of the closest \emph{generative} approaches.}
+\label{tab:generative-comparison}
+\begin{tabularx}{\textwidth}{L{1.6cm} L{1cm} L{1.5cm} L{1.6cm} X L{2.4cm} L{2.8cm}}
+\toprule
+\textbf{Method} & \textbf{Coarse labels?} & \textbf{Hierarchy or flat?} & \textbf{Support-set?} & \textbf{Input} & \textbf{Output} & \textbf{Eval.\ protocol} \\
+\midrule
+
+TreeVAE &
+No &
+Hierarchy (learned tree) &
+No &
+A chosen leaf/cluster index + latent sampled from that leaf's learned prior;\emph{no real image at generation} &
+One image, decoded from the leaf-conditional latent &
+dendrogram purity (DP), leaf purity (LP), accuracy, NMI \\
+\addlinespace
+
+TreeDiffusion &
+No &
+Hierarchy (same as TreeVAE) &
+No &
+Same as TreeVAE: chosen leaf + Gaussian noise, no real image &
+One image via diffusion decoding at chosen leaf &
+ACC/NMI + dataset-level FID(rec)/FID(gen) \\
+\addlinespace
+
+FineGAN &
+No &
+background $\to$ shape $\to$ appearance &
+No &
+Four randomly sampled latent codes; \emph{no real image at generation} &
+One composited image, built stage-by-stage  &
+FID; unsupervised clustering accuracy of discovered fine-grained groups vs.\ ground truth \\
+\addlinespace
+
+OneGAN &
+No &
+2-level: fg/bg + clustering &
+one real image, or on a cluster index &
+one background image + \emph{either} a single real image (to copy its foreground) \emph{or} a chosen cluster index &
+One composited image (given background) + segmentation mask &
+FID; fine-grained clustering accuracy; segmentation quality vs.\ baselines \\
+\addlinespace
+
+C3-GAN &
+No &
+Flat (query-inferred cluster) &
+Yes: single exemplar &
+One real query image (to infer its cluster) + independent noise vector &
+default: randomly sampled (z, c); query-seeded: a real image used to find cluster c to condition on &
+Acc, NMI; FID, IS, reverse-KL \\
+\addlinespace
+
+RCG &
+No &
+Flat &
+No &
+Pure Gaussian noise $\to$ representation sampled via a representation-diffusion model --- \emph{no real image} &
+One image, decoded from the sampled representation &
+FID/IS, primarily unconditional ImageNet generation \\
+\addlinespace
+
+RCDM &
+No &
+N/A (probing tool) &
+One real image only, as a probe &
+One real image's representation (from a frozen SSL encoder) + noise &
+Reconstruction(s) faithful to that one representation &
+Qualitative representation-fidelity checks \\
+\addlinespace
+
+KNN-Diffusion &
+No &
+Flat (per-query kNN retrieval) &
+No; retrieval, not a user support set &
+a \emph{text prompt}: $k$-nearest database neighbors retrieved automatically &
+One generated image conditioned on the retrieved neighbors &
+FID + human eval; text-image alignment; zero-shot domain transfer % via database swap 
+\\
+\addlinespace
+
+RDM &
+No &
+Flat  &
+No &
+Text/class prompt $\to$ $k$-retrieved neighbors from database &
+One generated image &
+Class-conditional / zero-shot / text-to-image FID; transfer performance \\ %  on database swap \\
+\addlinespace
+
+DP-RDM &
+No &
+Flat (same as RDM) &
+No &
+Same as RDM, with differentially-private noise added to the retrieval step &
+One generated image &
+FID at varying privacy budgets; re-identification checks \\
+\addlinespace
+
+DataDream &
+few-shot per class &
+Flat (per-class LoRA) &
+few real images, used to fine-tune weights &
+$k$ real images per class (to fine-tune LoRA weights), then noise at generation time &
+A full synthetic dataset for that class &
+Downstream classifier accuracy trained on synthetic data, across 10 benchmarks \\
+\addlinespace
+
+Few-shot GAN\ (Zhao et al.) &
+No &
+N/A (domain transfer) &
+$\sim$10 real images, define a new target domain &
+$\sim$10 real images from a new target domain &
+New images in the adapted target domain &
+FID + diversity/quality trade-off analysis \\
+\addlinespace
+
+Image-Cond.\ Diffusion (2026) &
+No &
+N/A &
+No -- 1:1 mapping &
+One real image and a noise-strength param. &
+One synthetic counterpart of that same image &
+Fidelity/biomarker-preservation; cross-site transfer; re-identification risk \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\begin{table*}[thb]
+\centering
+\footnotesize
+\caption{Comparison of the closest \emph{representation-learning} approaches.}
+\label{tab:representation-comparison}
+\begin{tabularx}{\textwidth}{L{1.2cm} L{1cm} L{2.4cm} L{1.4cm} L{3.8cm} L{3.6cm}}
+\toprule
+\textbf{Method} & \textbf{Coarse labels?} & \textbf{Hierarchy} & \textbf{Generates images?} & \textbf{Output} & \textbf{Eval.\ protocol} \\
+\midrule
+
+FALCON &
+Yes &
+infers coarse$\leftrightarrow$fine relation &
+No &
+Fine-grained class predictions + inferred fine-coarse class-relationship graph &
+Accuracy (Hungarian matched), ARI, Graph Edit Distance (GED) \\
+\addlinespace
+
+SCGM &
+Yes &
+Flat (one subclass variable per superclass) &
+No &
+Fine-grained embeddings &
+Embedding/retrieval quality vs.\ held-out fine labels \\
+\addlinespace
+
+MaskCon &
+Yes &
+Flat (pairwise soft sample relations) &
+No &
+Fine-grained-discriminative embeddings &
+Recall@K image retrieval (K=1,2,5,10) \\
+\addlinespace
+
+TFB &
+Yes &
+Flat (as far as verified) &
+No &
+Fine-grained-discriminative embeddings &
+Classification accuracy vs.\ ground-truth fine labels, protocol similar to MaskCon \\
+\bottomrule
+
+\end{tabularx}
+\end{table*}
+
+
+\section{Notes on Section~\ref{sec:qualifications}}
+
+Addressing the single-membership assumption. Several of the largest public radiograph datasets are labeled as multi-label precisely because co-occurring findings are the norm rather than the exception. A single image showing cardiomegaly, pulmonary edema, and pleural effusion together, as is typical in heart failure, is not an annotation artifact in these datasets but the ordinary case. The same pattern may hold true for other organs and diseases, e.g., ophthalmology. 
+
+Under such labeling, $\Delta_1$ and $\Delta_2$ as defined above are not well-posed for image pairs
+whose label sets partially overlap, since ``same class'' and ``different class'' no longer partition the data. We treat the present one-class-one-subclass formulation as a deliberate scoping choice, validated first on domains where it holds close to exactly (fine-grained visual categorization with mutually exclusive labels as in the \textit{StanfordCars} dataset), rather than a general claim about medical imaging. Potential ways of extending Objectives 1--3 to multi-label settings in future work include:
+(i) during generation, condition on a multi-hot finding vector rather than a single class label, with subclasses defined within each finding combination
+(ii) replace binary same/different comparisons underlying $\Delta_0$--$\Delta_2$ with a distance graded by label-set overlap (e.g., Jaccard similarity between finding sets)
+
+\textbf{A different perspective} \\
+Rather than (a) training/fine-tuning an encoder whose explicit goal is to satisfy  $\Delta_0 < \Delta_1 < \Delta_2$  (separate classes, separate subclasses, without collapsing them), instead (b) take a strong, general-purpose, frozen self-supervised encoder — off-the-shelf, not touched by your training pipeline (e.g., DinoV3, BYOL, Barlow Twins, LeJEPA; Radio-DINO, RadJEPA) — let whatever clusters/geometry naturally emerge from it stand as the 'real structure', and define generation success as: match that real geometry, however it happens to look, rather than match a geometry you specifically shaped an encoder to produce. Aligns with ``arbitrary fragmentation can also satisfy such inequalities; semantic validation and uncertain membership remain necessary''.
+
+\textbf{Maybe a combination of matching general-purpose encoders' latent space geometry and satisfying $\Delta_0 < \Delta_1 < \Delta_2$ would give the most realistic and clinically-relevant results?
+}
+
+\section{What to consider}
+
+\textbf{TreeDiffusion~\cite{goncalves2026treediffusion}}: 
+
+-- Does not use labels at all (no coarse labels)
+    
+-- To quantitatively assess whether the newly generated images retain their cluster information, train a classiﬁer on the original labeled training data and then use it to classify generated images of TreeDiﬀusion
+
+-- Use the previously introduced classiﬁer to create normalized histograms for each leaf to evaluate how cluster-speciﬁc the newly generated images are. Compute the average entropy for all cluster-speciﬁc histograms. Lower entropy indicates less variation in the histograms and, thus, more cluster-speciﬁc generations.
+
+-- Does not evaluate embedding geometry. Does not compare real-data geometry and generated-data geometry \\
+
+
+
+\textbf{C3-GAN~\cite{kim2022c3gan}}
+
+-- Prior information: Number of classes, data is uniformly distributed over the classes (no labels)
+
+-- Proposes a novel form of information-theoretic regularization to learn a clustering-friendly embedding space that leads a dataset to form distinct cluster boundaries
+
+-- Fine-grained class clustering results: Accuracy (Hungarian algorithm) and Normalized Mutual Information (NMI) - only on real images -- This is an asymmetry: the paper proves the discriminator's embedding space clusters real images well, and separately proves the generator produces realistic, class-distinguishable-looking (see next point), but it never closes the loop by asking \textit{if I generate a batch of images intended for cluster k, and then run them back through the same clustering pipeline, do they land back in cluster k?}
+
+-- Image Generation results: Fréchet Inception Distance (FID), Inception Score (IS), scores of reverse KL (measures the distance between the predicted class distribution of real images and synthesized images) \\
+
+
+\textbf{LEASE \cite{estepa2026learning}}
+
+-- Addresses the representation-generation misalignment \\
+
+
+
+
+\textbf{FALCON \cite{grcic2024falcon}}
+
+-- Prior information: the number of fine-grained classes is assumed known a priori (or can be estimated -- they show robustness even with an estimated number of subclasses e.g., 89 vs. true 100 on CIFAR100). No fine-grained labels of any kind
+
+-- Alternates two steps: (1) train a fine-grained classifier with a coarse cross-entropy loss + a nearest-neighbor consistency/confidence loss (pseudo-labels restricted to the sample's coarse class) + entropy regularization; (2) infer the fine-coarse relationship matrix M by solving a discrete optimization problem
+
+-- Does not evaluate embedding geometry in the sense used in this document; no explicit within/between-subclass distance comparison; t-SNE plot is a qualitative analog
+
+
+\textbf{MaskCon \cite{feng2023maskcon}}
+
+-- Prior information: none beyond coarse labels; no assumption on the number of fine classes, no fine labels at all
+
+-- A contrastive-learning method: estimates soft inter-sample "positive" weights from feature-space similarity, masked so that only same-coarse-class samples can receive nonzero weight (i.e., it never treats a different-coarse-class sample as a confident positive, unlike plain SupCon on coarse labels)
+
+
+
+\textbf{Other}:
+
+--  SUSTAIN: A Network Model of Category Learning \cite{love2004sustain}
+
+
+
+\clearpage
+
+\bibliographystyle{plainnat}   % or: unsrt, abbrv, ieeetr, alpha, etc.
+\bibliography{references} 
+
+
+\end{document}

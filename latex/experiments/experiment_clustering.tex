@@ -1,0 +1,123 @@
+\newcommand{\doclabel}{Experiment: graph clustering}
+\newcommand{\docsubtitle}{Graph-based clustering on frozen DINOv3: diffusion maps and Leiden}
+\newcommand{\documentversion}{1.0}
+\newcommand{\documentdate}{22 October 2026}
+\input{experiments/preamble}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+Frozen DINOv3 holds subclass information locally: fine probe 0.95 and Recall@1 0.93. However, k-means on it reaches an oracle-$K$ ACC of only 0.73 (B) / 0.80 (L), and no fine-tuned baseline does better.
+We keep the embedding fixed and replace k-means with two graph-based algorithms that use only local neighbourhoods: diffusion maps followed by k-means, and Leiden.
+Without any training, diffusion maps give the best oracle-$K$ partition on both backbones (0.773 B, 0.812 L) and nearly seed-independent partitions.
+With label-free $\hat K$ they pass the pre-set rule on DINOv3-L (+0.043) but not on B. Leiden is still running.
+
+\section{Idea}
+If the subclass signal is in the local neighbourhoods of the frozen space, an algorithm that builds clusters from those neighbourhoods should recover more of it than k-means. k-means assumes compact, roughly spherical clusters of similar size.
+Comparing algorithms on the same embedding separates two possible bottlenecks: the representation, or the clustering step.
+Figure~\ref{fig:clustering} gives an overview.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{experiments/figures/clustering_overview.png}
+  \caption{Graph-based clustering on frozen DINOv3.
+  (a)~Pipeline, run separately for each coarse class. Only the clustering step differs between the three branches. The two graph methods share the same neighbour graph, and fine labels are used only to evaluate the partition.
+  (b--d)~Toy example (two noisy half-moons, 400 points, 15-NN graph; faint lines: some graph edges). k-means cuts straight through the curved subclasses (ARI 0.27). Diffusion maps follow the chains of near neighbours and recover them (ARI 0.98). The toy only illustrates the principle; it is not a result on Stanford Cars.}
+  \label{fig:clustering}
+\end{figure}
+
+\section{Method}
+\paragraph{Feature space and graph.} As in R2, each coarse class (body type) is clustered separately. PCA is a preprocessing step shared by all three algorithms, not part of any of them.
+For each coarse class, a PCA is fitted on the L2-normalised embeddings of the images being clustered (the test images of that class), and the images are projected on its top 50 components, without re-normalisation.
+The PCA is fitted once on all images of the class; bootstrap and seed runs reuse the same projection.
+Both graph algorithms use the same graph on these 50-d vectors, with Euclidean distances $d_{ij}$: a symmetric 15-nearest-neighbour graph (an edge if either image is among the other's 15 nearest; weight = the larger of the two) with self-tuning Gaussian weights (Zelnik-Manor \& Perona, NeurIPS 2004),
+Both algorithms use the same graph: a symmetric 15-nearest-neighbour graph with self-tuning Gaussian weights (Zelnik-Manor \& Perona, NeurIPS 2004),
+\[
+  A_{ij} = \exp\!\left(-\frac{d_{ij}^2}{\sigma_i \sigma_j}\right), \qquad \sigma_i = \text{distance from } i \text{ to its 15th neighbour}.
+\]
+In simple terms, each image is connected only to its 15 closest images. The bandwidth adapts to local density, so dense and sparse regions are treated alike.
+
+\paragraph{Diffusion maps + k-means} (Coifman \& Lafon, Appl.\ Comput.\ Harmon.\ Anal.\ 2006).
+\begin{itemize}
+  \item \textbf{Random walk.} With degrees $D_{ii} = \sum_j A_{ij}$, define the random walk $P = D^{-1}A$. $P_{ij}$ is the probability of stepping from image $i$ to image $j$.
+  \item \textbf{Coordinates.} Let $\psi_0 = \mathbf{1}, \psi_1, \psi_2, \dots$ be the right eigenvectors of $P$, with eigenvalues $1 = \lambda_0 > \lambda_1 \ge \lambda_2 \ge \dots$; $\psi_0$ is constant and carries no information. Each image is mapped to
+  \[
+    \Psi_t(i) = \big(\lambda_1^t \psi_1(i), \dots, \lambda_{K-1}^t \psi_{K-1}(i)\big), \qquad t = 1,
+  \]
+  and these coordinates are clustered with k-means (10 inits).
+  \item \textbf{In simple terms.} Two images are close in $\Psi_t$ if a random walk started from either one reaches the same places. Images connected through many short paths of near neighbours therefore end up together even if they are far apart in a straight line. With $t = 1$, this is closely related to spectral clustering.
+  \item \textbf{Label-free $\hat K$.} The $K$ with the largest eigengap $\lambda_{K-1} - \lambda_K$, for $K = 2, \dots, 25$ (the same range as the k-means rule): the first $K$ eigenvalues, including $\lambda_0$, are close to 1 and the $(K{+}1)$-th drops.
+\end{itemize}
+
+\paragraph{Leiden} (Traag, Waltman \& van Eck, Sci.\ Rep.\ 2019; igraph implementation).
+\begin{itemize}
+  \item \textbf{Objective.} Leiden maximises the modularity, with $m$ the total edge weight, $k_i$ the weighted degree and $\gamma$ the resolution:
+  \[
+    Q = \frac{1}{2m}\sum_{i,j}\left(A_{ij} - \gamma\,\frac{k_i k_j}{2m}\right)\delta(c_i, c_j).
+  \]
+  \item \textbf{In simple terms.} A partition is good if far more edge weight falls inside its communities than expected by chance. A larger $\gamma$ gives more, smaller communities. Unlike Louvain, Leiden guarantees that every community is connected.
+  \item \textbf{Label-free $\hat K$.} The number of communities at $\gamma = 1$, which is not capped at 25.
+  \item \textbf{Oracle $K$.} Bisection over $\log_{10}\gamma \in [-3, 3]$ to the partition with $K_c$ communities, or the closest one.
+\end{itemize}
+
+\paragraph{Protocol.}
+\begin{itemize}
+  \item \textbf{Data.} Scheme \texttt{maskcon\_new}: 8 body types, 196 hidden subclasses, $K_c$ 6--50, mean 24.5. Conflicting images are excluded, leaving 7{,}231 train / 7{,}940 test images. Fine labels are used only for evaluation.
+  \item \textbf{Parameters.} The 15 neighbours, $\gamma = 1$ and $t = 1$ are standard defaults fixed before any run, not tuned. Validation is therefore not used, and test is scored once.
+  \item \textbf{What changes.} Only R2 (clustering: ACC, NMI, ARI, $\hat K$) and R5 (stability) differ from k-means; R1, R3 and R4 do not depend on the clustering.
+  \item \textbf{Stability.} A graph partition cannot assign new points. Each bootstrap fit therefore runs on the distinct images of the resample and is compared with the full-data partition on those images.
+  \item \textbf{Rule, fixed before the comparison.} An algorithm improves on k-means if its macro ACC $\hat K$ is more than 0.03 above k-means $\hat K$ on the same frozen embedding (0.659 B, 0.660 L).
+\end{itemize}
+
+\section{Results}
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Test, \texttt{maskcon\_new}, macro over 8 body types, single seed. Oracle $K$ uses the true $K_c$; $\hat K$ is label-free. Reference rows use k-means. Bold: best per column.}
+\label{tab:clustering}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{3}{c}{R2: oracle $K$} & \multicolumn{4}{c}{R2: label-free $\hat K$} & \multicolumn{2}{c}{R5: ARI} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-10}
+Method & ACC & NMI & ARI & ACC & NMI & ARI & $\hat K$ & seeds & boot \\
+\midrule
+DINOv3-B + k-means & 0.727 & 0.830 & 0.658 & 0.659 & 0.807 & 0.601 & 20.4 & 0.865 & 0.829 \\
+DINOv3-B + diffusion maps & 0.773 & 0.846 & 0.669 & 0.654 & 0.794 & 0.518 & 19.1 & 0.980 & 0.845 \\
+DINOv3-B + Leiden & \multicolumn{9}{c}{pending} \\
+\midrule
+DINOv3-L + k-means & 0.800 & 0.886 & \textbf{0.759} & 0.660 & 0.848 & 0.641 & 17.0 & 0.917 & 0.874 \\
+DINOv3-L + diffusion maps & \textbf{0.812} & \textbf{0.890} & 0.751 & 0.703 & 0.868 & 0.659 & 17.6 & \textbf{0.998} & 0.864 \\
+DINOv3-L + Leiden & \multicolumn{9}{c}{pending} \\
+\midrule
+\multicolumn{10}{l}{\emph{Reference rows (k-means on a trained embedding)}} \\
+SupCon (B) & 0.728 & 0.830 & 0.658 & 0.656 & 0.816 & 0.609 & 19.8 & 0.851 & 0.814 \\
+geosub \texttt{geo\_sub} (L) & 0.795 & 0.889 & 0.758 & \textbf{0.724} & \textbf{0.883} & \textbf{0.696} & 17.5 & 0.944 & \textbf{0.896} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Decisions and interpretation}
+\paragraph{Findings.}
+\begin{itemize}
+  \item \textbf{Oracle $K$.} Diffusion maps give the best partition on both backbones without training: +0.046 ACC on B (above every B-based row) and +0.012 on L (the highest of all rows).
+  \item \textbf{Label-free $\hat K$.} The rule passes on L (0.703, +0.043) and fails on B (0.654, $-0.005$; ARI 0.518 vs.\ 0.601). geosub on L is still higher (0.724).
+  \item \textbf{Stability.} Diffusion partitions are nearly seed-independent (ARI 0.98 / 1.00 vs.\ 0.87 / 0.92 for k-means). Bootstrap stability is level with k-means.
+  \item \textbf{Number of clusters.} Both $\hat K$ rules under-estimate the number of subclasses (17--20 vs.\ a true mean of 24.5).
+\end{itemize}
+\paragraph{Interpretation (opinion).}
+\begin{itemize}
+  \item The embedding is unchanged, so every gain here comes from the partition step. This supports the view that the subclass signal is local and that k-means is part of the bottleneck.
+  \item With a known $K$, the graph helps. Without it, the result depends on the $\hat K$ rule more than on the algorithm: the eigengap rule is no better than the silhouette rule on B.
+  \item Diffusion maps and geosub are complementary. One improves the partition at known $K$, the other the label-free choice of $K$.
+\end{itemize}
+
+\section*{Limits and open questions}
+\begin{itemize}
+  \item Single seed: differences of about 0.02 are within noise.
+  \item The $\hat K$ search stops at 25, while Sedan has 50 classes. The per-class breakdown is still to be checked; for geosub on L, the gain came mostly from Cab.
+  \item Only default parameters (15 neighbours, $t = 1$, $\gamma = 1$). How sensitive is the result to them, if they are chosen on validation?
+  \item Would diffusion maps with geosub's $\hat K_c$ combine both gains?
+\end{itemize}
+\end{document}

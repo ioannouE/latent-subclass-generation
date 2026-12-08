@@ -1,0 +1,119 @@
+\newcommand{\doclabel}{Experiment: identity score}
+\newcommand{\docsubtitle}{Identity score: DINO similarity minus DreamSim look-alike similarity}
+\newcommand{\documentversion}{1.0}
+\newcommand{\documentdate}{22 October 2026}
+\input{experiments/preamble}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+Most within-make variation of frozen DINOv3 is not subclass variation. We hypothesised that much of it is appearance (colour, viewpoint, background), and that subtracting a perceptual look-alike similarity (DreamSim) from DINO similarity would leave an \emph{identity score} for "same model".
+Before building a method on this score, a pre-check tested whether it ranks same-subclass pairs better than DINO alone.
+It does not: precision@5 drops from 0.903 to 0.795 (gated) and AUROC from 0.799 to 0.619. The method was therefore not built.
+DreamSim itself carries subclass signal (p@5 0.70 vs.\ chance 0.27), so the premise that it measures only appearance does not hold.
+
+\section{Idea}
+The planned method (Figure~\ref{fig:id_pipeline}) trains a DINO backbone with two heads.
+\begin{itemize}
+  \item A coarse head is trained with SupCon on the make labels.
+  \item A subclass head is trained on soft targets from the identity score, so that pairs with a high score are pulled together.
+\end{itemize}
+Frozen DINO and frozen DreamSim are used only to compute the targets, once.
+DreamSim (Fu et al., NeurIPS 2023)\footnote{\url{https://dreamsim-nights.github.io/}} is trained on human judgements of perceptual similarity; we use its ensemble of DINO, CLIP and OpenCLIP features.
+Because a method is only as good as its targets, the targets were tested first.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\linewidth]{experiments/figures/identity_pipeline.png}
+  \caption{Planned method, not built. Purple: trained; green: frozen, computed once in advance.}
+  \label{fig:id_pipeline}
+\end{figure}
+
+\section{Method: the identity score}
+\paragraph{Score.} For one make, let $s^\text{D}_{ij}$ and $s^\text{S}_{ij}$ be the cosine similarities of images $i$ and $j$ under frozen DINOv3-B and DreamSim.
+The two encoders have different ranges, so each similarity is z-scored over all pairs of that make:
+\[
+  z^\text{D}_{ij} = \frac{s^\text{D}_{ij} - \operatorname{mean}(s^\text{D})}{\operatorname{std}(s^\text{D})}, \qquad
+  z^\text{S}_{ij} = \frac{s^\text{S}_{ij} - \operatorname{mean}(s^\text{S})}{\operatorname{std}(s^\text{S})}, \qquad
+  I_{ij} = z^\text{D}_{ij} - z^\text{S}_{ij}.
+\]
+In simple terms, $z^\text{D}$ says how unusually similar two cars of a make are, $z^\text{S}$ says how unusually alike they look, and $I$ is what remains.
+A pair scores high if DINO finds it close although it does not look especially alike. The hope was that this is the signature of the same model under a different colour, viewpoint or background (Figure~\ref{fig:id_score}b).
+
+\paragraph{Gating.} An ungated score can rank a pair highly because DreamSim finds it very dissimilar, even when DINO also finds it dissimilar.
+The gated score therefore ranks, for each image $i$, only its $k = 20$ nearest same-make neighbours under DINO by $I_{ij}$ (Figure~\ref{fig:id_score}a).
+
+\paragraph{Pre-check.} Data: make scheme, \texttt{train} split (7{,}270 images), the 30 makes with at least two subclasses; conflicting images excluded. Fine labels are used only to score rankings.
+\begin{itemize}
+  \item \textbf{AUROC}: how well a score ranks same-subclass pairs above different-subclass pairs of a make (0.5 = chance).
+  \item \textbf{precision@5 (p@5)}: share of an image's 5 top-scored same-make neighbours that have its subclass.
+\end{itemize}
+Both are macro means over makes.
+\textbf{Rule, fixed before the run:} build the method only if the gated score beats DINO by $\geq 0.02$ in p@5, with the lower CI bound above 0.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{experiments/figures/identity_score_diagram.png}
+  \caption{The identity score.
+  (a)~Gating: for an anchor $i$, the score only re-ranks its DINO top-$k$ same-make neighbours; all other images are excluded.
+  (b)~The premise (schematic values): DreamSim measures only appearance, so a same-model pair with a different look gets a high identity score, and a different-model look-alike a low one.
+  (c)~What the data show (schematic values): DreamSim also rates same-model pairs as alike, because they share body shape, so the subtraction cancels the signal.
+  (d)~Measured on train (macro over 30 makes); dotted lines are chance. AUROC is not defined for the gated score.}
+  \label{fig:id_score}
+\end{figure}
+
+\section{Results}
+\begin{table}[ht]
+\centering
+\small
+\caption{Pre-check (train, make scheme, macro over 30 makes, single run).}
+\begin{tabular}{lcc}
+\toprule
+Score & AUROC & p@5 \\
+\midrule
+Frozen DINOv3-B & \textbf{0.799} & \textbf{0.903} \\
+DreamSim ensemble & 0.714 & 0.700 \\
+$I = z^\text{D} - z^\text{S}$ & 0.619 & 0.557 \\
+$I$, gated to the DINO top-20 & -- & 0.795 \\
+Chance & 0.500 & 0.274 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain of the gated score over DINO is $-0.109$ in p@5 (rule: $\geq +0.02$), and the AUROC gain of $I$ is $-0.180$.
+Subtracting DreamSim lowers AUROC in 30/30 makes and gated p@5 in 29/30.
+
+\paragraph{Exploratory follow-up} (same data, point estimates, not part of the rule). No combination beats DINO alone (AUROC / p@5):
+\begin{itemize}
+  \item $z^\text{D} - 0.5\,z^\text{S}$: 0.754 / 0.771;
+  \item $z^\text{D} + z^\text{S}$: 0.787 / 0.852;
+  \item $\min(z^\text{D}, z^\text{S})$: 0.758 / 0.851;
+  \item DreamSim re-ranking the DINO top-20: p@5 0.853;
+  \item DINO + the DreamSim DINOv2 or CLIP variant: 0.753 / 0.817 and 0.784 / 0.853.
+\end{itemize}
+The two z-scored similarities correlate at 0.59 within a make.
+
+\section{Decisions and interpretation}
+\paragraph{Findings.}
+\begin{itemize}
+  \item Verdict: stop. The identity score is worse than DINO alone, and the training method was not built.
+  \item DreamSim alone finds same-subclass neighbours far above chance (p@5 0.70 vs.\ 0.27).
+  \item The loss is largest where DreamSim is strongest: in FIAT and Lamborghini, DreamSim beats DINO (AUROC 0.86 vs.\ 0.62--0.65).
+  \item Frozen DINO's top-5 same-make neighbours share the subclass 90\% of the time, while its oracle-$K$ k-means ACC is 0.72.
+\end{itemize}
+\paragraph{Interpretation (opinion).}
+\begin{itemize}
+  \item "Looking alike" includes body shape, which is what defines a car model, so appearance and identity cannot be separated by subtraction.
+  \item The within-make variation that is not subclass variation is not mainly appearance either. Other explanations include year, trim and fine viewpoint, or the variation may be genuine within-subclass spread.
+  \item The subclass signal in DINO is already strong but local. The bottleneck is turning neighbourhoods into a partition, not the similarity itself. This motivated geosub and the clustering swap.
+\end{itemize}
+
+\section*{Limits and open questions}
+\begin{itemize}
+  \item One DreamSim model (ensemble), chosen beforehand; linear z-score combination only.
+  \item The p@5 CIs from 63.2\% subsamples are biased low (fewer same-subclass neighbours per image) and are not quoted. The verdict does not depend on them ($-0.11$ vs.\ $+0.02$).
+  \item Run on the make scheme. Given the margin, a repeat on \texttt{maskcon\_new} is not expected to change the verdict.
+  \item Untested variant: the same pipeline with soft-neighbour targets from DINO alone.
+\end{itemize}
+\end{document}

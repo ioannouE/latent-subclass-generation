@@ -1,0 +1,453 @@
+\newcommand{\doclabel}{Experiments}
+\newcommand{\documentversion}{1.0}
+\newcommand{\documentdate}{8 October 2026}
+\input{experiments/preamble}
+
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Learning Latent Subclasses for\\[2pt]
+Distribution-Preserving Image Generation\par}
+\vspace{3pt}
+{\large \itshape Experiments\par}
+\vspace{3pt}
+{\small\itshape Lefteris and Constantine \enspace |\enspace Version \documentversion\enspace |\enspace \documentdate}
+\end{center}
+
+
+\section*{0. The Problem}
+
+Images come with a coarse label (e.g., make of cars). Inside each make, there are hidden subclasses (the make-model, or year). The goal is a generator that preserves three things:
+\begin{itemize}
+    \item O1: the coarse distinctions
+    \item O2: the hidden subclasses and how common each \item O3: the variation inside each subclass
+\end{itemize}
+
+There are two use cases: \\
+\textbf{A}: distribution-preserving dataset synthesis \\
+\textbf{B}: generation guided by a few example images (k = 1, 5 or 10) from one subclass
+
+Experiments start by building the benchmark, which means data, metrics and controls, and validating the metrics before any method is scored. Frozen encoders and representation baselines are then evaluated.
+
+
+\section{Data Preparation}
+
+\textbf{Stanford Cars} has 16,185 photos of cars, split by the dataset authors into 8,144 train and 8,041 test images. Each image carries one official class, of which there are 196. A class is a make, model and year, for example, \textit{Acura TL Type-S 2008}.
+
+% \textbf{The hierarchy}
+\begin{table}[htb]
+    \centering
+    \begin{tabular}{l c c} 
+    \toprule
+      Level & What it is & Count \\ 
+    \midrule
+       Coarse & make (e.g, Audi, BMW) & 49 \\
+       Hidden Subclass  & make-model & 189 \\
+       Hidden Subclass  & make-model-year & 196 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Hierarchy of the Stanford Cars dataset}
+    \label{tab:stanford_cars}
+\end{table}
+
+Fine labels exist in evaluation only. 
+Splits: (i) train: 7,329 images, (ii) val: 815 images, (iii) test: 8,041 images
+
+\paragraph{Test halves for the real-vs-real floor.}
+To measure what a perfect generator would score in use case~A, the
+test set (7,954 images after excluding conflicting ones) is divided into two disjoint halves, \texttt{test\_A} and \texttt{test\_B}.
+\texttt{test\_A} plays the role of generated samples and \texttt{test\_B} plays the role of the real reference. The split is stratified by subclass, so that both halves contain every subclass in roughly equal proportion. Because the halves are disjoint, no image appears on both sides, and any remaining distance between them reflects sampling noise only. The scores of \texttt{test\_A} against \texttt{test\_B} are therefore the floor (control C2) that every generator is compared against in Table~\ref{tab:floor}.
+
+\subsection*{Episodes}
+Episodes are the test cases for use case B, example-guided synthesis. The method is given a small support set $S$ of $k$ images of one unseen subclass. It must generate new images from that subclass's distribution, not copy or lightly vary S. To judge this, each episode also holds a target set $T$, the other real images of the same subclass. Evaluation asks whether the samples look like the subclass beyond $S$, which means resembling $T$ and not just $S$.
+
+\begin{table}[htb]
+    \centering
+    \begin{tabular}{l c c c} 
+    \toprule
+      Family & Support S & Target T & Episodes \\ 
+    \midrule
+       $single\_test\_k\{1,5,10\}$ & k test images of one subclass & remaining test images of that class & 945 each\footnotemark[1] \\
+      $single\_train\_k\{1,5,10\}$  & k train images (not val) & all test images of the class & 945 each \\
+       $mixed\_k10$  & 2 subclasses of 1 make\footnotemark[2] & remaining test images of both & 2,715 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Episodes for testing example-guided synthesis}
+    \label{tab:episodes}
+\end{table}
+
+\footnotetext[1]{189 classes × 5}
+\footnotetext[2]{10 images mixing subclasses of one make at ratios of $r \in \{0.2, 0.5, 0.8\}$}
+
+
+\section{Controls \& Metrics}
+
+\subsection*{Controls}
+\textbf{Controls }are fake "generators" with a known defect, used to check that the metrics catch the defect.
+
+\begin{table}[htb]
+    \centering
+    \begin{tabular}{lll} 
+    \toprule
+      Control & What it returns & What it tests \\ 
+    \midrule
+       C1 & Train images & Copying \\
+       C1b copy-support  & The support images with light augmentation & Exemplar dependence \\
+       C1b retrieve-NN  & The train images nearest to the support & Exemplar dependence \\
+       C2 & Other real images & Defines the real-vs-real floor \\
+       C3 & Right make, uniform over subclasses & Subclass prevalence \\
+       C4 & The medoid of a subclass, repeated & No within-subclass variation \\ 
+       C5 & Only the largest subclass per make & Rare subclasses missing \\
+       C6 & Blurred and JPEG-compressed images & Realism \\
+    \bottomrule
+    \end{tabular}
+    \caption{Controls for metric validation}
+    \label{tab:controls}
+\end{table}
+
+C2 is a fake generator that returns real images. In use case A, \texttt{test\_A} plays the role of the generated samples and \texttt{test\_B} plays the role of the real reference. The two halves are disjoint (no image appears on both sides) and stratified by subclass, so both contain every subclass in rougly the same proportions. 
+
+A pefect generator would produce images that come from exactly the same distribution as real data. \texttt{test\_A} is exactly this: genuinly real images, with the right makes, the right subclass proportions and the right within-subclass variation. Because the halves don't overlap, it isn't just copying either. So case C2 is the best any generator can possibly score. 
+
+For use case B, the same logic applies, but the "generated" images are test images drawn per episode.
+
+
+
+
+
+
+\subsection*{Metrics}
+
+All distances are computed on L2-normalised vectors. Macro means are over makes, with 95\% bootstrap CIs.
+
+\subsubsection*{Representation metrics R1–R5: do the embeddings contain the hierarchy?}
+
+\begin{itemize}
+    \item R1: coarse-level (make) accuracy (kNN and probe)
+    \item R2: subclass discovery (k-means ACC/NMI/ARI with oracle K and with label-free $\hat{K}$, within-make Recall@1, fine probe)
+    \item R3: $\Delta0 < \Delta1 < \Delta2$ odering
+    \item R4: within-subclass variance ration
+    \item R5: stability, and $\hat{K}$ error on single-subclass makes
+\end{itemize}
+
+\textbf{R1 Coarse accuracy}: kNN@20 and linear-probe accuracy for predicting the make. This measures whether the embedding separates makes (O1). 
+
+\textbf{R2 Subclass discovery}: Per make with $K_c \geq 2$, test embeddings are projected on the make's top 50 PCs and clustered with k-means. \\
+-- ACC, NMI and ARI compare clusters to true subclasses. ACC uses Hungarian matching of clusters to classes. NMI is the mutual information between clustering and labels. ARI is agreement of pairs, corrected for chance. \\
+-- Oracle K uses the true $K_c$, so it is labelled "uses K". $\hat{K}$ is label-free (silhouette sweep over K, with a gap-statistic fallback). The gap between the two shows how much the unknown K hurts. \\
+-- Within-make Recall@1 asks whether an image's nearest neighbour in the same make is the same subclass. \\
+-- Within-make fine probe is a logistic regression trained on the make's train images. It asks whether the subclass information is present at all, even if clustering can't find it.
+
+\textbf{R3 Hierarchy geometry}:
+$\Delta0$ is the mean squared distance between same-subclass pairs. $\Delta1$ is same make but different subclass. $\Delta2$ is different make.
+We want $\Delta0 < \Delta1 < \Delta2$.  $\Delta0 / \Delta1$ is how tightly subclasses are packed relative to their neighbours.
+
+\textbf{R4 Within-subclass variation}: \\
+-- $var\_ratio$ is within-subclass trace covariance divided by within-make trace covariance. Low means the subclass explains most of the make's spread. High means subclasses are not the main source of variation. \\
+-- $pr\_subclass$ is the participation-ratio effective rank, i.e. how many dimensions the variation spans.
+
+\textbf{R5 Stability}: ARI between k-means runs across seeds and across bootstrap resamples.
+
+-- For $K_c = 1$ makes it reports $khat\_error = \hat{K} - 1$, where positive means over-fragmentation.
+
+
+\subsubsection*{Use case A: generation metrics G1–G7}
+
+\begin{itemize}
+    \item G1: Realism
+    \item G2: Coarse fidelity
+    \item G3: Subclass prevalence
+    \item G4: Rare subclass coverage
+    \item G5: Within-subclass fidelity
+    \item G6: Group alignment (for methods that output groups)
+    \item G7: Copying
+\end{itemize}
+
+\textbf{G1 Realism}: \\
+-- FID is the Fréchet distance between Inception feature Gaussians. \\
+-- KID is an unbiased kernel MMD, which makes it safe for small n. \\
+-- Precision/recall use k-NN balls. Precision is the share of samples that look real. Recall is the share of the real distribution covered. \\
+-- Density/coverage are more outlier-robust versions of precision and recall.
+
+\textbf{G2 Coarse fidelity (O1)}: The make classifier's accuracy against the requested make, and the TV distance between the make histogram of samples and of test.
+
+\textbf{G3 Subclass prevalence (O2)}: Per make, the TV distance and add-one-smoothed KL between the fine classifier's histogram on samples and the real subclass histogram. It is restricted to the make's own classes so it isolates O2 from O1.
+
+\textbf{G4 Rare subclasses}: Rare means the bottom quartile of subclasses by train frequency. A subclass is covered if at least 5 samples are confidently assigned to it. The confidence threshold $\tau$ is set on val so that the classifier is at least 90\% accurate above it.
+
+\textbf{G5 Within-subclass fidelity (O3)}: Per covered class, in CLIP space, KID and coverage between the samples assigned to it and the test images of that class. \\
+-- The reported number is excess KID: the KID minus a real ceiling (train images of the class against test images of the class, same n). \\
+-- The ratio version is kept but flagged ill-conditioned, because the ceiling is centred on 0.
+
+\textbf{G6 Group alignment}: Only for methods that output groups. It builds a KID cost matrix between generated groups and real subclasses, solves it with Hungarian matching, and reports purity and entropy of each group.
+
+\textbf{G7 Copying}: SSCD cosine similarity of each sample to its nearest train image. It reports the mean and the share above 0.5, against a null made of test→train similarities.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection*{Use case B: episode metrics B1–B6 (16 generated images per episode)}
+
+\begin{itemize}
+    \item B1: Hit rate
+    \item B2: Beyond-support fidelity
+    \item B3: Exemplar dependence
+    \item B4: Diversity
+    \item B5: Mixed-support proportion error
+    \item B6: Trends against k
+\end{itemize}
+
+\textbf{B1 Hit rate}: Share of samples the fine classifier assigns to the support's subclass.
+
+\textbf{B2 Beyond-support fidelity}: KID and coverage against $T$ (unseen images of the subclass) and, separately, against $S$.
+
+\textbf{B3 Exemplar dependence}. Max SSCD similarity to $S$, relative to how similar real $T$ images are to $S$. A ratio above $1$ means the samples are closer to the support than a genuine new image would be.
+
+\textbf{B4 Diversity}: Mean pairwise CLIP distance among samples, divided by the same quantity within $T$. It is near 0 for prototype collapse.
+
+\textbf{B5 Mixed supports}: Absolute error between the predicted proportion of subclass $a$ and the requested ratio $r$.
+
+\textbf{B6}: B1–B4 as a function of $k$.
+
+
+\section{Models}
+
+\subsection*{Frozen Encoders}
+\textbf{DINOv3-B} and \textbf{DINOv3-L} \\
+\textbf{CLIP ViT-L/14} \\
+\textbf{SSCD} (a copy-detection model) \\
+\textbf{Inception} pool3 for FID/KID.
+
+\section*{Representation Learning Approaches}
+\textbf{SupCon}: pulls together images of the same make. \\
+\textbf{SimCLR}: treats each image as its own class. \\
+\textbf{SupCon + SimCLR}: a weighted sum of the two. \\
+\textbf{MaskCon}: MoCo with soft positives among same-make queue entries. \\
+\textbf{FALCON}: learns a fine-to-coarse assignment over K fine classes. It uses K.
+
+
+\section{Main Findings}
+
+
+\subsection{The benchmark and metrics work as intended}
+After removing 154 images that appear under conflicting labels (train 59 / val 8 / test 87), the benchmark has 49 makes and 189 hidden make-model subclasses. 19 makes have a single subclass. In controls-versus-metrics validation, no expected failure was missed. Each control is caught by the metric built for it.
+
+
+
+Table~\ref{tab:floor} gives the real-vs-real floor (control C2), i.e., what a perfect generator scores on each metric. It is obtained by comparing two disjoint, subclass-stratified halves of the test set, so any remaining gap reflects sampling noise only. The floor is not always the naive ideal: for example, make accuracy is 0.877 rather than 1, and 13.6\% of real test images exceed the copy threshold (G7) against the train set. 
+
+Table~\ref{tab:metric-validation} then scores each control against this floor. Every control deviates strongly from the floor on the metric designed to catch it: copying raises G7 from 0.136 to 1.00 (C1); support-copying inflates the B3 ratio to 3.79 against a floor of 1.00 (C1b); uniform subclass sampling and majority-only sampling raise the G3 TV from 0.019 to 0.048 (C3) and 0.419 (C5); prototype collapse drops G1 recall from 0.799 to 0.0001 and B4 diversity from 1.03 to 0 (C4); and blur and JPEG compression raise FID from 4.97 to 103.9 (C6). All 17 expected failures were detected, so the metrics are sensitive to the defects they target and can be used to score generators.
+
+
+\begin{table}[htb]
+    \centering
+    \small
+    \caption{Real-vs-real floor (control C2): what a perfect generator scores. Use case~A compares \texttt{test\_A} (as samples) against \texttt{test\_B}; use case~B draws test images like generated ones for each episode (set \texttt{single\_test\_k5}).
+    Values are reported with 95\% CIs where the metric has them.
+    $\uparrow$/$\downarrow$: direction of improvement; ``=\,floor'' means the floor itself is the target value. % Both families of numbers are bounded by the evaluators (subclass top-1 0.859, make top-1 0.879 on test), and the B1 floor (0.9997) exceeds the evaluator's test accuracy; see text. Single seed.
+    }
+\label{tab:floor}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+ & Metric & Floor [95\% CI] & Better \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Use case A: \texttt{test\_A} vs.\ \texttt{test\_B}}} \\
+ & G1 FID                          & 4.974                          & $\downarrow$ \\
+ & G1 KID                          & $-8.3\times10^{-6}$            & $\downarrow$ \\
+ & G1 recall                       & 0.799                          & $\uparrow$ \\
+ & G2 make accuracy                & 0.877 [0.862, 0.891]           & $\uparrow$ \\
+ & G2 prevalence TV                & 0.026                          & $\downarrow$ \\
+ & G3 TV                           & 0.019                          & $\downarrow$ \\
+ & G3 KL                           & 0.0024                         & $\downarrow$ \\
+ & G4 covered                      & 1.000                          & $\uparrow$ \\
+ & G4 rare covered                 & 1.000                          & $\uparrow$ \\
+ & G5 excess KID                   & 0.0185 [0.0039, 0.0351]        & $\downarrow$ \\
+ & G5 KID ratio (ill-conditioned)  & 0.528                          & $\downarrow$ \\
+ & G5 coverage ratio               & 1.033                          & $\uparrow$ \\
+ & G7 copies (share $>0.5$)        & 0.136                          & $\downarrow$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Use case B: real episodes}} \\
+ & B1 hit rate                     & 0.9997 [0.9995, 0.9999]        & $\uparrow$ \\
+ & B2 KID vs.\ $T$                 & $-0.0002$ [$-0.0035$, 0.0032]  & $\downarrow$ \\
+ & B2 coverage vs.\ $T$            & 0.678 [0.668, 0.687]           & $\uparrow$ \\
+ & B3 ratio to $S$                 & 1.005 [0.996, 1.014]           & =\,floor \\
+ & B4 diversity ratio              & 1.028 [1.021, 1.036]           & =\,floor \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[htb]
+\centering
+\caption{Metric validation: expected failures. Each control is scored against the real-vs-real floor (in parentheses). All 17 expected failures were caught (0 missed).}
+\label{tab:metric-validation}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Control & Metric expected to fail & Value (floor) \\
+\midrule
+C1 copy-train         & G7 copies                  & 1.00 (0.136) \\
+C1b copy-support      & B3 ratio to S; B2 KID vs T & 3.79 (1.00); 0.478 ($-$0.0002) \\
+C1b retrieve-NN       & B3 ratio to S; B2 KID vs T & 1.11 (1.00); 0.093 ($-$0.0002) \\
+C3 coarse-only        & G3 TV; G3 KL               & 0.048 (0.019); 0.014 (0.002) \\
+C4 prototype collapse & G1 recall; G5 excess KID; G5 coverage ratio; B4 diversity & 0.0001 (0.799); 1.99 (0.019); 0.148 (1.033); 0 (1.03) \\
+C5 majority-only      & G3 TV; G3 KL; G4 covered; G4 rare covered & 0.419 (0.019); 1.36 (0.002); 0.554 (1); 0.214 (1) \\
+C6 degraded           & G1 FID; G1 KID             & 103.9 (4.97); 0.094 ($-$0.00001) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Fronzen encoders}
+DINOv3-L is best, and subclass structure is only moderately recoverable.
+
+% requires \usepackage{booktabs}
+\begin{table}[htb]
+\centering
+\caption{Frozen encoders on test. Macro means over makes. ACC (oracle $K$) uses the true number of subclasses; ACC ($\hat{K}$) is label-free. 95\% CIs in brackets where shown. The last row is a supervised reference, not a baseline.}
+\label{tab:frozen-encoders}
+\begin{tabular}{lcccc}
+\toprule
+Encoder & kNN make & ACC (oracle $K$) & ACC ($\hat{K}$) & ARI (boot) \\
+\midrule
+DINOv3-L & \textbf{0.973} & \textbf{0.782} [0.761, 0.804] & \textbf{0.698} & \textbf{0.886} \\
+DINOv3-B & 0.949 & 0.717 [0.696, 0.746] & 0.619 & 0.837 \\
+CLIP-L   & 0.921 & 0.717 [0.678, 0.729] & 0.581 & 0.664 \\
+SSCD     & 0.242 & 0.452 & 0.333 & 0.321 \\
+\midrule
+Fine-label oracle (reference) & 0.901 & 0.928 & 0.849 & 0.921 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Representation baselines}
+
+Values are reported in macro mean: the average of per-group scores, where each group counts equally regardless of size. 
+% requires \usepackage{booktabs}, \usepackage{graphicx}
+\begin{table}[htb]
+\centering
+\caption{Representation baselines on test (DINOv3-B, 256\,px crops, last 4 blocks fine-tuned, 50 epochs, untuned, one seed, make labels only). Macro means over makes. ACC (oracle $K$) uses the true number of subclasses; ACC ($\hat{K}$) is label-free. $\Delta_0/\Delta_1$ and $\Delta_1/\Delta_2$: lower is better. $\hat{K}$ err is $\hat{K}-1$ on the 19 single-subclass makes (lower is better). FALCON is given $K=189$.} % Differences of a few hundredths in ACC between frozen, SupCon, MaskCon and FALCON lie within the CIs and should not be read as a ranking.}
+\label{tab:repr-baselines}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Method & kNN make & ACC (oracle $K$) & ACC ($\hat{K}$) & $\Delta_0/\Delta_1$ & $\Delta_1/\Delta_2$ & Var.\ ratio & ARI (boot) & $\hat{K}$ err \\
+\midrule
+Frozen DINOv3-B (reference) & 0.949 & 0.717 [0.696, 0.746] & 0.619 & 0.630 & 0.744 & 0.690 & 0.837 & 1.16 \\
+\midrule
+SupCon (make labels)        & 0.968 & 0.718 [0.694, 0.739] & 0.634 & 0.645 & 0.719 & 0.703 & 0.830 & 1.26 \\
+SimCLR                      & 0.813 & 0.583 [0.578, 0.624] & 0.478 & 0.778 & 0.847 & 0.821 & 0.709 & 2.68 \\
+SupCon + SimCLR             & 0.942 & 0.695 [0.673, 0.723] & 0.595 & 0.738 & 0.813 & 0.787 & 0.758 & 3.68 \\
+MaskCon                     & 0.953 & 0.705 [0.685, 0.731] & 0.582 & 0.648 & 0.744 & 0.707 & 0.830 & 1.47 \\
+FALCON                      & 0.967 & 0.698 [0.673, 0.721] & 0.613 & 0.700 & 0.710 & 0.754 & 0.812 & 1.47 \\
+
+\midrule
+GEORGE stage 1 (ERM)        & 0.978 & 0.743$^{\dagger}$    & 0.640 & 0.682 & 0.644 & 0.739 & 0.834 & 1.42 \\
+GEORGE (group DRO)          & 0.977 & 0.746$^{\dagger}$    & 0.638 & 0.678 & 0.653 & 0.734 & 0.829 & 1.42 \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+-- SupCon only helps on the coarse level \\
+-- SimCLR hurts on every metric \\
+-- MaskCon and FALCON sit within the range of frozen DinoV3  \\
+-- All over-fragment $K_c = 1$ 
+
+-- GEORGE is the best fine-tuned model on the coarse level (kNN make 0.977) and slightly above frozen on oracle-$K$ ACC (0.746 vs.\ 0.717), a gain about the width of the other rows' CIs (one seed) \\
+-- GEORGE's gain comes from its ERM stage, not from its clustering: ERM alone matches group DRO, because the DRO objective still predicts only the make \\
+-- GEORGE does not improve subclass geometry: $\Delta_0/\Delta_1$ (0.68 vs.\ 0.63) and var.\ ratio (0.73 vs.\ 0.69) are worse than frozen \\
+-- All over-fragment $K_c = 1$; GEORGE's own $K$ search starts at 2, so it always splits single-subclass makes
+
+\begin{table}[htb]
+    \centering
+    \caption{GEORGE's own clusters against k-means on frozen DINOv3-B. Scored on the \emph{train} images (the only ones GEORGE clusters), so not comparable to Table~\ref{tab:repr-baselines}. Macro means over the 30 makes with $K_c \geq 2$, with 95\% CIs; one seed. The true mean $K_c$ is 5.7.}
+    \label{tab:george-clusters}
+    \footnotesize
+    \begin{tabular}{lcccc}
+    \toprule
+    Clustering & ACC & NMI & ARI & mean $K$ \\
+    \midrule
+    GEORGE (ERM features, UMAP + GMM, own $K$) & 0.701 [0.698, 0.721] & 0.667 [0.662, 0.687] & 0.559 [0.551, 0.583] & 5.4 \\
+    Frozen DINOv3-B, k-means, oracle $K$ (uses $K$) & 0.704 [0.689, 0.733] & 0.599 [0.586, 0.633] & 0.511 [0.490, 0.550] & 5.7 \\
+    Frozen DINOv3-B, k-means, label-free $\hat{K}$ & 0.592 [0.581, 0.631] & 0.530 [0.507, 0.582] & 0.421 [0.391, 0.461] & 6.4 \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+GEORGE's own clustering is the best label-free clustering so far: without knowing $K$ it matches k-means given the oracle $K$ on ACC and exceeds it on NMI (CIs do not overlap). This structure does not reach the embedding, since training on the clusters with group DRO leaves the subclass metrics in Table~\ref{tab:repr-baselines} at the baseline level. Caveats: the clustering is scored on the images the ERM model was fit on (final train loss 0.011); the contributions of the ERM features and of UMAP + GMM have not been separated; the 19 single-subclass makes are excluded.
+
+% ---- Section 1 (Data Preparation): label scheme 
+
+\paragraph{MaskCon label scheme.}
+In addition to the default hierarchy (coarse label: make; hidden subclass: make-model), the benchmark supports the label protocol of MaskCon~\cite{feng2023maskcon}. In this protocol, the 196 official classes are grouped into eight coarse body types (Cab, Sedan, SUV, Convertible, Coupe, Hatchback, Wagon, Van), and the hidden subclass is the official class itself (196 subclasses). The grouping is taken from the authors' released code. it contains 18, 50, 36, 30, 29, 14, 6 and 13 classes per body type. % Table~8 of the MaskCon paper lists 7 Wagon and 12 Van classes; the difference is the class ``Ford E-Series Wagon Van'', which the released code assigns to Van, and the released assignment is used here. The scheme is selected through a configuration option (\texttt{labels: maskcon}) and leaves the splits, the crops and all results of the default scheme unchanged. It is available for representation training, representation evaluation and embedding visualisation; episodes and the generation metrics (G1--G7, B1--B6) still use the default scheme.
+
+% ---- Section 4 (Main Findings): reproduction 
+\subsection{MaskCon reproduction}
+To validate the implementation, the Stanford Cars196 experiment of MaskCon was reproduced with the published recipe and compared with Table~6 of the original paper. Retrieval is measured by Recall@$K$ on the 196 fine classes of the test set. % The reported values are those of the last epoch of a single run (seed 1228); the test set was logged every 10 epochs but never used to select an epoch or to tune any setting.
+
+\begin{table}[h]
+\centering
+\caption{MaskCon on Stanford Cars196 (8 body-type coarse classes): Recall@$K$ (\%) of the
+original paper and of the reproduction (single run, last epoch).}
+\begin{tabular}{lcccc}
+\toprule
+ & R@1 & R@2 & R@5 & R@10 \\
+\midrule
+MaskCon, original paper (Table~6) & 45.53 & 58.56 & 74.36 & 84.36 \\
+MaskCon, reproduction             & 46.28 & 59.19 & 74.28 & 83.87 \\
+Difference                        & +0.75 & +0.63 & $-$0.08 & $-$0.49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four values lie within about one point of the published ones, so the implementation is considered reproduced. % Test Recall@1 increased steadily from 21.5\% before training to 46.3\% after 200 epochs. Two deviations from the original setup apply: the 154 conflicting images were removed, as in every experiment (8{,}077 training and 7{,}954 test images remain, from 8{,}144 and 8{,}041), and training used fp32 with cuDNN benchmark mode, so it is not bit-wise reproducible. The run uses the original pipeline rather than the bbox15 crops, so it validates the method only and does not enter the comparison tables.
+
+% ---- Section 4 / 3: baselines on the MaskCon scheme ----------------------
+\paragraph{Representation baselines under the MaskCon label scheme.}
+SupCon, SimCLR, SupCon+SimCLR, MaskCon and FALCON were also trained on the body-type labels with the same controlled recipe as under the default scheme. 
+Their embeddings and UMAP/t-SNE visualisations of all encoders were generated for both label schemes. % The representation metrics (R1--R5) for the body-type scheme have not been
+computed yet.
+
+
+
+\section{What's next}
+
+\subsubsection*{Dropping / metrics}
+
+\begin{table}[htb]
+\centering
+\small
+\caption{Which control validates which metric. Each metric is scored on the control that has the matching defect and compared with the real-vs-real floor (C2). All values are in Table~\ref{tab:metric-validation}.}
+\label{tab:metric-control-map}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Metric & Control(s) that should trip it & Defect detected \\
+\midrule
+G1 FID, KID          & C6 degraded                  & Poor realism (blur, JPEG) \\
+G1 recall            & C4 prototype collapse        & Missing coverage of real distribution \\
+G3 TV, KL            & C3 coarse-only; C5 majority-only & Wrong subclass prevalence \\
+G4 covered, rare covered & C5 majority-only         & Rare subclasses missing \\
+G5 excess KID, coverage ratio & C4 prototype collapse & No within-subclass variation \\
+G7 copies            & C1 copy-train                & Copying training images \\
+B2 KID vs.\ $T$      & C1b copy-support, retrieve-NN & Samples match $S$ but not new images of the subclass \\
+B3 ratio to $S$      & C1b copy-support, retrieve-NN & Dependence on the support images \\
+B4 diversity         & C4 prototype collapse        & Collapse to one image \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Not tested by any control:} G2, G5 KID ratio, G6, B1, B5, B6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Developing a representaion approach}
+All trained variants fail at subclass discovery. Coarse labels improve make kNN only. $var\_ratio$ says most within-make variance is not the subclass. $\hat{K}$ over-fragments. 
+% The shared cause is probably nuisance factors (viewpoint, colour, background) dominating the within-make geometry.  Nothing tells the models which factors to ignore?
+
+\bibliographystyle{plainnat}   % or: unsrt, abbrv, ieeetr, alpha, etc.
+\bibliography{references} 
+
+
+\end{document}

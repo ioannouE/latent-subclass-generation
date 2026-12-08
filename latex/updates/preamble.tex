@@ -1,0 +1,52 @@
+% Shared preamble for all weekly updates (updates/YYYY-MM-DD.tex).
+% Same look as experiments_v2.tex. Paths are relative to the project root,
+% because every update is compiled through main.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage[margin=21mm,headheight=14pt,footskip=10mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{1.5em}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Weekly update \enspace|\enspace \updatedate}
+\fancyfoot[R]{\footnotesize\thepage}
+
+% Title block; each update defines \updatedate and \updatetitle.
+\newcommand{\updateheader}{%
+  \begin{center}
+  {\LARGE\bfseries Learning Latent Subclasses for\\[2pt]
+  Distribution-Preserving Image Generation\par}
+  \vspace{3pt}
+  {\large\itshape Weekly update: \updatetitle\par}
+  \vspace{3pt}
+  {\small\itshape Lefteris and Constantine \enspace|\enspace \updatedate}
+  \end{center}}

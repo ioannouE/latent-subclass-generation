@@ -1,0 +1,186 @@
+% !TEX root = ../main.tex
+\input{updates/preamble}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\newcommand{\updatedate}{8 December 2026}
+\newcommand{\updatetitle}{Unknown $K$, failure analysis and a stronger generator}
+\begin{document}
+\updateheader
+
+\textbf{Summary.} Since 23 November we have studied subclass recovery when the number of subclasses $K$ is unknown, analysed where it fails, and replaced the image generator.
+With $K$ unknown, training on top of DINOv3-L adds nothing once $K$ is estimated well: the estimate of $K$, not the embedding, limits the result. Using the patch tokens in place of the CLS token does not help either.
+DiT-B/2 now renders the requested car model 81\% of the time (UNet 54\%, real images 85\%), and generation follows the quality of the conditioning labels.
+{\small\itshape All numbers are means over 3 seeds. Conflicting images are excluded from every split: Cars body type 211, Cars make 154, CIFAR-100 90.}
+
+\section{Representation: recovering subclasses without knowing $K$}
+\textbf{Setup.} Each training image has only a coarse label: a car's body type (8 classes) or a CIFAR-100 superclass (20). Each coarse class hides $K_c$ subclasses: car models (196) or the 100 CIFAR classes. The baseline is \emph{frozen DINOv3-L}, a pretrained encoder whose features we cluster with $k$-means within each coarse class. \emph{KSub} is a small head trained on those features with one prototype per subclass. We score a clustering by its accuracy (ACC) after an optimal matching of clusters to the true subclasses. \emph{ACC own} scores a method's final clusters. With $K$ given, KSub beat frozen DINOv3-L (Cars .820 vs .800, CIFAR-100 .919 vs .892; 23 November). Here $K$ is estimated without labels ($\hat K$): cluster the frozen features for each candidate $K$ and keep the best-scoring one.
+
+\begin{center}
+\begin{minipage}[c]{.55\linewidth}
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8mm},
+  arr/.style={-{Latex[length=1.6mm]}}]
+\node[box, fill=black!6] (f) {frozen\\DINOv3-L};
+\node[box, right=of f] (k) {estimate\\$\hat K$ per class};
+\node[box, right=of k, fill=orange!15] (t) {\textbf{\textcircled{1}} train KSub\\with $P$ prototypes};
+\node[box, below=6mm of t, fill=orange!15] (r) {\textbf{\textcircled{2}} final clusters:\\$R$ per class};
+\draw[arr] (f) -- (k); \draw[arr] (k) -- (t); \draw[arr] (t) -- (r);
+\draw[arr] (k) |- (r);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Arm & $P$ (training) & $R$ (final) \\
+\midrule
+frozen & no training & $\hat K$ \\
+a1 & $\hat K$ & re-estimated on $z$ \\
+a2 & $2\hat K$ & re-estimated on $z$ \\
+m2 & $2\hat K$ & merge pairs until separated \\
+a2f & $2\hat K$ & $\hat K$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+{\small\textbf{Figure 1.} $K$ is used twice: \textcircled{1} as the number of prototypes in training and \textcircled{2} as the number of final clusters. Too few prototypes merge real subclasses in the embedding $z$ for good. Too many do no harm to $z$, but the extra clusters must then be removed. Each arm makes a different choice.}
+
+\textbf{What we tried, in order.} Each number is ACC own (higher is better). KSub is compared with frozen DINOv3-L clustered with the same $\hat K$. Bold marks a clear gain. Settings were chosen on val; test was scored once.
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.7cm} c cc cc X@{}}
+\toprule
+ & & \multicolumn{2}{c}{Cars body type} & \multicolumn{2}{c}{CIFAR-100} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Idea & Split & KSub & frozen & KSub & frozen & Why \\
+\midrule
+Plug in $\hat K$ for both \textcircled{1} and \textcircled{2} & test & .721 & .719 & .725 & .724 & Too few prototypes merge subclasses: Cab has $\hat K$ 6.7 vs 18 true. \\
+Over-split training (a1, a1.5, a2); val picks a1 & test & .657 & .659 & \textbf{.789} & .725 & On Cars the re-estimated $K$ is capped at 25, but Sedan has 50 subclasses. \\
+Better $K$ estimator per dataset, a1 & test & .715 & .719 & .796 & .791 & Frozen gains as much (+.06 on both). \\
+Over-split, then merge (m2) & val & .669 & .749 & .702 & .792 & The merge rule hardly merges: Sedan keeps 87--100 clusters for 50 subclasses. \\
+a2f: over-split, final $R=\hat K$ & val & .743 & .749 & .793 & .792 & $z$ is fine (ACC with true $K$ .817 / .894), but the $\hat K$ readout caps ACC own. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{a2f on test.} Metrics fixed before test: label-free $k$-means on $z$ (ACC $\hat K$), stability (ARI over bootstrap clusterings) and within-subclass spread (var ratio). A difference counts if it exceeds twice the seed std.
+\begin{center}\small
+\begin{tabular}{@{}l cc cc cc cc@{}}
+\toprule
+ & \multicolumn{2}{c}{ACC $\hat K$ $\uparrow$} & \multicolumn{2}{c}{ARI boot $\uparrow$} & \multicolumn{2}{c}{var ratio $\downarrow$} & \multicolumn{2}{c}{ACC own $\uparrow$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Dataset & frozen & a2f & frozen & a2f & frozen & a2f & frozen & a2f \\
+\midrule
+CIFAR-100 & .778 & \textbf{.858} & .891 & \textbf{.978} & .773 & \textbf{.737} & .791 & .788 \\
+Cars body type & .660 & .679 & .874 & .890 & \textbf{.429} & .462 & .719 & .713 \\
+Cars make & .698 & \textbf{.715} & .886 & .849 & \textbf{.635} & .692 & .705 & .705 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Over-splitting makes $z$ easier to cut when subclasses are distinct (CIFAR-100). On Cars the frozen space is already as good, and a2f spreads the subclasses. The small gain on make was not predicted by val. ACC own is level on all three datasets. Estimating $K$ costs most of the known-$K$ gain: Cars .72 vs .81 and CIFAR-100 .80 vs .92.
+
+\textbf{Other features than the CLS token} (val, rule fixed in advance: switch only for $\geq$ +.02 ACC on one dataset). DINOv3-L also outputs one token per image patch. Neither the mean of the patch tokens nor CLS and patch mean concatenated beats the CLS token alone (Cars, $k$-means with true $K$: CLS .810, CLS + patch mean .779, patch mean .461; CIFAR-100: CLS .893 is best), so CLS stays.
+
+\section{Where subclass recovery fails}
+A subclass \emph{fails} when fewer than half of its test images land in its matched cluster (diagnostic only; nothing was chosen on test).
+\begin{center}\footnotesize
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+Failed subclasses (out of) & Cars body type (196) & Cars make (170) & CIFAR-100 (100) \\
+\midrule
+Known $K$: frozen $k$-means / KSub & 33 / 27 & 35 / 32 & 4 / 3 \\
+Unknown $K$: frozen $k$-means / a2f & 42 / 34 & 47 / 43 & 16 / 17 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Most failures are shared} near-twins that the frozen features already confuse: model years, trims and cab styles of one model, rebadged cars; CIFAR boy/girl, willow/oak/maple, otter/beaver.
+\item \textbf{KSub's own losses} (8 of its 27 on Cars body type) are merges of one close relative that $k$-means had kept apart (Figure 2), often in only one or two seeds. Frozen features with diffusion maps fail on only 22. KSub raises the similarity of the pair, e.g.\ Maybach/Bentley from .57 to .80.
+\item \textbf{Coarse confusion drops} with KSub (Wagon$\to$Sedan 17\% $\to$ 3--5\%). The exception is rebadges on the make scheme: GMC$\to$Chevrolet rises from 15\% to 26\%.
+\item \textbf{With $K$ unknown,} the under-estimated classes (Cab $\hat K$ 6.7 of 18; CIFAR aquatic mammals and trees, 2 of 5; Audi, 2 of 13) force failures that no method recovers.
+\end{itemize}
+\begin{center}
+\begin{minipage}[c]{.64\linewidth}
+\includegraphics[width=\linewidth]{figures/failures/cars_ksub_merges.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.33\linewidth}\footnotesize
+\textbf{Figure 2.} Subclasses only KSub loses (Cars body type, seed 0). Blue: test images of subclass A in its largest KSub cluster. Orange: images of B in the same cluster. Rows: Maybach Landaulet with Bentley Continental Supersports; Silverado 1500 Hybrid Crew Cab with Regular Cab; Hyundai Accent with Sonata Hybrid.
+\end{minipage}
+\end{center}
+
+\newpage
+\section{Generation: a stronger generator}
+We keep the generator fixed and change only its conditioning label. That label is the coarse class (lower bound), a cluster id from an encoder, or the true fine class (oracle, upper bound). Each rung is scored on Cars body type, test.
+\emph{Label ACC} is the matched accuracy of the cluster labels against the true models on train.
+\emph{CAS subclass} trains a classifier on generated images only and reports its fine-class accuracy on real test images.
+
+\textbf{DiT-B/2 replaces the UNet.} We use the official DiT code, unchanged, with the same SD-VAE and labels. The training length (75k steps) and the number of DDIM steps (25) were chosen on val by the rules used for the UNet.
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l cc ccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Coarse label} & \multicolumn{5}{c}{Oracle fine label} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-8}
+Generator & FID $\downarrow$ & KID $\downarrow$ & E1 fine acc.\ $\uparrow$ & G3 TV $\downarrow$ & G5 excess KID $\downarrow$ & CAS sub.\ $\uparrow$ & G7 copies \\
+\midrule
+UNet (64M, 0.4 GPU-h) & 22.5 & .0158 & .539 & .130 & 2.82 & -- & .164 \\
+DiT-B/2 (8.7 h on 4 GPUs) & \textbf{11.1} & \textbf{.0063} & \textbf{.814} & \textbf{.056} & \textbf{1.03} & .747 & .115 \\
+\midrule
+Real images (reference) & -- & -- & .847 & .049 & -- & .873 & .130 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small E1: the fine evaluator recognises the requested model. G3: total-variation distance between the generated and real subclass mixes. G5: within-subclass realism; the prototype-collapse control scores 2.09. G7: share of near-copies of training images. The CAS reference is a classifier trained on real train images.}
+
+The UNet was the bottleneck. DiT's oracle comes close to real images on E1 and G3. Its within-subclass variation is no longer worse than the collapse control, and it copies less than real images do. The gap between the coarse and oracle labels is now wide (CAS .067 $\to$ .747), which leaves room for better cluster labels to show.
+
+\begin{center}
+\begin{minipage}[c]{.45\linewidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5.4cm, xmin=.45, xmax=1.03, ymin=0, ymax=.92,
+  xlabel={label ACC (train)}, ylabel={CAS subclass (test)}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}, every node near coord/.append style={font=\scriptsize}]
+\addplot[gray, dashed, domain=.45:1.03] {0.231+0.529*x};
+\addplot[black!45, densely dotted, thick, domain=.45:1.03] {0.067} node[pos=.08, above, font=\scriptsize, black!60, anchor=south west] {coarse only};
+\addplot[black!45, densely dotted, thick, domain=.45:1.03] {0.873} node[pos=.08, below, font=\scriptsize, black!60, anchor=north west] {real train};
+\addplot[only marks, mark=*, mark size=1.8pt, color=blue!70!black] coordinates
+  {(.500,.485) (.720,.618) (.724,.617) (.794,.662) (.814,.666) (1.0,.747)};
+\begin{scope}[font=\scriptsize]
+\node[anchor=west] at (axis cs:.51,.485) {SimCLR};
+\node[anchor=north] at (axis cs:.72,.605) {B / L,~$\hat K$};
+\node[anchor=south east] at (axis cs:.80,.67) {L};
+\node[anchor=north west] at (axis cs:.81,.655) {KSub};
+\node[anchor=north east] at (axis cs:1.0,.735) {oracle};
+\end{scope}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cluster labels & label ACC & CAS sub.\ $\uparrow$ & G3 TV $\downarrow$ \\
+\midrule
+SimCLR & .500 & .485 & .128 \\
+DINOv3-L, $\hat K$ & .720 & .618 & .096 \\
+DINOv3-B & .724 & .617 & .096 \\
+DINOv3-L & .794 & .662 & .084 \\
+KSub & .814 & .666 & .079 \\
+Oracle & 1 & .747 & .056 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+{\small\textbf{Figure 3.} Generation follows label quality (Spearman $\rho$ .94 with CAS and with TV). Dashed line: least-squares fit $\text{CAS} = .23 + .53\,\text{ACC}$. DINOv3-B and DINOv3-L with $\hat K$ have the same label ACC with different $K$ and generate alike.}
+\end{minipage}
+\end{center}
+
+\textbf{Does a better encoder help?} Only as much as its label ACC. KSub vs frozen DINOv3-L: CAS +.004 (bar .024), which is no detectable difference. G3 TV $-.005$ (bar .004) is borderline. Both match what the line predicts for +.02 label ACC. A weak encoder costs a lot (SimCLR: $-.18$ CAS), yet even its labels beat the coarse label by far.
+
+\textbf{Guidance sweep} (val, $w \in \{1, 1.5, 2, 3, 4\}$, five rungs). Guidance does not change CAS between $w = 1$ and $1.5$ on any rung. $w = 1.5$ improves G3 TV (by .016--.025) and group purity (by .05--.07) but doubles copying (still below the real rate). Above $w = 2$, CAS drops and copying exceeds the real rate. The rung order and the gaps hold at every $w$. Our fixed rule picks $w^\ast = 1$ by CAS alone, but its margin over 1.5 (.007) is within noise.
+
+\section{Next}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{BREEDS as the third benchmark} (ImageNet hierarchies). Living-17 data is ready: 17 superclasses $\times$ 4 classes, with 1,215 conflicting images excluded. Entity-30 is next. Then, one milestone at a time: frozen encoders, KSub with known $K$, KSub with unknown $K$, baselines, failure analysis. Generation is out of scope for BREEDS.
+\item \textbf{Generation.} Re-sample the DiT test rungs at $w^\ast = 1$, as the rule requires. Then try stronger backbones (SiT + REPA, RAE) and conditioning on a few example images (use case B).
+\end{itemize}
+\end{document}

@@ -1,0 +1,123 @@
+% !TEX root = ../main.tex
+\input{updates/preamble}
+\newcommand{\updatedate}{23 November 2026}
+\newcommand{\updatetitle}{Subclass conditioning and the KSub ablations}
+\begin{document}
+\updateheader
+
+\textbf{Can coarse labels recover the mix of fine classes in real images?}
+On Stanford Cars, conditioning on clusters from frozen features raised generated subclass coverage from 68\% to about 95\%. Even with the true fine label, however, the evaluator recognised the requested car class only 54\% of the time.
+On the representation task, the final KSub configuration improved Cars test clustering accuracy from 0.800 to 0.820 when given the true number of subclasses.
+
+\section*{Generation \enspace|\enspace Change the label, hold the generator fixed}
+We trained on Stanford Cars (8 body types, 196 fine classes) and CIFAR-100 (20 superclasses, 100 fine classes). Each run used one of three kinds of conditioning label:
+\section*{How we evaluate generated images}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l L{4.2cm} X@{}}
+\toprule
+ & Question & How the reported score is computed \\
+\midrule
+G1 & Do the images resemble real data overall? & FID compares the means and covariances of Inception features for equal-sized generated and real test sets. \\
+G2 & Did we get the requested coarse class? & A coarse classifier predicts the body type or superclass. Score its agreement with the request, averaged over coarse classes. \\
+G3 & Is the mix of fine classes right? & Within each requested coarse class, take the fine classifier's top in-class prediction. Compare its histogram with real test labels by total variation (TV). \\
+G4 & Which fine classes appear? & Count a subclass as covered after five confident predictions consistent with the requested coarse class. The confidence threshold targets 90\% accuracy on real validation images. \\
+G5 & Are images realistic within each covered subclass? & Compute KID in CLIP space against real test images of that subclass. Subtract the real train-to-test reference KID. Zero excess matches that reference. \\
+G6 & Does a conditioning group produce a consistent fine class? & For each group, find the share assigned to its most frequent predicted in-class fine label. Average these shares to obtain purity. \\
+G7 & Are outputs unusually close to training photos? & Find each output's nearest training image in SSCD features. Report the share with cosine similarity above .5 and compare with the same rate for real test images. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+G3 counts every request. G4 requires confident recognition, and G5 scores only the subclasses that pass G4. A generator can therefore cover many subclasses while still rendering individual examples poorly.
+
+\newpage
+\section*{Generation results by conditioning label}
+Each column shows one representative score from the metric guide. Values are test means over three seeds. Arrows indicate the preferred direction. For G7, the real test-to-train flag rate provides the reference for each dataset.
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Conditioning & G1 & G2 & G3 & G4 & G5 & G6 & G7 \\
+ & FID $\downarrow$ & Acc.\% $\uparrow$ & TV $\downarrow$ & Cov.\% $\uparrow$ & Excess KID $\downarrow$ & Purity\% $\uparrow$ & Flagged\% \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Stanford Cars} \enspace (G7 real reference 13.0\%)} \\
+Coarse class & 22.5 & 72.0 & 0.265 & 68.4 & 3.09 & --- & 3.1 \\
+DINOv3-B, $\hat K$ & 21.2 & 71.8 & 0.143 & 95.3 & 2.81 & 62.2 & 16.5 \\
+DINOv3-L, $\hat K$ & 21.1 & 72.8 & 0.149 & 94.5 & 2.81 & 62.0 & 15.2 \\
+DINOv3-B, $K$ & 20.8 & 72.8 & 0.151 & 94.5 & 2.83 & 61.1 & 15.4 \\
+DINOv3-L, $K$ & 21.2 & 71.9 & 0.148 & 95.5 & 2.80 & 63.5 & 16.2 \\
+True fine class & 21.2 & 72.0 & 0.130 & 97.3 & 2.82 & 70.4 & 16.4 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{CIFAR-100} \enspace (G7 real reference 71.7\%)} \\
+Coarse class & 28.8 & 70.9 & 0.134 & 98.0 & 0.94 & --- & 54.1 \\
+DINOv3-B, $\hat K$ & 27.1 & 74.4 & 0.077 & 99.7 & 0.88 & 74.7 & 55.8 \\
+DINOv3-L, $\hat K$ & 27.2 & 74.1 & 0.077 & 99.7 & 0.88 & 75.2 & 55.9 \\
+DINOv3-B, $K$ & 27.2 & 74.3 & 0.079 & 100.0 & 0.87 & 77.5 & 55.4 \\
+DINOv3-L, $K$ & 27.3 & 74.1 & 0.080 & 100.0 & 0.88 & 78.7 & 55.3 \\
+True fine class & 27.4 & 74.1 & 0.076 & 100.0 & 0.88 & 79.8 & 55.2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $\hat K$ is estimated and $K$ is supplied. G6 requires a group ID within the coarse class, so the coarse-only runs have no purity score.}
+
+\textbf{Where conditioning helps.} On Cars, all four cluster labels improve the fine-class mix (G3) and raise coverage (G4) by at least 26 percentage points, while coarse accuracy (G2) stays near 72\%. On CIFAR-100, coarse-only coverage already reaches 98\%. The clearer gain is in the mix: TV falls from .134 to .077--.080.
+
+\textbf{Where it still falls short.} On Cars, even true fine labels leave excess KID at 2.82 (G5), close to the cluster runs. The oracle groups are purer (G6), but only about 70\% of each group's outputs share its dominant predicted fine class on average.
+
+\begin{center}
+\begin{minipage}[c]{.31\linewidth}
+\includegraphics[width=\linewidth]{figures/generation/cars_oracle_samples.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+\textbf{Getting the mix right is easier than rendering the requested model.}
+The four cluster runs came within .013--.021 TV of the Cars oracle and .001--.004 on CIFAR-100. Yet fine-class accuracy on oracle samples was 54\% on Cars and 64\% on CIFAR-100, versus 85\% and 89\% on real validation images. Even SD-VAE reconstructions scored only 69\% and 72\%.
+
+\textbf{Cars copying check.} All four cluster runs exceed the 13.0\% real reference on Cars (G7). On CIFAR-100 every run stays below its 71.7\% reference.
+
+{\small\itshape Left: Cars oracle samples, seed 0, grouped by requested body type.}
+\end{minipage}
+\end{center}
+
+\newpage
+\section*{KSub \enspace|\enspace Which settings recover subclasses?}
+KSub learns a residual head on frozen DINOv3-L features. Each image gets a soft assignment to a prototype within its coarse class. The main experiment supplies $K$ prototypes per class. We score clustering accuracy (ACC) by matching clusters to fine labels within each coarse class and averaging across coarse classes.
+
+\textbf{Cars validation sweeps.} Each sweep carried its selected setting into the next. The primary score was ACC after a fresh $k$-means fit with the true $K$ on the embedding. Values are means over three seeds.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Setting tested & Validation ACC & Selection and reason \\
+\midrule
+EMA momentum .99 / .95 & .683 / .669 & Assignments drifted from a fresh clustering. \\
+Refresh every 5 / 1 epochs & .767 / .816 & Refresh every epoch (frozen baseline .810). \\
+Temperature .10 / .05 / .025 & .529 / .816 / .834 & Select .025. At .10 assignments became nearly uniform. \\
+Coarse loss 0 / .03 / .10 & .837 / .831 / .834 & Within one seed SD. Select .10 by coarse probe accuracy (.958 vs .341 at zero weight). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Final Cars test.} With batch 256, $k$-means refresh every epoch, temperature .025 and coarse loss weight .10, KSub improved both the embedding and its own prototype assignments. The known-$K$ embedding score exceeded frozen DINOv3-L on all three seeds (.809, .822, .827).
+% Final R1/R2: reports/ksub_maskcon_new_final/{encoder}_{size}/.
+% Own ACC: per-seed ksub_clusters test assignments, matched as in scripts/summarize_ksub.py.
+\begin{center}\small
+\begin{tabular}{@{}l ccc@{}}
+\toprule
+Cars test, known $K$ & $k$-means ACC & Own assignment ACC & Coarse linear probe \\
+\midrule
+Frozen DINOv3-L & .800 & .792 & .973 \\
+Final KSub (mean $\pm$ seed SD) & $.820\pm.009$ & $.813\pm.011$ & $.971\pm.001$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What the earlier ablations explain.} With moving-average updates, quadrupling batch size recovered much of the Cars loss (.652 to .788 ACC with weak coarse supervision). On CIFAR-100 the smaller batch already scored .919, versus .892 frozen. The loss-weight and variance-floor grid yielded no clear improvement over the defaults.
+
+\textbf{Diffusion maps for re-clustering.} A separate Cars test (known $K$, three seeds, temperature .05) used diffusion-map cluster means to initialise the prototypes and reset them every epoch. With coarse loss .10, switching from $k$-means to diffusion maps raised embedding ACC from .810 to .819 and own-assignment ACC from .811 to .825. Without coarse loss, the corresponding changes were .810 to .811 and .810 to .820. Frozen DINOv3-L had the highest own-assignment ACC in this comparison (.829 with diffusion maps, .792 with $k$-means).
+
+\textbf{When $K$ is unknown.} In a separate experiment, estimating $K$ on frozen training features before KSub training reduced known-$K$ evaluation ACC to .767 on Cars and .850 on CIFAR-100 (frozen .800 and .892). For Cars cabs the estimate averaged 6.7 subclasses against 18 true ones. Cars own-assignment ACC with estimated $K$ was .721 for KSub and .719 for frozen clustering.
+
+\textbf{GeoSub comparison.} GeoSub starts with excess prototypes and prunes them. With $k$-means initialisation its own test ACC was .759 on Cars and .602 on CIFAR-100 (frozen estimated-$K$ reference .660 and .778). In the latest five-seed sweeps, halving the geometry and subclass weights gave .759--.760 on Cars and .645 on CIFAR across two variance weights. Removing the subclass loss at geometry weight .5 and variance weight 1 dropped ACC to .694 and .201. All these cluster scores are available. Some embedding diagnostics for these runs are still pending.
+
+\section*{Next}
+First test guidance 1.5, 3 and 5 on the Cars oracle using validation fine-class accuracy and the SSCD copying rate. Extend training only if copying permits. If the oracle improves, repeat the cluster comparisons and add KSub conditioning with supplied and estimated $K$. On the representation side, select CIFAR-100's KSub settings on validation and finish the GeoSub embedding diagnostics.
+\end{document}

@@ -1,0 +1,186 @@
+
+% \newcommand{\doclabel}{Representation Learning Methods}
+% \newcommand{\documentversion}{1.0}
+% \newcommand{\documentdate}{8 October 2026}
+\newcommand{\doclabel}{Representation Learning}
+\newcommand{\docsubtitle}{Representation Learning Approaches}
+\newcommand{\documentversion}{1.0}
+\newcommand{\documentdate}{08 October 2026}
+\input{experiments/preamble}
+ 
+\begin{document}
+ \maketitle
+ 
+% \begin{center}
+% {\LARGE\bfseries Learning Latent Subclasses for\\[2pt]
+% Distribution-Preserving Image Generation\par}
+% \vspace{3pt}
+% {\large \itshape Representation Learning Methods\par}
+% \vspace{3pt}
+% {\small\itshape Lefteris and Constantine \enspace |\enspace Version \documentversion\enspace |\enspace \documentdate}
+% \end{center}
+
+
+\section*{0. The Problem}
+
+Images come with a coarse label (e.g., make of cars). Inside each make, there are hidden subclasses (the make-model, or year). The goal is a generator that preserves three things:
+\begin{itemize}
+    \item O1: the coarse distinctions
+    \item O2: the hidden subclasses and how common each \item O3: the variation inside each subclass
+\end{itemize}
+
+There are two use cases: \\
+\textbf{A}: distribution-preserving dataset synthesis \\
+\textbf{B}: generation guided by a few example images (k = 1, 5 or 10) from one subclass
+
+
+
+\section{Models}
+
+\subsection*{Frozen Encoders}
+\textbf{DINOv3-B} and \textbf{DINOv3-L} \\
+\textbf{CLIP ViT-L/14} \\
+\textbf{SSCD} (a copy-detection model) \\
+\textbf{Inception} pool3 for FID/KID.
+
+\section*{Representation Learning Approaches}
+\textbf{SupCon}: pulls together images of the same make. \\
+\textbf{SimCLR}: treats each image as its own class. \\
+\textbf{SupCon + SimCLR}: a weighted sum of the two. \\
+\textbf{MaskCon}: MoCo with soft positives among same-make queue entries. \\
+\textbf{FALCON}: learns a fine-to-coarse assignment over K fine classes. It uses K.
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Fronzen encoders}
+DINOv3-L is best, and subclass structure is only moderately recoverable.
+
+% requires \usepackage{booktabs}
+\begin{table}[htb]
+\centering
+\caption{Frozen encoders on test. Macro means over makes. ACC (oracle $K$) uses the true number of subclasses; ACC ($\hat{K}$) is label-free. 95\% CIs in brackets where shown. The last row is a supervised reference, not a baseline.}
+\label{tab:frozen-encoders}
+\begin{tabular}{lcccc}
+\toprule
+Encoder & kNN make & ACC (oracle $K$) & ACC ($\hat{K}$) & ARI (boot) \\
+\midrule
+DINOv3-L & \textbf{0.973} & \textbf{0.782} [0.761, 0.804] & \textbf{0.698} & \textbf{0.886} \\
+DINOv3-B & 0.949 & 0.717 [0.696, 0.746] & 0.619 & 0.837 \\
+CLIP-L   & 0.921 & 0.717 [0.678, 0.729] & 0.581 & 0.664 \\
+SSCD     & 0.242 & 0.452 & 0.333 & 0.321 \\
+\midrule
+Fine-label oracle (reference) & 0.901 & 0.928 & 0.849 & 0.921 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Representation baselines}
+
+Values are reported in macro mean: the average of per-group scores, where each group counts equally regardless of size. 
+% requires \usepackage{booktabs}, \usepackage{graphicx}
+\begin{table}[htb]
+\centering
+\caption{Representation baselines on test (DINOv3-B, 256\,px crops, last 4 blocks fine-tuned, 50 epochs, untuned, one seed, make labels only). Macro means over makes. ACC (oracle $K$) uses the true number of subclasses; ACC ($\hat{K}$) is label-free. $\Delta_0/\Delta_1$ and $\Delta_1/\Delta_2$: lower is better. $\hat{K}$ err is $\hat{K}-1$ on the 19 single-subclass makes (lower is better). FALCON is given $K=189$.} % Differences of a few hundredths in ACC between frozen, SupCon, MaskCon and FALCON lie within the CIs and should not be read as a ranking.}
+\label{tab:repr-baselines}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Method & kNN make & ACC (oracle $K$) & ACC ($\hat{K}$) & $\Delta_0/\Delta_1$ & $\Delta_1/\Delta_2$ & Var.\ ratio & ARI (boot) & $\hat{K}$ err \\
+\midrule
+Frozen DINOv3-B (reference) & 0.949 & 0.717 [0.696, 0.746] & 0.619 & 0.630 & 0.744 & 0.690 & 0.837 & 1.16 \\
+\midrule
+SupCon (make labels)        & 0.968 & 0.718 [0.694, 0.739] & 0.634 & 0.645 & 0.719 & 0.703 & 0.830 & 1.26 \\
+SimCLR                      & 0.813 & 0.583 [0.578, 0.624] & 0.478 & 0.778 & 0.847 & 0.821 & 0.709 & 2.68 \\
+SupCon + SimCLR             & 0.942 & 0.695 [0.673, 0.723] & 0.595 & 0.738 & 0.813 & 0.787 & 0.758 & 3.68 \\
+MaskCon                     & 0.953 & 0.705 [0.685, 0.731] & 0.582 & 0.648 & 0.744 & 0.707 & 0.830 & 1.47 \\
+FALCON                      & 0.967 & 0.698 [0.673, 0.721] & 0.613 & 0.700 & 0.710 & 0.754 & 0.812 & 1.47 \\
+
+\midrule
+GEORGE stage 1 (ERM)        & 0.978 & 0.743$^{\dagger}$    & 0.640 & 0.682 & 0.644 & 0.739 & 0.834 & 1.42 \\
+GEORGE (group DRO)          & 0.977 & 0.746$^{\dagger}$    & 0.638 & 0.678 & 0.653 & 0.734 & 0.829 & 1.42 \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+-- SupCon only helps on the coarse level \\
+-- SimCLR hurts on every metric \\
+-- MaskCon and FALCON sit within the range of frozen DinoV3  \\
+-- All over-fragment $K_c = 1$ 
+
+-- GEORGE is the best fine-tuned model on the coarse level (kNN make 0.977) and slightly above frozen on oracle-$K$ ACC (0.746 vs.\ 0.717), a gain about the width of the other rows' CIs (one seed) \\
+-- GEORGE's gain comes from its ERM stage, not from its clustering: ERM alone matches group DRO, because the DRO objective still predicts only the make \\
+-- GEORGE does not improve subclass geometry: $\Delta_0/\Delta_1$ (0.68 vs.\ 0.63) and var.\ ratio (0.73 vs.\ 0.69) are worse than frozen \\
+-- All over-fragment $K_c = 1$; GEORGE's own $K$ search starts at 2, so it always splits single-subclass makes
+
+GEORGE~\cite{sohoni2020nosubclass} targets \emph{hidden stratification}: a classifier trained only on coarse labels can perform poorly on unlabelled subclasses. It first trains a model by empirical risk minimisation (ERM), i.e.\ standard training that minimises the average cross-entropy loss over all training images, here on the make labels. It then clusters each make's ERM features (UMAP followed by a Gaussian mixture) to estimate subclass labels, and retrains with group distributionally robust optimisation (group DRO), which minimises the loss of the worst-performing (make, cluster) group. GEORGE's goal therefore differs from ours: it uses the estimated subclasses to make make-level predictions robust across subgroups, not to recover the subclasses themselves, model their prevalence, or represent the variation within them for generation.
+
+
+\begin{table}[htb]
+    \centering
+    \caption{GEORGE's own clusters against k-means on frozen DINOv3-B. Scored on the \emph{train} images (the only ones GEORGE clusters), so not comparable to Table~\ref{tab:repr-baselines}. Macro means over the 30 makes with $K_c \geq 2$, with 95\% CIs; one seed. The true mean $K_c$ is 5.7.}
+    \label{tab:george-clusters}
+    \footnotesize
+    \begin{tabular}{lcccc}
+    \toprule
+    Clustering & ACC & NMI & ARI & mean $K$ \\
+    \midrule
+    GEORGE (ERM features, UMAP + GMM, own $K$) & 0.701 [0.698, 0.721] & 0.667 [0.662, 0.687] & 0.559 [0.551, 0.583] & 5.4 \\
+    Frozen DINOv3-B, k-means, oracle $K$ (uses $K$) & 0.704 [0.689, 0.733] & 0.599 [0.586, 0.633] & 0.511 [0.490, 0.550] & 5.7 \\
+    Frozen DINOv3-B, k-means, label-free $\hat{K}$ & 0.592 [0.581, 0.631] & 0.530 [0.507, 0.582] & 0.421 [0.391, 0.461] & 6.4 \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+GEORGE's own clustering is the best label-free clustering so far: without knowing $K$ it matches k-means given the oracle $K$ on ACC and exceeds it on NMI (CIs do not overlap). This structure does not reach the embedding, since training on the clusters with group DRO leaves the subclass metrics in Table~\ref{tab:repr-baselines} at the baseline level. Caveats: the clustering is scored on the images the ERM model was fit on (final train loss 0.011); the contributions of the ERM features and of UMAP + GMM have not been separated; the 19 single-subclass makes are excluded.
+
+% ---- Section 1 (Data Preparation): label scheme 
+
+\paragraph{MaskCon label scheme.}
+In addition to the default hierarchy (coarse label: make; hidden subclass: make-model), the benchmark supports the label protocol of MaskCon~\cite{feng2023maskcon}. In this protocol, the 196 official classes are grouped into eight coarse body types (Cab, Sedan, SUV, Convertible, Coupe, Hatchback, Wagon, Van), and the hidden subclass is the official class itself (196 subclasses). The grouping is taken from the authors' released code. it contains 18, 50, 36, 30, 29, 14, 6 and 13 classes per body type. % Table~8 of the MaskCon paper lists 7 Wagon and 12 Van classes; the difference is the class ``Ford E-Series Wagon Van'', which the released code assigns to Van, and the released assignment is used here. The scheme is selected through a configuration option (\texttt{labels: maskcon}) and leaves the splits, the crops and all results of the default scheme unchanged. It is available for representation training, representation evaluation and embedding visualisation; episodes and the generation metrics (G1--G7, B1--B6) still use the default scheme.
+
+% ---- Section 4 (Main Findings): reproduction 
+\subsection{MaskCon reproduction}
+To validate the implementation, the Stanford Cars196 experiment of MaskCon was reproduced with the published recipe and compared with Table~6 of the original paper. Retrieval is measured by Recall@$K$ on the 196 fine classes of the test set. % The reported values are those of the last epoch of a single run (seed 1228); the test set was logged every 10 epochs but never used to select an epoch or to tune any setting.
+
+\begin{table}[h]
+\centering
+\caption{MaskCon on Stanford Cars196 (8 body-type coarse classes): Recall@$K$ (\%) of the
+original paper and of the reproduction (single run, last epoch).}
+\begin{tabular}{lcccc}
+\toprule
+ & R@1 & R@2 & R@5 & R@10 \\
+\midrule
+MaskCon, original paper (Table~6) & 45.53 & 58.56 & 74.36 & 84.36 \\
+MaskCon, reproduction             & 46.28 & 59.19 & 74.28 & 83.87 \\
+Difference                        & +0.75 & +0.63 & $-$0.08 & $-$0.49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four values lie within about one point of the published ones, so the implementation is considered reproduced. % Test Recall@1 increased steadily from 21.5\% before training to 46.3\% after 200 epochs. Two deviations from the original setup apply: the 154 conflicting images were removed, as in every experiment (8{,}077 training and 7{,}954 test images remain, from 8{,}144 and 8{,}041), and training used fp32 with cuDNN benchmark mode, so it is not bit-wise reproducible. The run uses the original pipeline rather than the bbox15 crops, so it validates the method only and does not enter the comparison tables.
+
+% ---- Section 4 / 3: baselines on the MaskCon scheme ----------------------
+\paragraph{Representation baselines under the MaskCon label scheme.}
+SupCon, SimCLR, SupCon+SimCLR, MaskCon and FALCON were also trained on the body-type labels with the same controlled recipe as under the default scheme. 
+Their embeddings and UMAP/t-SNE visualisations of all encoders were generated for both label schemes. % The representation metrics (R1--R5) for the body-type scheme have not been
+computed yet.
+
+
+
+
+
+\subsection*{Developing a representaion approach}
+All trained variants fail at subclass discovery. Coarse labels improve make kNN only. $var\_ratio$ says most within-make variance is not the subclass. $\hat{K}$ over-fragments. 
+% The shared cause is probably nuisance factors (viewpoint, colour, background) dominating the within-make geometry.  Nothing tells the models which factors to ignore?
+
+\bibliographystyle{plainnat}   % or: unsrt, abbrv, ieeetr, alpha, etc.
+\bibliography{references} 
+
+
+\end{document}

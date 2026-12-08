@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+% Weekly update for the supervisor: ksub, re-clustering diagnostic, SCGM comparison.
+% Self-contained: the per-epoch ARI data (reports/ksub_ari/ari_per_epoch.csv) is embedded below.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.16}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\ksub}{\textsc{ksub}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\Khat}{\hat{K}}
+\sloppy
+
+% colours used consistently in every plot
+\definecolor{cFrozenB}{HTML}{9E9E9E}
+\definecolor{cFrozenL}{HTML}{424242}
+\definecolor{cDiff}{HTML}{6A51A3}
+\definecolor{cSCGMe}{HTML}{E6550D}
+\definecolor{cSCGMc}{HTML}{FDAE6B}
+\definecolor{cKsubS}{HTML}{9ECAE1}
+\definecolor{cKsubL}{HTML}{2171B5}
+\definecolor{cRecl}{HTML}{31A354}
+\definecolor{best}{HTML}{A1D99B}
+\definecolor{second}{HTML}{D4EED0}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Learning Latent Subclasses for\\[2pt] Distribution-Preserving Image Generation}\\[6pt]
+{\large\itshape Weekly update: {\upshape\ksub{}} --- re-clustering every epoch, and SCGM as a baseline}\\[4pt]
+Lefteris and Constantine \quad|\quad 15 November 2026
+\end{center}
+
+\section*{Summary}
+\begin{itemize}
+  \item \textbf{\ksub{}} (31 October update) trains a small head on frozen DINOv3-L~\cite{simeoni2025dinov3} to separate $K_c$ subclasses inside each coarse class; $K_c$ is given. With the original moving-average (EMA) prototypes it beats frozen DINOv3-L on CIFAR-100, but on Stanford Cars it is level with it only at batch 1024 and much worse at batch 256 (Fig.~\ref{fig:where}).
+  \item \textbf{Re-run $k$-means every epoch? Yes, on Cars.} At Cars batch 256 the EMA prototypes drift away from the embedding (Fig.~\ref{fig:ari}). Re-clustering every epoch at the same batch raises ACC from $0.65$ to $0.81$: above the batch-1024 EMA run ($0.79$--$0.80$) and slightly above frozen DINOv3-L ($0.800$). On CIFAR-100, where the prototypes did not drift, it costs $0.008$ (Fig.~\ref{fig:recluster}).
+  \item \textbf{SCGM}~\cite{ni2022scgm}, the closest coarse-to-fine baseline that also uses $K$, now on the same DINOv3-L backbone (3 seeds). Its own embedding loses subclass structure on both datasets; its fine-tuned backbone is slightly above frozen DINOv3-L on CIFAR-100 and below it on Cars. \ksub, which trains only a head, is ahead of both on every unsupervised subclass metric (Fig.~\ref{fig:scgm}).
+\end{itemize}
+
+% ===========================================================================
+\section{\ksub{} in one figure}
+% ===========================================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2mm]},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
+  frozen/.style={box, fill=gray!15},
+  train/.style={box, fill=orange!25},
+  state/.style={box, fill=green!12, text width=2.9cm},
+  loss/.style={box, fill=red!10, align=left},
+  note/.style={draw=blue!60!black, dashed, rounded corners=2pt, align=center, inner sep=3pt, font=\footnotesize, text=blue!50!black},
+]
+% row 1
+\node (x) at (0.3,0) {$x_i$};
+\node[frozen] (enc) at (2.0,0) {DINOv3-L\\frozen};
+\node[train] (head) at (5.5,0) {residual head $g_\theta$\\ $z=\mathrm{norm}(f+g_\theta(f))$};
+\node (z) at (8.6,0) {$z_i$};
+\node[loss, anchor=west] (L) at (10.0,0) {$0.1\,\mathcal{L}_\mathrm{coarse}$: SupCon on coarse labels\\
+ $+\;\mathcal{L}_\mathrm{sub}$: attract pairs with high $r_i^\top r_j$\\
+ $+\;\mathcal{L}_\mathrm{var}$: subclass spread $\geq$ frozen};
+% row 2
+\node[state] (km) at (1.6,-2.3) {$k$-means, $K_c$ per class,\\ on train $f$, once};
+\node[state] (proto) at (5.5,-2.3) {prototypes $\mu_{c,g}$\\ follow $z$ by EMA ($\beta{=}0.99$)};
+\node[state] (r) at (9.1,-2.3) {soft assignment $r_i$\\ to own-class prototypes};
+% arrows
+\draw[->] (x) -- (enc);
+\draw[->] (enc) -- node[above]{$f_i$} (head);
+\draw[->] (head) -- (z);
+\draw[->] (z) -- (L);
+\draw[->] (enc.south) -- (enc.south |- km.north);
+\draw[->] (km) -- node[above, font=\footnotesize]{init} (proto);
+\draw[->] (proto) -- (r);
+\draw[->] (z.south) -- (z.south |- r.north);
+\draw[->, dashed] (z.south west) -- node[above left=-1pt, font=\footnotesize]{EMA} (proto.north east);
+\draw[->] (r.east) -| (L.south);
+\draw[->, red!70!black, dashed] (L.north) |- (5.5,1.25) node[pos=0.75, above, font=\footnotesize]{gradient updates only $g_\theta$} -- (head.north);
+% this week's question
+\node[note] (q) at (5.5,-3.85) {This week: do the prototypes keep up with $z$, or should $k$-means be re-run every epoch?};
+\draw[->, blue!60!black, dashed] (q) -- (proto);
+\end{tikzpicture}
+\caption{\ksub. Grey: frozen; orange: trained; green: state without gradient. Fine labels are used only for evaluation; the number of subclasses $K_c$ of each coarse class is given (``uses $K$'').}
+\label{fig:method}
+\end{figure}
+
+\noindent Benchmarks: CIFAR-100 (20 superclasses $\times$ 5 classes) and Stanford Cars with the MaskCon grouping~\cite{feng2023maskcon} (8 body types, 196 classes, $K_c$ = 6--50). Main metric: per-class $k$-means on the embedding, Hungarian accuracy against the true subclasses, with the true $K_c$ (``ACC'') or a label-free $\Khat$ (``ACC $\Khat$''); test set, mean over coarse classes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.4cm},
+  ybar, /pgf/bar width=8pt, nodes near coords, visualization depends on={y \as \rawy}, every node near coord/.append style={font=\tiny, rotate=90, anchor={\ifdim\rawy pt<0pt east\else west\fi}, /pgf/number format/fixed, /pgf/number format/precision=3, /pgf/number format/fixed zerofill}, width=0.5\textwidth, height=5.0cm,
+  ymin=0.5, ymax=1.06, ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+  symbolic x coords={ACC,ACCK}, xtick=data, xticklabels={ACC (true $K_c$), ACC $\Khat$},
+  enlarge x limits=0.45,
+  tick label style={font=\footnotesize}, title style={font=\small},
+  ymajorgrids, grid style={gray!20},
+]
+\nextgroupplot[title={CIFAR-100}]
+\addplot[fill=cFrozenL, draw=none] coordinates {(ACC,0.892) (ACCK,0.778)};
+\addplot[fill=cKsubS, draw=none] coordinates {(ACC,0.919) (ACCK,0.918)};
+\addplot[fill=cKsubL, draw=none] coordinates {(ACC,0.912) (ACCK,0.911)};
+\nextgroupplot[title={Stanford Cars}]
+\addplot[fill=cFrozenL, draw=none] coordinates {(ACC,0.800) (ACCK,0.660)};
+\addplot[fill=cDiff, draw=none] coordinates {(ACC,0.812) (ACCK,0.703)};
+\addplot[fill=cKsubS, draw=none] coordinates {(ACC,0.652) (ACCK,0.548)};
+\addplot[fill=cKsubL, draw=none] coordinates {(ACC,0.788) (ACCK,0.734)};
+\end{groupplot}
+\end{tikzpicture}\\[2pt]
+{\scriptsize
+\tikz\fill[cFrozenL] (0,0) rectangle (2.5mm,2.5mm); frozen DINOv3-L\quad
+\tikz\fill[cDiff] (0,0) rectangle (2.5mm,2.5mm); frozen DINOv3-L + diffusion maps~\cite{coifman2006diffusion} (22 Oct.)\quad
+\tikz\fill[cKsubS] (0,0) rectangle (2.5mm,2.5mm); \ksub{} small batch (320 / 256)\quad
+\tikz\fill[cKsubL] (0,0) rectangle (2.5mm,2.5mm); \ksub{} large batch (1280 / 1024)}
+\caption{Where \ksub{} stood on 31 October, with EMA prototypes (\code{sub\_var\_coarse01}, mean of 3 seeds, std $\leq0.011$). Re-clustering results: Fig.~\ref{fig:recluster}. CIFAR-100: \ksub{} beats frozen DINOv3-L; batch size hardly matters. Stanford Cars: \ksub{} needs the large batch, then is level with frozen DINOv3-L on ACC ($0.788$ vs $0.800$); diffusion maps give the best partition. \ksub{} is trained with the true $K_c$, so its ACC $\Khat$ is not a label-free result. All numbers in Table~\ref{tab:numbers}.}
+\label{fig:where}
+\end{figure}
+
+% ===========================================================================
+\section{Should \ksub{} re-run \texorpdfstring{$k$}{k}-means every epoch?}
+% ===========================================================================
+\textbf{Test 1: do the prototypes drift?} At the end of each epoch (train set, seed 0, small batch), compare \ksub's assignment ($z$ to the EMA prototypes) by ARI with a \emph{fresh} $k$-means on the current $z$ (solid) and with the \emph{initial} $k$-means on $f$ (dashed). Monitoring only; it does not change training.
+
+\pgfplotstableread{
+ epoch  cSVfresh  cSVinit  cSVloss  cCOfresh  cCOinit  cCOloss  fSVfresh  fSVinit  fSVloss  fCOfresh  fCOinit  fCOloss
+     1    0.8921   0.9857   1.5904    0.9113   0.9725   2.2361    0.9490   0.9334   1.9608    0.9507   0.9366   2.5113
+     2    0.9031   0.9656   1.4055    0.8703   0.9602   2.0926    0.9776   0.9133   1.6698    0.9800   0.9199   2.2732
+     3    0.9300   0.9648   1.3392    0.9282   0.9428   2.0656    0.9859   0.9000   1.5677    0.9854   0.9027   2.1758
+     4    0.9033   0.9668   1.2837    0.9094   0.9623   2.0100    0.9851   0.8896   1.5064    0.9830   0.8945   2.1172
+     5    0.9077   0.9573   1.2368    0.9135   0.9602   1.9564    0.9923   0.8903   1.4662    0.9909   0.8912   2.0779
+     6    0.9115   0.9515   1.2016    0.9062   0.9482   1.9264    0.9933   0.8852   1.4298    0.9903   0.8869   2.0400
+     7    0.9279   0.9337   1.1836    0.9071   0.9315   1.9031    0.9975   0.8853   1.3996    0.9924   0.8852   2.0107
+     8    0.9096   0.9218   1.1961    0.9008   0.9276   1.9171    0.9972   0.8841   1.3719    0.9910   0.8846   1.9868
+     9    0.8854   0.9130   1.1818    0.9065   0.9129   1.9192    0.9974   0.8827   1.3563    0.9888   0.8838   1.9685
+    10    0.8915   0.8969   1.1804    0.8950   0.9127   1.8876    0.9989   0.8830   1.3490    0.9908   0.8828   1.9617
+    11    0.8769   0.9000   1.1664    0.8848   0.9066   1.8742    0.9988   0.8832   1.3366    0.9866   0.8822   1.9471
+    12    0.8781   0.8894   1.1802    0.8626   0.8993   1.8733    0.9992   0.8826   1.3182    0.9865   0.8824   1.9325
+    13    0.8791   0.8920   1.1869    0.8397   0.8819   1.8807    0.9997   0.8827   1.3119    0.9883   0.8820   1.9233
+    14    0.8711   0.8955   1.1677    0.8508   0.8764   1.8862    0.9996   0.8827   1.3010    0.9876   0.8823   1.9176
+    15    0.8464   0.8776   1.1671    0.8491   0.8897   1.8857    0.9994   0.8821   1.3061    0.9902   0.8817   1.9191
+    16    0.8355   0.8692   1.1565    0.8260   0.8603   1.8702    0.9996   0.8817   1.2981    0.9867   0.8809   1.9121
+    17    0.8321   0.8683   1.1881    0.8126   0.8592   1.8997    0.9997   0.8823   1.2811    0.9885   0.8811   1.8956
+    18    0.8289   0.8620   1.1721    0.8109   0.8354   1.8930    0.9998   0.8820   1.2801    0.9897   0.8808   1.8964
+    19    0.8331   0.8643   1.1711    0.8155   0.8370   1.8968    0.9998   0.8822   1.2827    0.9896   0.8811   1.8961
+    20    0.8074   0.8475   1.1508    0.7911   0.8395   1.8753    0.9999   0.8823   1.2761    0.9896   0.8811   1.8891
+    21    0.8120   0.8458   1.1683    0.7862   0.8088   1.8939    1.0000   0.8825   1.2783    0.9893   0.8814   1.8927
+    22    0.7951   0.8315   1.1808    0.7585   0.8062   1.9047    0.9999   0.8824   1.2700    0.9875   0.8810   1.8852
+    23    0.7999   0.8310   1.1898    0.7575   0.7976   1.8952    0.9998   0.8824   1.2756    0.9889   0.8806   1.8915
+    24    0.7618   0.8171   1.1903    0.7606   0.7888   1.9008    0.9999   0.8824   1.2686    0.9896   0.8805   1.8830
+    25    0.7809   0.8132   1.1816    0.7358   0.7776   1.8945    0.9998   0.8819   1.2721    0.9909   0.8809   1.8903
+    26    0.8031   0.8173   1.2045    0.7357   0.7771   1.9128    0.9999   0.8820   1.2699    0.9894   0.8807   1.8844
+    27    0.7688   0.7926   1.1943    0.7318   0.7644   1.9059    0.9999   0.8821   1.2741    0.9875   0.8810   1.8846
+    28    0.7522   0.7846   1.2178    0.7287   0.7492   1.9194    1.0000   0.8821   1.2636    0.9888   0.8807   1.8776
+    29    0.7497   0.7851   1.2050    0.7130   0.7481   1.9090    0.9999   0.8820   1.2609    0.9889   0.8804   1.8759
+    30    0.7419   0.7615   1.1986    0.7300   0.7446   1.9118    1.0000   0.8820   1.2579    0.9887   0.8805   1.8726
+    31    0.7502   0.7668   1.1740    0.7099   0.7459   1.8801    0.9999   0.8820   1.2624    0.9893   0.8813   1.8782
+    32    0.7462   0.7699   1.1919    0.7198   0.7407   1.9093    0.9999   0.8819   1.2654    0.9937   0.8827   1.8802
+    33    0.7221   0.7581   1.1901    0.7158   0.7200   1.8962    1.0000   0.8820   1.2541    0.9876   0.8802   1.8706
+    34    0.7259   0.7452   1.1916    0.7095   0.7257   1.9051    0.9999   0.8819   1.2506    0.9931   0.8824   1.8638
+    35    0.7179   0.7397   1.1635    0.6961   0.7094   1.8761    1.0000   0.8820   1.2552    0.9891   0.8812   1.8703
+    36    0.7222   0.7421   1.1931    0.6962   0.7084   1.8991    1.0000   0.8820   1.2510    0.9891   0.8810   1.8660
+    37    0.7148   0.7381   1.1859    0.6981   0.7173   1.9118    1.0000   0.8819   1.2511    0.9925   0.8821   1.8693
+    38    0.7182   0.7471   1.1621    0.7102   0.7235   1.8886    1.0000   0.8819   1.2586    0.9896   0.8820   1.8723
+    39    0.7152   0.7354   1.1726    0.6801   0.7107   1.8813    1.0000   0.8819   1.2541    0.9898   0.8829   1.8685
+    40    0.7045   0.7230   1.1804    0.7026   0.7075   1.9003    1.0000   0.8819   1.2484    0.9893   0.8811   1.8636
+    41    0.6991   0.7207   1.1761    0.6812   0.6932   1.8810    1.0000   0.8819   1.2415    0.9889   0.8802   1.8562
+    42    0.7223   0.7191   1.1875    0.6893   0.6933   1.9176    1.0000   0.8819   1.2443    0.9964   0.8831   1.8586
+    43    0.7118   0.7174   1.1731    0.6828   0.6961   1.8771    1.0000   0.8819   1.2391    0.9892   0.8811   1.8546
+    44    0.7133   0.7114   1.1860    0.6779   0.6851   1.9095    1.0000   0.8819   1.2455    0.9891   0.8811   1.8606
+    45    0.6994   0.7196   1.1641    0.6773   0.7003   1.8888    1.0000   0.8819   1.2437    0.9932   0.8821   1.8597
+    46    0.7107   0.7146   1.1722    0.6808   0.6859   1.8953    1.0000   0.8819   1.2356    0.9888   0.8802   1.8504
+    47    0.6909   0.7129   1.1718    0.6844   0.6929   1.8916    1.0000   0.8819   1.2368    0.9893   0.8816   1.8521
+    48    0.7020   0.7017   1.1645    0.6919   0.6935   1.8800    1.0000   0.8819   1.2365    0.9890   0.8801   1.8507
+    49    0.6996   0.7030   1.1775    0.6815   0.6758   1.8932    1.0000   0.8819   1.2369    0.9898   0.8825   1.8525
+    50    0.6936   0.7007   1.1727    0.6741   0.6860   1.8827    1.0000   0.8819   1.2357    0.9904   0.8810   1.8524
+    51    0.6954   0.7003   1.1508    0.6733   0.6817   1.8583    1.0000   0.8819   1.2376    0.9910   0.8812   1.8528
+    52    0.6881   0.7127   1.1688    0.6722   0.6833   1.8766    1.0000   0.8819   1.2333    0.9892   0.8814   1.8486
+    53    0.6805   0.6922   1.1662    0.6691   0.6785   1.8605    1.0000   0.8819   1.2435    0.9942   0.8825   1.8594
+    54    0.6875   0.6957   1.1683    0.6762   0.6720   1.8921    1.0000   0.8819   1.2274    0.9898   0.8828   1.8439
+    55    0.6907   0.6965   1.1546    0.6595   0.6774   1.8748    1.0000   0.8819   1.2320    0.9954   0.8828   1.8462
+    56    0.6891   0.6910   1.1476    0.6703   0.6706   1.8654    1.0000   0.8819   1.2232    0.9968   0.8833   1.8419
+    57    0.7108   0.6894   1.1593    0.6742   0.6727   1.8708    1.0000   0.8819   1.2305    0.9892   0.8809   1.8460
+    58    0.6883   0.6873   1.1369    0.6651   0.6655   1.8591    1.0000   0.8819   1.2282    0.9933   0.8821   1.8419
+    59    0.6798   0.6802   1.1636    0.6472   0.6602   1.8615    1.0000   0.8819   1.2318    0.9898   0.8828   1.8467
+    60    0.6816   0.6898   1.1450    0.6584   0.6570   1.8540    1.0000   0.8819   1.2235    0.9893   0.8813   1.8407
+    61    0.6929   0.6816   1.1423    0.6537   0.6589   1.8571    1.0000   0.8819   1.2155    0.9922   0.8817   1.8328
+    62    0.6831   0.6848   1.1532    0.6622   0.6594   1.8652    1.0000   0.8819   1.2239    0.9900   0.8832   1.8386
+    63    0.6771   0.6793   1.1385    0.6349   0.6515   1.8627    1.0000   0.8819   1.2285    0.9888   0.8801   1.8422
+    64    0.6930   0.6751   1.1564    0.6562   0.6487   1.8775    1.0000   0.8819   1.2185    0.9895   0.8820   1.8354
+    65    0.7116   0.6778   1.1548    0.6474   0.6481   1.8782    1.0000   0.8819   1.2179    0.9899   0.8831   1.8355
+    66    0.6930   0.6692   1.1491    0.6464   0.6472   1.8619    1.0000   0.8819   1.2201    0.9897   0.8822   1.8344
+    67    0.6880   0.6648   1.1119    0.6466   0.6445   1.8282    1.0000   0.8819   1.2221    0.9893   0.8813   1.8347
+    68    0.6897   0.6651   1.1425    0.6293   0.6394   1.8663    1.0000   0.8819   1.2184    0.9895   0.8814   1.8338
+    69    0.6624   0.6686   1.1291    0.6402   0.6445   1.8615    1.0000   0.8819   1.2152    0.9894   0.8820   1.8273
+    70    0.7036   0.6672   1.1317    0.6482   0.6425   1.8411    1.0000   0.8819   1.2144    0.9893   0.8814   1.8300
+    71    0.6822   0.6626   1.1524    0.6385   0.6386   1.8675    1.0000   0.8819   1.2066    0.9897   0.8821   1.8236
+    72    0.6973   0.6647   1.1271    0.6546   0.6404   1.8442    1.0000   0.8819   1.2144    0.9894   0.8815   1.8316
+    73    0.6892   0.6626   1.1410    0.6371   0.6446   1.8447    1.0000   0.8819   1.2081    0.9893   0.8810   1.8235
+    74    0.7095   0.6687   1.1579    0.6489   0.6408   1.8564    1.0000   0.8819   1.2111    0.9894   0.8815   1.8270
+    75    0.7064   0.6622   1.1436    0.6465   0.6350   1.8405    1.0000   0.8819   1.2132    0.9897   0.8821   1.8308
+    76    0.7092   0.6599   1.1402    0.6451   0.6405   1.8378    1.0000   0.8819   1.2125    0.9897   0.8820   1.8271
+    77    0.6913   0.6628   1.1142    0.6366   0.6367   1.8261    1.0000   0.8819   1.2119    0.9900   0.8832   1.8278
+    78    0.6931   0.6608   1.1457    0.6513   0.6377   1.8643    1.0000   0.8819   1.2065    0.9892   0.8813   1.8227
+    79    0.6894   0.6630   1.1427    0.6523   0.6327   1.8466    1.0000   0.8819   1.2107    0.9967   0.8827   1.8256
+    80    0.6967   0.6615   1.1087    0.6418   0.6366   1.8342    1.0000   0.8819   1.2093    0.9889   0.8803   1.8241
+    81    0.7053   0.6564   1.1441    0.6441   0.6381   1.8671    1.0000   0.8819   1.2083    0.9893   0.8816   1.8266
+    82    0.6915   0.6553   1.1348    0.6419   0.6403   1.8468    1.0000   0.8819   1.2013    0.9891   0.8808   1.8164
+    83    0.6976   0.6597   1.1430    0.6568   0.6350   1.8459    1.0000   0.8819   1.2078    0.9894   0.8819   1.8240
+    84    0.7051   0.6599   1.1144    0.6510   0.6339   1.8274    1.0000   0.8819   1.2132    0.9889   0.8805   1.8275
+    85    0.6871   0.6564   1.1364    0.6442   0.6389   1.8505    1.0000   0.8819   1.2111    0.9890   0.8806   1.8297
+    86    0.6939   0.6545   1.1237    0.6547   0.6412   1.8315    1.0000   0.8819   1.2126    0.9892   0.8811   1.8273
+    87    0.7071   0.6585   1.1018    0.6573   0.6359   1.8149    1.0000   0.8819   1.2003    0.9893   0.8817   1.8132
+    88    0.7043   0.6590   1.1355    0.6761   0.6337   1.8336    1.0000   0.8819   1.2021    0.9893   0.8814   1.8194
+    89    0.7077   0.6633   1.1184    0.6665   0.6370   1.8423    1.0000   0.8819   1.2066    0.9895   0.8820   1.8216
+    90    0.7142   0.6664   1.1522    0.6413   0.6325   1.8502    1.0000   0.8819   1.2125    0.9888   0.8801   1.8312
+    91    0.7037   0.6629   1.1207    0.6648   0.6374   1.8358    1.0000   0.8819   1.1992    0.9890   0.8806   1.8173
+    92    0.7102   0.6663   1.1245    0.6355   0.6424   1.8228    1.0000   0.8819   1.2044    0.9889   0.8804   1.8201
+    93    0.7071   0.6645   1.1147    0.6479   0.6400   1.8203    1.0000   0.8819   1.2043    0.9899   0.8831   1.8202
+    94    0.6958   0.6584   1.1530    0.6554   0.6377   1.8640    1.0000   0.8819   1.2060    0.9898   0.8829   1.8220
+    95    0.6967   0.6604   1.1264    0.6518   0.6351   1.8417    1.0000   0.8819   1.2006    0.9891   0.8810   1.8181
+    96    0.7221   0.6638   1.1188    0.6605   0.6389   1.8327    1.0000   0.8819   1.2002    0.9890   0.8809   1.8170
+    97    0.6956   0.6609   1.1401    0.6547   0.6444   1.8430    1.0000   0.8819   1.2067    0.9900   0.8834   1.8212
+    98    0.7191   0.6677   1.1277    0.6628   0.6421   1.8354    1.0000   0.8819   1.2056    0.9893   0.8815   1.8242
+    99    0.7197   0.6645   1.1282    0.6617   0.6401   1.8441    1.0000   0.8819   1.2060    0.9895   0.8822   1.8224
+   100    0.7193   0.6639   1.1095    0.6617   0.6446   1.8265    1.0000   0.8819   1.2042    0.9891   0.8808   1.8226
+}\aritable
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.5cm},
+  width=0.48\textwidth, height=5.2cm,
+  xmin=1, xmax=100, ymin=0.6, ymax=1.01,
+  xlabel={epoch}, ylabel={agreement with \ksub's grouping (ARI)},
+  grid=major, grid style={gray!20},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize}, title style={font=\small},
+  legend cell align=left, legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east, draw=gray!50, fill=white, fill opacity=0.9, text opacity=1},
+  every axis plot/.append style={line width=1.0pt, mark=none},
+]
+\nextgroupplot[title={Stanford Cars, batch 256}]
+  \fill[gray!12] (axis cs:1,0.87) rectangle (axis cs:100,0.93);
+  \addplot[blue!70!black]           table[x=epoch,y=cSVfresh]{\aritable};
+  \addplot[blue!70!black, dashed]   table[x=epoch,y=cSVinit]{\aritable};
+  \addplot[orange!85!black]         table[x=epoch,y=cCOfresh]{\aritable};
+  \addplot[orange!85!black, dashed] table[x=epoch,y=cCOinit]{\aritable};
+  \legend{\code{sub\_var} vs.\ fresh $k$-means, \code{sub\_var} vs.\ initial, \code{coarse01} vs.\ fresh $k$-means, \code{coarse01} vs.\ initial}
+\nextgroupplot[title={CIFAR-100, batch 320}, ylabel={}]
+  \addplot[blue!70!black]           table[x=epoch,y=fSVfresh]{\aritable};
+  \addplot[blue!70!black, dashed]   table[x=epoch,y=fSVinit]{\aritable};
+  \addplot[orange!85!black]         table[x=epoch,y=fCOfresh]{\aritable};
+  \addplot[orange!85!black, dashed] table[x=epoch,y=fCOinit]{\aritable};
+\end{groupplot}
+\end{tikzpicture}
+\caption{\textbf{Do \ksub's prototypes keep up with the embedding?}
+Each line compares \ksub's current grouping of the training images (every image assigned to its nearest prototype) with a second grouping, using ARI (1 = identical groupings, 0 = chance agreement).
+\emph{Solid:} the second grouping is a fresh $k$-means on the current embedding $z$; a high value means re-running $k$-means would change nothing.
+\emph{Dashed:} it is the initial $k$-means on the frozen features $f$; this shows how far the grouping has moved since the start.
+\emph{Grey band:} the solid-line values over the first 10 epochs ($0.87$--$0.93$), when $z$ is still almost $f$; values inside the band are most likely $k$-means' own run-to-run variability, not drift (not yet measured directly).
+\emph{Reading:} on CIFAR-100 the solid lines stay at about 1, so the prototypes keep up; on Stanford Cars they fall to $0.63$--$0.72$, so the prototypes fall behind.
+Train set, seed 0, small batch; \code{coarse01} = \code{sub\_var\_coarse01}. Data: \code{reports/ksub\_ari/ari\_per\_epoch.csv}.}
+\label{fig:ari}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{CIFAR-100: no drift.} Agreement with a fresh $k$-means is $\geq0.986$ from epoch 5 (\code{sub\_var}: $1.000$ from epoch 35).
+  \item \textbf{Cars, batch 256: the prototypes drift.} Agreement falls to $0.63$--$0.72$ after epoch 40, while the training loss keeps decreasing (\code{sub\_var} $1.59\to1.11$).
+\end{itemize}
+
+\noindent\textbf{Test 2: re-run $k$-means every epoch.} Same runs as the EMA ones (Cars batch 256, CIFAR-100 batch 320, 100 epochs, seeds 0--2), but at the start of every epoch the prototypes are replaced by a fresh $k$-means ($K_c$ per class) on the current train embeddings.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.4cm},
+  ybar, /pgf/bar width=7pt, nodes near coords, every node near coord/.append style={font=\tiny, rotate=90, anchor=west, /pgf/number format/fixed, /pgf/number format/precision=3, /pgf/number format/fixed zerofill}, width=0.5\textwidth, height=5.2cm,
+  ymin=0.5, ymax=1.13, ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+  symbolic x coords={ACC,OWN,ARI}, xtick=data, xticklabels={ACC, ACC own, ARI boot},
+  enlarge x limits=0.25,
+  tick label style={font=\footnotesize}, title style={font=\small},
+  ymajorgrids, grid style={gray!20},
+]
+\nextgroupplot[title={CIFAR-100}]
+\addplot[fill=cFrozenL, draw=none] coordinates {(ACC,0.892) (OWN,0.902) (ARI,0.891)};
+\addplot[fill=cKsubS, draw=none] coordinates {(ACC,0.919) (OWN,0.918) (ARI,0.990)};
+\addplot[fill=cKsubL, draw=none] coordinates {(ACC,0.912) (OWN,0.911) (ARI,0.988)};
+\addplot[fill=cRecl, draw=none] coordinates {(ACC,0.911) (OWN,0.911) (ARI,0.991)};
+\nextgroupplot[title={Stanford Cars}]
+\addplot[fill=cFrozenL, draw=none] coordinates {(ACC,0.800) (OWN,0.792) (ARI,0.874)};
+\addplot[fill=cKsubS, draw=none] coordinates {(ACC,0.652) (OWN,0.588) (ARI,0.741)};
+\addplot[fill=cKsubL, draw=none] coordinates {(ACC,0.788) (OWN,0.790) (ARI,0.953)};
+\addplot[fill=cRecl, draw=none] coordinates {(ACC,0.810) (OWN,0.811) (ARI,0.927)};
+\end{groupplot}
+\end{tikzpicture}\\[2pt]
+{\scriptsize
+\tikz\fill[cFrozenL] (0,0) rectangle (2.5mm,2.5mm); frozen DINOv3-L\quad
+\tikz\fill[cKsubS] (0,0) rectangle (2.5mm,2.5mm); EMA, small batch (320 / 256)\quad
+\tikz\fill[cKsubL] (0,0) rectangle (2.5mm,2.5mm); EMA, large batch (1280 / 1024)\quad
+\tikz\fill[cRecl] (0,0) rectangle (2.5mm,2.5mm); \textbf{re-cluster every epoch, small batch}}
+\caption{\textbf{Re-clustering every epoch} (\ksub{} \code{sub\_var\_coarse01}, mean of 3 seeds, std $\leq0.011$). ACC: fresh $k$-means with $K_c$ on the test embedding; ACC own: \ksub's own assignment (for frozen: nearest train $k$-means centre). On Cars, re-clustering at batch 256 lifts ACC from $0.652$ to $0.810$, above the batch-1024 EMA run and frozen DINOv3-L, and closes the gap between ACC and ACC own. On CIFAR-100 it is $0.008$ below the EMA run. \code{sub\_var}: Cars $0.810$, CIFAR-100 $0.909$ (Table~\ref{tab:numbers}).}
+\label{fig:recluster}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, /pgf/bar width=6pt, width=0.8\textwidth, height=4.6cm,
+  ymin=-0.09, ymax=0.09, ytick={-0.08,-0.04,0,0.04,0.08},
+  scaled y ticks=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  symbolic x coords={Sedan,SUV,Convertible,Coupe,Cab,Hatchback,Van,Wagon}, xtick=data,
+  xticklabels={Sedan (50),SUV (36),Convertible (30),Coupe (29),Cab (18),Hatchback (14),Van (13),Wagon (6)},
+  x tick label style={font=\scriptsize, rotate=25, anchor=north east},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  ylabel={ACC $-$ frozen DINOv3-L},
+  ymajorgrids, grid style={gray!20}, extra y ticks={0}, extra y tick style={grid style={black, thin}},
+  enlarge x limits=0.07,
+  legend style={font=\scriptsize, at={(0.99,0.98)}, anchor=north east, draw=gray!50}, legend cell align=left,
+]
+\addplot[fill=blue!55!black, draw=none] coordinates {(Sedan,0.031) (SUV,0.031) (Convertible,-0.047) (Coupe,0.035) (Cab,0.065) (Hatchback,-0.030) (Van,0.005) (Wagon,-0.006)};
+\addplot[fill=cRecl, draw=none] coordinates {(Sedan,0.018) (SUV,0.046) (Convertible,-0.036) (Coupe,0.022) (Cab,0.055) (Hatchback,-0.069) (Van,0.041) (Wagon,0.007)};
+\legend{\code{sub\_var}, \code{sub\_var\_coarse01}}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Cars per body type} (re-clustered \ksub, batch 256, mean of 3 seeds): change in ACC relative to frozen DINOv3-L; $K_c$ in brackets. Gains in Cab, SUV, Coupe, Sedan and (for \code{coarse01}) Van; losses in Hatchback and Convertible, where frozen DINOv3-L is already strong ($0.993$, $0.838$).}
+\label{fig:perclass}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Cars: re-clustering fixes the batch-256 failure.} ACC $0.652\to0.810$ (\code{sub\_var}: $0.653\to0.810$), ahead of the EMA run at 4$\times$ the batch ($0.788$ / $0.796$). The EMA damage was therefore in the embedding, trained towards the wrong groups by stale prototypes: Sedan reaches $0.763$ with re-clustering (\code{sub\_var}) against $0.45$ with EMA.
+  \item \textbf{Cars: slightly above frozen DINOv3-L, not clearly.} $+0.010$ ACC with a seed std of $0.007$--$0.008$ (about two standard errors over 3 seeds); level with diffusion maps on frozen features ($0.812$, one seed). Stability (ARI boot $0.927$ / $0.941$) is below the batch-1024 EMA run ($0.953$ / $0.973$).
+  \item \textbf{CIFAR-100: a small cost.} $-0.008$ ACC against the EMA run (std $\leq0.002$), still $+0.019$ above frozen DINOv3-L. Consistent with Test 1: there was no drift to fix.
+  \item \textbf{Decision:} re-clustering every epoch replaces the EMA update in \ksub{} for Stanford Cars; whether it becomes the default everywhere is decided on val (next steps). It is cheap: one $k$-means per class per epoch on cached features.
+\end{itemize}
+
+% ===========================================================================
+\section{SCGM against \ksub, on the same backbone}
+% ===========================================================================
+\textbf{SCGM}~\cite{ni2022scgm} keeps $r$ learnable subclass centres shared by all coarse classes. Periodically it assigns the training images to them (Sinkhorn, with an equal-size constraint), then trains the encoder to pull each image towards its assigned centre, with a cross-entropy loss on the coarse labels. Fine labels are not used in training.
+
+\noindent\textbf{Runs.} SCGM-G, paper defaults (not tuned)\footnote{Official code: \url{https://github.com/nijingchao/SCGM}.}, the true total $K$ (196 / 100), last 4 blocks of \textbf{DINOv3-L} fine-tuned with the recipe of our other baselines, seeds 0--2. We read out both its 128-d embedding (what the paper evaluates) and its backbone CLS. \ksub{} trains only a head on the same frozen DINOv3-L.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.4cm},
+  ybar, /pgf/bar width=7pt, nodes near coords, every node near coord/.append style={font=\tiny, rotate=90, anchor=west, /pgf/number format/fixed, /pgf/number format/precision=3, /pgf/number format/fixed zerofill}, width=0.5\textwidth, height=5.2cm,
+  ymin=0.5, ymax=1.08, ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+  symbolic x coords={ACC,ACCK,ARI}, xtick=data, xticklabels={ACC, ACC $\Khat$, ARI boot},
+  enlarge x limits=0.25,
+  tick label style={font=\footnotesize}, title style={font=\small},
+  ymajorgrids, grid style={gray!20},
+]
+\nextgroupplot[title={CIFAR-100}]
+\addplot[fill=cFrozenL, draw=none] coordinates {(ACC,0.892) (ACCK,0.778) (ARI,0.891)};
+\addplot[fill=cSCGMe, draw=none] coordinates {(ACC,0.699) (ACCK,0.579) (ARI,0.873)};
+\addplot[fill=cSCGMc, draw=none] coordinates {(ACC,0.905) (ACCK,0.759) (ARI,0.891)};
+\addplot[fill=cKsubS, draw=none] coordinates {(ACC,0.919) (ACCK,0.918) (ARI,0.990)};
+\nextgroupplot[title={Stanford Cars}]
+\addplot[fill=cFrozenL, draw=none] coordinates {(ACC,0.800) (ACCK,0.660) (ARI,0.874)};
+\addplot[fill=cSCGMe, draw=none] coordinates {(ACC,0.645) (ACCK,0.552) (ARI,0.726)};
+\addplot[fill=cSCGMc, draw=none] coordinates {(ACC,0.742) (ACCK,0.661) (ARI,0.818)};
+\addplot[fill=cKsubL, draw=none] coordinates {(ACC,0.788) (ACCK,0.734) (ARI,0.953)};
+\end{groupplot}
+\end{tikzpicture}\\[2pt]
+{\scriptsize
+\tikz\fill[cFrozenL] (0,0) rectangle (2.5mm,2.5mm); frozen DINOv3-L\quad
+\tikz\fill[cSCGMe] (0,0) rectangle (2.5mm,2.5mm); SCGM-L, its 128-d embedding\quad
+\tikz\fill[cSCGMc] (0,0) rectangle (2.5mm,2.5mm); SCGM-L, backbone CLS\quad
+\tikz\fill[cKsubS] (0,0) rectangle (2.5mm,2.5mm);\,\tikz\fill[cKsubL] (0,0) rectangle (2.5mm,2.5mm); \ksub{} \code{sub\_var\_coarse01} (batch 320 / 1024)}
+\caption{\textbf{SCGM and \ksub{} on the same backbone, DINOv3-L.} SCGM-L fine-tunes the last 4 blocks; \ksub{} trains a head on the frozen backbone. Both use coarse labels and know $K$. Mean of 3 seeds; std $\leq0.012$ on Cars, and on CIFAR-100 up to $0.023$ (SCGM-L backbone) and $0.042$ (SCGM-L embedding). Frozen DINOv3-L (dark grey) is the common starting point. All numbers in Table~\ref{tab:numbers}.}
+\label{fig:scgm}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{SCGM's own embedding loses the subclasses on both datasets:} ACC $0.699$ / $0.645$ against $0.892$ / $0.800$ for frozen DINOv3-L. The same happened on DINOv3-B (Table~\ref{tab:numbers}).
+  \item \textbf{SCGM's backbone depends on the dataset:} on CIFAR-100 it is the first fine-tuned baseline above frozen DINOv3-L (ACC $0.905$ vs $0.892$), with the best supervised read-outs in Table~\ref{tab:numbers} (fine probe $0.965$); on Cars it is below it (ACC $0.742$ vs $0.800$).
+  \item \textbf{\ksub{} is ahead of both SCGM read-outs on every unsupervised subclass metric:} ACC $+0.014$ / $+0.046$, ACC $\Khat$ $+0.159$ / $+0.073$, ARI boot $+0.099$ / $+0.135$ against the backbone CLS (CIFAR-100 / Cars). The gaps are larger than the seed std. With re-clustering (Fig.~\ref{fig:recluster}), \ksub{} on Cars reaches ACC $0.810$ against $0.742$ for the SCGM-L backbone.
+\end{itemize}
+
+\noindent\textbf{Caveats.} SCGM runs with untuned defaults (set for BREEDS) and is given only the total $K$, while \ksub{} gets $K_c$ per class. SCGM fine-tunes 4 backbone blocks; \ksub{} trains a head only. On Cars, \ksub's batch size was chosen after seeing test results.
+
+% ===========================================================================
+\section{Next steps}
+% ===========================================================================
+\begin{enumerate}
+  \item \textbf{Re-clustering at batch 1024} (Cars), to see whether the two fixes add up; and extract ACC $\Khat$ and the coarse probe of the re-clustering runs from their R1--R5 outputs.
+  \item \textbf{Choose on val:} EMA or re-clustering, and the batch size, per dataset, with a criterion fixed in advance.
+  \item \textbf{Diffusion-map clustering inside \ksub:} use diffusion maps instead of $k$-means for the initial prototypes and for the per-epoch re-clustering; on frozen Cars features they give the best partition ($0.812$).
+  \item \textbf{Seeds:} two more seeds for the remaining DINOv3-B baselines and SCGM-B (SCGM-L and \ksub{} already have three).
+\end{enumerate}
+\textbf{To discuss next (added in later updates):} how to handle an unknown $K_c$ (\ksub{} trained with an estimated $\Khat_c$), and how to set up the generation experiments.
+
+% ===========================================================================
+\appendix
+\section*{All numbers}
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Test set, mean over coarse classes. Frozen and SCGM-B rows: seed 0; SCGM-L and \ksub{} (EMA and re-cluster): mean of seeds 0--2 (std $\leq0.029$, except SCGM-L embedding ACC $\Khat$ on CIFAR-100: $0.042$). R1: coarse 20-NN and linear probe; fine probe: linear probe on subclasses within each class (uses fine labels); ACC: $k$-means with true $K_c$; ACC $\Khat$: with the label-free silhouette rule; ARI boot: bootstrap stability of the ACC clustering. $^\dagger$22 October update; only the clustering changes. Re-cluster rows: ``--'' = not yet extracted from the R1--R5 outputs. Per column and dataset: \colorbox{best}{\textbf{best}}, \colorbox{second}{\underline{second best}} (ties share a rank; all columns: higher is better).}
+\label{tab:numbers}
+\begin{tabular}{@{}ll cccccc@{}}
+\toprule
+ & Embedding & kNN coarse & probe coarse & fine probe & ACC & ACC $\Khat$ & ARI boot \\
+\midrule
+\multirow{12}{*}{\rotatebox{90}{CIFAR-100}}
+ & frozen DINOv3-B & 0.943 & 0.938 & 0.946 & 0.849 & 0.738 & 0.857 \\
+ & SCGM-B embedding & 0.964 & 0.964 & 0.876 & 0.670 & 0.554 & 0.844 \\
+ & SCGM-B backbone CLS & 0.962 & 0.962 & 0.953 & 0.874 & 0.755 & 0.871 \\
+ & frozen DINOv3-L & 0.964 & 0.966 & \cellcolor{second}\underline{0.961} & 0.892 & 0.778 & 0.891 \\
+ & SCGM-L embedding (3 seeds) & \cellcolor{second}\underline{0.977} & \cellcolor{second}\underline{0.977} & 0.907 & 0.699 & 0.579 & 0.873 \\
+ & SCGM-L backbone CLS (3 seeds) & \cellcolor{best}\textbf{0.978} & \cellcolor{best}\textbf{0.979} & \cellcolor{best}\textbf{0.965} & 0.905 & 0.759 & 0.891 \\
+ & \ksub{} \code{sub\_var}, batch 320 & 0.960 & 0.338 & 0.948 & \cellcolor{second}\underline{0.917} & \cellcolor{second}\underline{0.917} & \cellcolor{best}\textbf{0.994} \\
+ & \ksub{} \code{sub\_var\_coarse01}, batch 320 & 0.968 & 0.951 & 0.949 & \cellcolor{best}\textbf{0.919} & \cellcolor{best}\textbf{0.918} & 0.990 \\
+ & \ksub{} \code{sub\_var}, batch 1280 & 0.954 & 0.478 & 0.939 & 0.912 & 0.912 & \cellcolor{second}\underline{0.992} \\
+ & \ksub{} \code{sub\_var\_coarse01}, batch 1280 & 0.967 & 0.909 & 0.936 & 0.912 & 0.911 & 0.988 \\
+ & \ksub{} \code{sub\_var}, re-cluster, batch 320 & 0.959 & -- & -- & 0.909 & -- & \cellcolor{second}\underline{0.992} \\
+ & \ksub{} \code{sub\_var\_coarse01}, re-cluster, batch 320 & 0.968 & -- & -- & 0.911 & -- & 0.991 \\
+\midrule
+\multirow{13}{*}{\rotatebox{90}{Stanford Cars}}
+ & frozen DINOv3-B & 0.932 & 0.953 & \cellcolor{best}\textbf{0.950} & 0.727 & 0.659 & 0.829 \\
+ & SCGM-B embedding & 0.973 & 0.976 & 0.839 & 0.564 & 0.485 & 0.639 \\
+ & SCGM-B backbone CLS & 0.928 & 0.941 & 0.939 & 0.655 & 0.523 & 0.739 \\
+ & frozen DINOv3-L & 0.944 & 0.973 & \cellcolor{best}\textbf{0.950} & 0.800 & 0.660 & 0.874 \\
+ & SCGM-L embedding (3 seeds) & \cellcolor{second}\underline{0.980} & \cellcolor{best}\textbf{0.982} & 0.879 & 0.645 & 0.552 & 0.726 \\
+ & SCGM-L backbone CLS (3 seeds) & 0.949 & 0.969 & \cellcolor{second}\underline{0.947} & 0.742 & 0.661 & 0.818 \\
+ & frozen DINOv3-L + diffusion maps$^\dagger$ & 0.944 & 0.973 & \cellcolor{best}\textbf{0.950} & \cellcolor{best}\textbf{0.812} & 0.703 & 0.864 \\
+ & \ksub{} \code{sub\_var}, batch 256 & 0.908 & 0.445 & 0.941 & 0.653 & 0.580 & 0.805 \\
+ & \ksub{} \code{sub\_var\_coarse01}, batch 256 & 0.973 & \cellcolor{second}\underline{0.979} & 0.940 & 0.652 & 0.548 & 0.741 \\
+ & \ksub{} \code{sub\_var}, batch 1024 & 0.951 & 0.498 & 0.939 & 0.796 & \cellcolor{best}\textbf{0.743} & \cellcolor{best}\textbf{0.973} \\
+ & \ksub{} \code{sub\_var\_coarse01}, batch 1024 & \cellcolor{best}\textbf{0.985} & 0.925 & 0.938 & 0.788 & \cellcolor{second}\underline{0.734} & \cellcolor{second}\underline{0.953} \\
+ & \ksub{} \code{sub\_var}, re-cluster, batch 256 & 0.929 & -- & -- & \cellcolor{second}\underline{0.810} & -- & 0.941 \\
+ & \ksub{} \code{sub\_var\_coarse01}, re-cluster, batch 256 & 0.978 & -- & -- & \cellcolor{second}\underline{0.810} & -- & 0.927 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

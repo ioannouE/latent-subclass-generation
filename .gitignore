@@ -34,3 +34,14 @@ __pycache__/
 .claude/
 .devin/
 /third_party/
+
+# LaTeX build outputs and compiled PDFs (figures embed dataset images)
+latex/**/*.pdf
+latex/**/*.aux
+latex/**/*.log
+latex/**/*.fls
+latex/**/*.fdb_latexmk
+latex/**/*.synctex.gz
+latex/**/*.out
+latex/**/*.bbl
+latex/**/*.blg

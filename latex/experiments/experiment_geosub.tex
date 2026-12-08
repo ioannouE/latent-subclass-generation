@@ -1,0 +1,172 @@
+\newcommand{\doclabel}{Experiment: geosub}
+\newcommand{\docsubtitle}{geosub: geometry-preserving subprototypes on frozen DINOv3}
+\newcommand{\documentversion}{1.0}
+\newcommand{\documentdate}{22 October 2026}
+\input{experiments/preamble}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+Frozen DINOv3 holds subclass information locally (Recall@1 0.93, fine probe 0.95), but k-means on it finds only part of it (oracle-$K$ ACC 0.73).
+geosub keeps the frozen neighbourhoods and learns a few subprototypes per coarse class, whose number of active prototypes is a label-free $\hat K$.
+On DINOv3-B the validation gain did not hold on test ($-0.014$ ACC; stop).
+On DINOv3-L, geosub is the best label-free result (ACC 0.713--0.724 vs 0.660), mostly from one class (Cab). Oracle-$K$ ACC is unchanged.
+
+\section{Method}
+\paragraph{Model.} Let $f$ be the L2-normalised frozen CLS feature (DINOv3-B or L, 256\,px). A residual head gives
+\[
+  z = \frac{f + g(f)}{\lVert f + g(f)\rVert}, \qquad g:\ \text{Linear} \to \text{ReLU} \to \text{Linear},
+\]
+with the last layer of $g$ initialised to zero, so that $z = f$ before training.
+Each coarse class $c$ has $P = 52$ learnable prototypes $\mu_{c,1},\dots,\mu_{c,P}$, initialised on random features of that class.
+An image is assigned to its most similar \emph{active} prototype: one that is the nearest prototype of at least 10 train images.
+The label-free estimate $\hat K_c$ is the number of active prototypes of class $c$.
+Training uses only cached frozen features (8 augmentations and the mirror image of every train crop) and coarse labels.
+
+\paragraph{Loss.} Each batch holds two augmented views of $B$ images. With $\mathrm{sm}$ the softmax,
+\[
+  \mathcal{L} = \mathcal{L}_\text{geo} + \mathcal{L}_\text{sub} + w_\text{sc}\,\mathcal{L}_\text{SupCon} + w_\text{var}\,\mathcal{L}_\text{var}.
+\]
+% TODO: fill in tau_geo, tau_s, tau_t, lambda, batch size, hidden width and epochs from configs/geosub_maskcon.yaml
+
+\emph{Geometry term (preserve the frozen neighbourhoods).} For an anchor $i$, the frozen and learned similarity profiles over the other images $j$ of the batch are
+\[
+  p^f_{ij} = \mathrm{sm}_{j \ne i}\!\left(\frac{f_i^\top f_j}{\tau_\text{geo}}\right), \qquad
+  p^z_{ij} = \mathrm{sm}_{j \ne i}\!\left(\frac{z_i^\top z_j}{\tau_\text{geo}}\right), \qquad
+  \mathcal{L}_\text{geo} = \frac{1}{B}\sum_i \mathrm{KL}\!\left(p^f_{i\cdot} \,\middle\|\, p^z_{i\cdot}\right).
+\]
+In simple terms (Figure~\ref{fig:lgeo}), every image must keep the same neighbours, with the same relative closeness, that it had in the frozen space.
+A low temperature makes the softmax dominated by the nearest neighbours, so the term protects local structure and leaves distant pairs almost free.
+It constrains relations, not coordinates: any change that preserves the pairwise similarities costs nothing.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{experiments/figures/lgeo_diagram.png}
+  \caption{The geometry term $\mathcal{L}_\text{geo}$ for one anchor $i$ and five other images of the batch (2-D illustration of unit-norm features; $\tau = 0.25$ for visibility).
+  (a)~In the frozen space, the neighbour profile $p^f_{i\cdot}$ puts most mass on the nearest images $j_1, j_2$.
+  (b)~The head $g$ moves $j_1$ away from $i$, so the nearest neighbour changes.
+  (c)~The two profiles disagree on $j_1$ and $j_2$, giving $\mathrm{KL}(p^f_{i\cdot}\,\|\,p^z_{i\cdot}) = 0.32$. Far images ($j_4, j_5$) carry almost no probability, so moving them is nearly free.
+  A rotation of all of $z$ leaves every cosine, and hence the loss, unchanged.}
+  \label{fig:lgeo}
+\end{figure}
+
+\emph{Subprototype term (augmentation-consistent assignment).} Let $s^{(v)}_{ik} = \cos(z^{(v)}_i, \mu_{c_i,k})$ be the similarity of view $v$ of image $i$ to the prototypes of its own class. Define a soft assignment and a sharper target that carries no gradient:
+\[
+  p^{(v)}_i = \mathrm{sm}\!\left(s^{(v)}_i / \tau_s\right), \qquad
+  q^{(v)}_i = \mathrm{sm}\!\left(s^{(v)}_i / \tau_t\right), \quad \tau_t < \tau_s.
+\]
+The term is
+\[
+  \mathcal{L}_\text{sub} = \tfrac12\left[\mathrm{CE}\!\left(q^{(2)}, p^{(1)}\right) + \mathrm{CE}\!\left(q^{(1)}, p^{(2)}\right)\right]
+  \;-\; \lambda\,\frac{\sum_c n_c\, H(\bar p_c)}{\sum_c n_c},
+\]
+where $\bar p_c$ is the mean assignment of the $n_c$ images of class $c$ in the batch and $H$ is the entropy.
+In simple terms (Figure~\ref{fig:lsub}), the first part says that both views of a car must choose the same prototype, and choose it confidently. Prototypes therefore move to groups that are stable under augmentation.
+The second part, weighted by $\lambda$, rewards using several prototypes per class, so that a class does not collapse onto one.
+It is a soft pull towards equal cluster sizes, so $\lambda$ is kept small.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{experiments/figures/lsub_diagram.png}
+  \caption{The subprototype term $\mathcal{L}_\text{sub}$ (2-D illustration; $\tau_s = 0.25$, $\tau_t = 0.1$ for visibility).
+  (a)~Two augmented views $z^{(1)}_i, z^{(2)}_i$ of the same car and the four prototypes of its class. View~1 is split between $\mu_{c,1}$ and $\mu_{c,2}$.
+  (b)~The target from view~2 ($q^{(2)}_i$, sharper and without gradient) points to $\mu_{c,2}$. The cross-entropy pulls view~1 and $\mu_{c,2}$ together until view~1 also chooses $\mu_{c,2}$ confidently. The symmetric term swaps the two views.
+  (c)~The usage term looks at the mean assignment of a class within the batch. Collapse onto one prototype has low entropy and is penalised. Equal sizes have the highest entropy, so the term also pulls slightly away from the unequal sizes of real subclasses, which is why its weight $\lambda$ is small.}
+  \label{fig:lsub}
+\end{figure}
+
+\emph{Optional terms.} $\mathcal{L}_\text{SupCon}$ is supervised contrastive learning on the coarse labels.
+$\mathcal{L}_\text{var} = \mathrm{mean}_c\big[1 - \tr\Cov(z_c) / \tr\Cov(f_c)\big]_+$ is a floor on the within-class spread, which stops $z$ from shrinking a class below its frozen spread.
+
+\paragraph{Runs.}
+\begin{itemize}
+  \item \texttt{geo}: $\mathcal{L}_\text{geo}$ only, a sanity check.
+  \item \texttt{geo\_sub}: $\mathcal{L}_\text{geo}+\mathcal{L}_\text{sub}$.
+  \item \texttt{geo\_sub} + SupCon: $w_\text{sc} \in \{0.1, 0.3, 1, 3\}$, chosen on val.
+  \item \texttt{full}: all four terms, with $w_\text{sc} = 0.1$ and $w_\text{var} = 1$.
+\end{itemize}
+
+\section{Protocol}
+\begin{itemize}
+  \item \textbf{Data.} Scheme \texttt{maskcon\_new}: 8 body types, 196 hidden subclasses, 7{,}231 / 803 / 7{,}940 images after the conflicting images are excluded. Fine labels are used only for evaluation.
+  \item \textbf{Selection.} Loss weights are chosen on val. Test is scored once, for the chosen runs.
+  \item \textbf{Evaluation.} Two complementary views:
+  \begin{itemize}
+    \item (a) geosub's own clusters: ACC, ARI, $\hat K$, and flip-ARI, the agreement between the assignments of an image and its mirror image;
+    \item (b) the standard R1--R5 pipeline (k-means) on $z$.
+  \end{itemize}
+  The like-for-like reference is k-means on the frozen features of the same images.
+  \item \textbf{Rule, fixed before the comparison.} geosub improves on the frozen features if its ACC $\hat K$ exceeds frozen k-means ACC $\hat K$ by more than 0.03. Single seed (0).
+\end{itemize}
+
+\section{Results}
+\begin{table}[ht]
+\centering
+\small
+\caption{Validation, DINOv3-B, geosub's own prototype clusters (macro over 8 body types; true mean $K_c$ = 24.5).}
+\begin{tabular}{lcccc}
+\toprule
+Run & ACC & ARI & flip-ARI & $\hat K$ / class \\
+\midrule
+k-means on frozen, $\hat K$ & 0.656 & 0.527 & -- & 18.3 \\
+k-means on frozen, oracle $K$ (uses $K$) & 0.768 & 0.644 & -- & -- \\
+\midrule
+\texttt{geo} (untrained prototypes) & 0.644 & 0.476 & 0.865 & 30.0 \\
+\texttt{geo\_sub} & \textbf{0.699} & \textbf{0.561} & 0.987 & 22.2 \\
+\quad + SupCon 0.1 / 0.3 & 0.661 / 0.632 & 0.504 / 0.464 & 0.99 & 20.6 / 19.5 \\
+\quad + SupCon 1 / 3 & 0.509 / 0.080 & 0.359 / 0.000 & 1.00 & 12.5 / 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Test, scored once, next to the representation baselines (same \texttt{maskcon\_new} test images, macro over 8 body types). ACC / ARI $\hat K$: label-free; oracle $K$ uses the true $K_c$. Baselines and the k-means columns of geosub use the standard R2 pipeline (k-means) on the embedding; ``own prototypes'' is geosub's nearest-active-prototype assignment. Trained baselines fine-tune DINOv3-B. Bold: best per column.}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{k-means on embedding} & Own prototypes & k-means \\
+\cmidrule(lr){3-4}
+Method & Backbone & ACC $\hat K$ & ARI $\hat K$ & ACC $\hat K$ & ACC oracle $K$ \\
+\midrule
+Frozen DINOv3 & B & 0.659 & 0.601 & -- & 0.727 \\
+Frozen DINOv3 & L & 0.660 & 0.641 & -- & \textbf{0.800} \\
+SupCon (best trained baseline) & B & 0.656 & 0.609 & -- & 0.728 \\
+GEORGE & B & 0.597 & 0.542 & -- & 0.690 \\
+\midrule
+geosub \texttt{geo\_sub} & B & 0.603 & 0.556 & 0.645 & 0.734 \\
+geosub \texttt{full}     & B & 0.632 & 0.582 & --    & 0.724 \\
+geosub \texttt{geo\_sub} & L & \textbf{0.724} & \textbf{0.696} & \textbf{0.713} & 0.795 \\
+geosub \texttt{full}     & L & 0.704 & 0.686 & 0.710 & 0.799 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Decisions and interpretation}
+\paragraph{Findings.}
+\begin{itemize}
+  \item \texttt{geo} reproduces frozen DINOv3-B on every R1--R5 number, so the head and the normalisation lose nothing.
+  \item $\mathcal{L}_\text{sub}$ improves the prototype clusters (+0.055 ACC over untrained prototypes on val) and makes them almost flip-invariant (flip-ARI $\approx$ 0.98).
+  \item SupCon trades subclasses for coarse accuracy at every weight; at weight 3 every class collapses onto one prototype. The val choice is $w_\text{sc}=0$.
+  \item DINOv3-B: $+0.043$ on val becomes $-0.014$ on test, so the verdict is stop. geosub is ahead only in Sedan (0.499 vs 0.405) and 3 small classes; without Sedan it is behind (0.666 vs 0.695).
+  \item DINOv3-L: geosub beats frozen k-means $\hat K$ by $+0.05$ to $+0.06$, mostly in Cab, where frozen $\hat K$ picks 4 for 18 classes. Without Cab, k-means on $z$ is $+0.02$ and the prototypes are level.
+  \item Against the baselines: \texttt{geo\_sub} on L is the best label-free row (ACC $\hat K$ 0.724 vs 0.660 frozen L, 0.656 SupCon, 0.597 GEORGE); on B no geosub variant beats frozen DINOv3-B or SupCon. Oracle-$K$ ACC stays at the frozen level (0.795--0.799 vs 0.800 on L).
+  \item Where the gain sits depends on the backbone: in the prototype assignment on B (k-means on $z$ is worse than frozen), and in the geometry of $z$ on L (k-means on $z$ is best).
+  \item $\hat K$ error is $-2.25$ (mean absolute 5.25): Sedan gets 35 for 50 classes, and small classes are over-split by 2--5.
+\end{itemize}
+
+\paragraph{Interpretation (opinion).}
+\begin{itemize}
+  \item Oracle-$K$ ACC does not move, as expected when $\mathcal{L}_\text{geo}$ preserves neighbourhoods. geosub changes how many clusters are chosen and where their boundaries lie, not the underlying structure.
+  \item Part of the label-free gain is a comparison artefact. The k-means rule searches $K \le 25$, while geosub can activate up to 52 prototypes, and Sedan has 50 classes.
+  % \item The val signal is weak: about 4 images per fine class.
+\end{itemize}
+
+\section*{Open questions}
+\begin{itemize}
+  \item Does the DINOv3-L gain survive more seeds and a k-means $\hat K$ search widened to $K \le P$?
+  \item How much of the gain comes from $\hat K$ alone? Test this by scoring geosub's $\hat K_c$ with k-means on frozen features.
+  \item $P = 52$, the minimum count of 10, the temperatures and $\lambda$ are untuned choices; how sensitive is the result to them?
+\end{itemize}
+\end{document}
