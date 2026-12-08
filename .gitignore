@@ -10,6 +10,9 @@
 !/data/splits/
 !/data/manifests/
 !/data/cifar100/
+!/data/breeds/
+!/data/breeds_living17/
+!/data/breeds_entity30/
 /outputs/
 reports/*.png
 __pycache__/

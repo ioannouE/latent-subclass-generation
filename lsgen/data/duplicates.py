@@ -129,7 +129,7 @@ def within_table(ids, h, e, phash_max, sscd_thr):
 def all_pairs_table(ids, e, sha, label, sscd_thr, chunk=1024):
     """All pairs of images (id_a < id_b by position, any splits) that are byte-identical (same sha) or have SSCD cosine >= sscd_thr,
     and whether their labels differ. pHash is not used: alone it flags different cars with the same studio layout."""
-    sha, label, rows = np.asarray(sha), np.asarray(label), []
+    sha, label, rows = pd.factorize(np.asarray(sha))[0], np.asarray(label), []  # integer codes: same equality, fast to compare
     for s in range(0, len(ids), chunk):
         sim = e[s:s + chunk] @ e.T
         i, j = np.nonzero((sim >= sscd_thr) | (sha[s:s + chunk, None] == sha[None, :]))

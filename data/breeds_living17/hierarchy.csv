@@ -1,0 +1,69 @@
+class_id,class_name,make,make_model,make_id,fine_id,K_c,wnid,imagenet_label,superclass_wnid,domain
+0,"common newt, Triturus vulgaris",salamander,"common newt, Triturus vulgaris",0,0,4,n01630670,26,n01629276,target
+1,eft,salamander,eft,0,1,4,n01631663,27,n01629276,source
+2,"spotted salamander, Ambystoma maculatum",salamander,"spotted salamander, Ambystoma maculatum",0,2,4,n01632458,28,n01629276,target
+3,"axolotl, mud puppy, Ambystoma mexicanum",salamander,"axolotl, mud puppy, Ambystoma mexicanum",0,3,4,n01632777,29,n01629276,source
+4,"loggerhead, loggerhead turtle, Caretta caretta",turtle,"loggerhead, loggerhead turtle, Caretta caretta",1,4,4,n01664065,33,n01662784,target
+5,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea",turtle,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea",1,5,4,n01665541,34,n01662784,source
+6,mud turtle,turtle,mud turtle,1,6,4,n01667114,35,n01662784,target
+7,"box turtle, box tortoise",turtle,"box turtle, box tortoise",1,7,4,n01669191,37,n01662784,source
+8,banded gecko,lizard,banded gecko,2,8,4,n01675722,38,n01674464,target
+9,"whiptail, whiptail lizard",lizard,"whiptail, whiptail lizard",2,9,4,n01685808,41,n01674464,source
+10,alligator lizard,lizard,alligator lizard,2,10,4,n01689811,44,n01674464,source
+11,"African chameleon, Chamaeleo chamaeleon",lizard,"African chameleon, Chamaeleo chamaeleon",2,11,4,n01694178,47,n01674464,target
+12,"garter snake, grass snake","snake, serpent, ophidian","garter snake, grass snake",3,12,4,n01735189,57,n01726692,source
+13,"night snake, Hypsiglena torquata","snake, serpent, ophidian","night snake, Hypsiglena torquata",3,13,4,n01740131,60,n01726692,source
+14,"boa constrictor, Constrictor constrictor","snake, serpent, ophidian","boa constrictor, Constrictor constrictor",3,14,4,n01742172,61,n01726692,target
+15,sea snake,"snake, serpent, ophidian",sea snake,3,15,4,n01751748,65,n01726692,target
+16,"black and gold garden spider, Argiope aurantia",spider,"black and gold garden spider, Argiope aurantia",4,16,4,n01773157,72,n01772222,source
+17,"garden spider, Aranea diademata",spider,"garden spider, Aranea diademata",4,17,4,n01773797,74,n01772222,target
+18,tarantula,spider,tarantula,4,18,4,n01774750,76,n01772222,source
+19,"wolf spider, hunting spider",spider,"wolf spider, hunting spider",4,19,4,n01775062,77,n01772222,target
+20,black grouse,grouse,black grouse,5,20,4,n01795545,80,n01795088,target
+21,ptarmigan,grouse,ptarmigan,5,21,4,n01796340,81,n01795088,source
+22,"ruffed grouse, partridge, Bonasa umbellus",grouse,"ruffed grouse, partridge, Bonasa umbellus",5,22,4,n01797886,82,n01795088,target
+23,"prairie chicken, prairie grouse, prairie fowl",grouse,"prairie chicken, prairie grouse, prairie fowl",5,23,4,n01798484,83,n01795088,source
+24,"African grey, African gray, Psittacus erithacus",parrot,"African grey, African gray, Psittacus erithacus",6,24,4,n01817953,87,n01816887,target
+25,macaw,parrot,macaw,6,25,4,n01818515,88,n01816887,source
+26,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",parrot,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",6,26,4,n01819313,89,n01816887,target
+27,lorikeet,parrot,lorikeet,6,27,4,n01820546,90,n01816887,source
+28,"Dungeness crab, Cancer magister",crab,"Dungeness crab, Cancer magister",7,28,4,n01978287,118,n01976957,source
+29,"rock crab, Cancer irroratus",crab,"rock crab, Cancer irroratus",7,29,4,n01978455,119,n01976957,target
+30,fiddler crab,crab,fiddler crab,7,30,4,n01980166,120,n01976957,source
+31,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica",crab,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica",7,31,4,n01981276,121,n01976957,target
+32,"Pekinese, Pekingese, Peke","dog, domestic dog, Canis familiaris","Pekinese, Pekingese, Peke",8,32,4,n02086079,154,n02084071,source
+33,papillon,"dog, domestic dog, Canis familiaris",papillon,8,33,4,n02086910,157,n02084071,target
+34,"bloodhound, sleuthhound","dog, domestic dog, Canis familiaris","bloodhound, sleuthhound",8,34,4,n02088466,163,n02084071,source
+35,Great Pyrenees,"dog, domestic dog, Canis familiaris",Great Pyrenees,8,35,4,n02111500,257,n02084071,target
+36,"timber wolf, grey wolf, gray wolf, Canis lupus",wolf,"timber wolf, grey wolf, gray wolf, Canis lupus",9,36,4,n02114367,269,n02114100,target
+37,"white wolf, Arctic wolf, Canis lupus tundrarum",wolf,"white wolf, Arctic wolf, Canis lupus tundrarum",9,37,4,n02114548,270,n02114100,target
+38,"red wolf, maned wolf, Canis rufus, Canis niger",wolf,"red wolf, maned wolf, Canis rufus, Canis niger",9,38,4,n02114712,271,n02114100,source
+39,"coyote, prairie wolf, brush wolf, Canis latrans",wolf,"coyote, prairie wolf, brush wolf, Canis latrans",9,39,4,n02114855,272,n02114100,source
+40,"red fox, Vulpes vulpes",fox,"red fox, Vulpes vulpes",10,40,4,n02119022,277,n02118333,target
+41,"kit fox, Vulpes macrotis",fox,"kit fox, Vulpes macrotis",10,41,4,n02119789,278,n02118333,target
+42,"Arctic fox, white fox, Alopex lagopus",fox,"Arctic fox, white fox, Alopex lagopus",10,42,4,n02120079,279,n02118333,source
+43,"grey fox, gray fox, Urocyon cinereoargenteus",fox,"grey fox, gray fox, Urocyon cinereoargenteus",10,43,4,n02120505,280,n02118333,source
+44,tiger cat,"domestic cat, house cat, Felis domesticus, Felis catus",tiger cat,11,44,4,n02123159,282,n02121808,source
+45,Persian cat,"domestic cat, house cat, Felis domesticus, Felis catus",Persian cat,11,45,4,n02123394,283,n02121808,target
+46,"Siamese cat, Siamese","domestic cat, house cat, Felis domesticus, Felis catus","Siamese cat, Siamese",11,46,4,n02123597,284,n02121808,target
+47,Egyptian cat,"domestic cat, house cat, Felis domesticus, Felis catus",Egyptian cat,11,47,4,n02124075,285,n02121808,source
+48,"brown bear, bruin, Ursus arctos",bear,"brown bear, bruin, Ursus arctos",12,48,4,n02132136,294,n02131653,target
+49,"American black bear, black bear, Ursus americanus, Euarctos americanus",bear,"American black bear, black bear, Ursus americanus, Euarctos americanus",12,49,4,n02133161,295,n02131653,source
+50,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",bear,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",12,50,4,n02134084,296,n02131653,target
+51,"sloth bear, Melursus ursinus, Ursus ursinus",bear,"sloth bear, Melursus ursinus, Ursus ursinus",12,51,4,n02134418,297,n02131653,source
+52,"ground beetle, carabid beetle",beetle,"ground beetle, carabid beetle",13,52,4,n02167151,302,n02164464,target
+53,"long-horned beetle, longicorn, longicorn beetle",beetle,"long-horned beetle, longicorn, longicorn beetle",13,53,4,n02168699,303,n02164464,target
+54,dung beetle,beetle,dung beetle,13,54,4,n02172182,305,n02164464,source
+55,rhinoceros beetle,beetle,rhinoceros beetle,13,55,4,n02174001,306,n02164464,source
+56,admiral,butterfly,admiral,14,56,4,n02276258,321,n02274259,source
+57,"ringlet, ringlet butterfly",butterfly,"ringlet, ringlet butterfly",14,57,4,n02277742,322,n02274259,target
+58,cabbage butterfly,butterfly,cabbage butterfly,14,58,4,n02280649,324,n02274259,target
+59,"sulphur butterfly, sulfur butterfly",butterfly,"sulphur butterfly, sulfur butterfly",14,59,4,n02281406,325,n02274259,source
+60,"orangutan, orang, orangutang, Pongo pygmaeus",ape,"orangutan, orang, orangutang, Pongo pygmaeus",15,60,4,n02480495,365,n02470325,source
+61,"gorilla, Gorilla gorilla",ape,"gorilla, Gorilla gorilla",15,61,4,n02480855,366,n02470325,target
+62,"chimpanzee, chimp, Pan troglodytes",ape,"chimpanzee, chimp, Pan troglodytes",15,62,4,n02481823,367,n02470325,target
+63,"gibbon, Hylobates lar",ape,"gibbon, Hylobates lar",15,63,4,n02483362,368,n02470325,source
+64,marmoset,monkey,marmoset,16,64,4,n02490219,377,n02484322,source
+65,"howler monkey, howler",monkey,"howler monkey, howler",16,65,4,n02492660,379,n02484322,target
+66,"titi, titi monkey",monkey,"titi, titi monkey",16,66,4,n02493509,380,n02484322,source
+67,"spider monkey, Ateles geoffroyi",monkey,"spider monkey, Ateles geoffroyi",16,67,4,n02493793,381,n02484322,target

@@ -12,3 +12,7 @@ maskcon_new:       # same labels; also excludes images whose byte-identical copy
   exclude: exclude_maskcon_new.txt
 cifar100:          # CIFAR-100 (configs/data_cifar100.yaml): coarse = 20 superclasses, hidden subclass = 100 classes, read from
   exclude: exclude.txt  # data/cifar100/hierarchy.csv like `make`; exclusion list data/cifar100/splits/exclude.txt (docs/DATA_CIFAR100.md)
+breeds_living17:   # BREEDS Living-17 (configs/data_breeds_living17.yaml): coarse = 17 superclasses, hidden subclass = 68 ImageNet classes,
+  exclude: exclude.txt  # read from data/breeds_living17/hierarchy.csv like `make` (docs/DATA_BREEDS.md)
+breeds_entity30:   # BREEDS Entity-30 (configs/data_breeds_entity30.yaml): 30 superclasses, 240 ImageNet classes
+  exclude: exclude.txt

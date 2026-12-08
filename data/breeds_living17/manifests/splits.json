@@ -1,0 +1,54 @@
+{
+ "git_hash": "22a53a7e7d86880f5b694eecfad7db4f59aa8742-dirty",
+ "created_utc": "2026-12-08T09:33:41+00:00",
+ "config": {
+  "name": "BREEDS Living-17",
+  "subset": "living17",
+  "info_dir": "data/breeds",
+  "raw_root": "/nvme/h/eioannou/data_p315/ImageNet/raw",
+  "derived_root": "/nvme/h/eioannou/data_p315/BREEDS/living17/lsgen_derived",
+  "data_root": "/nvme/h/eioannou/code/latent-subclass-generation/data/breeds_living17",
+  "reports_root": "/nvme/h/eioannou/code/latent-subclass-generation/reports/breeds_living17",
+  "labels": "breeds_living17",
+  "seed": 0,
+  "val_frac": 0.1,
+  "n_shards": {
+   "train": 294,
+   "test": 14
+  },
+  "crop": {
+   "resize": 256,
+   "size": 224
+  },
+  "image_dir": "center_224",
+  "num_workers": 16,
+  "determinism_check_n": 300,
+  "duplicates": {
+   "sscd_url": "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt",
+   "sscd_sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+   "sscd_weights_dir": "/nvme/h/eioannou/data_p315/Stanford_Cars/lsgen_derived/weights",
+   "sscd_resize": 288,
+   "sscd_threshold": 0.75,
+   "audit_min_sim": 0.65,
+   "device": "cuda",
+   "torch_threads": 16
+  }
+ },
+ "config_path": "configs/data_breeds_living17.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "80a680a51b0df11ef44af6aab5927e4d88a66fde4c80f22ef1b9b56ad0ef6068",
+ "counts": {
+  "train": 79560,
+  "val": 8840,
+  "test": 3400,
+  "test_A": 1700,
+  "test_B": 1700
+ },
+ "sha256": {
+  "train": "6383929d34b2b0d1c4692c4ab4a24a56ec9197d4b8ac68c38ba2d5d95c46ad59",
+  "val": "f71306d9f00597961c07dfb1390722d3d2d7386693d5224908c901e19b56e482",
+  "test": "153fcfa402669a36a742b9de23e6bd4c03a878a949c7926ae7a0d820414912da",
+  "test_A": "6e91e4022535cfea06980691cddc668ef4f9ebab59d686302531a8de41d194b4",
+  "test_B": "1bea75894fea0091eb3cf6920b77ff846515db8c2e18b6e20013c29d69f5f995"
+ }
+}

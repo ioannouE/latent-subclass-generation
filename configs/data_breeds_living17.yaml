@@ -1,0 +1,27 @@
+# BREEDS Living-17 benchmark (17 superclasses x 4 ImageNet classes; docs/DATA_BREEDS.md): the counterpart of configs/data.yaml; other configs select it with `data_config`.
+name: BREEDS Living-17
+subset: living17                         # lsgen/data/breeds.py SUBSETS
+info_dir: data/breeds              # official BREEDS hierarchy files (committed)
+raw_root: /nvme/h/eioannou/data_p315/ImageNet/raw                 # read-only: Hugging Face mirror ILSVRC/imagenet-1k (data/*.parquet, classes.py)
+derived_root: /nvme/h/eioannou/data_p315/BREEDS/living17/lsgen_derived   # PNGs, metadata, SSCD embeddings, features (never in git)
+data_root: data/breeds_living17                                       # small frozen artefacts, committed (relative to repo)
+reports_root: reports/breeds_living17
+labels: breeds_living17                 # configs/labels.yaml: its exclusion list (data_root/splits/exclude.txt)
+
+seed: 0
+val_frac: 0.10                    # of ImageNet train, stratified by class
+n_shards: {train: 294, test: 14}  # mirror shards; test = ImageNet val (50 images per class)
+crop: {resize: 256, size: 224}    # short side -> 256 (bilinear), centre 224 crop: <derived_root>/center_224/{id}.png
+image_dir: center_224
+num_workers: 16                   # = --cpus-per-task in slurm/prepare_breeds.sh
+determinism_check_n: 300          # images re-cropped from their shards and compared byte-for-byte
+
+duplicates:
+  sscd_url: https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt
+  sscd_sha256: 9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56
+  sscd_weights_dir: /nvme/h/eioannou/data_p315/Stanford_Cars/lsgen_derived/weights   # already downloaded for Stanford Cars
+  sscd_resize: 288                # SSCD "small_288" transform (short side), as Stanford Cars and CIFAR-100
+  sscd_threshold: 0.75            # the Stanford Cars / CIFAR-100 value, not re-tuned; the audit in the data report checks it
+  audit_min_sim: 0.65             # pairs above this are kept in data_root/duplicates_all.csv and binned in the report
+  device: cuda
+  torch_threads: 16

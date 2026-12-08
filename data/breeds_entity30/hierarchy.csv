@@ -1,0 +1,241 @@
+class_id,class_name,make,make_model,make_id,fine_id,K_c,wnid,imagenet_label,superclass_wnid,domain
+0,"tench, Tinca tinca",bony fish,"tench, Tinca tinca",10,0,8,n01440764,0,n02514825,source
+1,"brambling, Fringilla montifringilla","passerine, passeriform bird","brambling, Fringilla montifringilla",1,1,8,n01530575,10,n01524359,source
+2,"goldfinch, Carduelis carduelis","passerine, passeriform bird","goldfinch, Carduelis carduelis",1,2,8,n01531178,11,n01524359,source
+3,"house finch, linnet, Carpodacus mexicanus","passerine, passeriform bird","house finch, linnet, Carpodacus mexicanus",1,3,8,n01532829,12,n01524359,target
+4,"indigo bunting, indigo finch, indigo bird, Passerina cyanea","passerine, passeriform bird","indigo bunting, indigo finch, indigo bird, Passerina cyanea",1,4,8,n01537544,14,n01524359,target
+5,bulbul,"passerine, passeriform bird",bulbul,1,5,8,n01560419,16,n01524359,target
+6,magpie,"passerine, passeriform bird",magpie,1,6,8,n01582220,18,n01524359,target
+7,chickadee,"passerine, passeriform bird",chickadee,1,7,8,n01592084,19,n01524359,source
+8,"water ouzel, dipper","passerine, passeriform bird","water ouzel, dipper",1,8,8,n01601694,20,n01524359,source
+9,banded gecko,saurian,banded gecko,2,9,8,n01675722,38,n01674216,target
+10,"American chameleon, anole, Anolis carolinensis",saurian,"American chameleon, anole, Anolis carolinensis",2,10,8,n01682714,40,n01674216,source
+11,agama,saurian,agama,2,11,8,n01687978,42,n01674216,target
+12,alligator lizard,saurian,alligator lizard,2,12,8,n01689811,44,n01674216,source
+13,"Gila monster, Heloderma suspectum",saurian,"Gila monster, Heloderma suspectum",2,13,8,n01692333,45,n01674216,source
+14,"green lizard, Lacerta viridis",saurian,"green lizard, Lacerta viridis",2,14,8,n01693334,46,n01674216,source
+15,"African chameleon, Chamaeleo chamaeleon",saurian,"African chameleon, Chamaeleo chamaeleon",2,15,8,n01694178,47,n01674216,target
+16,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis",saurian,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis",2,16,8,n01695060,48,n01674216,target
+17,"thunder snake, worm snake, Carphophis amoenus",serpentes,"thunder snake, worm snake, Carphophis amoenus",0,17,8,n01728572,52,dummy9,source
+18,"ringneck snake, ring-necked snake, ring snake",serpentes,"ringneck snake, ring-necked snake, ring snake",0,18,8,n01728920,53,dummy9,target
+19,"green snake, grass snake",serpentes,"green snake, grass snake",0,19,8,n01729977,55,dummy9,target
+20,"king snake, kingsnake",serpentes,"king snake, kingsnake",0,20,8,n01734418,56,dummy9,source
+21,"garter snake, grass snake",serpentes,"garter snake, grass snake",0,21,8,n01735189,57,dummy9,source
+22,"boa constrictor, Constrictor constrictor",serpentes,"boa constrictor, Constrictor constrictor",0,22,8,n01742172,61,dummy9,target
+23,"rock python, rock snake, Python sebae",serpentes,"rock python, rock snake, Python sebae",0,23,8,n01744401,62,dummy9,target
+24,green mamba,serpentes,green mamba,0,24,8,n01749939,64,dummy9,source
+25,"harvestman, daddy longlegs, Phalangium opilio","arachnid, arachnoid","harvestman, daddy longlegs, Phalangium opilio",3,25,8,n01770081,70,n01769347,source
+26,scorpion,"arachnid, arachnoid",scorpion,3,26,8,n01770393,71,n01769347,source
+27,"black and gold garden spider, Argiope aurantia","arachnid, arachnoid","black and gold garden spider, Argiope aurantia",3,27,8,n01773157,72,n01769347,target
+28,"barn spider, Araneus cavaticus","arachnid, arachnoid","barn spider, Araneus cavaticus",3,28,8,n01773549,73,n01769347,source
+29,"black widow, Latrodectus mactans","arachnid, arachnoid","black widow, Latrodectus mactans",3,29,8,n01774384,75,n01769347,source
+30,tarantula,"arachnid, arachnoid",tarantula,3,30,8,n01774750,76,n01769347,target
+31,"wolf spider, hunting spider","arachnid, arachnoid","wolf spider, hunting spider",3,31,8,n01775062,77,n01769347,target
+32,tick,"arachnid, arachnoid",tick,3,32,8,n01776313,78,n01769347,target
+33,drake,aquatic bird,drake,4,33,8,n01847000,97,n01844917,target
+34,goose,aquatic bird,goose,4,34,8,n01855672,99,n01844917,target
+35,"Dungeness crab, Cancer magister",crustacean,"Dungeness crab, Cancer magister",5,35,8,n01978287,118,n01974773,source
+36,"rock crab, Cancer irroratus",crustacean,"rock crab, Cancer irroratus",5,36,8,n01978455,119,n01974773,target
+37,fiddler crab,crustacean,fiddler crab,5,37,8,n01980166,120,n01974773,target
+38,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica",crustacean,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica",5,38,8,n01981276,121,n01974773,target
+39,"American lobster, Northern lobster, Maine lobster, Homarus americanus",crustacean,"American lobster, Northern lobster, Maine lobster, Homarus americanus",5,39,8,n01983481,122,n01974773,target
+40,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish",crustacean,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish",5,40,8,n01984695,123,n01974773,source
+41,"crayfish, crawfish, crawdad, crawdaddy",crustacean,"crayfish, crawfish, crawdad, crawdaddy",5,41,8,n01985128,124,n01974773,source
+42,hermit crab,crustacean,hermit crab,5,42,8,n01986214,125,n01974773,source
+43,"white stork, Ciconia ciconia",aquatic bird,"white stork, Ciconia ciconia",4,43,8,n02002556,127,n01844917,source
+44,crane,aquatic bird,crane,4,44,8,n02012849,134,n01844917,source
+45,"limpkin, Aramus pictus",aquatic bird,"limpkin, Aramus pictus",4,45,8,n02013706,135,n01844917,target
+46,"red-backed sandpiper, dunlin, Erolia alpina",aquatic bird,"red-backed sandpiper, dunlin, Erolia alpina",4,46,8,n02027492,140,n01844917,source
+47,dowitcher,aquatic bird,dowitcher,4,47,8,n02033041,142,n01844917,target
+48,"albatross, mollymawk",aquatic bird,"albatross, mollymawk",4,48,8,n02058221,146,n01844917,source
+49,Shih-Tzu,carnivore,Shih-Tzu,6,49,8,n02086240,155,n02075296,target
+50,Italian greyhound,carnivore,Italian greyhound,6,50,8,n02091032,171,n02075296,source
+51,"otterhound, otter hound",carnivore,"otterhound, otter hound",6,51,8,n02091635,175,n02075296,target
+52,Bedlington terrier,carnivore,Bedlington terrier,6,52,8,n02093647,181,n02075296,source
+53,"Boston bull, Boston terrier",carnivore,"Boston bull, Boston terrier",6,53,8,n02096585,195,n02075296,target
+54,flat-coated retriever,carnivore,flat-coated retriever,6,54,8,n02099267,205,n02075296,target
+55,basenji,carnivore,basenji,6,55,8,n02110806,253,n02075296,source
+56,"long-horned beetle, longicorn, longicorn beetle",insect,"long-horned beetle, longicorn, longicorn beetle",7,56,8,n02168699,303,n02159955,target
+57,dung beetle,insect,dung beetle,7,57,8,n02172182,305,n02159955,target
+58,fly,insect,fly,7,58,8,n02190166,308,n02159955,source
+59,"grasshopper, hopper",insect,"grasshopper, hopper",7,59,8,n02226429,311,n02159955,source
+60,leafhopper,insect,leafhopper,7,60,8,n02259212,317,n02159955,target
+61,"lacewing, lacewing fly",insect,"lacewing, lacewing fly",7,61,8,n02264363,318,n02159955,source
+62,admiral,insect,admiral,7,62,8,n02276258,321,n02159955,target
+63,"sulphur butterfly, sulfur butterfly",insect,"sulphur butterfly, sulfur butterfly",7,63,8,n02281406,325,n02159955,source
+64,zebra,"ungulate, hoofed mammal",zebra,8,64,8,n02391049,340,n02370806,source
+65,"hog, pig, grunter, squealer, Sus scrofa","ungulate, hoofed mammal","hog, pig, grunter, squealer, Sus scrofa",8,65,8,n02395406,341,n02370806,target
+66,warthog,"ungulate, hoofed mammal",warthog,8,66,8,n02397096,343,n02370806,target
+67,"hippopotamus, hippo, river horse, Hippopotamus amphibius","ungulate, hoofed mammal","hippopotamus, hippo, river horse, Hippopotamus amphibius",8,67,8,n02398521,344,n02370806,target
+68,ox,"ungulate, hoofed mammal",ox,8,68,8,n02403003,345,n02370806,source
+69,hartebeest,"ungulate, hoofed mammal",hartebeest,8,69,8,n02422106,351,n02370806,target
+70,gazelle,"ungulate, hoofed mammal",gazelle,8,70,8,n02423022,353,n02370806,source
+71,llama,"ungulate, hoofed mammal",llama,8,71,8,n02437616,355,n02370806,source
+72,"black-footed ferret, ferret, Mustela nigripes",carnivore,"black-footed ferret, ferret, Mustela nigripes",6,72,8,n02443484,359,n02075296,source
+73,"chimpanzee, chimp, Pan troglodytes",primate,"chimpanzee, chimp, Pan troglodytes",9,73,8,n02481823,367,n02469914,source
+74,"siamang, Hylobates syndactylus, Symphalangus syndactylus",primate,"siamang, Hylobates syndactylus, Symphalangus syndactylus",9,74,8,n02483708,369,n02469914,target
+75,"patas, hussar monkey, Erythrocebus patas",primate,"patas, hussar monkey, Erythrocebus patas",9,75,8,n02486261,371,n02469914,target
+76,baboon,primate,baboon,9,76,8,n02486410,372,n02469914,source
+77,"capuchin, ringtail, Cebus capucinus",primate,"capuchin, ringtail, Cebus capucinus",9,77,8,n02492035,378,n02469914,target
+78,"howler monkey, howler",primate,"howler monkey, howler",9,78,8,n02492660,379,n02469914,source
+79,"Madagascar cat, ring-tailed lemur, Lemur catta",primate,"Madagascar cat, ring-tailed lemur, Lemur catta",9,79,8,n02497673,383,n02469914,source
+80,"indri, indris, Indri indri, Indri brevicaudatus",primate,"indri, indris, Indri indri, Indri brevicaudatus",9,80,8,n02500267,384,n02469914,target
+81,eel,bony fish,eel,10,81,8,n02526121,390,n02514825,target
+82,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch",bony fish,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch",10,82,8,n02536864,391,n02514825,source
+83,"rock beauty, Holocanthus tricolor",bony fish,"rock beauty, Holocanthus tricolor",10,83,8,n02606052,392,n02514825,source
+84,sturgeon,bony fish,sturgeon,10,84,8,n02640242,394,n02514825,target
+85,"gar, garfish, garpike, billfish, Lepisosteus osseus",bony fish,"gar, garfish, garpike, billfish, Lepisosteus osseus",10,85,8,n02641379,395,n02514825,target
+86,lionfish,bony fish,lionfish,10,86,8,n02643566,396,n02514825,source
+87,"puffer, pufferfish, blowfish, globefish",bony fish,"puffer, pufferfish, blowfish, globefish",10,87,8,n02655020,397,n02514825,target
+88,"academic gown, academic robe, judge's robe",garment,"academic gown, academic robe, judge's robe",15,88,8,n02669723,400,n03419014,source
+89,acoustic guitar,"musical instrument, instrument",acoustic guitar,21,89,8,n02676566,402,n03800933,target
+90,"aircraft carrier, carrier, flattop, attack aircraft carrier","vessel, watercraft","aircraft carrier, carrier, flattop, attack aircraft carrier",26,90,8,n02687172,403,n04530566,source
+91,analog clock,"measuring instrument, measuring system, measuring device",analog clock,19,91,8,n02708093,409,n03733925,source
+92,apron,garment,apron,15,92,8,n02730930,411,n03419014,source
+93,"balance beam, beam",sports equipment,"balance beam, beam",23,93,8,n02777292,416,n04285146,target
+94,"bannister, banister, balustrade, balusters, handrail",barrier,"bannister, banister, balustrade, balusters, handrail",11,94,8,n02788148,421,n02796623,source
+95,barometer,"measuring instrument, measuring system, measuring device",barometer,19,95,8,n02794156,426,n03733925,target
+96,"bathing cap, swimming cap","headdress, headgear","bathing cap, swimming cap",16,96,8,n02807133,433,n03502509,target
+97,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon","motor vehicle, automotive vehicle","beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",20,97,8,n02814533,436,n03791235,target
+98,"beacon, lighthouse, beacon light, pharos","building, edifice","beacon, lighthouse, beacon light, pharos",12,98,8,n02814860,437,n02913152,target
+99,"bearskin, busby, shako","headdress, headgear","bearskin, busby, shako",16,99,8,n02817516,439,n03502509,target
+100,beer glass,tableware,beer glass,24,100,8,n02823750,441,n04381994,source
+101,bib,neckwear,bib,22,101,8,n02834397,443,n03816005,source
+102,"bolo tie, bolo, bola tie, bola",neckwear,"bolo tie, bolo, bola tie, bola",22,102,8,n02865351,451,n03816005,target
+103,"bonnet, poke bonnet","headdress, headgear","bonnet, poke bonnet",16,103,8,n02869837,452,n03502509,source
+104,"bookshop, bookstore, bookstall","building, edifice","bookshop, bookstore, bookstall",12,104,8,n02871525,454,n02913152,source
+105,"bow tie, bow-tie, bowtie",neckwear,"bow tie, bow-tie, bowtie",22,105,8,n02883205,457,n03816005,target
+106,"breakwater, groin, groyne, mole, bulwark, seawall, jetty",barrier,"breakwater, groin, groyne, mole, bulwark, seawall, jetty",11,106,8,n02894605,460,n02796623,source
+107,"butcher shop, meat market","building, edifice","butcher shop, meat market",12,107,8,n02927161,467,n02913152,source
+108,"caldron, cauldron",kitchen utensil,"caldron, cauldron",18,108,8,n02939185,469,n03621049,target
+109,cassette player,electronic equipment,cassette player,13,109,8,n02979186,482,n03278248,target
+110,castle,"building, edifice",castle,12,110,8,n02980441,483,n02913152,source
+111,catamaran,"vessel, watercraft",catamaran,26,111,8,n02981792,484,n04530566,target
+112,chainlink fence,barrier,chainlink fence,11,112,8,n03000134,489,n02796623,target
+113,Christmas stocking,"footwear, legwear",Christmas stocking,14,113,8,n03026506,496,n03381126,target
+114,"cleaver, meat cleaver, chopper",kitchen utensil,"cleaver, meat cleaver, chopper",18,114,8,n03041632,499,n03621049,source
+115,"clog, geta, patten, sabot","footwear, legwear","clog, geta, patten, sabot",14,115,8,n03047690,502,n03381126,source
+116,cocktail shaker,kitchen utensil,cocktail shaker,18,116,8,n03062245,503,n03621049,target
+117,coffee mug,tableware,coffee mug,24,117,8,n03063599,504,n04381994,target
+118,coffeepot,kitchen utensil,coffeepot,18,118,8,n03063689,505,n03621049,source
+119,combination lock,tool,combination lock,25,119,8,n03075370,507,n04451818,source
+120,"computer keyboard, keypad",electronic equipment,"computer keyboard, keypad",13,120,8,n03085013,508,n03278248,source
+121,"container ship, containership, container vessel","vessel, watercraft","container ship, containership, container vessel",26,121,8,n03095699,510,n04530566,source
+122,convertible,"motor vehicle, automotive vehicle",convertible,20,122,8,n03100240,511,n03791235,source
+123,cowboy boot,"footwear, legwear",cowboy boot,14,123,8,n03124043,514,n03381126,target
+124,"cowboy hat, ten-gallon hat","headdress, headgear","cowboy hat, ten-gallon hat",16,124,8,n03124170,515,n03502509,target
+125,crash helmet,"headdress, headgear",crash helmet,16,125,8,n03127747,518,n03502509,target
+126,Crock Pot,"home appliance, household appliance",Crock Pot,17,126,8,n03133878,521,n03528263,source
+127,croquet ball,sports equipment,croquet ball,23,127,8,n03134739,522,n04285146,source
+128,"dam, dike, dyke",barrier,"dam, dike, dyke",11,128,8,n03160309,525,n02796623,target
+129,"dial telephone, dial phone",electronic equipment,"dial telephone, dial phone",13,129,8,n03187595,528,n03278248,target
+130,digital clock,"measuring instrument, measuring system, measuring device",digital clock,19,130,8,n03196217,530,n03733925,target
+131,digital watch,"measuring instrument, measuring system, measuring device",digital watch,19,131,8,n03197337,531,n03733925,source
+132,"dishwasher, dish washer, dishwashing machine","home appliance, household appliance","dishwasher, dish washer, dishwashing machine",17,132,8,n03207941,534,n03528263,target
+133,dumbbell,sports equipment,dumbbell,23,133,8,n03255030,543,n04285146,source
+134,electric guitar,"musical instrument, instrument",electric guitar,21,134,8,n03272010,546,n03800933,target
+135,espresso maker,"home appliance, household appliance",espresso maker,17,135,8,n03297495,550,n03528263,target
+136,"feather boa, boa",neckwear,"feather boa, boa",22,136,8,n03325584,552,n03816005,source
+137,fountain pen,tool,fountain pen,25,137,8,n03388183,563,n04451818,target
+138,"French horn, horn","musical instrument, instrument","French horn, horn",21,138,8,n03394916,566,n03800933,source
+139,"frying pan, frypan, skillet",kitchen utensil,"frying pan, frypan, skillet",18,139,8,n03400231,567,n03621049,target
+140,fur coat,garment,fur coat,15,140,8,n03404251,568,n03419014,source
+141,"garbage truck, dustcart","motor vehicle, automotive vehicle","garbage truck, dustcart",20,141,8,n03417042,569,n03791235,target
+142,goblet,tableware,goblet,24,142,8,n03443371,572,n04381994,target
+143,"grand piano, grand","musical instrument, instrument","grand piano, grand",21,143,8,n03452741,579,n03800933,source
+144,"grocery store, grocery, food market, market","building, edifice","grocery store, grocery, food market, market",12,144,8,n03461385,582,n02913152,target
+145,hair slide,"headdress, headgear",hair slide,16,145,8,n03476684,584,n03502509,source
+146,"horizontal bar, high bar",sports equipment,"horizontal bar, high bar",23,146,8,n03535780,602,n04285146,target
+147,hourglass,"measuring instrument, measuring system, measuring device",hourglass,19,147,8,n03544143,604,n03733925,target
+148,"jean, blue jean, denim",garment,"jean, blue jean, denim",15,148,8,n03594734,608,n03419014,target
+149,knee pad,"footwear, legwear",knee pad,14,149,8,n03623198,615,n03381126,target
+150,lifeboat,"vessel, watercraft",lifeboat,26,150,8,n03662601,625,n04530566,source
+151,"limousine, limo","motor vehicle, automotive vehicle","limousine, limo",20,151,8,n03670208,627,n03791235,source
+152,"liner, ocean liner","vessel, watercraft","liner, ocean liner",26,152,8,n03673027,628,n04530566,target
+153,Loafer,"footwear, legwear",Loafer,14,153,8,n03680355,630,n03381126,source
+154,magnetic compass,"measuring instrument, measuring system, measuring device",magnetic compass,19,154,8,n03706229,635,n03733925,source
+155,maillot,"footwear, legwear",maillot,14,155,8,n03710637,638,n03381126,source
+156,maraca,"musical instrument, instrument",maraca,21,156,8,n03720891,641,n03800933,source
+157,measuring cup,kitchen utensil,measuring cup,18,157,8,n03733805,647,n03621049,source
+158,"microphone, mike",electronic equipment,"microphone, mike",13,158,8,n03759954,650,n03278248,source
+159,"microwave, microwave oven","home appliance, household appliance","microwave, microwave oven",17,159,8,n03761084,651,n03528263,source
+160,"miniskirt, mini",garment,"miniskirt, mini",15,160,8,n03770439,655,n03419014,source
+161,mixing bowl,tableware,mixing bowl,24,161,8,n03775546,659,n04381994,source
+162,modem,electronic equipment,modem,13,162,8,n03777754,662,n03278248,target
+163,monitor,electronic equipment,monitor,13,163,8,n03782006,664,n03278248,target
+164,moped,"motor vehicle, automotive vehicle",moped,20,164,8,n03785016,665,n03791235,source
+165,mosque,"building, edifice",mosque,12,165,8,n03788195,668,n02913152,source
+166,neck brace,neckwear,neck brace,22,166,8,n03814639,678,n03816005,source
+167,necklace,neckwear,necklace,22,167,8,n03814906,679,n03816005,target
+168,"organ, pipe organ","musical instrument, instrument","organ, pipe organ",21,168,8,n03854065,687,n03800933,target
+169,padlock,tool,padlock,25,169,8,n03874599,695,n04451818,source
+170,palace,"building, edifice",palace,12,170,8,n03877845,698,n02913152,target
+171,parking meter,"measuring instrument, measuring system, measuring device",parking meter,19,171,8,n03891332,704,n03733925,source
+172,"pay-phone, pay-station",electronic equipment,"pay-phone, pay-station",13,172,8,n03902125,707,n03278248,source
+173,pickelhaube,"headdress, headgear",pickelhaube,16,173,8,n03929855,715,n03502509,source
+174,"picket fence, paling",barrier,"picket fence, paling",11,174,8,n03930313,716,n02796623,source
+175,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria","motor vehicle, automotive vehicle","police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria",20,175,8,n03977966,734,n03791235,target
+176,printer,electronic equipment,printer,13,176,8,n04004767,742,n03278248,source
+177,"quill, quill pen",tool,"quill, quill pen",25,177,8,n04033901,749,n04451818,source
+178,"racket, racquet",sports equipment,"racket, racquet",23,178,8,n04039381,752,n04285146,source
+179,rugby ball,sports equipment,rugby ball,23,179,8,n04118538,768,n04285146,target
+180,running shoe,"footwear, legwear",running shoe,14,180,8,n04120489,770,n03381126,source
+181,sandal,"footwear, legwear",sandal,14,181,8,n04133789,774,n03381126,target
+182,sarong,garment,sarong,15,182,8,n04136333,775,n03419014,target
+183,school bus,"motor vehicle, automotive vehicle",school bus,20,183,8,n04146614,779,n03791235,source
+184,screw,tool,screw,25,184,8,n04153751,783,n04451818,source
+185,screwdriver,tool,screwdriver,25,185,8,n04154565,784,n04451818,target
+186,shovel,tool,shovel,25,186,8,n04208210,792,n04451818,target
+187,shower cap,"headdress, headgear",shower cap,16,187,8,n04209133,793,n03502509,source
+188,ski,sports equipment,ski,23,188,8,n04228054,795,n04285146,source
+189,space heater,"home appliance, household appliance",space heater,17,189,8,n04265275,811,n03528263,target
+190,spatula,kitchen utensil,spatula,18,190,8,n04270147,813,n03621049,source
+191,stole,neckwear,stole,22,191,8,n04325704,824,n03816005,target
+192,stone wall,barrier,stone wall,11,192,8,n04326547,825,n02796623,target
+193,"swimming trunks, bathing trunks",garment,"swimming trunks, bathing trunks",15,193,8,n04371430,842,n03419014,target
+194,tennis ball,sports equipment,tennis ball,23,194,8,n04409515,852,n04285146,target
+195,toaster,"home appliance, household appliance",toaster,17,195,8,n04442312,859,n03528263,target
+196,torch,tool,torch,25,196,8,n04456115,862,n04451818,target
+197,toyshop,"building, edifice",toyshop,12,197,8,n04462240,865,n02913152,target
+198,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi","motor vehicle, automotive vehicle","trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi",20,198,8,n04467665,867,n03791235,target
+199,tray,kitchen utensil,tray,18,199,8,n04476259,868,n03621049,target
+200,trimaran,"vessel, watercraft",trimaran,26,200,8,n04483307,871,n04530566,source
+201,turnstile,barrier,turnstile,11,201,8,n04501370,877,n02796623,source
+202,"upright, upright piano","musical instrument, instrument","upright, upright piano",21,202,8,n04515003,881,n03800933,source
+203,"vacuum, vacuum cleaner","home appliance, household appliance","vacuum, vacuum cleaner",17,203,8,n04517823,882,n03528263,source
+204,vestment,garment,vestment,15,204,8,n04532106,887,n03419014,target
+205,"violin, fiddle","musical instrument, instrument","violin, fiddle",21,205,8,n04536866,889,n03800933,target
+206,wall clock,"measuring instrument, measuring system, measuring device",wall clock,19,206,8,n04548280,892,n03733925,target
+207,"washer, automatic washer, washing machine","home appliance, household appliance","washer, automatic washer, washing machine",17,207,8,n04554684,897,n03528263,source
+208,water bottle,tableware,water bottle,24,208,8,n04557648,898,n04381994,source
+209,water jug,tableware,water jug,24,209,8,n04560804,899,n04381994,source
+210,Windsor tie,neckwear,Windsor tie,22,210,8,n04591157,906,n03816005,source
+211,wine bottle,tableware,wine bottle,24,211,8,n04591713,907,n04381994,target
+212,"worm fence, snake fence, snake-rail fence, Virginia fence",barrier,"worm fence, snake fence, snake-rail fence, Virginia fence",11,212,8,n04604644,912,n02796623,target
+213,wreck,"vessel, watercraft",wreck,26,213,8,n04606251,913,n04530566,target
+214,yawl,"vessel, watercraft",yawl,26,214,8,n04612504,914,n04530566,target
+215,plate,tableware,plate,24,215,8,n07579787,923,n04381994,target
+216,"hot pot, hotpot",dish,"hot pot, hotpot",27,216,8,n07590611,926,n07557434,target
+217,cheeseburger,dish,cheeseburger,27,217,8,n07697313,933,n07557434,source
+218,"hotdog, hot dog, red hot",dish,"hotdog, hot dog, red hot",27,218,8,n07697537,934,n07557434,target
+219,mashed potato,dish,mashed potato,27,219,8,n07711569,935,n07557434,source
+220,cauliflower,"vegetable, veggie, veg",cauliflower,28,220,8,n07715103,938,n07707451,target
+221,"zucchini, courgette","vegetable, veggie, veg","zucchini, courgette",28,221,8,n07716358,939,n07707451,source
+222,spaghetti squash,"vegetable, veggie, veg",spaghetti squash,28,222,8,n07716906,940,n07707451,target
+223,acorn squash,"vegetable, veggie, veg",acorn squash,28,223,8,n07717410,941,n07707451,target
+224,butternut squash,"vegetable, veggie, veg",butternut squash,28,224,8,n07717556,942,n07707451,source
+225,"cucumber, cuke","vegetable, veggie, veg","cucumber, cuke",28,225,8,n07718472,943,n07707451,source
+226,"artichoke, globe artichoke","vegetable, veggie, veg","artichoke, globe artichoke",28,226,8,n07718747,944,n07707451,source
+227,cardoon,"vegetable, veggie, veg",cardoon,28,227,8,n07730033,946,n07707451,target
+228,Granny Smith,fruit,Granny Smith,29,228,8,n07742313,948,n13134947,source
+229,strawberry,fruit,strawberry,29,229,8,n07745940,949,n13134947,source
+230,"pineapple, ananas",fruit,"pineapple, ananas",29,230,8,n07753275,953,n13134947,source
+231,"jackfruit, jak, jack",fruit,"jackfruit, jak, jack",29,231,8,n07754684,955,n13134947,source
+232,"meat loaf, meatloaf",dish,"meat loaf, meatloaf",27,232,8,n07871810,962,n07557434,target
+233,"pizza, pizza pie",dish,"pizza, pizza pie",27,233,8,n07873807,963,n07557434,source
+234,potpie,dish,potpie,27,234,8,n07875152,964,n07557434,source
+235,burrito,dish,burrito,27,235,8,n07880968,965,n07557434,target
+236,corn,fruit,corn,29,236,8,n12144580,987,n13134947,target
+237,acorn,fruit,acorn,29,237,8,n12267677,988,n13134947,target
+238,"buckeye, horse chestnut, conker",fruit,"buckeye, horse chestnut, conker",29,238,8,n12768682,990,n13134947,target
+239,"ear, spike, capitulum",fruit,"ear, spike, capitulum",29,239,8,n13133613,998,n13134947,target
