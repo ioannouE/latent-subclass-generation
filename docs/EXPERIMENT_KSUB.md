@@ -705,3 +705,30 @@ CONFIG=configs/ksub_make_a2f.yaml sbatch slurm/train_ksub.sh                    
 CONFIG=configs/eval_repr_ksub_make_a2f.yaml sbatch slurm/eval_representation.sh
 python scripts/summarize_ksub.py --config configs/ksub_cifar100_a2f_test.yaml                  # and ..._maskcon_new_a2f_test.yaml, ksub_make_a2f.yaml
 ```
+
+## Failure analysis on test (`configs/ksub_failures_*.yaml`; diagnostic, nothing chosen)
+Where the best ksub runs fail against frozen DINOv3-L, from each run's own clusters and cached embeddings (`scripts/ksub_failures.py`,
+CPU, minutes). Known K: maskcon_new (ksub final + the three highest test ACC own rows; references DINOv3-L k-means and diffusion maps),
+CIFAR-100 (four highest test ACC own rows), make (ksub final). Unknown K: a1 and a2f on all three, against frozen k-means with the same
+K-hat. The runs with the highest test ACC own were picked for diagnosis only, not model selection. A subclass fails when under half its test images
+land in its Hungarian-matched own cluster; categories against the first reference: run only / shared / fixed. Conflicting images excluded
+(Cars `maskcon_new` 211, make 154, CIFAR-100 90).
+```
+CONFIG=configs/ksub_failures_maskcon_new.yaml sbatch slurm/ksub_failures.sh   # and _cifar100, _make, each also with _unknown_k
+```
+Output: `reports/visualisations/ksub_failures_{maskcon_new,make}[_unknown_k]/`, `reports/cifar100/ksub_failures[_unknown_k]/` (figures are not
+committed: they show dataset images; tables and summary.md are). Failed subclasses (mean over seeds):
+
+| | reference | ksub runs |
+|:--|:--|:--|
+| maskcon_new, known K (196) | k-means 33, diffusion 22 | final 27 (8 new), sub_var_coarse01 diffusion 20, grid 25 / 28 |
+| CIFAR-100, known K (100) | 4 | 3 each |
+| make, known K (170 in multi-model makes) | 35 | final 32 |
+| maskcon_new / CIFAR-100 / make, unknown K | 42 / 16 / 47 | a1 52 / 17 / 47, a2f 34 / 17 / 43 |
+
+- Most failures are shared: near-twin subclasses (model years, trims, body styles of one model, rebadges; CIFAR boy / girl, willow / oak /
+  maple, otter / beaver). ksub's own losses are merges of one close relative k-means kept apart (Maybach Landaulet into Bentley Supersports,
+  Hyundai Accent into Sonata Hybrid, BMW X5 into X6), often in one or two seeds only.
+- ksub lowers coarse confusion (maskcon_new Wagon -> Sedan 17% -> 3-5%); the exception is make, GMC -> Chevrolet 15% -> 26% (rebadges).
+- Unknown K: the K-hat under-estimates (Cab 6.7 / 18; CIFAR aquatic_mammals, trees 2 / 5; make Audi 2 / 13) force the shared failures; a1
+  adds Sedan failures by re-estimating K there (33 / 50).

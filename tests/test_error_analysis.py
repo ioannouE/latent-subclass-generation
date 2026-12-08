@@ -1,6 +1,6 @@
 import numpy as np
 
-from lsgen.eval.neighbours import controls, failure_cases, pair_table, rank_matrix
+from lsgen.eval.neighbours import controls, failure_cases, failure_category, pair_table, rank_matrix, subclass_recall
 
 
 def unit(x):
@@ -33,3 +33,19 @@ def test_query_is_the_image_that_ranks_its_partner_higher():
     false, _ = failure_cases(pairs, 2)
     row = false[(false[["a", "b"]].min(1) == 0) & (false[["a", "b"]].max(1) == 1)].iloc[0]
     assert (row.a, row.b, row.rank_ab, row.rank_ba) == (1, 0, 1, 2)
+
+
+def test_subclass_recall_finds_the_merge_partner_and_unmatched_subclasses():
+    # subclasses 0, 1 share cluster 7; subclass 2 has cluster 8 to itself; subclass 3 is split over 8 and 9 (3 of its 4 in 9)
+    fine = np.array([0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3])
+    cluster = np.array([7, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9])
+    t = subclass_recall(fine, cluster).set_index("fine_id")
+    assert t.n.tolist() == [3, 2, 2, 4]
+    assert t.matched.tolist() == [1, 0, 1, .75]  # 3 clusters for 4 subclasses: subclass 1 loses cluster 7 to subclass 0
+    assert t.merged.tolist() == [True, True, False, False]
+    assert t.partner.tolist() == [1, 0, 3, -1] and t.partner_n.tolist() == [2, 3, 1, 0]
+    assert t.top_share.tolist() == [1, 1, 1, .75]
+
+
+def test_failure_category_compares_run_with_reference():
+    assert failure_category([.9, .2, .2, .9], [.1, .3, .8, .7]).tolist() == ["run only", "shared", "fixed", "ok"]

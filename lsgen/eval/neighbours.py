@@ -3,6 +3,7 @@ pairs look most alike, which same-subclass pairs look least alike, and a correct
 used here only to pick and describe the cases."""
 import numpy as np
 import pandas as pd
+from scipy.optimize import linear_sum_assignment
 
 from lsgen.data.labels import load_labels
 from lsgen.eval.identity import pair_auroc
@@ -76,3 +77,31 @@ def make_aurocs(make, sub, emb):
             e = emb[idx]
             rows.append({"make": c, "auroc": pair_auroc(e @ e.T, sub[idx]), "n_images": len(idx), "n_subclasses": len(np.unique(sub[idx]))})
     return pd.DataFrame(rows).sort_values(["auroc", "make"], kind="stable").reset_index(drop=True)
+
+
+def subclass_recall(fine, cluster):
+    """Subclass recovery inside one coarse class, from a clustering of its images. DataFrame per subclass: n; matched (share of its
+    images in its Hungarian-matched cluster, 0 if unmatched: fewer clusters than subclasses); merged (its largest cluster is also the
+    largest cluster of another subclass); top_share (share of its images in its largest cluster); partner (the other subclass with the
+    most images in that cluster, -1 if none) and partner_n (their number)."""
+    y, yi = np.unique(fine, return_inverse=True)
+    _, ci = np.unique(cluster, return_inverse=True)
+    m = np.zeros((len(y), ci.max() + 1), int)
+    np.add.at(m, (yi, ci), 1)
+    n, matched = m.sum(1), np.zeros(len(y))
+    r, c = linear_sum_assignment(-m)
+    matched[r] = m[r, c] / n[r]
+    top = m.argmax(1)
+    others = m[:, top].T.copy()  # others[i, j]: images of subclass j in subclass i's largest cluster
+    np.fill_diagonal(others, 0)
+    has = others.max(1) > 0
+    return pd.DataFrame({"fine_id": y, "n": n, "matched": matched, "merged": [(top == t).sum() > 1 for t in top],
+                         "top_share": m[np.arange(len(y)), top] / n, "partner": np.where(has, y[others.argmax(1)], -1),
+                         "partner_n": others.max(1)})
+
+
+def failure_category(ref, run, threshold=0.5):
+    """Per subclass, from its matched share under a reference and a run: "run only" (the run fails, the reference does not), "shared"
+    (both fail), "fixed" (only the reference fails) or "ok"."""
+    ref, run = np.asarray(ref) < threshold, np.asarray(run) < threshold
+    return np.select([run & ~ref, run & ref, ref & ~run], ["run only", "shared", "fixed"], "ok")

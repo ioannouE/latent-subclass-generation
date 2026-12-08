@@ -1,0 +1,23 @@
+# Where the unknown-K ksub runs (a1, a2f) fail on CIFAR-100 test, against frozen DINOv3-L with the same K-hat
+# (scripts/ksub_failures.py; docs/EXPERIMENT_KSUB.md). Run (CPU):
+#   CONFIG=configs/ksub_failures_cifar100_unknown_k.yaml sbatch slurm/ksub_failures.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+crop: native_32
+out_dir: ksub_failures_unknown_k  # under reports_root (reports/cifar100)
+selection: >-
+  Unknown K (K_c never read): a1 (the val choice, plug-in K-hat for training, re-estimated readout; configs/ksub_cifar100_kest_test.yaml)
+  and a2f (2 x K-hat training, frozen K-hat readout; configs/ksub_cifar100_a2f_test.yaml). K estimator stability, k_max 60. Reference:
+  frozen DINOv3-L, k-means with the same K-hat on train features, nearest centroid (identical in both configs). Nothing is chosen here.
+seeds: [0, 1, 2]
+references: [DINOv3-L k-means K-hat]
+runs:
+  DINOv3-L k-means K-hat: {clusters: ksub_frozen_large_kest, features: dinov3_large}
+  ksub a1: {clusters: ksub_a1_large_kest, features: "ksub_a1_large_kest_s{seed}"}
+  ksub a2f: {clusters: ksub_a2f_large_merge, features: "ksub_a2f_large_merge_s{seed}"}
+k: 20
+max_panels: 20
+n_contingency: 3
+n_pairs: 4
+n_cards: 12
+n_images: 6

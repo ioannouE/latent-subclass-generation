@@ -8,29 +8,14 @@ Output: <reports_root>/<out_dir>/{classes.csv, subclasses.csv, summary.md}.
 import argparse
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-from scipy.optimize import linear_sum_assignment
 
 from lsgen.data.labels import load_labels
+from lsgen.eval.neighbours import subclass_recall
 from lsgen.eval.report import exclusion_note
 from lsgen.utils import REPO_ROOT, git_hash, load_config
 
 METRICS = {"acc_oracle": "ACC oracle K", "acc_own": "ACC own", "k": "K", "recall1": "R@1 within", "d1/d2": "d1/d2", "ari_boot": "ARI boot"}
-
-
-def subclass_recall(fine, cluster):
-    """DataFrame per subclass: n, matched (share in its Hungarian-matched cluster, 0 if unmatched), merged (its largest cluster is also the
-    largest cluster of another subclass)."""
-    y, yi = np.unique(fine, return_inverse=True)
-    _, ci = np.unique(cluster, return_inverse=True)
-    m = np.zeros((len(y), ci.max() + 1), int)
-    np.add.at(m, (yi, ci), 1)
-    n, matched = m.sum(1), np.zeros(len(y))
-    r, c = linear_sum_assignment(-m)
-    matched[r] = m[r, c] / n[r]
-    top = m.argmax(1)
-    return pd.DataFrame({"fine_id": y, "n": n, "matched": matched, "merged": [(top == t).sum() > 1 for t in top]})
 
 
 def main():

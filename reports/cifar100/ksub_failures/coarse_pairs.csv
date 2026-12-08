@@ -1,0 +1,979 @@
+run,true,pred,rate,rate_ref,true_name,pred_name
+DINOv3-L k-means,10,17,0.07,0.07,large_natural_outdoor_scenes,trees
+DINOv3-L k-means,12,16,0.03006012024048096,0.03006012024048096,medium_mammals,small_mammals
+DINOv3-L k-means,10,9,0.018,0.018,large_natural_outdoor_scenes,large_man-made_outdoor_things
+DINOv3-L k-means,9,10,0.016,0.016,large_man-made_outdoor_things,large_natural_outdoor_scenes
+DINOv3-L k-means,14,10,0.014112903225806451,0.014112903225806451,people,large_natural_outdoor_scenes
+DINOv3-L k-means,17,10,0.014028056112224449,0.014028056112224449,trees,large_natural_outdoor_scenes
+DINOv3-L k-means,1,0,0.014,0.014,fish,aquatic_mammals
+DINOv3-L k-means,9,17,0.014,0.014,large_man-made_outdoor_things,trees
+DINOv3-L k-means,15,13,0.014,0.014,reptiles,non-insect_invertebrates
+DINOv3-L k-means,19,18,0.014,0.014,vehicles_2,vehicles_1
+DINOv3-L k-means,0,16,0.01214574898785425,0.01214574898785425,aquatic_mammals,small_mammals
+DINOv3-L k-means,14,6,0.012096774193548385,0.012096774193548385,people,household_furniture
+DINOv3-L k-means,3,4,0.012000000000000002,0.012000000000000002,food_containers,fruit_and_vegetables
+DINOv3-L k-means,5,6,0.012000000000000002,0.012000000000000002,household_electrical_devices,household_furniture
+DINOv3-L k-means,7,13,0.012000000000000002,0.012000000000000002,insects,non-insect_invertebrates
+DINOv3-L k-means,9,19,0.012000000000000002,0.012000000000000002,large_man-made_outdoor_things,vehicles_2
+DINOv3-L k-means,15,0,0.012000000000000002,0.012000000000000002,reptiles,aquatic_mammals
+DINOv3-L k-means,0,1,0.010121457489878543,0.010121457489878543,aquatic_mammals,fish
+DINOv3-L k-means,16,12,0.01002004008016032,0.01002004008016032,small_mammals,medium_mammals
+DINOv3-L k-means,0,10,0.008097165991902834,0.008097165991902834,aquatic_mammals,large_natural_outdoor_scenes
+DINOv3-L k-means,13,16,0.008032128514056224,0.008032128514056224,non-insect_invertebrates,small_mammals
+DINOv3-L k-means,12,8,0.008016032064128256,0.008016032064128256,medium_mammals,large_carnivores
+DINOv3-L k-means,16,6,0.008016032064128256,0.008016032064128256,small_mammals,household_furniture
+DINOv3-L k-means,5,3,0.008,0.008,household_electrical_devices,food_containers
+DINOv3-L k-means,7,2,0.008,0.008,insects,flowers
+DINOv3-L k-means,0,15,0.006072874493927125,0.006072874493927125,aquatic_mammals,reptiles
+DINOv3-L k-means,13,1,0.00602409638554217,0.00602409638554217,non-insect_invertebrates,fish
+DINOv3-L k-means,13,7,0.00602409638554217,0.00602409638554217,non-insect_invertebrates,insects
+DINOv3-L k-means,13,15,0.00602409638554217,0.00602409638554217,non-insect_invertebrates,reptiles
+DINOv3-L k-means,12,0,0.006012024048096192,0.006012024048096192,medium_mammals,aquatic_mammals
+DINOv3-L k-means,16,10,0.006012024048096192,0.006012024048096192,small_mammals,large_natural_outdoor_scenes
+DINOv3-L k-means,18,17,0.006012024048096192,0.006012024048096192,vehicles_1,trees
+DINOv3-L k-means,18,19,0.006012024048096192,0.006012024048096192,vehicles_1,vehicles_2
+DINOv3-L k-means,1,4,0.006000000000000001,0.006000000000000001,fish,fruit_and_vegetables
+DINOv3-L k-means,7,16,0.006000000000000001,0.006000000000000001,insects,small_mammals
+DINOv3-L k-means,8,0,0.006000000000000001,0.006000000000000001,large_carnivores,aquatic_mammals
+DINOv3-L k-means,10,0,0.006000000000000001,0.006000000000000001,large_natural_outdoor_scenes,aquatic_mammals
+DINOv3-L k-means,11,15,0.006000000000000001,0.006000000000000001,large_omnivores_and_herbivores,reptiles
+DINOv3-L k-means,15,10,0.006000000000000001,0.006000000000000001,reptiles,large_natural_outdoor_scenes
+DINOv3-L k-means,0,5,0.004048582995951417,0.004048582995951417,aquatic_mammals,household_electrical_devices
+DINOv3-L k-means,0,11,0.004048582995951417,0.004048582995951417,aquatic_mammals,large_omnivores_and_herbivores
+DINOv3-L k-means,14,1,0.004032258064516129,0.004032258064516129,people,fish
+DINOv3-L k-means,14,9,0.004032258064516129,0.004032258064516129,people,large_man-made_outdoor_things
+DINOv3-L k-means,14,18,0.004032258064516129,0.004032258064516129,people,vehicles_1
+DINOv3-L k-means,13,6,0.004016064257028112,0.004016064257028112,non-insect_invertebrates,household_furniture
+DINOv3-L k-means,13,14,0.004016064257028112,0.004016064257028112,non-insect_invertebrates,people
+DINOv3-L k-means,4,2,0.004008016032064128,0.004008016032064128,fruit_and_vegetables,flowers
+DINOv3-L k-means,12,1,0.004008016032064128,0.004008016032064128,medium_mammals,fish
+DINOv3-L k-means,12,11,0.004008016032064128,0.004008016032064128,medium_mammals,large_omnivores_and_herbivores
+DINOv3-L k-means,12,15,0.004008016032064128,0.004008016032064128,medium_mammals,reptiles
+DINOv3-L k-means,16,0,0.004008016032064128,0.004008016032064128,small_mammals,aquatic_mammals
+DINOv3-L k-means,16,4,0.004008016032064128,0.004008016032064128,small_mammals,fruit_and_vegetables
+DINOv3-L k-means,1,2,0.004,0.004,fish,flowers
+DINOv3-L k-means,2,7,0.004,0.004,flowers,insects
+DINOv3-L k-means,3,1,0.004,0.004,food_containers,fish
+DINOv3-L k-means,3,5,0.004,0.004,food_containers,household_electrical_devices
+DINOv3-L k-means,3,6,0.004,0.004,food_containers,household_furniture
+DINOv3-L k-means,3,8,0.004,0.004,food_containers,large_carnivores
+DINOv3-L k-means,3,14,0.004,0.004,food_containers,people
+DINOv3-L k-means,5,14,0.004,0.004,household_electrical_devices,people
+DINOv3-L k-means,5,17,0.004,0.004,household_electrical_devices,trees
+DINOv3-L k-means,6,3,0.004,0.004,household_furniture,food_containers
+DINOv3-L k-means,6,10,0.004,0.004,household_furniture,large_natural_outdoor_scenes
+DINOv3-L k-means,9,0,0.004,0.004,large_man-made_outdoor_things,aquatic_mammals
+DINOv3-L k-means,10,12,0.004,0.004,large_natural_outdoor_scenes,medium_mammals
+DINOv3-L k-means,11,12,0.004,0.004,large_omnivores_and_herbivores,medium_mammals
+DINOv3-L k-means,11,16,0.004,0.004,large_omnivores_and_herbivores,small_mammals
+DINOv3-L k-means,15,17,0.004,0.004,reptiles,trees
+DINOv3-L k-means,19,17,0.004,0.004,vehicles_2,trees
+DINOv3-L k-means,0,12,0.0020242914979757085,0.0020242914979757085,aquatic_mammals,medium_mammals
+DINOv3-L k-means,0,17,0.0020242914979757085,0.0020242914979757085,aquatic_mammals,trees
+DINOv3-L k-means,14,0,0.0020161290322580645,0.0020161290322580645,people,aquatic_mammals
+DINOv3-L k-means,14,2,0.0020161290322580645,0.0020161290322580645,people,flowers
+DINOv3-L k-means,14,5,0.0020161290322580645,0.0020161290322580645,people,household_electrical_devices
+DINOv3-L k-means,13,2,0.002008032128514056,0.002008032128514056,non-insect_invertebrates,flowers
+DINOv3-L k-means,13,3,0.002008032128514056,0.002008032128514056,non-insect_invertebrates,food_containers
+DINOv3-L k-means,13,4,0.002008032128514056,0.002008032128514056,non-insect_invertebrates,fruit_and_vegetables
+DINOv3-L k-means,13,17,0.002008032128514056,0.002008032128514056,non-insect_invertebrates,trees
+DINOv3-L k-means,4,3,0.002004008016032064,0.002004008016032064,fruit_and_vegetables,food_containers
+DINOv3-L k-means,4,16,0.002004008016032064,0.002004008016032064,fruit_and_vegetables,small_mammals
+DINOv3-L k-means,12,3,0.002004008016032064,0.002004008016032064,medium_mammals,food_containers
+DINOv3-L k-means,12,4,0.002004008016032064,0.002004008016032064,medium_mammals,fruit_and_vegetables
+DINOv3-L k-means,12,9,0.002004008016032064,0.002004008016032064,medium_mammals,large_man-made_outdoor_things
+DINOv3-L k-means,12,10,0.002004008016032064,0.002004008016032064,medium_mammals,large_natural_outdoor_scenes
+DINOv3-L k-means,12,13,0.002004008016032064,0.002004008016032064,medium_mammals,non-insect_invertebrates
+DINOv3-L k-means,12,17,0.002004008016032064,0.002004008016032064,medium_mammals,trees
+DINOv3-L k-means,12,19,0.002004008016032064,0.002004008016032064,medium_mammals,vehicles_2
+DINOv3-L k-means,16,1,0.002004008016032064,0.002004008016032064,small_mammals,fish
+DINOv3-L k-means,16,5,0.002004008016032064,0.002004008016032064,small_mammals,household_electrical_devices
+DINOv3-L k-means,16,8,0.002004008016032064,0.002004008016032064,small_mammals,large_carnivores
+DINOv3-L k-means,16,11,0.002004008016032064,0.002004008016032064,small_mammals,large_omnivores_and_herbivores
+DINOv3-L k-means,16,13,0.002004008016032064,0.002004008016032064,small_mammals,non-insect_invertebrates
+DINOv3-L k-means,17,3,0.002004008016032064,0.002004008016032064,trees,food_containers
+DINOv3-L k-means,17,9,0.002004008016032064,0.002004008016032064,trees,large_man-made_outdoor_things
+DINOv3-L k-means,18,3,0.002004008016032064,0.002004008016032064,vehicles_1,food_containers
+DINOv3-L k-means,18,9,0.002004008016032064,0.002004008016032064,vehicles_1,large_man-made_outdoor_things
+DINOv3-L k-means,18,10,0.002004008016032064,0.002004008016032064,vehicles_1,large_natural_outdoor_scenes
+DINOv3-L k-means,1,10,0.002,0.002,fish,large_natural_outdoor_scenes
+DINOv3-L k-means,1,13,0.002,0.002,fish,non-insect_invertebrates
+DINOv3-L k-means,1,14,0.002,0.002,fish,people
+DINOv3-L k-means,1,16,0.002,0.002,fish,small_mammals
+DINOv3-L k-means,1,19,0.002,0.002,fish,vehicles_2
+DINOv3-L k-means,2,3,0.002,0.002,flowers,food_containers
+DINOv3-L k-means,2,9,0.002,0.002,flowers,large_man-made_outdoor_things
+DINOv3-L k-means,2,14,0.002,0.002,flowers,people
+DINOv3-L k-means,2,17,0.002,0.002,flowers,trees
+DINOv3-L k-means,3,0,0.002,0.002,food_containers,aquatic_mammals
+DINOv3-L k-means,3,2,0.002,0.002,food_containers,flowers
+DINOv3-L k-means,3,13,0.002,0.002,food_containers,non-insect_invertebrates
+DINOv3-L k-means,3,16,0.002,0.002,food_containers,small_mammals
+DINOv3-L k-means,3,17,0.002,0.002,food_containers,trees
+DINOv3-L k-means,3,19,0.002,0.002,food_containers,vehicles_2
+DINOv3-L k-means,5,10,0.002,0.002,household_electrical_devices,large_natural_outdoor_scenes
+DINOv3-L k-means,6,4,0.002,0.002,household_furniture,fruit_and_vegetables
+DINOv3-L k-means,6,14,0.002,0.002,household_furniture,people
+DINOv3-L k-means,6,19,0.002,0.002,household_furniture,vehicles_2
+DINOv3-L k-means,7,0,0.002,0.002,insects,aquatic_mammals
+DINOv3-L k-means,7,8,0.002,0.002,insects,large_carnivores
+DINOv3-L k-means,7,14,0.002,0.002,insects,people
+DINOv3-L k-means,7,17,0.002,0.002,insects,trees
+DINOv3-L k-means,8,10,0.002,0.002,large_carnivores,large_natural_outdoor_scenes
+DINOv3-L k-means,8,11,0.002,0.002,large_carnivores,large_omnivores_and_herbivores
+DINOv3-L k-means,8,16,0.002,0.002,large_carnivores,small_mammals
+DINOv3-L k-means,8,17,0.002,0.002,large_carnivores,trees
+DINOv3-L k-means,9,6,0.002,0.002,large_man-made_outdoor_things,household_furniture
+DINOv3-L k-means,9,14,0.002,0.002,large_man-made_outdoor_things,people
+DINOv3-L k-means,9,18,0.002,0.002,large_man-made_outdoor_things,vehicles_1
+DINOv3-L k-means,10,7,0.002,0.002,large_natural_outdoor_scenes,insects
+DINOv3-L k-means,10,11,0.002,0.002,large_natural_outdoor_scenes,large_omnivores_and_herbivores
+DINOv3-L k-means,10,14,0.002,0.002,large_natural_outdoor_scenes,people
+DINOv3-L k-means,10,18,0.002,0.002,large_natural_outdoor_scenes,vehicles_1
+DINOv3-L k-means,10,19,0.002,0.002,large_natural_outdoor_scenes,vehicles_2
+DINOv3-L k-means,11,0,0.002,0.002,large_omnivores_and_herbivores,aquatic_mammals
+DINOv3-L k-means,11,5,0.002,0.002,large_omnivores_and_herbivores,household_electrical_devices
+DINOv3-L k-means,11,8,0.002,0.002,large_omnivores_and_herbivores,large_carnivores
+DINOv3-L k-means,11,10,0.002,0.002,large_omnivores_and_herbivores,large_natural_outdoor_scenes
+DINOv3-L k-means,11,14,0.002,0.002,large_omnivores_and_herbivores,people
+DINOv3-L k-means,11,17,0.002,0.002,large_omnivores_and_herbivores,trees
+DINOv3-L k-means,11,19,0.002,0.002,large_omnivores_and_herbivores,vehicles_2
+DINOv3-L k-means,15,1,0.002,0.002,reptiles,fish
+DINOv3-L k-means,15,8,0.002,0.002,reptiles,large_carnivores
+DINOv3-L k-means,15,9,0.002,0.002,reptiles,large_man-made_outdoor_things
+DINOv3-L k-means,15,16,0.002,0.002,reptiles,small_mammals
+DINOv3-L k-means,19,5,0.002,0.002,vehicles_2,household_electrical_devices
+DINOv3-L k-means,19,10,0.002,0.002,vehicles_2,large_natural_outdoor_scenes
+ksub sub_var,10,17,0.04666666666666667,0.07,large_natural_outdoor_scenes,trees
+ksub sub_var,17,10,0.02672010688042752,0.014028056112224449,trees,large_natural_outdoor_scenes
+ksub sub_var,12,16,0.02204408817635271,0.03006012024048096,medium_mammals,small_mammals
+ksub sub_var,9,10,0.02,0.016,large_man-made_outdoor_things,large_natural_outdoor_scenes
+ksub sub_var,10,9,0.01933333333333333,0.018,large_natural_outdoor_scenes,large_man-made_outdoor_things
+ksub sub_var,0,16,0.018893387314439947,0.01214574898785425,aquatic_mammals,small_mammals
+ksub sub_var,16,12,0.018036072144288578,0.01002004008016032,small_mammals,medium_mammals
+ksub sub_var,1,0,0.016666666666666666,0.014,fish,aquatic_mammals
+ksub sub_var,15,13,0.016666666666666666,0.014,reptiles,non-insect_invertebrates
+ksub sub_var,3,4,0.014666666666666666,0.012000000000000002,food_containers,fruit_and_vegetables
+ksub sub_var,12,8,0.012692050768203072,0.008016032064128256,medium_mammals,large_carnivores
+ksub sub_var,9,17,0.012666666666666668,0.014,large_man-made_outdoor_things,trees
+ksub sub_var,19,18,0.012000000000000002,0.014,vehicles_2,vehicles_1
+ksub sub_var,0,1,0.01147098515519568,0.010121457489878543,aquatic_mammals,fish
+ksub sub_var,18,19,0.011356045424181697,0.006012024048096192,vehicles_1,vehicles_2
+ksub sub_var,0,15,0.010796221322537112,0.006072874493927125,aquatic_mammals,reptiles
+ksub sub_var,0,12,0.010121457489878543,0.0020242914979757085,aquatic_mammals,medium_mammals
+ksub sub_var,14,6,0.010080645161290322,0.012096774193548385,people,household_furniture
+ksub sub_var,9,19,0.009333333333333334,0.012000000000000002,large_man-made_outdoor_things,vehicles_2
+ksub sub_var,13,1,0.008701472556894243,0.00602409638554217,non-insect_invertebrates,fish
+ksub sub_var,17,9,0.008684034736138943,0.002004008016032064,trees,large_man-made_outdoor_things
+ksub sub_var,5,3,0.008666666666666668,0.008,household_electrical_devices,food_containers
+ksub sub_var,16,0,0.008016032064128256,0.004008016032064128,small_mammals,aquatic_mammals
+ksub sub_var,16,11,0.008016032064128256,0.002004008016032064,small_mammals,large_omnivores_and_herbivores
+ksub sub_var,0,8,0.007422402159244264,0.0,aquatic_mammals,large_carnivores
+ksub sub_var,15,0,0.007333333333333334,0.012000000000000002,reptiles,aquatic_mammals
+ksub sub_var,3,5,0.007333333333333333,0.004,food_containers,household_electrical_devices
+ksub sub_var,3,6,0.006666666666666667,0.004,food_containers,household_furniture
+ksub sub_var,5,6,0.006666666666666667,0.012000000000000002,household_electrical_devices,household_furniture
+ksub sub_var,0,10,0.006072874493927125,0.008097165991902834,aquatic_mammals,large_natural_outdoor_scenes
+ksub sub_var,12,0,0.006012024048096192,0.006012024048096192,medium_mammals,aquatic_mammals
+ksub sub_var,3,1,0.006000000000000001,0.004,food_containers,fish
+ksub sub_var,12,11,0.005344021376085504,0.004008016032064128,medium_mammals,large_omnivores_and_herbivores
+ksub sub_var,12,15,0.005344021376085504,0.004008016032064128,medium_mammals,reptiles
+ksub sub_var,3,19,0.005333333333333333,0.002,food_containers,vehicles_2
+ksub sub_var,7,2,0.005333333333333333,0.008,insects,flowers
+ksub sub_var,11,1,0.005333333333333333,0.0,large_omnivores_and_herbivores,fish
+ksub sub_var,0,11,0.004723346828609987,0.004048582995951417,aquatic_mammals,large_omnivores_and_herbivores
+ksub sub_var,14,1,0.004704301075268817,0.004032258064516129,people,fish
+ksub sub_var,14,18,0.004704301075268817,0.004032258064516129,people,vehicles_1
+ksub sub_var,13,16,0.004685408299866131,0.008032128514056224,non-insect_invertebrates,small_mammals
+ksub sub_var,13,7,0.0046854082998661305,0.00602409638554217,non-insect_invertebrates,insects
+ksub sub_var,16,13,0.004676018704074816,0.002004008016032064,small_mammals,non-insect_invertebrates
+ksub sub_var,1,13,0.004666666666666667,0.002,fish,non-insect_invertebrates
+ksub sub_var,8,12,0.004666666666666667,0.0,large_carnivores,medium_mammals
+ksub sub_var,14,10,0.004032258064516129,0.014112903225806451,people,large_natural_outdoor_scenes
+ksub sub_var,13,15,0.004016064257028112,0.00602409638554217,non-insect_invertebrates,reptiles
+ksub sub_var,1,4,0.004,0.006000000000000001,fish,fruit_and_vegetables
+ksub sub_var,2,14,0.004,0.002,flowers,people
+ksub sub_var,6,3,0.004,0.004,household_furniture,food_containers
+ksub sub_var,7,4,0.004,0.0,insects,fruit_and_vegetables
+ksub sub_var,7,13,0.004,0.012000000000000002,insects,non-insect_invertebrates
+ksub sub_var,8,0,0.004,0.006000000000000001,large_carnivores,aquatic_mammals
+ksub sub_var,10,0,0.004,0.006000000000000001,large_natural_outdoor_scenes,aquatic_mammals
+ksub sub_var,10,11,0.004,0.002,large_natural_outdoor_scenes,large_omnivores_and_herbivores
+ksub sub_var,10,19,0.004,0.002,large_natural_outdoor_scenes,vehicles_2
+ksub sub_var,11,15,0.004,0.006000000000000001,large_omnivores_and_herbivores,reptiles
+ksub sub_var,13,4,0.0033467202141900937,0.002008032128514056,non-insect_invertebrates,fruit_and_vegetables
+ksub sub_var,4,2,0.00334001336005344,0.004008016032064128,fruit_and_vegetables,flowers
+ksub sub_var,16,15,0.00334001336005344,0.0,small_mammals,reptiles
+ksub sub_var,7,16,0.0033333333333333335,0.006000000000000001,insects,small_mammals
+ksub sub_var,10,16,0.0033333333333333335,0.0,large_natural_outdoor_scenes,small_mammals
+ksub sub_var,10,18,0.0033333333333333335,0.002,large_natural_outdoor_scenes,vehicles_1
+ksub sub_var,11,8,0.0033333333333333335,0.002,large_omnivores_and_herbivores,large_carnivores
+ksub sub_var,11,16,0.0033333333333333335,0.004,large_omnivores_and_herbivores,small_mammals
+ksub sub_var,15,8,0.0033333333333333335,0.002,reptiles,large_carnivores
+ksub sub_var,15,12,0.0033333333333333335,0.0,reptiles,medium_mammals
+ksub sub_var,15,16,0.0033333333333333335,0.002,reptiles,small_mammals
+ksub sub_var,19,9,0.0033333333333333335,0.0,vehicles_2,large_man-made_outdoor_things
+ksub sub_var,19,10,0.0033333333333333335,0.002,vehicles_2,large_natural_outdoor_scenes
+ksub sub_var,19,17,0.0033333333333333335,0.004,vehicles_2,trees
+ksub sub_var,14,4,0.0026881720430107525,0.0,people,fruit_and_vegetables
+ksub sub_var,13,0,0.002677376171352075,0.0,non-insect_invertebrates,aquatic_mammals
+ksub sub_var,13,2,0.002677376171352075,0.002008032128514056,non-insect_invertebrates,flowers
+ksub sub_var,13,12,0.002677376171352075,0.0,non-insect_invertebrates,medium_mammals
+ksub sub_var,4,16,0.002672010688042752,0.002004008016032064,fruit_and_vegetables,small_mammals
+ksub sub_var,12,10,0.002672010688042752,0.002004008016032064,medium_mammals,large_natural_outdoor_scenes
+ksub sub_var,16,4,0.002672010688042752,0.004008016032064128,small_mammals,fruit_and_vegetables
+ksub sub_var,16,7,0.002672010688042752,0.0,small_mammals,insects
+ksub sub_var,16,8,0.002672010688042752,0.002004008016032064,small_mammals,large_carnivores
+ksub sub_var,16,10,0.002672010688042752,0.006012024048096192,small_mammals,large_natural_outdoor_scenes
+ksub sub_var,18,5,0.002672010688042752,0.0,vehicles_1,household_electrical_devices
+ksub sub_var,1,10,0.0026666666666666666,0.002,fish,large_natural_outdoor_scenes
+ksub sub_var,1,15,0.0026666666666666666,0.0,fish,reptiles
+ksub sub_var,1,16,0.0026666666666666666,0.002,fish,small_mammals
+ksub sub_var,3,13,0.0026666666666666666,0.002,food_containers,non-insect_invertebrates
+ksub sub_var,3,16,0.0026666666666666666,0.002,food_containers,small_mammals
+ksub sub_var,5,14,0.0026666666666666666,0.004,household_electrical_devices,people
+ksub sub_var,6,10,0.0026666666666666666,0.004,household_furniture,large_natural_outdoor_scenes
+ksub sub_var,6,16,0.0026666666666666666,0.0,household_furniture,small_mammals
+ksub sub_var,7,17,0.0026666666666666666,0.002,insects,trees
+ksub sub_var,8,10,0.0026666666666666666,0.002,large_carnivores,large_natural_outdoor_scenes
+ksub sub_var,8,11,0.0026666666666666666,0.002,large_carnivores,large_omnivores_and_herbivores
+ksub sub_var,10,12,0.0026666666666666666,0.004,large_natural_outdoor_scenes,medium_mammals
+ksub sub_var,10,14,0.0026666666666666666,0.002,large_natural_outdoor_scenes,people
+ksub sub_var,15,10,0.0026666666666666666,0.006000000000000001,reptiles,large_natural_outdoor_scenes
+ksub sub_var,14,2,0.0020161290322580645,0.0020161290322580645,people,flowers
+ksub sub_var,14,3,0.0020161290322580645,0.0,people,food_containers
+ksub sub_var,14,5,0.0020161290322580645,0.0020161290322580645,people,household_electrical_devices
+ksub sub_var,14,13,0.0020161290322580645,0.0,people,non-insect_invertebrates
+ksub sub_var,14,17,0.0020161290322580645,0.0,people,trees
+ksub sub_var,13,19,0.002008032128514056,0.0,non-insect_invertebrates,vehicles_2
+ksub sub_var,4,3,0.002004008016032064,0.002004008016032064,fruit_and_vegetables,food_containers
+ksub sub_var,12,1,0.002004008016032064,0.004008016032064128,medium_mammals,fish
+ksub sub_var,12,3,0.002004008016032064,0.002004008016032064,medium_mammals,food_containers
+ksub sub_var,12,4,0.002004008016032064,0.002004008016032064,medium_mammals,fruit_and_vegetables
+ksub sub_var,16,17,0.002004008016032064,0.0,small_mammals,trees
+ksub sub_var,18,10,0.002004008016032064,0.002004008016032064,vehicles_1,large_natural_outdoor_scenes
+ksub sub_var,1,2,0.002,0.004,fish,flowers
+ksub sub_var,1,12,0.002,0.0,fish,medium_mammals
+ksub sub_var,2,3,0.002,0.002,flowers,food_containers
+ksub sub_var,2,7,0.002,0.004,flowers,insects
+ksub sub_var,2,9,0.002,0.002,flowers,large_man-made_outdoor_things
+ksub sub_var,2,10,0.002,0.0,flowers,large_natural_outdoor_scenes
+ksub sub_var,3,0,0.002,0.002,food_containers,aquatic_mammals
+ksub sub_var,3,8,0.002,0.004,food_containers,large_carnivores
+ksub sub_var,3,14,0.002,0.004,food_containers,people
+ksub sub_var,5,9,0.002,0.0,household_electrical_devices,large_man-made_outdoor_things
+ksub sub_var,6,19,0.002,0.002,household_furniture,vehicles_2
+ksub sub_var,7,1,0.002,0.0,insects,fish
+ksub sub_var,7,12,0.002,0.0,insects,medium_mammals
+ksub sub_var,8,3,0.002,0.0,large_carnivores,food_containers
+ksub sub_var,8,16,0.002,0.002,large_carnivores,small_mammals
+ksub sub_var,9,0,0.002,0.004,large_man-made_outdoor_things,aquatic_mammals
+ksub sub_var,10,1,0.002,0.0,large_natural_outdoor_scenes,fish
+ksub sub_var,10,13,0.002,0.0,large_natural_outdoor_scenes,non-insect_invertebrates
+ksub sub_var,11,12,0.002,0.004,large_omnivores_and_herbivores,medium_mammals
+ksub sub_var,15,1,0.002,0.002,reptiles,fish
+ksub sub_var,15,7,0.002,0.0,reptiles,insects
+ksub sub_var,19,5,0.002,0.002,vehicles_2,household_electrical_devices
+ksub sub_var,0,4,0.001349527665317139,0.0,aquatic_mammals,fruit_and_vegetables
+ksub sub_var,0,5,0.001349527665317139,0.004048582995951417,aquatic_mammals,household_electrical_devices
+ksub sub_var,0,13,0.001349527665317139,0.0,aquatic_mammals,non-insect_invertebrates
+ksub sub_var,14,9,0.0013440860215053762,0.004032258064516129,people,large_man-made_outdoor_things
+ksub sub_var,14,19,0.0013440860215053762,0.0,people,vehicles_2
+ksub sub_var,4,0,0.001336005344021376,0.0,fruit_and_vegetables,aquatic_mammals
+ksub sub_var,12,6,0.001336005344021376,0.0,medium_mammals,household_furniture
+ksub sub_var,12,19,0.001336005344021376,0.002004008016032064,medium_mammals,vehicles_2
+ksub sub_var,16,5,0.001336005344021376,0.002004008016032064,small_mammals,household_electrical_devices
+ksub sub_var,16,6,0.001336005344021376,0.008016032064128256,small_mammals,household_furniture
+ksub sub_var,16,14,0.001336005344021376,0.0,small_mammals,people
+ksub sub_var,17,0,0.001336005344021376,0.0,trees,aquatic_mammals
+ksub sub_var,17,7,0.001336005344021376,0.0,trees,insects
+ksub sub_var,17,13,0.001336005344021376,0.0,trees,non-insect_invertebrates
+ksub sub_var,18,9,0.001336005344021376,0.002004008016032064,vehicles_1,large_man-made_outdoor_things
+ksub sub_var,1,7,0.0013333333333333333,0.0,fish,insects
+ksub sub_var,2,6,0.0013333333333333333,0.0,flowers,household_furniture
+ksub sub_var,2,13,0.0013333333333333333,0.0,flowers,non-insect_invertebrates
+ksub sub_var,3,2,0.0013333333333333333,0.002,food_containers,flowers
+ksub sub_var,6,0,0.0013333333333333333,0.0,household_furniture,aquatic_mammals
+ksub sub_var,6,9,0.0013333333333333333,0.0,household_furniture,large_man-made_outdoor_things
+ksub sub_var,6,14,0.0013333333333333333,0.002,household_furniture,people
+ksub sub_var,9,3,0.0013333333333333333,0.0,large_man-made_outdoor_things,food_containers
+ksub sub_var,10,2,0.0013333333333333333,0.0,large_natural_outdoor_scenes,flowers
+ksub sub_var,10,7,0.0013333333333333333,0.002,large_natural_outdoor_scenes,insects
+ksub sub_var,11,5,0.0013333333333333333,0.002,large_omnivores_and_herbivores,household_electrical_devices
+ksub sub_var,11,10,0.0013333333333333333,0.002,large_omnivores_and_herbivores,large_natural_outdoor_scenes
+ksub sub_var,15,11,0.0013333333333333333,0.0,reptiles,large_omnivores_and_herbivores
+ksub sub_var,15,17,0.0013333333333333333,0.004,reptiles,trees
+ksub sub_var,19,15,0.0013333333333333333,0.0,vehicles_2,reptiles
+ksub sub_var,0,17,0.0006747638326585695,0.0020242914979757085,aquatic_mammals,trees
+ksub sub_var,0,18,0.0006747638326585695,0.0,aquatic_mammals,vehicles_1
+ksub sub_var,14,0,0.0006720430107526881,0.0020161290322580645,people,aquatic_mammals
+ksub sub_var,14,16,0.0006720430107526881,0.0,people,small_mammals
+ksub sub_var,13,3,0.0006693440428380187,0.002008032128514056,non-insect_invertebrates,food_containers
+ksub sub_var,13,5,0.0006693440428380187,0.0,non-insect_invertebrates,household_electrical_devices
+ksub sub_var,13,9,0.0006693440428380187,0.0,non-insect_invertebrates,large_man-made_outdoor_things
+ksub sub_var,13,10,0.0006693440428380187,0.0,non-insect_invertebrates,large_natural_outdoor_scenes
+ksub sub_var,13,11,0.0006693440428380187,0.0,non-insect_invertebrates,large_omnivores_and_herbivores
+ksub sub_var,13,14,0.0006693440428380187,0.004016064257028112,non-insect_invertebrates,people
+ksub sub_var,13,17,0.0006693440428380187,0.002008032128514056,non-insect_invertebrates,trees
+ksub sub_var,4,7,0.000668002672010688,0.0,fruit_and_vegetables,insects
+ksub sub_var,4,10,0.000668002672010688,0.0,fruit_and_vegetables,large_natural_outdoor_scenes
+ksub sub_var,4,12,0.000668002672010688,0.0,fruit_and_vegetables,medium_mammals
+ksub sub_var,4,13,0.000668002672010688,0.0,fruit_and_vegetables,non-insect_invertebrates
+ksub sub_var,4,17,0.000668002672010688,0.0,fruit_and_vegetables,trees
+ksub sub_var,4,18,0.000668002672010688,0.0,fruit_and_vegetables,vehicles_1
+ksub sub_var,12,13,0.000668002672010688,0.002004008016032064,medium_mammals,non-insect_invertebrates
+ksub sub_var,12,14,0.000668002672010688,0.0,medium_mammals,people
+ksub sub_var,12,17,0.000668002672010688,0.002004008016032064,medium_mammals,trees
+ksub sub_var,12,18,0.000668002672010688,0.0,medium_mammals,vehicles_1
+ksub sub_var,16,19,0.000668002672010688,0.0,small_mammals,vehicles_2
+ksub sub_var,17,4,0.000668002672010688,0.0,trees,fruit_and_vegetables
+ksub sub_var,17,6,0.000668002672010688,0.0,trees,household_furniture
+ksub sub_var,17,11,0.000668002672010688,0.0,trees,large_omnivores_and_herbivores
+ksub sub_var,17,12,0.000668002672010688,0.0,trees,medium_mammals
+ksub sub_var,17,14,0.000668002672010688,0.0,trees,people
+ksub sub_var,17,19,0.000668002672010688,0.0,trees,vehicles_2
+ksub sub_var,18,1,0.000668002672010688,0.0,vehicles_1,fish
+ksub sub_var,18,3,0.000668002672010688,0.002004008016032064,vehicles_1,food_containers
+ksub sub_var,18,13,0.000668002672010688,0.0,vehicles_1,non-insect_invertebrates
+ksub sub_var,1,3,0.0006666666666666666,0.0,fish,food_containers
+ksub sub_var,1,17,0.0006666666666666666,0.0,fish,trees
+ksub sub_var,1,18,0.0006666666666666666,0.0,fish,vehicles_1
+ksub sub_var,1,19,0.0006666666666666666,0.002,fish,vehicles_2
+ksub sub_var,2,4,0.0006666666666666666,0.0,flowers,fruit_and_vegetables
+ksub sub_var,2,5,0.0006666666666666666,0.0,flowers,household_electrical_devices
+ksub sub_var,2,11,0.0006666666666666666,0.0,flowers,large_omnivores_and_herbivores
+ksub sub_var,2,17,0.0006666666666666666,0.002,flowers,trees
+ksub sub_var,2,19,0.0006666666666666666,0.0,flowers,vehicles_2
+ksub sub_var,3,17,0.0006666666666666666,0.002,food_containers,trees
+ksub sub_var,5,18,0.0006666666666666666,0.0,household_electrical_devices,vehicles_1
+ksub sub_var,6,1,0.0006666666666666666,0.0,household_furniture,fish
+ksub sub_var,6,5,0.0006666666666666666,0.0,household_furniture,household_electrical_devices
+ksub sub_var,6,7,0.0006666666666666666,0.0,household_furniture,insects
+ksub sub_var,6,8,0.0006666666666666666,0.0,household_furniture,large_carnivores
+ksub sub_var,6,15,0.0006666666666666666,0.0,household_furniture,reptiles
+ksub sub_var,7,3,0.0006666666666666666,0.0,insects,food_containers
+ksub sub_var,7,10,0.0006666666666666666,0.0,insects,large_natural_outdoor_scenes
+ksub sub_var,7,18,0.0006666666666666666,0.0,insects,vehicles_1
+ksub sub_var,8,1,0.0006666666666666666,0.0,large_carnivores,fish
+ksub sub_var,8,15,0.0006666666666666666,0.0,large_carnivores,reptiles
+ksub sub_var,8,17,0.0006666666666666666,0.002,large_carnivores,trees
+ksub sub_var,9,1,0.0006666666666666666,0.0,large_man-made_outdoor_things,fish
+ksub sub_var,9,2,0.0006666666666666666,0.0,large_man-made_outdoor_things,flowers
+ksub sub_var,9,6,0.0006666666666666666,0.002,large_man-made_outdoor_things,household_furniture
+ksub sub_var,9,7,0.0006666666666666666,0.0,large_man-made_outdoor_things,insects
+ksub sub_var,9,11,0.0006666666666666666,0.0,large_man-made_outdoor_things,large_omnivores_and_herbivores
+ksub sub_var,9,14,0.0006666666666666666,0.002,large_man-made_outdoor_things,people
+ksub sub_var,9,15,0.0006666666666666666,0.0,large_man-made_outdoor_things,reptiles
+ksub sub_var,9,18,0.0006666666666666666,0.002,large_man-made_outdoor_things,vehicles_1
+ksub sub_var,10,3,0.0006666666666666666,0.0,large_natural_outdoor_scenes,food_containers
+ksub sub_var,10,6,0.0006666666666666666,0.0,large_natural_outdoor_scenes,household_furniture
+ksub sub_var,11,2,0.0006666666666666666,0.0,large_omnivores_and_herbivores,flowers
+ksub sub_var,11,4,0.0006666666666666666,0.0,large_omnivores_and_herbivores,fruit_and_vegetables
+ksub sub_var,11,13,0.0006666666666666666,0.0,large_omnivores_and_herbivores,non-insect_invertebrates
+ksub sub_var,11,14,0.0006666666666666666,0.002,large_omnivores_and_herbivores,people
+ksub sub_var,11,17,0.0006666666666666666,0.002,large_omnivores_and_herbivores,trees
+ksub sub_var,15,4,0.0006666666666666666,0.0,reptiles,fruit_and_vegetables
+ksub sub_var,19,0,0.0006666666666666666,0.0,vehicles_2,aquatic_mammals
+ksub sub_var,19,3,0.0006666666666666666,0.0,vehicles_2,food_containers
+ksub sub_var,19,14,0.0006666666666666666,0.0,vehicles_2,people
+ksub sub_var b1280,10,17,0.055333333333333325,0.07,large_natural_outdoor_scenes,trees
+ksub sub_var b1280,17,10,0.026052104208416832,0.014028056112224449,trees,large_natural_outdoor_scenes
+ksub sub_var b1280,15,13,0.026,0.014,reptiles,non-insect_invertebrates
+ksub sub_var b1280,16,12,0.02471609886439546,0.01002004008016032,small_mammals,medium_mammals
+ksub sub_var b1280,12,16,0.022712090848363394,0.03006012024048096,medium_mammals,small_mammals
+ksub sub_var b1280,10,9,0.022000000000000002,0.018,large_natural_outdoor_scenes,large_man-made_outdoor_things
+ksub sub_var b1280,0,15,0.020242914979757082,0.006072874493927125,aquatic_mammals,reptiles
+ksub sub_var b1280,3,4,0.019333333333333334,0.012000000000000002,food_containers,fruit_and_vegetables
+ksub sub_var b1280,1,0,0.018666666666666668,0.014,fish,aquatic_mammals
+ksub sub_var b1280,0,16,0.016194331983805668,0.01214574898785425,aquatic_mammals,small_mammals
+ksub sub_var b1280,9,10,0.016,0.016,large_man-made_outdoor_things,large_natural_outdoor_scenes
+ksub sub_var b1280,18,19,0.015364061456245826,0.006012024048096192,vehicles_1,vehicles_2
+ksub sub_var b1280,0,1,0.01417004048582996,0.010121457489878543,aquatic_mammals,fish
+ksub sub_var b1280,9,17,0.013999999999999999,0.014,large_man-made_outdoor_things,trees
+ksub sub_var b1280,5,3,0.013333333333333334,0.008,household_electrical_devices,food_containers
+ksub sub_var b1280,9,19,0.012666666666666666,0.012000000000000002,large_man-made_outdoor_things,vehicles_2
+ksub sub_var b1280,19,18,0.012000000000000002,0.014,vehicles_2,vehicles_1
+ksub sub_var b1280,0,8,0.01147098515519568,0.0,aquatic_mammals,large_carnivores
+ksub sub_var b1280,16,0,0.011356045424181697,0.004008016032064128,small_mammals,aquatic_mammals
+ksub sub_var b1280,0,12,0.010796221322537112,0.0020242914979757085,aquatic_mammals,medium_mammals
+ksub sub_var b1280,14,6,0.010080645161290322,0.012096774193548385,people,household_furniture
+ksub sub_var b1280,12,0,0.01002004008016032,0.006012024048096192,medium_mammals,aquatic_mammals
+ksub sub_var b1280,12,8,0.01002004008016032,0.008016032064128256,medium_mammals,large_carnivores
+ksub sub_var b1280,10,0,0.009333333333333334,0.006000000000000001,large_natural_outdoor_scenes,aquatic_mammals
+ksub sub_var b1280,13,16,0.008701472556894243,0.008032128514056224,non-insect_invertebrates,small_mammals
+ksub sub_var b1280,16,11,0.007348029392117567,0.002004008016032064,small_mammals,large_omnivores_and_herbivores
+ksub sub_var b1280,5,6,0.007333333333333333,0.012000000000000002,household_electrical_devices,household_furniture
+ksub sub_var b1280,0,11,0.006747638326585695,0.004048582995951417,aquatic_mammals,large_omnivores_and_herbivores
+ksub sub_var b1280,13,1,0.006693440428380187,0.00602409638554217,non-insect_invertebrates,fish
+ksub sub_var b1280,13,4,0.006693440428380187,0.002008032128514056,non-insect_invertebrates,fruit_and_vegetables
+ksub sub_var b1280,13,7,0.006693440428380187,0.00602409638554217,non-insect_invertebrates,insects
+ksub sub_var b1280,17,9,0.00668002672010688,0.002004008016032064,trees,large_man-made_outdoor_things
+ksub sub_var b1280,3,5,0.006666666666666667,0.004,food_containers,household_electrical_devices
+ksub sub_var b1280,10,11,0.006666666666666667,0.002,large_natural_outdoor_scenes,large_omnivores_and_herbivores
+ksub sub_var b1280,0,10,0.006072874493927125,0.008097165991902834,aquatic_mammals,large_natural_outdoor_scenes
+ksub sub_var b1280,14,5,0.0060483870967741925,0.0020161290322580645,people,household_electrical_devices
+ksub sub_var b1280,14,10,0.0060483870967741925,0.014112903225806451,people,large_natural_outdoor_scenes
+ksub sub_var b1280,13,15,0.006024096385542168,0.00602409638554217,non-insect_invertebrates,reptiles
+ksub sub_var b1280,3,19,0.006000000000000001,0.002,food_containers,vehicles_2
+ksub sub_var b1280,12,11,0.005344021376085504,0.004008016032064128,medium_mammals,large_omnivores_and_herbivores
+ksub sub_var b1280,12,15,0.005344021376085504,0.004008016032064128,medium_mammals,reptiles
+ksub sub_var b1280,16,7,0.005344021376085504,0.0,small_mammals,insects
+ksub sub_var b1280,1,4,0.005333333333333333,0.006000000000000001,fish,fruit_and_vegetables
+ksub sub_var b1280,1,13,0.005333333333333333,0.002,fish,non-insect_invertebrates
+ksub sub_var b1280,3,6,0.005333333333333333,0.004,food_containers,household_furniture
+ksub sub_var b1280,3,13,0.005333333333333333,0.002,food_containers,non-insect_invertebrates
+ksub sub_var b1280,7,2,0.005333333333333333,0.008,insects,flowers
+ksub sub_var b1280,7,13,0.005333333333333333,0.012000000000000002,insects,non-insect_invertebrates
+ksub sub_var b1280,8,11,0.005333333333333333,0.002,large_carnivores,large_omnivores_and_herbivores
+ksub sub_var b1280,10,12,0.005333333333333333,0.004,large_natural_outdoor_scenes,medium_mammals
+ksub sub_var b1280,19,10,0.005333333333333333,0.002,vehicles_2,large_natural_outdoor_scenes
+ksub sub_var b1280,16,1,0.004676018704074816,0.002004008016032064,small_mammals,fish
+ksub sub_var b1280,16,4,0.004676018704074816,0.004008016032064128,small_mammals,fruit_and_vegetables
+ksub sub_var b1280,16,8,0.004676018704074816,0.002004008016032064,small_mammals,large_carnivores
+ksub sub_var b1280,1,15,0.004666666666666667,0.0,fish,reptiles
+ksub sub_var b1280,1,16,0.004666666666666667,0.002,fish,small_mammals
+ksub sub_var b1280,10,1,0.004666666666666667,0.0,large_natural_outdoor_scenes,fish
+ksub sub_var b1280,11,16,0.004666666666666667,0.004,large_omnivores_and_herbivores,small_mammals
+ksub sub_var b1280,15,1,0.004666666666666667,0.002,reptiles,fish
+ksub sub_var b1280,14,1,0.004032258064516129,0.004032258064516129,people,fish
+ksub sub_var b1280,16,15,0.004008016032064128,0.0,small_mammals,reptiles
+ksub sub_var b1280,1,10,0.004,0.002,fish,large_natural_outdoor_scenes
+ksub sub_var b1280,8,0,0.004,0.006000000000000001,large_carnivores,aquatic_mammals
+ksub sub_var b1280,8,12,0.004,0.0,large_carnivores,medium_mammals
+ksub sub_var b1280,10,19,0.004,0.002,large_natural_outdoor_scenes,vehicles_2
+ksub sub_var b1280,11,1,0.004,0.0,large_omnivores_and_herbivores,fish
+ksub sub_var b1280,11,15,0.004,0.006000000000000001,large_omnivores_and_herbivores,reptiles
+ksub sub_var b1280,15,0,0.004,0.012000000000000002,reptiles,aquatic_mammals
+ksub sub_var b1280,14,19,0.003360215053763441,0.0,people,vehicles_2
+ksub sub_var b1280,12,1,0.00334001336005344,0.004008016032064128,medium_mammals,fish
+ksub sub_var b1280,16,13,0.00334001336005344,0.002004008016032064,small_mammals,non-insect_invertebrates
+ksub sub_var b1280,2,7,0.0033333333333333335,0.004,flowers,insects
+ksub sub_var b1280,3,1,0.0033333333333333335,0.004,food_containers,fish
+ksub sub_var b1280,6,3,0.0033333333333333335,0.004,household_furniture,food_containers
+ksub sub_var b1280,6,10,0.0033333333333333335,0.004,household_furniture,large_natural_outdoor_scenes
+ksub sub_var b1280,15,12,0.0033333333333333335,0.0,reptiles,medium_mammals
+ksub sub_var b1280,19,17,0.0033333333333333335,0.004,vehicles_2,trees
+ksub sub_var b1280,0,17,0.002699055330634278,0.0020242914979757085,aquatic_mammals,trees
+ksub sub_var b1280,14,2,0.0026881720430107525,0.0020161290322580645,people,flowers
+ksub sub_var b1280,14,3,0.0026881720430107525,0.0,people,food_containers
+ksub sub_var b1280,14,17,0.0026881720430107525,0.0,people,trees
+ksub sub_var b1280,14,18,0.0026881720430107525,0.004032258064516129,people,vehicles_1
+ksub sub_var b1280,13,0,0.002677376171352075,0.0,non-insect_invertebrates,aquatic_mammals
+ksub sub_var b1280,13,3,0.002677376171352075,0.002008032128514056,non-insect_invertebrates,food_containers
+ksub sub_var b1280,13,19,0.002677376171352075,0.0,non-insect_invertebrates,vehicles_2
+ksub sub_var b1280,12,6,0.002672010688042752,0.0,medium_mammals,household_furniture
+ksub sub_var b1280,16,6,0.002672010688042752,0.008016032064128256,small_mammals,household_furniture
+ksub sub_var b1280,2,10,0.0026666666666666666,0.0,flowers,large_natural_outdoor_scenes
+ksub sub_var b1280,2,14,0.0026666666666666666,0.002,flowers,people
+ksub sub_var b1280,3,8,0.0026666666666666666,0.004,food_containers,large_carnivores
+ksub sub_var b1280,3,16,0.0026666666666666666,0.002,food_containers,small_mammals
+ksub sub_var b1280,5,14,0.0026666666666666666,0.004,household_electrical_devices,people
+ksub sub_var b1280,6,4,0.0026666666666666666,0.002,household_furniture,fruit_and_vegetables
+ksub sub_var b1280,6,19,0.0026666666666666666,0.002,household_furniture,vehicles_2
+ksub sub_var b1280,7,16,0.0026666666666666666,0.006000000000000001,insects,small_mammals
+ksub sub_var b1280,8,10,0.0026666666666666666,0.002,large_carnivores,large_natural_outdoor_scenes
+ksub sub_var b1280,11,8,0.0026666666666666666,0.002,large_omnivores_and_herbivores,large_carnivores
+ksub sub_var b1280,11,12,0.0026666666666666666,0.004,large_omnivores_and_herbivores,medium_mammals
+ksub sub_var b1280,15,8,0.0026666666666666666,0.002,reptiles,large_carnivores
+ksub sub_var b1280,15,10,0.0026666666666666666,0.006000000000000001,reptiles,large_natural_outdoor_scenes
+ksub sub_var b1280,19,5,0.0026666666666666666,0.002,vehicles_2,household_electrical_devices
+ksub sub_var b1280,14,0,0.0020161290322580645,0.0020161290322580645,people,aquatic_mammals
+ksub sub_var b1280,14,4,0.0020161290322580645,0.0,people,fruit_and_vegetables
+ksub sub_var b1280,14,13,0.0020161290322580645,0.0,people,non-insect_invertebrates
+ksub sub_var b1280,13,5,0.002008032128514056,0.0,non-insect_invertebrates,household_electrical_devices
+ksub sub_var b1280,13,10,0.002008032128514056,0.0,non-insect_invertebrates,large_natural_outdoor_scenes
+ksub sub_var b1280,13,14,0.002008032128514056,0.004016064257028112,non-insect_invertebrates,people
+ksub sub_var b1280,4,3,0.002004008016032064,0.002004008016032064,fruit_and_vegetables,food_containers
+ksub sub_var b1280,4,16,0.002004008016032064,0.002004008016032064,fruit_and_vegetables,small_mammals
+ksub sub_var b1280,12,7,0.002004008016032064,0.0,medium_mammals,insects
+ksub sub_var b1280,16,5,0.002004008016032064,0.002004008016032064,small_mammals,household_electrical_devices
+ksub sub_var b1280,16,10,0.002004008016032064,0.006012024048096192,small_mammals,large_natural_outdoor_scenes
+ksub sub_var b1280,17,15,0.002004008016032064,0.0,trees,reptiles
+ksub sub_var b1280,1,2,0.002,0.004,fish,flowers
+ksub sub_var b1280,2,3,0.002,0.002,flowers,food_containers
+ksub sub_var b1280,2,9,0.002,0.002,flowers,large_man-made_outdoor_things
+ksub sub_var b1280,2,11,0.002,0.0,flowers,large_omnivores_and_herbivores
+ksub sub_var b1280,6,9,0.002,0.0,household_furniture,large_man-made_outdoor_things
+ksub sub_var b1280,6,13,0.002,0.0,household_furniture,non-insect_invertebrates
+ksub sub_var b1280,6,14,0.002,0.002,household_furniture,people
+ksub sub_var b1280,7,8,0.002,0.002,insects,large_carnivores
+ksub sub_var b1280,7,12,0.002,0.0,insects,medium_mammals
+ksub sub_var b1280,8,3,0.002,0.0,large_carnivores,food_containers
+ksub sub_var b1280,8,16,0.002,0.002,large_carnivores,small_mammals
+ksub sub_var b1280,10,2,0.002,0.0,large_natural_outdoor_scenes,flowers
+ksub sub_var b1280,10,16,0.002,0.0,large_natural_outdoor_scenes,small_mammals
+ksub sub_var b1280,10,18,0.002,0.002,large_natural_outdoor_scenes,vehicles_1
+ksub sub_var b1280,11,19,0.002,0.002,large_omnivores_and_herbivores,vehicles_2
+ksub sub_var b1280,15,16,0.002,0.002,reptiles,small_mammals
+ksub sub_var b1280,0,2,0.001349527665317139,0.0,aquatic_mammals,flowers
+ksub sub_var b1280,14,7,0.0013440860215053762,0.0,people,insects
+ksub sub_var b1280,14,8,0.0013440860215053762,0.0,people,large_carnivores
+ksub sub_var b1280,14,12,0.0013440860215053762,0.0,people,medium_mammals
+ksub sub_var b1280,14,16,0.0013440860215053762,0.0,people,small_mammals
+ksub sub_var b1280,13,8,0.0013386880856760374,0.0,non-insect_invertebrates,large_carnivores
+ksub sub_var b1280,13,12,0.0013386880856760374,0.0,non-insect_invertebrates,medium_mammals
+ksub sub_var b1280,4,0,0.001336005344021376,0.0,fruit_and_vegetables,aquatic_mammals
+ksub sub_var b1280,4,7,0.001336005344021376,0.0,fruit_and_vegetables,insects
+ksub sub_var b1280,4,12,0.001336005344021376,0.0,fruit_and_vegetables,medium_mammals
+ksub sub_var b1280,12,2,0.001336005344021376,0.0,medium_mammals,flowers
+ksub sub_var b1280,12,10,0.001336005344021376,0.002004008016032064,medium_mammals,large_natural_outdoor_scenes
+ksub sub_var b1280,12,19,0.001336005344021376,0.002004008016032064,medium_mammals,vehicles_2
+ksub sub_var b1280,16,19,0.001336005344021376,0.0,small_mammals,vehicles_2
+ksub sub_var b1280,17,11,0.001336005344021376,0.0,trees,large_omnivores_and_herbivores
+ksub sub_var b1280,18,1,0.001336005344021376,0.0,vehicles_1,fish
+ksub sub_var b1280,18,16,0.001336005344021376,0.0,vehicles_1,small_mammals
+ksub sub_var b1280,1,12,0.0013333333333333333,0.0,fish,medium_mammals
+ksub sub_var b1280,1,19,0.0013333333333333333,0.002,fish,vehicles_2
+ksub sub_var b1280,2,1,0.0013333333333333333,0.0,flowers,fish
+ksub sub_var b1280,2,4,0.0013333333333333333,0.0,flowers,fruit_and_vegetables
+ksub sub_var b1280,2,13,0.0013333333333333333,0.0,flowers,non-insect_invertebrates
+ksub sub_var b1280,2,17,0.0013333333333333333,0.002,flowers,trees
+ksub sub_var b1280,3,12,0.0013333333333333333,0.0,food_containers,medium_mammals
+ksub sub_var b1280,3,15,0.0013333333333333333,0.0,food_containers,reptiles
+ksub sub_var b1280,3,17,0.0013333333333333333,0.002,food_containers,trees
+ksub sub_var b1280,5,9,0.0013333333333333333,0.0,household_electrical_devices,large_man-made_outdoor_things
+ksub sub_var b1280,5,17,0.0013333333333333333,0.004,household_electrical_devices,trees
+ksub sub_var b1280,6,1,0.0013333333333333333,0.0,household_furniture,fish
+ksub sub_var b1280,6,17,0.0013333333333333333,0.0,household_furniture,trees
+ksub sub_var b1280,7,0,0.0013333333333333333,0.002,insects,aquatic_mammals
+ksub sub_var b1280,8,17,0.0013333333333333333,0.002,large_carnivores,trees
+ksub sub_var b1280,9,8,0.0013333333333333333,0.0,large_man-made_outdoor_things,large_carnivores
+ksub sub_var b1280,9,13,0.0013333333333333333,0.0,large_man-made_outdoor_things,non-insect_invertebrates
+ksub sub_var b1280,9,16,0.0013333333333333333,0.0,large_man-made_outdoor_things,small_mammals
+ksub sub_var b1280,9,18,0.0013333333333333333,0.002,large_man-made_outdoor_things,vehicles_1
+ksub sub_var b1280,10,15,0.0013333333333333333,0.0,large_natural_outdoor_scenes,reptiles
+ksub sub_var b1280,11,17,0.0013333333333333333,0.002,large_omnivores_and_herbivores,trees
+ksub sub_var b1280,15,7,0.0013333333333333333,0.0,reptiles,insects
+ksub sub_var b1280,15,11,0.0013333333333333333,0.0,reptiles,large_omnivores_and_herbivores
+ksub sub_var b1280,19,16,0.0013333333333333333,0.0,vehicles_2,small_mammals
+ksub sub_var b1280,0,4,0.0006747638326585695,0.0,aquatic_mammals,fruit_and_vegetables
+ksub sub_var b1280,0,5,0.0006747638326585695,0.004048582995951417,aquatic_mammals,household_electrical_devices
+ksub sub_var b1280,0,13,0.0006747638326585695,0.0,aquatic_mammals,non-insect_invertebrates
+ksub sub_var b1280,14,9,0.0006720430107526881,0.004032258064516129,people,large_man-made_outdoor_things
+ksub sub_var b1280,14,15,0.0006720430107526881,0.0,people,reptiles
+ksub sub_var b1280,13,17,0.0006693440428380187,0.002008032128514056,non-insect_invertebrates,trees
+ksub sub_var b1280,12,4,0.000668002672010688,0.002004008016032064,medium_mammals,fruit_and_vegetables
+ksub sub_var b1280,12,9,0.000668002672010688,0.002004008016032064,medium_mammals,large_man-made_outdoor_things
+ksub sub_var b1280,12,13,0.000668002672010688,0.002004008016032064,medium_mammals,non-insect_invertebrates
+ksub sub_var b1280,12,17,0.000668002672010688,0.002004008016032064,medium_mammals,trees
+ksub sub_var b1280,16,2,0.000668002672010688,0.0,small_mammals,flowers
+ksub sub_var b1280,17,2,0.000668002672010688,0.0,trees,flowers
+ksub sub_var b1280,17,3,0.000668002672010688,0.002004008016032064,trees,food_containers
+ksub sub_var b1280,17,5,0.000668002672010688,0.0,trees,household_electrical_devices
+ksub sub_var b1280,17,8,0.000668002672010688,0.0,trees,large_carnivores
+ksub sub_var b1280,17,12,0.000668002672010688,0.0,trees,medium_mammals
+ksub sub_var b1280,17,13,0.000668002672010688,0.0,trees,non-insect_invertebrates
+ksub sub_var b1280,18,0,0.000668002672010688,0.0,vehicles_1,aquatic_mammals
+ksub sub_var b1280,18,3,0.000668002672010688,0.002004008016032064,vehicles_1,food_containers
+ksub sub_var b1280,18,5,0.000668002672010688,0.0,vehicles_1,household_electrical_devices
+ksub sub_var b1280,18,9,0.000668002672010688,0.002004008016032064,vehicles_1,large_man-made_outdoor_things
+ksub sub_var b1280,18,10,0.000668002672010688,0.002004008016032064,vehicles_1,large_natural_outdoor_scenes
+ksub sub_var b1280,18,17,0.000668002672010688,0.006012024048096192,vehicles_1,trees
+ksub sub_var b1280,1,6,0.0006666666666666666,0.0,fish,household_furniture
+ksub sub_var b1280,1,7,0.0006666666666666666,0.0,fish,insects
+ksub sub_var b1280,1,9,0.0006666666666666666,0.0,fish,large_man-made_outdoor_things
+ksub sub_var b1280,1,11,0.0006666666666666666,0.0,fish,large_omnivores_and_herbivores
+ksub sub_var b1280,1,14,0.0006666666666666666,0.002,fish,people
+ksub sub_var b1280,2,0,0.0006666666666666666,0.0,flowers,aquatic_mammals
+ksub sub_var b1280,2,8,0.0006666666666666666,0.0,flowers,large_carnivores
+ksub sub_var b1280,2,15,0.0006666666666666666,0.0,flowers,reptiles
+ksub sub_var b1280,2,16,0.0006666666666666666,0.0,flowers,small_mammals
+ksub sub_var b1280,2,18,0.0006666666666666666,0.0,flowers,vehicles_1
+ksub sub_var b1280,3,0,0.0006666666666666666,0.002,food_containers,aquatic_mammals
+ksub sub_var b1280,3,2,0.0006666666666666666,0.002,food_containers,flowers
+ksub sub_var b1280,3,9,0.0006666666666666666,0.0,food_containers,large_man-made_outdoor_things
+ksub sub_var b1280,3,14,0.0006666666666666666,0.004,food_containers,people
+ksub sub_var b1280,3,18,0.0006666666666666666,0.0,food_containers,vehicles_1
+ksub sub_var b1280,5,2,0.0006666666666666666,0.0,household_electrical_devices,flowers
+ksub sub_var b1280,5,18,0.0006666666666666666,0.0,household_electrical_devices,vehicles_1
+ksub sub_var b1280,6,5,0.0006666666666666666,0.0,household_furniture,household_electrical_devices
+ksub sub_var b1280,6,11,0.0006666666666666666,0.0,household_furniture,large_omnivores_and_herbivores
+ksub sub_var b1280,6,15,0.0006666666666666666,0.0,household_furniture,reptiles
+ksub sub_var b1280,7,1,0.0006666666666666666,0.0,insects,fish
+ksub sub_var b1280,7,4,0.0006666666666666666,0.0,insects,fruit_and_vegetables
+ksub sub_var b1280,7,10,0.0006666666666666666,0.0,insects,large_natural_outdoor_scenes
+ksub sub_var b1280,7,15,0.0006666666666666666,0.0,insects,reptiles
+ksub sub_var b1280,7,17,0.0006666666666666666,0.002,insects,trees
+ksub sub_var b1280,8,7,0.0006666666666666666,0.0,large_carnivores,insects
+ksub sub_var b1280,9,0,0.0006666666666666666,0.004,large_man-made_outdoor_things,aquatic_mammals
+ksub sub_var b1280,9,1,0.0006666666666666666,0.0,large_man-made_outdoor_things,fish
+ksub sub_var b1280,9,3,0.0006666666666666666,0.0,large_man-made_outdoor_things,food_containers
+ksub sub_var b1280,9,4,0.0006666666666666666,0.0,large_man-made_outdoor_things,fruit_and_vegetables
+ksub sub_var b1280,9,5,0.0006666666666666666,0.0,large_man-made_outdoor_things,household_electrical_devices
+ksub sub_var b1280,9,6,0.0006666666666666666,0.002,large_man-made_outdoor_things,household_furniture
+ksub sub_var b1280,9,14,0.0006666666666666666,0.002,large_man-made_outdoor_things,people
+ksub sub_var b1280,10,6,0.0006666666666666666,0.0,large_natural_outdoor_scenes,household_furniture
+ksub sub_var b1280,10,7,0.0006666666666666666,0.002,large_natural_outdoor_scenes,insects
+ksub sub_var b1280,10,8,0.0006666666666666666,0.0,large_natural_outdoor_scenes,large_carnivores
+ksub sub_var b1280,10,13,0.0006666666666666666,0.0,large_natural_outdoor_scenes,non-insect_invertebrates
+ksub sub_var b1280,11,0,0.0006666666666666666,0.002,large_omnivores_and_herbivores,aquatic_mammals
+ksub sub_var b1280,11,3,0.0006666666666666666,0.0,large_omnivores_and_herbivores,food_containers
+ksub sub_var b1280,11,7,0.0006666666666666666,0.0,large_omnivores_and_herbivores,insects
+ksub sub_var b1280,15,3,0.0006666666666666666,0.0,reptiles,food_containers
+ksub sub_var b1280,15,9,0.0006666666666666666,0.002,reptiles,large_man-made_outdoor_things
+ksub sub_var b1280,15,17,0.0006666666666666666,0.004,reptiles,trees
+ksub sub_var b1280,19,0,0.0006666666666666666,0.0,vehicles_2,aquatic_mammals
+ksub sub_var b1280,19,4,0.0006666666666666666,0.0,vehicles_2,fruit_and_vegetables
+ksub sub_var b1280,19,8,0.0006666666666666666,0.0,vehicles_2,large_carnivores
+ksub sub_var b1280,19,9,0.0006666666666666666,0.0,vehicles_2,large_man-made_outdoor_things
+ksub sub_var b1280,19,13,0.0006666666666666666,0.0,vehicles_2,non-insect_invertebrates
+ksub sub_var_coarse01,10,17,0.03933333333333333,0.07,large_natural_outdoor_scenes,trees
+ksub sub_var_coarse01,0,16,0.020242914979757085,0.01214574898785425,aquatic_mammals,small_mammals
+ksub sub_var_coarse01,12,16,0.020040080160320644,0.03006012024048096,medium_mammals,small_mammals
+ksub sub_var_coarse01,10,9,0.018,0.018,large_natural_outdoor_scenes,large_man-made_outdoor_things
+ksub sub_var_coarse01,16,12,0.015364061456245826,0.01002004008016032,small_mammals,medium_mammals
+ksub sub_var_coarse01,17,10,0.015364061456245824,0.014028056112224449,trees,large_natural_outdoor_scenes
+ksub sub_var_coarse01,9,10,0.015333333333333332,0.016,large_man-made_outdoor_things,large_natural_outdoor_scenes
+ksub sub_var_coarse01,1,0,0.012000000000000002,0.014,fish,aquatic_mammals
+ksub sub_var_coarse01,3,4,0.011999999999999999,0.012000000000000002,food_containers,fruit_and_vegetables
+ksub sub_var_coarse01,0,1,0.01147098515519568,0.010121457489878543,aquatic_mammals,fish
+ksub sub_var_coarse01,9,19,0.011333333333333334,0.012000000000000002,large_man-made_outdoor_things,vehicles_2
+ksub sub_var_coarse01,14,6,0.01075268817204301,0.012096774193548385,people,household_furniture
+ksub sub_var_coarse01,9,17,0.010666666666666666,0.014,large_man-made_outdoor_things,trees
+ksub sub_var_coarse01,15,13,0.010666666666666666,0.014,reptiles,non-insect_invertebrates
+ksub sub_var_coarse01,19,18,0.010666666666666666,0.014,vehicles_2,vehicles_1
+ksub sub_var_coarse01,18,19,0.010020040080160319,0.006012024048096192,vehicles_1,vehicles_2
+ksub sub_var_coarse01,12,8,0.009352037408149633,0.008016032064128256,medium_mammals,large_carnivores
+ksub sub_var_coarse01,15,0,0.009333333333333334,0.012000000000000002,reptiles,aquatic_mammals
+ksub sub_var_coarse01,0,8,0.008771929824561403,0.0,aquatic_mammals,large_carnivores
+ksub sub_var_coarse01,13,1,0.008701472556894243,0.00602409638554217,non-insect_invertebrates,fish
+ksub sub_var_coarse01,5,3,0.008666666666666668,0.008,household_electrical_devices,food_containers
+ksub sub_var_coarse01,0,12,0.008097165991902834,0.0020242914979757085,aquatic_mammals,medium_mammals
+ksub sub_var_coarse01,13,16,0.008032128514056226,0.008032128514056224,non-insect_invertebrates,small_mammals
+ksub sub_var_coarse01,3,5,0.008,0.004,food_containers,household_electrical_devices
+ksub sub_var_coarse01,17,9,0.00668002672010688,0.002004008016032064,trees,large_man-made_outdoor_things
+ksub sub_var_coarse01,10,11,0.006666666666666667,0.002,large_natural_outdoor_scenes,large_omnivores_and_herbivores
+ksub sub_var_coarse01,0,15,0.006072874493927125,0.006072874493927125,aquatic_mammals,reptiles
+ksub sub_var_coarse01,3,1,0.005333333333333333,0.004,food_containers,fish
+ksub sub_var_coarse01,5,6,0.005333333333333333,0.012000000000000002,household_electrical_devices,household_furniture
+ksub sub_var_coarse01,6,3,0.005333333333333333,0.004,household_furniture,food_containers
+ksub sub_var_coarse01,7,13,0.005333333333333333,0.012000000000000002,insects,non-insect_invertebrates
+ksub sub_var_coarse01,4,2,0.004676018704074816,0.004008016032064128,fruit_and_vegetables,flowers
+ksub sub_var_coarse01,16,0,0.004676018704074816,0.004008016032064128,small_mammals,aquatic_mammals
+ksub sub_var_coarse01,16,4,0.004676018704074816,0.004008016032064128,small_mammals,fruit_and_vegetables
+ksub sub_var_coarse01,3,19,0.004666666666666667,0.002,food_containers,vehicles_2
+ksub sub_var_coarse01,10,0,0.004666666666666667,0.006000000000000001,large_natural_outdoor_scenes,aquatic_mammals
+ksub sub_var_coarse01,10,12,0.004666666666666667,0.004,large_natural_outdoor_scenes,medium_mammals
+ksub sub_var_coarse01,0,10,0.004048582995951417,0.008097165991902834,aquatic_mammals,large_natural_outdoor_scenes
+ksub sub_var_coarse01,14,5,0.004032258064516129,0.0020161290322580645,people,household_electrical_devices
+ksub sub_var_coarse01,14,18,0.004032258064516129,0.004032258064516129,people,vehicles_1
+ksub sub_var_coarse01,13,15,0.004016064257028112,0.00602409638554217,non-insect_invertebrates,reptiles
+ksub sub_var_coarse01,12,0,0.004008016032064128,0.006012024048096192,medium_mammals,aquatic_mammals
+ksub sub_var_coarse01,16,11,0.004008016032064128,0.002004008016032064,small_mammals,large_omnivores_and_herbivores
+ksub sub_var_coarse01,3,6,0.004,0.004,food_containers,household_furniture
+ksub sub_var_coarse01,7,2,0.004,0.008,insects,flowers
+ksub sub_var_coarse01,8,11,0.004,0.002,large_carnivores,large_omnivores_and_herbivores
+ksub sub_var_coarse01,11,15,0.004,0.006000000000000001,large_omnivores_and_herbivores,reptiles
+ksub sub_var_coarse01,11,16,0.004,0.004,large_omnivores_and_herbivores,small_mammals
+ksub sub_var_coarse01,15,1,0.004,0.002,reptiles,fish
+ksub sub_var_coarse01,0,11,0.0033738191632928477,0.004048582995951417,aquatic_mammals,large_omnivores_and_herbivores
+ksub sub_var_coarse01,14,1,0.003360215053763441,0.004032258064516129,people,fish
+ksub sub_var_coarse01,12,15,0.00334001336005344,0.004008016032064128,medium_mammals,reptiles
+ksub sub_var_coarse01,16,6,0.00334001336005344,0.008016032064128256,small_mammals,household_furniture
+ksub sub_var_coarse01,16,8,0.00334001336005344,0.002004008016032064,small_mammals,large_carnivores
+ksub sub_var_coarse01,1,4,0.0033333333333333335,0.006000000000000001,fish,fruit_and_vegetables
+ksub sub_var_coarse01,1,13,0.0033333333333333335,0.002,fish,non-insect_invertebrates
+ksub sub_var_coarse01,2,14,0.0033333333333333335,0.002,flowers,people
+ksub sub_var_coarse01,3,16,0.0033333333333333335,0.002,food_containers,small_mammals
+ksub sub_var_coarse01,8,0,0.0033333333333333335,0.006000000000000001,large_carnivores,aquatic_mammals
+ksub sub_var_coarse01,10,13,0.0033333333333333335,0.0,large_natural_outdoor_scenes,non-insect_invertebrates
+ksub sub_var_coarse01,14,3,0.0026881720430107525,0.0,people,food_containers
+ksub sub_var_coarse01,14,19,0.0026881720430107525,0.0,people,vehicles_2
+ksub sub_var_coarse01,12,19,0.002672010688042752,0.002004008016032064,medium_mammals,vehicles_2
+ksub sub_var_coarse01,16,10,0.002672010688042752,0.006012024048096192,small_mammals,large_natural_outdoor_scenes
+ksub sub_var_coarse01,16,13,0.002672010688042752,0.002004008016032064,small_mammals,non-insect_invertebrates
+ksub sub_var_coarse01,1,16,0.0026666666666666666,0.002,fish,small_mammals
+ksub sub_var_coarse01,2,7,0.0026666666666666666,0.004,flowers,insects
+ksub sub_var_coarse01,7,16,0.0026666666666666666,0.006000000000000001,insects,small_mammals
+ksub sub_var_coarse01,10,2,0.0026666666666666666,0.0,large_natural_outdoor_scenes,flowers
+ksub sub_var_coarse01,10,18,0.0026666666666666666,0.002,large_natural_outdoor_scenes,vehicles_1
+ksub sub_var_coarse01,10,19,0.0026666666666666666,0.002,large_natural_outdoor_scenes,vehicles_2
+ksub sub_var_coarse01,11,8,0.0026666666666666666,0.002,large_omnivores_and_herbivores,large_carnivores
+ksub sub_var_coarse01,11,12,0.0026666666666666666,0.004,large_omnivores_and_herbivores,medium_mammals
+ksub sub_var_coarse01,19,17,0.0026666666666666666,0.004,vehicles_2,trees
+ksub sub_var_coarse01,0,17,0.0020242914979757085,0.0020242914979757085,aquatic_mammals,trees
+ksub sub_var_coarse01,0,19,0.0020242914979757085,0.0,aquatic_mammals,vehicles_2
+ksub sub_var_coarse01,14,0,0.0020161290322580645,0.0020161290322580645,people,aquatic_mammals
+ksub sub_var_coarse01,14,2,0.0020161290322580645,0.0020161290322580645,people,flowers
+ksub sub_var_coarse01,14,4,0.0020161290322580645,0.0,people,fruit_and_vegetables
+ksub sub_var_coarse01,14,9,0.0020161290322580645,0.004032258064516129,people,large_man-made_outdoor_things
+ksub sub_var_coarse01,13,17,0.002008032128514056,0.002008032128514056,non-insect_invertebrates,trees
+ksub sub_var_coarse01,4,0,0.002004008016032064,0.0,fruit_and_vegetables,aquatic_mammals
+ksub sub_var_coarse01,4,3,0.002004008016032064,0.002004008016032064,fruit_and_vegetables,food_containers
+ksub sub_var_coarse01,12,11,0.002004008016032064,0.004008016032064128,medium_mammals,large_omnivores_and_herbivores
+ksub sub_var_coarse01,16,5,0.002004008016032064,0.002004008016032064,small_mammals,household_electrical_devices
+ksub sub_var_coarse01,1,2,0.002,0.004,fish,flowers
+ksub sub_var_coarse01,1,7,0.002,0.0,fish,insects
+ksub sub_var_coarse01,1,12,0.002,0.0,fish,medium_mammals
+ksub sub_var_coarse01,1,19,0.002,0.002,fish,vehicles_2
+ksub sub_var_coarse01,2,3,0.002,0.002,flowers,food_containers
+ksub sub_var_coarse01,2,9,0.002,0.002,flowers,large_man-made_outdoor_things
+ksub sub_var_coarse01,2,10,0.002,0.0,flowers,large_natural_outdoor_scenes
+ksub sub_var_coarse01,2,13,0.002,0.0,flowers,non-insect_invertebrates
+ksub sub_var_coarse01,3,8,0.002,0.004,food_containers,large_carnivores
+ksub sub_var_coarse01,6,0,0.002,0.0,household_furniture,aquatic_mammals
+ksub sub_var_coarse01,6,10,0.002,0.004,household_furniture,large_natural_outdoor_scenes
+ksub sub_var_coarse01,6,19,0.002,0.002,household_furniture,vehicles_2
+ksub sub_var_coarse01,7,4,0.002,0.0,insects,fruit_and_vegetables
+ksub sub_var_coarse01,7,12,0.002,0.0,insects,medium_mammals
+ksub sub_var_coarse01,10,14,0.002,0.002,large_natural_outdoor_scenes,people
+ksub sub_var_coarse01,11,0,0.002,0.002,large_omnivores_and_herbivores,aquatic_mammals
+ksub sub_var_coarse01,11,1,0.002,0.0,large_omnivores_and_herbivores,fish
+ksub sub_var_coarse01,15,7,0.002,0.0,reptiles,insects
+ksub sub_var_coarse01,15,8,0.002,0.002,reptiles,large_carnivores
+ksub sub_var_coarse01,15,10,0.002,0.006000000000000001,reptiles,large_natural_outdoor_scenes
+ksub sub_var_coarse01,15,16,0.002,0.002,reptiles,small_mammals
+ksub sub_var_coarse01,13,0,0.0013386880856760374,0.0,non-insect_invertebrates,aquatic_mammals
+ksub sub_var_coarse01,13,7,0.0013386880856760374,0.00602409638554217,non-insect_invertebrates,insects
+ksub sub_var_coarse01,12,1,0.001336005344021376,0.004008016032064128,medium_mammals,fish
+ksub sub_var_coarse01,12,3,0.001336005344021376,0.002004008016032064,medium_mammals,food_containers
+ksub sub_var_coarse01,12,10,0.001336005344021376,0.002004008016032064,medium_mammals,large_natural_outdoor_scenes
+ksub sub_var_coarse01,12,18,0.001336005344021376,0.0,medium_mammals,vehicles_1
+ksub sub_var_coarse01,16,19,0.001336005344021376,0.0,small_mammals,vehicles_2
+ksub sub_var_coarse01,18,9,0.001336005344021376,0.002004008016032064,vehicles_1,large_man-made_outdoor_things
+ksub sub_var_coarse01,1,10,0.0013333333333333333,0.002,fish,large_natural_outdoor_scenes
+ksub sub_var_coarse01,3,13,0.0013333333333333333,0.002,food_containers,non-insect_invertebrates
+ksub sub_var_coarse01,5,2,0.0013333333333333333,0.0,household_electrical_devices,flowers
+ksub sub_var_coarse01,5,9,0.0013333333333333333,0.0,household_electrical_devices,large_man-made_outdoor_things
+ksub sub_var_coarse01,5,14,0.0013333333333333333,0.004,household_electrical_devices,people
+ksub sub_var_coarse01,6,1,0.0013333333333333333,0.0,household_furniture,fish
+ksub sub_var_coarse01,7,17,0.0013333333333333333,0.002,insects,trees
+ksub sub_var_coarse01,8,12,0.0013333333333333333,0.0,large_carnivores,medium_mammals
+ksub sub_var_coarse01,9,0,0.0013333333333333333,0.004,large_man-made_outdoor_things,aquatic_mammals
+ksub sub_var_coarse01,9,6,0.0013333333333333333,0.002,large_man-made_outdoor_things,household_furniture
+ksub sub_var_coarse01,10,6,0.0013333333333333333,0.0,large_natural_outdoor_scenes,household_furniture
+ksub sub_var_coarse01,10,15,0.0013333333333333333,0.0,large_natural_outdoor_scenes,reptiles
+ksub sub_var_coarse01,11,10,0.0013333333333333333,0.002,large_omnivores_and_herbivores,large_natural_outdoor_scenes
+ksub sub_var_coarse01,11,17,0.0013333333333333333,0.002,large_omnivores_and_herbivores,trees
+ksub sub_var_coarse01,15,12,0.0013333333333333333,0.0,reptiles,medium_mammals
+ksub sub_var_coarse01,19,0,0.0013333333333333333,0.0,vehicles_2,aquatic_mammals
+ksub sub_var_coarse01,19,5,0.0013333333333333333,0.002,vehicles_2,household_electrical_devices
+ksub sub_var_coarse01,19,10,0.0013333333333333333,0.002,vehicles_2,large_natural_outdoor_scenes
+ksub sub_var_coarse01,0,13,0.0006747638326585695,0.0,aquatic_mammals,non-insect_invertebrates
+ksub sub_var_coarse01,14,10,0.0006720430107526881,0.014112903225806451,people,large_natural_outdoor_scenes
+ksub sub_var_coarse01,13,4,0.0006693440428380187,0.002008032128514056,non-insect_invertebrates,fruit_and_vegetables
+ksub sub_var_coarse01,13,5,0.0006693440428380187,0.0,non-insect_invertebrates,household_electrical_devices
+ksub sub_var_coarse01,13,10,0.0006693440428380187,0.0,non-insect_invertebrates,large_natural_outdoor_scenes
+ksub sub_var_coarse01,4,1,0.000668002672010688,0.0,fruit_and_vegetables,fish
+ksub sub_var_coarse01,4,7,0.000668002672010688,0.0,fruit_and_vegetables,insects
+ksub sub_var_coarse01,12,13,0.000668002672010688,0.002004008016032064,medium_mammals,non-insect_invertebrates
+ksub sub_var_coarse01,12,14,0.000668002672010688,0.0,medium_mammals,people
+ksub sub_var_coarse01,16,1,0.000668002672010688,0.002004008016032064,small_mammals,fish
+ksub sub_var_coarse01,16,7,0.000668002672010688,0.0,small_mammals,insects
+ksub sub_var_coarse01,16,14,0.000668002672010688,0.0,small_mammals,people
+ksub sub_var_coarse01,16,15,0.000668002672010688,0.0,small_mammals,reptiles
+ksub sub_var_coarse01,17,2,0.000668002672010688,0.0,trees,flowers
+ksub sub_var_coarse01,17,4,0.000668002672010688,0.0,trees,fruit_and_vegetables
+ksub sub_var_coarse01,17,7,0.000668002672010688,0.0,trees,insects
+ksub sub_var_coarse01,17,14,0.000668002672010688,0.0,trees,people
+ksub sub_var_coarse01,18,3,0.000668002672010688,0.002004008016032064,vehicles_1,food_containers
+ksub sub_var_coarse01,18,5,0.000668002672010688,0.0,vehicles_1,household_electrical_devices
+ksub sub_var_coarse01,18,6,0.000668002672010688,0.0,vehicles_1,household_furniture
+ksub sub_var_coarse01,18,12,0.000668002672010688,0.0,vehicles_1,medium_mammals
+ksub sub_var_coarse01,18,13,0.000668002672010688,0.0,vehicles_1,non-insect_invertebrates
+ksub sub_var_coarse01,18,14,0.000668002672010688,0.0,vehicles_1,people
+ksub sub_var_coarse01,18,17,0.000668002672010688,0.006012024048096192,vehicles_1,trees
+ksub sub_var_coarse01,1,3,0.0006666666666666666,0.0,fish,food_containers
+ksub sub_var_coarse01,1,9,0.0006666666666666666,0.0,fish,large_man-made_outdoor_things
+ksub sub_var_coarse01,1,18,0.0006666666666666666,0.0,fish,vehicles_1
+ksub sub_var_coarse01,2,4,0.0006666666666666666,0.0,flowers,fruit_and_vegetables
+ksub sub_var_coarse01,3,0,0.0006666666666666666,0.002,food_containers,aquatic_mammals
+ksub sub_var_coarse01,3,12,0.0006666666666666666,0.0,food_containers,medium_mammals
+ksub sub_var_coarse01,3,14,0.0006666666666666666,0.004,food_containers,people
+ksub sub_var_coarse01,5,17,0.0006666666666666666,0.004,household_electrical_devices,trees
+ksub sub_var_coarse01,6,4,0.0006666666666666666,0.002,household_furniture,fruit_and_vegetables
+ksub sub_var_coarse01,6,13,0.0006666666666666666,0.0,household_furniture,non-insect_invertebrates
+ksub sub_var_coarse01,6,14,0.0006666666666666666,0.002,household_furniture,people
+ksub sub_var_coarse01,6,16,0.0006666666666666666,0.0,household_furniture,small_mammals
+ksub sub_var_coarse01,6,18,0.0006666666666666666,0.0,household_furniture,vehicles_1
+ksub sub_var_coarse01,7,1,0.0006666666666666666,0.0,insects,fish
+ksub sub_var_coarse01,7,19,0.0006666666666666666,0.0,insects,vehicles_2
+ksub sub_var_coarse01,8,10,0.0006666666666666666,0.002,large_carnivores,large_natural_outdoor_scenes
+ksub sub_var_coarse01,8,17,0.0006666666666666666,0.002,large_carnivores,trees
+ksub sub_var_coarse01,9,3,0.0006666666666666666,0.0,large_man-made_outdoor_things,food_containers
+ksub sub_var_coarse01,9,5,0.0006666666666666666,0.0,large_man-made_outdoor_things,household_electrical_devices
+ksub sub_var_coarse01,10,16,0.0006666666666666666,0.0,large_natural_outdoor_scenes,small_mammals
+ksub sub_var_coarse01,11,4,0.0006666666666666666,0.0,large_omnivores_and_herbivores,fruit_and_vegetables
+ksub sub_var_coarse01,19,14,0.0006666666666666666,0.0,vehicles_2,people
+ksub sub_var_coarse01,19,15,0.0006666666666666666,0.0,vehicles_2,reptiles
+ksub sub_var_coarse01 re-cluster,10,17,0.043333333333333335,0.07,large_natural_outdoor_scenes,trees
+ksub sub_var_coarse01 re-cluster,12,16,0.019372077488309953,0.03006012024048096,medium_mammals,small_mammals
+ksub sub_var_coarse01 re-cluster,16,12,0.019372077488309953,0.01002004008016032,small_mammals,medium_mammals
+ksub sub_var_coarse01 re-cluster,10,9,0.01933333333333333,0.018,large_natural_outdoor_scenes,large_man-made_outdoor_things
+ksub sub_var_coarse01 re-cluster,0,16,0.018893387314439944,0.01214574898785425,aquatic_mammals,small_mammals
+ksub sub_var_coarse01 re-cluster,17,10,0.01736806947227789,0.014028056112224449,trees,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,9,10,0.016,0.016,large_man-made_outdoor_things,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,18,19,0.01336005344021376,0.006012024048096192,vehicles_1,vehicles_2
+ksub sub_var_coarse01 re-cluster,1,0,0.013333333333333334,0.014,fish,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,3,4,0.012666666666666668,0.012000000000000002,food_containers,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,14,6,0.012096774193548385,0.012096774193548385,people,household_furniture
+ksub sub_var_coarse01 re-cluster,9,17,0.012000000000000002,0.014,large_man-made_outdoor_things,trees
+ksub sub_var_coarse01 re-cluster,9,19,0.011999999999999999,0.012000000000000002,large_man-made_outdoor_things,vehicles_2
+ksub sub_var_coarse01 re-cluster,19,18,0.011333333333333334,0.014,vehicles_2,vehicles_1
+ksub sub_var_coarse01 re-cluster,0,1,0.010121457489878543,0.010121457489878543,aquatic_mammals,fish
+ksub sub_var_coarse01 re-cluster,13,1,0.010040160642570281,0.00602409638554217,non-insect_invertebrates,fish
+ksub sub_var_coarse01 re-cluster,12,8,0.009352037408149633,0.008016032064128256,medium_mammals,large_carnivores
+ksub sub_var_coarse01 re-cluster,0,15,0.008097165991902834,0.006072874493927125,aquatic_mammals,reptiles
+ksub sub_var_coarse01 re-cluster,13,16,0.008032128514056226,0.008032128514056224,non-insect_invertebrates,small_mammals
+ksub sub_var_coarse01 re-cluster,5,3,0.008,0.008,household_electrical_devices,food_containers
+ksub sub_var_coarse01 re-cluster,15,0,0.008,0.012000000000000002,reptiles,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,0,8,0.007422402159244265,0.0,aquatic_mammals,large_carnivores
+ksub sub_var_coarse01 re-cluster,15,13,0.007333333333333333,0.014,reptiles,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,3,5,0.006666666666666667,0.004,food_containers,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,12,0,0.0060120240480961915,0.006012024048096192,medium_mammals,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,6,3,0.006000000000000001,0.004,household_furniture,food_containers
+ksub sub_var_coarse01 re-cluster,10,11,0.006000000000000001,0.002,large_natural_outdoor_scenes,large_omnivores_and_herbivores
+ksub sub_var_coarse01 re-cluster,0,12,0.005398110661268556,0.0020242914979757085,aquatic_mammals,medium_mammals
+ksub sub_var_coarse01 re-cluster,4,2,0.005344021376085504,0.004008016032064128,fruit_and_vegetables,flowers
+ksub sub_var_coarse01 re-cluster,16,6,0.005344021376085504,0.008016032064128256,small_mammals,household_furniture
+ksub sub_var_coarse01 re-cluster,3,1,0.005333333333333333,0.004,food_containers,fish
+ksub sub_var_coarse01 re-cluster,3,19,0.005333333333333333,0.002,food_containers,vehicles_2
+ksub sub_var_coarse01 re-cluster,5,6,0.005333333333333333,0.012000000000000002,household_electrical_devices,household_furniture
+ksub sub_var_coarse01 re-cluster,13,15,0.004685408299866131,0.00602409638554217,non-insect_invertebrates,reptiles
+ksub sub_var_coarse01 re-cluster,1,13,0.004666666666666667,0.002,fish,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,2,7,0.004666666666666667,0.004,flowers,insects
+ksub sub_var_coarse01 re-cluster,7,2,0.004666666666666667,0.008,insects,flowers
+ksub sub_var_coarse01 re-cluster,7,13,0.004666666666666667,0.012000000000000002,insects,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,8,0,0.004666666666666667,0.006000000000000001,large_carnivores,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,11,16,0.004666666666666667,0.004,large_omnivores_and_herbivores,small_mammals
+ksub sub_var_coarse01 re-cluster,0,10,0.004048582995951417,0.008097165991902834,aquatic_mammals,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,14,10,0.004032258064516129,0.014112903225806451,people,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,2,14,0.004,0.002,flowers,people
+ksub sub_var_coarse01 re-cluster,7,12,0.004,0.0,insects,medium_mammals
+ksub sub_var_coarse01 re-cluster,8,11,0.004,0.002,large_carnivores,large_omnivores_and_herbivores
+ksub sub_var_coarse01 re-cluster,10,0,0.004,0.006000000000000001,large_natural_outdoor_scenes,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,11,8,0.004,0.002,large_omnivores_and_herbivores,large_carnivores
+ksub sub_var_coarse01 re-cluster,15,1,0.004,0.002,reptiles,fish
+ksub sub_var_coarse01 re-cluster,0,11,0.0033738191632928477,0.004048582995951417,aquatic_mammals,large_omnivores_and_herbivores
+ksub sub_var_coarse01 re-cluster,14,3,0.003360215053763441,0.0,people,food_containers
+ksub sub_var_coarse01 re-cluster,14,4,0.003360215053763441,0.0,people,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,12,11,0.00334001336005344,0.004008016032064128,medium_mammals,large_omnivores_and_herbivores
+ksub sub_var_coarse01 re-cluster,16,11,0.00334001336005344,0.002004008016032064,small_mammals,large_omnivores_and_herbivores
+ksub sub_var_coarse01 re-cluster,16,13,0.00334001336005344,0.002004008016032064,small_mammals,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,17,9,0.00334001336005344,0.002004008016032064,trees,large_man-made_outdoor_things
+ksub sub_var_coarse01 re-cluster,1,4,0.0033333333333333335,0.006000000000000001,fish,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,10,19,0.0033333333333333335,0.002,large_natural_outdoor_scenes,vehicles_2
+ksub sub_var_coarse01 re-cluster,11,15,0.0033333333333333335,0.006000000000000001,large_omnivores_and_herbivores,reptiles
+ksub sub_var_coarse01 re-cluster,15,12,0.0033333333333333335,0.0,reptiles,medium_mammals
+ksub sub_var_coarse01 re-cluster,16,8,0.002672010688042752,0.002004008016032064,small_mammals,large_carnivores
+ksub sub_var_coarse01 re-cluster,1,15,0.0026666666666666666,0.0,fish,reptiles
+ksub sub_var_coarse01 re-cluster,7,16,0.0026666666666666666,0.006000000000000001,insects,small_mammals
+ksub sub_var_coarse01 re-cluster,7,17,0.0026666666666666666,0.002,insects,trees
+ksub sub_var_coarse01 re-cluster,10,12,0.0026666666666666666,0.004,large_natural_outdoor_scenes,medium_mammals
+ksub sub_var_coarse01 re-cluster,11,0,0.0026666666666666666,0.002,large_omnivores_and_herbivores,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,11,1,0.0026666666666666666,0.0,large_omnivores_and_herbivores,fish
+ksub sub_var_coarse01 re-cluster,15,10,0.0026666666666666666,0.006000000000000001,reptiles,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,15,16,0.0026666666666666666,0.002,reptiles,small_mammals
+ksub sub_var_coarse01 re-cluster,19,10,0.0026666666666666666,0.002,vehicles_2,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,0,19,0.0020242914979757085,0.0,aquatic_mammals,vehicles_2
+ksub sub_var_coarse01 re-cluster,14,2,0.0020161290322580645,0.0020161290322580645,people,flowers
+ksub sub_var_coarse01 re-cluster,14,5,0.0020161290322580645,0.0020161290322580645,people,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,14,9,0.0020161290322580645,0.004032258064516129,people,large_man-made_outdoor_things
+ksub sub_var_coarse01 re-cluster,14,18,0.0020161290322580645,0.004032258064516129,people,vehicles_1
+ksub sub_var_coarse01 re-cluster,13,4,0.002008032128514056,0.002008032128514056,non-insect_invertebrates,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,13,7,0.002008032128514056,0.00602409638554217,non-insect_invertebrates,insects
+ksub sub_var_coarse01 re-cluster,13,17,0.002008032128514056,0.002008032128514056,non-insect_invertebrates,trees
+ksub sub_var_coarse01 re-cluster,4,3,0.002004008016032064,0.002004008016032064,fruit_and_vegetables,food_containers
+ksub sub_var_coarse01 re-cluster,12,19,0.002004008016032064,0.002004008016032064,medium_mammals,vehicles_2
+ksub sub_var_coarse01 re-cluster,16,0,0.002004008016032064,0.004008016032064128,small_mammals,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,16,4,0.002004008016032064,0.004008016032064128,small_mammals,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,16,5,0.002004008016032064,0.002004008016032064,small_mammals,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,16,15,0.002004008016032064,0.0,small_mammals,reptiles
+ksub sub_var_coarse01 re-cluster,17,2,0.002004008016032064,0.0,trees,flowers
+ksub sub_var_coarse01 re-cluster,18,10,0.002004008016032064,0.002004008016032064,vehicles_1,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,1,2,0.002,0.004,fish,flowers
+ksub sub_var_coarse01 re-cluster,1,12,0.002,0.0,fish,medium_mammals
+ksub sub_var_coarse01 re-cluster,1,16,0.002,0.002,fish,small_mammals
+ksub sub_var_coarse01 re-cluster,1,19,0.002,0.002,fish,vehicles_2
+ksub sub_var_coarse01 re-cluster,2,9,0.002,0.002,flowers,large_man-made_outdoor_things
+ksub sub_var_coarse01 re-cluster,2,10,0.002,0.0,flowers,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,3,6,0.002,0.004,food_containers,household_furniture
+ksub sub_var_coarse01 re-cluster,3,8,0.002,0.004,food_containers,large_carnivores
+ksub sub_var_coarse01 re-cluster,3,16,0.002,0.002,food_containers,small_mammals
+ksub sub_var_coarse01 re-cluster,5,14,0.002,0.004,household_electrical_devices,people
+ksub sub_var_coarse01 re-cluster,6,0,0.002,0.0,household_furniture,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,6,10,0.002,0.004,household_furniture,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,10,2,0.002,0.0,large_natural_outdoor_scenes,flowers
+ksub sub_var_coarse01 re-cluster,10,7,0.002,0.002,large_natural_outdoor_scenes,insects
+ksub sub_var_coarse01 re-cluster,10,8,0.002,0.0,large_natural_outdoor_scenes,large_carnivores
+ksub sub_var_coarse01 re-cluster,10,16,0.002,0.0,large_natural_outdoor_scenes,small_mammals
+ksub sub_var_coarse01 re-cluster,10,18,0.002,0.002,large_natural_outdoor_scenes,vehicles_1
+ksub sub_var_coarse01 re-cluster,11,12,0.002,0.004,large_omnivores_and_herbivores,medium_mammals
+ksub sub_var_coarse01 re-cluster,15,7,0.002,0.0,reptiles,insects
+ksub sub_var_coarse01 re-cluster,15,8,0.002,0.002,reptiles,large_carnivores
+ksub sub_var_coarse01 re-cluster,15,17,0.002,0.004,reptiles,trees
+ksub sub_var_coarse01 re-cluster,19,5,0.002,0.002,vehicles_2,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,13,0,0.0013386880856760374,0.0,non-insect_invertebrates,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,4,0,0.001336005344021376,0.0,fruit_and_vegetables,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,4,7,0.001336005344021376,0.0,fruit_and_vegetables,insects
+ksub sub_var_coarse01 re-cluster,4,16,0.001336005344021376,0.002004008016032064,fruit_and_vegetables,small_mammals
+ksub sub_var_coarse01 re-cluster,12,3,0.001336005344021376,0.002004008016032064,medium_mammals,food_containers
+ksub sub_var_coarse01 re-cluster,12,15,0.001336005344021376,0.004008016032064128,medium_mammals,reptiles
+ksub sub_var_coarse01 re-cluster,12,18,0.001336005344021376,0.0,medium_mammals,vehicles_1
+ksub sub_var_coarse01 re-cluster,16,14,0.001336005344021376,0.0,small_mammals,people
+ksub sub_var_coarse01 re-cluster,16,17,0.001336005344021376,0.0,small_mammals,trees
+ksub sub_var_coarse01 re-cluster,16,19,0.001336005344021376,0.0,small_mammals,vehicles_2
+ksub sub_var_coarse01 re-cluster,17,13,0.001336005344021376,0.0,trees,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,18,9,0.001336005344021376,0.002004008016032064,vehicles_1,large_man-made_outdoor_things
+ksub sub_var_coarse01 re-cluster,1,17,0.0013333333333333333,0.0,fish,trees
+ksub sub_var_coarse01 re-cluster,2,13,0.0013333333333333333,0.0,flowers,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,3,14,0.0013333333333333333,0.004,food_containers,people
+ksub sub_var_coarse01 re-cluster,5,17,0.0013333333333333333,0.004,household_electrical_devices,trees
+ksub sub_var_coarse01 re-cluster,6,5,0.0013333333333333333,0.0,household_furniture,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,6,19,0.0013333333333333333,0.002,household_furniture,vehicles_2
+ksub sub_var_coarse01 re-cluster,7,4,0.0013333333333333333,0.0,insects,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,8,12,0.0013333333333333333,0.0,large_carnivores,medium_mammals
+ksub sub_var_coarse01 re-cluster,9,0,0.0013333333333333333,0.004,large_man-made_outdoor_things,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,9,6,0.0013333333333333333,0.002,large_man-made_outdoor_things,household_furniture
+ksub sub_var_coarse01 re-cluster,9,18,0.0013333333333333333,0.002,large_man-made_outdoor_things,vehicles_1
+ksub sub_var_coarse01 re-cluster,10,1,0.0013333333333333333,0.0,large_natural_outdoor_scenes,fish
+ksub sub_var_coarse01 re-cluster,10,6,0.0013333333333333333,0.0,large_natural_outdoor_scenes,household_furniture
+ksub sub_var_coarse01 re-cluster,10,15,0.0013333333333333333,0.0,large_natural_outdoor_scenes,reptiles
+ksub sub_var_coarse01 re-cluster,11,10,0.0013333333333333333,0.002,large_omnivores_and_herbivores,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,19,0,0.0013333333333333333,0.0,vehicles_2,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,19,14,0.0013333333333333333,0.0,vehicles_2,people
+ksub sub_var_coarse01 re-cluster,0,5,0.0006747638326585695,0.004048582995951417,aquatic_mammals,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,14,0,0.0006720430107526881,0.0020161290322580645,people,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,14,1,0.0006720430107526881,0.004032258064516129,people,fish
+ksub sub_var_coarse01 re-cluster,14,12,0.0006720430107526881,0.0,people,medium_mammals
+ksub sub_var_coarse01 re-cluster,14,13,0.0006720430107526881,0.0,people,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,14,17,0.0006720430107526881,0.0,people,trees
+ksub sub_var_coarse01 re-cluster,14,19,0.0006720430107526881,0.0,people,vehicles_2
+ksub sub_var_coarse01 re-cluster,13,2,0.0006693440428380187,0.002008032128514056,non-insect_invertebrates,flowers
+ksub sub_var_coarse01 re-cluster,13,5,0.0006693440428380187,0.0,non-insect_invertebrates,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,13,6,0.0006693440428380187,0.004016064257028112,non-insect_invertebrates,household_furniture
+ksub sub_var_coarse01 re-cluster,13,19,0.0006693440428380187,0.0,non-insect_invertebrates,vehicles_2
+ksub sub_var_coarse01 re-cluster,12,1,0.000668002672010688,0.004008016032064128,medium_mammals,fish
+ksub sub_var_coarse01 re-cluster,12,13,0.000668002672010688,0.002004008016032064,medium_mammals,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,16,10,0.000668002672010688,0.006012024048096192,small_mammals,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,17,3,0.000668002672010688,0.002004008016032064,trees,food_containers
+ksub sub_var_coarse01 re-cluster,17,4,0.000668002672010688,0.0,trees,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,18,0,0.000668002672010688,0.0,vehicles_1,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,18,1,0.000668002672010688,0.0,vehicles_1,fish
+ksub sub_var_coarse01 re-cluster,18,3,0.000668002672010688,0.002004008016032064,vehicles_1,food_containers
+ksub sub_var_coarse01 re-cluster,18,13,0.000668002672010688,0.0,vehicles_1,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,18,17,0.000668002672010688,0.006012024048096192,vehicles_1,trees
+ksub sub_var_coarse01 re-cluster,1,3,0.0006666666666666666,0.0,fish,food_containers
+ksub sub_var_coarse01 re-cluster,1,6,0.0006666666666666666,0.0,fish,household_furniture
+ksub sub_var_coarse01 re-cluster,2,19,0.0006666666666666666,0.0,flowers,vehicles_2
+ksub sub_var_coarse01 re-cluster,3,12,0.0006666666666666666,0.0,food_containers,medium_mammals
+ksub sub_var_coarse01 re-cluster,3,13,0.0006666666666666666,0.002,food_containers,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,5,2,0.0006666666666666666,0.0,household_electrical_devices,flowers
+ksub sub_var_coarse01 re-cluster,5,9,0.0006666666666666666,0.0,household_electrical_devices,large_man-made_outdoor_things
+ksub sub_var_coarse01 re-cluster,6,4,0.0006666666666666666,0.002,household_furniture,fruit_and_vegetables
+ksub sub_var_coarse01 re-cluster,6,12,0.0006666666666666666,0.0,household_furniture,medium_mammals
+ksub sub_var_coarse01 re-cluster,6,13,0.0006666666666666666,0.0,household_furniture,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,6,16,0.0006666666666666666,0.0,household_furniture,small_mammals
+ksub sub_var_coarse01 re-cluster,7,0,0.0006666666666666666,0.002,insects,aquatic_mammals
+ksub sub_var_coarse01 re-cluster,7,15,0.0006666666666666666,0.0,insects,reptiles
+ksub sub_var_coarse01 re-cluster,8,10,0.0006666666666666666,0.002,large_carnivores,large_natural_outdoor_scenes
+ksub sub_var_coarse01 re-cluster,8,17,0.0006666666666666666,0.002,large_carnivores,trees
+ksub sub_var_coarse01 re-cluster,9,5,0.0006666666666666666,0.0,large_man-made_outdoor_things,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,9,12,0.0006666666666666666,0.0,large_man-made_outdoor_things,medium_mammals
+ksub sub_var_coarse01 re-cluster,9,14,0.0006666666666666666,0.002,large_man-made_outdoor_things,people
+ksub sub_var_coarse01 re-cluster,10,5,0.0006666666666666666,0.0,large_natural_outdoor_scenes,household_electrical_devices
+ksub sub_var_coarse01 re-cluster,10,14,0.0006666666666666666,0.002,large_natural_outdoor_scenes,people
+ksub sub_var_coarse01 re-cluster,11,13,0.0006666666666666666,0.0,large_omnivores_and_herbivores,non-insect_invertebrates
+ksub sub_var_coarse01 re-cluster,11,17,0.0006666666666666666,0.002,large_omnivores_and_herbivores,trees
+ksub sub_var_coarse01 re-cluster,15,11,0.0006666666666666666,0.0,reptiles,large_omnivores_and_herbivores
+ksub sub_var_coarse01 re-cluster,19,17,0.0006666666666666666,0.004,vehicles_2,trees

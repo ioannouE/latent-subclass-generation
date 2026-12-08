@@ -1,0 +1,24 @@
+# Where the best ksub runs fail on CIFAR-100 test, against frozen DINOv3-L (scripts/ksub_failures.py). Run (CPU):
+#   CONFIG=configs/ksub_failures_cifar100.yaml sbatch slurm/ksub_failures.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+crop: native_32                   # test images <derived_root>/native_32/<id>.png; feature dirs <stem>_32
+out_dir: ksub_failures            # under reports_root (reports/cifar100)
+selection: >-
+  ksub runs: the four ksub runs with the highest test ACC own. All were scored on test with settings fixed in advance and are not ranked;
+  they are picked here for diagnosis only, not model selection. Reference: frozen DINOv3-L clustered with K_c by k-means (diffusion maps
+  were not run on CIFAR-100).
+seeds: [0, 1, 2]
+references: [DINOv3-L k-means]
+runs:   # name: {clusters: <derived_root>/ksub_clusters/<clusters>_s<seed>.csv, features: <derived_root>/features/<features>_<size>/}
+  DINOv3-L k-means: {clusters: ksub_frozen_large, features: dinov3_large}
+  ksub sub_var_coarse01: {clusters: ksub_sub_var_coarse01_large, features: "ksub_sub_var_coarse01_large_s{seed}"}
+  ksub sub_var: {clusters: ksub_sub_var_large, features: "ksub_sub_var_large_s{seed}"}
+  ksub sub_var b1280: {clusters: ksub_sub_var_large_b1280, features: "ksub_sub_var_large_b1280_s{seed}"}
+  ksub sub_var_coarse01 re-cluster: {clusters: ksub_sub_var_coarse01_large_recluster, features: "ksub_sub_var_coarse01_large_recluster_s{seed}"}
+k: 20
+max_panels: 20
+n_contingency: 4
+n_pairs: 4
+n_cards: 12
+n_images: 6

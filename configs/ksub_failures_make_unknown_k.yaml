@@ -1,0 +1,24 @@
+# Where the unknown-K ksub runs (a1, a2f) fail on the Stanford Cars make / make-model test, against frozen DINOv3-L with K-hat
+# (scripts/ksub_failures.py; docs/EXPERIMENT_KSUB.md). Run (CPU):
+#   CONFIG=configs/ksub_failures_make_unknown_k.yaml sbatch slurm/ksub_failures.sh
+data_config: configs/data.yaml
+labels: make
+crop: bbox15_256
+out_dir: visualisations/ksub_failures_make_unknown_k   # under reports_root
+selection: >-
+  Unknown K (K_c never read): a1 (configs/ksub_make_oversplit.yaml: silhouette K-hat, readout k_max 25) and a2f
+  (configs/ksub_make_a2f.yaml: sil_pca50, k_max 60, frozen K-hat readout). The two use different K estimators, so each has its own frozen
+  DINOv3-L reference (k-means with that K-hat); changes and categories are against a2f's (the first). Nothing is chosen here.
+seeds: [0, 1, 2]
+references: [DINOv3-L k-means K-hat (a2f), DINOv3-L k-means K-hat (a1)]
+runs:
+  DINOv3-L k-means K-hat (a2f): {clusters: ksub_frozen_make_large_a2f, features: dinov3_large}
+  DINOv3-L k-means K-hat (a1): {clusters: ksub_frozen_make_large_oversplit, features: dinov3_large}
+  ksub a2f: {clusters: ksub_a2f_make_large_a2f, features: "ksub_a2f_make_large_a2f_s{seed}"}
+  ksub a1: {clusters: ksub_a1_make_large_oversplit, features: "ksub_a1_make_large_oversplit_s{seed}"}
+k: 20
+max_panels: 16
+n_contingency: 3
+n_pairs: 4
+n_cards: 12
+n_images: 5

@@ -1,0 +1,341 @@
+run,make_id,fine_id,n,matched,merged,top_share,partner,partner_n,ref,category,seeds,coarse_name,K_c,fine_name,partner_name
+DINOv3-L k-means,1,1,29,0.6206896551724138,0.3333333333333333,0.8160919540229884,-1,0,0.6206896551724138,ok,0.86 0.86 0.14,Acura,6,Acura RL Sedan,
+DINOv3-L k-means,1,2,41,0.9674796747967479,0.0,0.9674796747967479,1,4,0.9674796747967479,ok,1.00 1.00 0.90,Acura,6,Acura TL Sedan,Acura RL Sedan
+DINOv3-L k-means,1,3,42,0.9444444444444445,0.3333333333333333,0.9444444444444445,6,1,0.9444444444444445,ok,1.00 1.00 0.83,Acura,6,Acura TL Type-S,Acura ZDX Hatchback
+DINOv3-L k-means,1,4,40,0.8333333333333334,0.0,0.8333333333333334,-1,0,0.8333333333333334,ok,0.88 0.88 0.75,Acura,6,Acura TSX Sedan,
+DINOv3-L k-means,1,5,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Acura,6,Acura Integra Type R,
+DINOv3-L k-means,1,6,39,0.9487179487179486,0.0,0.9487179487179486,4,2,0.9487179487179486,ok,0.95 0.95 0.95,Acura,6,Acura ZDX Hatchback,Acura TSX Sedan
+DINOv3-L k-means,2,7,45,0.19259259259259262,1.0,0.6296296296296297,8,28,0.19259259259259262,shared,0.18 0.20 0.20,Aston Martin,4,Aston Martin V8 Vantage Convertible,Aston Martin V8 Vantage Coupe
+DINOv3-L k-means,2,8,38,0.7894736842105262,1.0,0.7894736842105262,7,27,0.7894736842105262,ok,0.74 0.82 0.82,Aston Martin,4,Aston Martin V8 Vantage Coupe,Aston Martin V8 Vantage Convertible
+DINOv3-L k-means,2,9,33,0.6565656565656566,1.0,0.6565656565656566,10,22,0.6565656565656566,ok,0.64 0.67 0.67,Aston Martin,4,Aston Martin Virage Convertible,Aston Martin Virage Coupe
+DINOv3-L k-means,2,10,37,0.18918918918918917,1.0,0.6126126126126126,9,21,0.18918918918918917,shared,0.24 0.16 0.16,Aston Martin,4,Aston Martin Virage Coupe,Aston Martin Virage Convertible
+DINOv3-L k-means,3,11,36,0.7314814814814815,1.0,0.7314814814814815,22,31,0.7314814814814815,ok,0.75 0.72 0.72,Audi,13,Audi RS 4 Convertible,Audi S4 Sedan
+DINOv3-L k-means,3,12,35,0.6476190476190476,1.0,0.8761904761904762,21,30,0.6476190476190476,ok,0.89 0.14 0.91,Audi,13,Audi A5 Coupe,Audi S5 Coupe
+DINOv3-L k-means,3,13,39,0.905982905982906,1.0,0.905982905982906,18,26,0.905982905982906,ok,0.92 0.90 0.90,Audi,13,Audi TTS Coupe,Audi TT Hatchback
+DINOv3-L k-means,3,14,43,0.8294573643410853,0.0,0.8294573643410853,-1,0,0.8294573643410853,ok,1.00 0.77 0.72,Audi,13,Audi R8 Coupe,
+DINOv3-L k-means,3,15,38,0.7456140350877193,0.0,0.7456140350877193,16,4,0.7456140350877193,ok,0.74 0.74 0.76,Audi,13,Audi V8 Sedan,Audi 100 Sedan
+DINOv3-L k-means,3,16,37,0.5135135135135135,0.0,0.5135135135135135,17,9,0.5135135135135135,ok,0.51 0.51 0.51,Audi,13,Audi 100 Sedan,Audi 100 Wagon
+DINOv3-L k-means,3,17,41,0.47154471544715443,0.0,0.47154471544715443,15,9,0.47154471544715443,shared,0.44 0.49 0.49,Audi,13,Audi 100 Wagon,Audi V8 Sedan
+DINOv3-L k-means,3,18,36,0.0,1.0,0.7222222222222222,13,36,0.0,shared,0.00 0.00 0.00,Audi,13,Audi TT Hatchback,Audi TTS Coupe
+DINOv3-L k-means,3,19,46,0.6811594202898551,0.0,0.6811594202898551,22,7,0.6811594202898551,ok,0.89 0.67 0.48,Audi,13,Audi S6 Sedan,Audi S4 Sedan
+DINOv3-L k-means,3,20,41,0.08943089430894309,1.0,0.6504065040650406,12,31,0.08943089430894309,shared,0.02 0.20 0.05,Audi,13,Audi S5 Convertible,Audi A5 Coupe
+DINOv3-L k-means,3,21,40,0.39999999999999997,1.0,0.7666666666666666,12,31,0.39999999999999997,shared,0.23 0.78 0.20,Audi,13,Audi S5 Coupe,Audi A5 Coupe
+DINOv3-L k-means,3,22,84,0.24603174603174605,1.0,0.36904761904761907,11,27,0.24603174603174605,shared,0.30 0.15 0.29,Audi,13,Audi S4 Sedan,Audi RS 4 Convertible
+DINOv3-L k-means,3,23,35,0.45714285714285713,1.0,0.5142857142857142,13,36,0.45714285714285713,shared,0.46 0.46 0.46,Audi,13,Audi TT RS Coupe,Audi TTS Coupe
+DINOv3-L k-means,4,24,34,0.0,1.0,0.607843137254902,27,34,0.0,shared,0.00 0.00 0.00,BMW,13,BMW ActiveHybrid 5 Sedan,BMW 3 Series Sedan
+DINOv3-L k-means,4,25,35,0.30476190476190473,1.0,0.6952380952380953,26,33,0.30476190476190473,shared,0.31 0.29 0.31,BMW,13,BMW 1 Series Convertible,BMW 1 Series Coupe
+DINOv3-L k-means,4,26,41,0.804878048780488,1.0,0.804878048780488,25,24,0.804878048780488,ok,0.80 0.80 0.80,BMW,13,BMW 1 Series Coupe,BMW 1 Series Convertible
+DINOv3-L k-means,4,27,42,0.7777777777777778,1.0,0.7777777777777778,24,20,0.7777777777777778,ok,0.81 0.71 0.81,BMW,13,BMW 3 Series Sedan,BMW ActiveHybrid 5 Sedan
+DINOv3-L k-means,4,28,41,0.34959349593495936,1.0,0.43902439024390244,32,28,0.34959349593495936,shared,0.27 0.37 0.41,BMW,13,BMW 3 Series Wagon,BMW M3 Coupe
+DINOv3-L k-means,4,29,41,0.7235772357723578,1.0,0.7235772357723578,34,21,0.7235772357723578,ok,0.71 0.76 0.71,BMW,13,BMW 6 Series Convertible,BMW M6 Convertible
+DINOv3-L k-means,4,30,41,0.7560975609756099,1.0,0.7560975609756099,31,29,0.7560975609756099,ok,0.76 0.76 0.76,BMW,13,BMW X5 SUV,BMW X6 SUV
+DINOv3-L k-means,4,31,42,0.30158730158730157,1.0,0.626984126984127,30,31,0.30158730158730157,shared,0.29 0.24 0.38,BMW,13,BMW X6 SUV,BMW X5 SUV
+DINOv3-L k-means,4,32,44,0.6363636363636364,1.0,0.6363636363636364,28,18,0.6363636363636364,ok,0.64 0.64 0.64,BMW,13,BMW M3 Coupe,BMW 3 Series Wagon
+DINOv3-L k-means,4,33,41,0.8130081300813008,0.0,0.8130081300813008,-1,0,0.8130081300813008,ok,0.83 0.73 0.88,BMW,13,BMW M5 Sedan,
+DINOv3-L k-means,4,34,39,0.4358974358974359,1.0,0.5641025641025641,29,29,0.4358974358974359,shared,0.46 0.41 0.44,BMW,13,BMW M6 Convertible,BMW 6 Series Convertible
+DINOv3-L k-means,4,35,38,0.8157894736842106,0.0,0.8157894736842106,-1,0,0.8157894736842106,ok,0.79 0.79 0.87,BMW,13,BMW X3 SUV,
+DINOv3-L k-means,4,36,40,0.8166666666666668,0.0,0.8166666666666668,27,4,0.8166666666666668,ok,0.78 0.82 0.85,BMW,13,BMW Z4 Convertible,BMW 3 Series Sedan
+DINOv3-L k-means,5,37,36,0.47222222222222215,1.0,0.5277777777777778,40,47,0.47222222222222215,shared,0.47 0.47 0.47,Bentley,5,Bentley Continental Supersports Conv. Convertible,Bentley Continental GT Coupe
+DINOv3-L k-means,5,38,39,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Bentley,5,Bentley Arnage Sedan,
+DINOv3-L k-means,5,39,35,0.9428571428571427,0.0,0.9428571428571427,-1,0,0.9428571428571427,ok,0.94 0.94 0.94,Bentley,5,Bentley Mulsanne Sedan,
+DINOv3-L k-means,5,40,79,0.6244725738396624,1.0,0.6244725738396624,37,19,0.6244725738396624,ok,0.59 0.62 0.66,Bentley,5,Bentley Continental GT Coupe,Bentley Continental Supersports Conv. Convertible
+DINOv3-L k-means,5,41,43,0.7906976744186046,0.0,0.7906976744186046,40,17,0.7906976744186046,ok,0.79 0.79 0.79,Bentley,5,Bentley Continental Flying Spur Sedan,Bentley Continental GT Coupe
+DINOv3-L k-means,6,42,30,0.3333333333333333,1.0,0.6666666666666666,43,38,0.3333333333333333,shared,0.33 0.33 0.33,Bugatti,2,Bugatti Veyron 16.4 Convertible,Bugatti Veyron 16.4 Coupe
+DINOv3-L k-means,6,43,40,0.9499999999999998,1.0,0.9499999999999998,42,20,0.9499999999999998,ok,0.95 0.95 0.95,Bugatti,2,Bugatti Veyron 16.4 Coupe,Bugatti Veyron 16.4 Convertible
+DINOv3-L k-means,7,44,35,0.3142857142857143,1.0,0.6857142857142856,46,32,0.3142857142857143,shared,0.31 0.31 0.31,Buick,4,Buick Regal GS,Buick Verano Sedan
+DINOv3-L k-means,7,45,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Buick,4,Buick Rainier SUV,
+DINOv3-L k-means,7,46,36,0.8888888888888888,1.0,0.8888888888888888,44,24,0.8888888888888888,ok,0.89 0.89 0.89,Buick,4,Buick Verano Sedan,Buick Regal GS
+DINOv3-L k-means,7,47,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Buick,4,Buick Enclave SUV,
+DINOv3-L k-means,8,48,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Cadillac,3,Cadillac CTS-V Sedan,
+DINOv3-L k-means,8,49,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Cadillac,3,Cadillac SRX SUV,
+DINOv3-L k-means,8,50,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Cadillac,3,Cadillac Escalade EXT Crew Cab,
+DINOv3-L k-means,9,51,39,0.4871794871794872,1.0,0.7948717948717948,72,25,0.4871794871794872,shared,0.77 0.69 0.00,Chevrolet,22,Chevrolet Silverado 1500 Hybrid Crew Cab,Chevrolet Silverado 1500 Regular Cab
+DINOv3-L k-means,9,52,39,0.4358974358974359,0.0,0.4358974358974359,53,16,0.4358974358974359,shared,0.51 0.38 0.41,Chevrolet,22,Chevrolet Corvette Convertible,Chevrolet Corvette ZR1
+DINOv3-L k-means,9,53,46,0.4057971014492754,1.0,0.6086956521739131,54,27,0.4057971014492754,shared,0.65 0.28 0.28,Chevrolet,22,Chevrolet Corvette ZR1,Chevrolet Corvette Ron Fellows Edition Z06
+DINOv3-L k-means,9,54,37,0.4594594594594595,1.0,0.7027027027027026,53,30,0.4594594594594595,shared,0.00 0.70 0.68,Chevrolet,22,Chevrolet Corvette Ron Fellows Edition Z06,Chevrolet Corvette ZR1
+DINOv3-L k-means,9,55,44,0.9924242424242425,0.0,0.9924242424242425,-1,0,0.9924242424242425,ok,1.00 0.98 1.00,Chevrolet,22,Chevrolet Traverse SUV,
+DINOv3-L k-means,9,56,44,0.8636363636363636,0.0,0.8636363636363636,-1,0,0.8636363636363636,ok,0.93 0.68 0.98,Chevrolet,22,Chevrolet Camaro Convertible,
+DINOv3-L k-means,9,57,36,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet HHR SS,
+DINOv3-L k-means,9,58,43,0.7286821705426356,0.0,0.7286821705426356,69,1,0.7286821705426356,ok,0.70 0.70 0.79,Chevrolet,22,Chevrolet Impala Sedan,Chevrolet Monte Carlo Coupe
+DINOv3-L k-means,9,59,37,1.0,1.0,1.0,62,36,1.0,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet Tahoe Hybrid SUV,Chevrolet Avalanche Crew Cab
+DINOv3-L k-means,9,60,44,0.8333333333333334,0.0,0.8333333333333334,-1,0,0.8333333333333334,ok,0.75 1.00 0.75,Chevrolet,22,Chevrolet Sonic Sedan,
+DINOv3-L k-means,9,61,26,0.5641025641025641,1.0,0.8974358974358975,68,32,0.5641025641025641,ok,0.00 0.85 0.85,Chevrolet,22,Chevrolet Express Cargo Van,Chevrolet Express Van
+DINOv3-L k-means,9,62,45,0.20000000000000004,1.0,0.8000000000000002,59,37,0.20000000000000004,shared,0.20 0.20 0.20,Chevrolet,22,Chevrolet Avalanche Crew Cab,Chevrolet Tahoe Hybrid SUV
+DINOv3-L k-means,9,63,41,0.8373983739837398,0.0,0.8373983739837398,58,1,0.8373983739837398,ok,0.78 0.80 0.93,Chevrolet,22,Chevrolet Cobalt SS,Chevrolet Impala Sedan
+DINOv3-L k-means,9,64,38,0.8684210526315789,0.0,0.8684210526315789,70,1,0.8684210526315789,ok,0.89 0.89 0.82,Chevrolet,22,Chevrolet Malibu Hybrid Sedan,Chevrolet Malibu Sedan
+DINOv3-L k-means,9,65,39,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet TrailBlazer SS,
+DINOv3-L k-means,9,66,38,0.0,1.0,0.5526315789473685,51,30,0.0,shared,0.00 0.00 0.00,Chevrolet,22,Chevrolet Silverado 2500HD Regular Cab,Chevrolet Silverado 1500 Hybrid Crew Cab
+DINOv3-L k-means,9,67,42,1.0,0.0,1.0,66,2,1.0,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet Silverado 1500 Classic Extended Cab,Chevrolet Silverado 2500HD Regular Cab
+DINOv3-L k-means,9,68,33,0.5454545454545454,1.0,0.7676767676767676,61,26,0.5454545454545454,ok,0.97 0.33 0.33,Chevrolet,22,Chevrolet Express Van,Chevrolet Express Cargo Van
+DINOv3-L k-means,9,69,45,0.7851851851851852,0.0,0.7851851851851852,70,1,0.7851851851851852,ok,0.73 0.87 0.76,Chevrolet,22,Chevrolet Monte Carlo Coupe,Chevrolet Malibu Sedan
+DINOv3-L k-means,9,70,44,0.7348484848484849,0.0,0.7348484848484849,-1,0,0.7348484848484849,ok,0.73 0.73 0.75,Chevrolet,22,Chevrolet Malibu Sedan,
+DINOv3-L k-means,9,71,43,0.689922480620155,0.6666666666666666,0.689922480620155,66,15,0.689922480620155,ok,0.56 0.63 0.88,Chevrolet,22,Chevrolet Silverado 1500 Extended Cab,Chevrolet Silverado 2500HD Regular Cab
+DINOv3-L k-means,9,72,41,0.0,1.0,0.7073170731707318,51,30,0.0,shared,0.00 0.00 0.00,Chevrolet,22,Chevrolet Silverado 1500 Regular Cab,Chevrolet Silverado 1500 Hybrid Crew Cab
+DINOv3-L k-means,10,73,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler Aspen SUV,
+DINOv3-L k-means,10,74,40,1.0,0.0,1.0,77,1,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler Sebring Convertible,Chrysler Crossfire Convertible
+DINOv3-L k-means,10,75,37,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler Town and Country Minivan,
+DINOv3-L k-means,10,76,48,0.9791666666666666,0.0,0.9791666666666666,-1,0,0.9791666666666666,ok,0.98 0.98 0.98,Chrysler,6,Chrysler 300 SRT-8,
+DINOv3-L k-means,10,77,43,0.9767441860465116,0.0,0.9767441860465116,76,1,0.9767441860465116,ok,0.98 0.98 0.98,Chrysler,6,Chrysler Crossfire Convertible,Chrysler 300 SRT-8
+DINOv3-L k-means,10,78,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler PT Cruiser Convertible,
+DINOv3-L k-means,12,80,82,0.8333333333333334,0.0,0.8333333333333334,-1,0,0.8333333333333334,ok,1.00 0.74 0.76,Dodge,13,Dodge Caliber Wagon,
+DINOv3-L k-means,12,81,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Dodge,13,Dodge Caravan Minivan,
+DINOv3-L k-means,12,82,42,0.9761904761904762,0.0,0.9761904761904762,83,6,0.9761904761904762,ok,0.98 0.98 0.98,Dodge,13,Dodge Ram Pickup 3500 Crew Cab,Dodge Ram Pickup 3500 Quad Cab
+DINOv3-L k-means,12,83,43,0.5736434108527132,0.3333333333333333,0.7829457364341085,82,1,0.5736434108527132,ok,0.86 0.00 0.86,Dodge,13,Dodge Ram Pickup 3500 Quad Cab,Dodge Ram Pickup 3500 Crew Cab
+DINOv3-L k-means,12,84,38,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Dodge,13,Dodge Sprinter Cargo Van,
+DINOv3-L k-means,12,85,44,0.9924242424242425,0.0,0.9924242424242425,-1,0,0.9924242424242425,ok,1.00 1.00 0.98,Dodge,13,Dodge Journey SUV,
+DINOv3-L k-means,12,86,39,0.9743589743589743,1.0,0.9743589743589743,87,38,0.9743589743589743,ok,0.97 0.97 0.97,Dodge,13,Dodge Dakota Crew Cab,Dodge Dakota Club Cab
+DINOv3-L k-means,12,87,38,0.0,1.0,1.0,86,38,0.0,shared,0.00 0.00 0.00,Dodge,13,Dodge Dakota Club Cab,Dodge Dakota Crew Cab
+DINOv3-L k-means,12,88,40,0.9499999999999998,0.0,0.9499999999999998,-1,0,0.9499999999999998,ok,0.95 0.95 0.95,Dodge,13,Dodge Magnum Wagon,
+DINOv3-L k-means,12,89,39,0.982905982905983,0.0,0.982905982905983,-1,0,0.982905982905983,ok,0.97 0.97 1.00,Dodge,13,Dodge Challenger SRT8,
+DINOv3-L k-means,12,90,87,0.5057471264367817,0.0,0.5057471264367817,-1,0,0.5057471264367817,ok,0.51 0.51 0.51,Dodge,13,Dodge Durango SUV,
+DINOv3-L k-means,12,91,41,0.2926829268292683,1.0,0.7073170731707318,92,35,0.2926829268292683,shared,0.44 0.44 0.00,Dodge,13,Dodge Charger Sedan,Dodge Charger SRT-8
+DINOv3-L k-means,12,92,42,0.888888888888889,1.0,0.888888888888889,91,23,0.888888888888889,ok,0.83 0.83 1.00,Dodge,13,Dodge Charger SRT-8,Dodge Charger Sedan
+DINOv3-L k-means,14,94,27,0.5925925925925926,0.0,0.5925925925925926,95,9,0.5925925925925926,ok,0.59 0.59 0.59,FIAT,2,FIAT 500 Abarth,FIAT 500 Convertible
+DINOv3-L k-means,14,95,33,0.7272727272727272,0.0,0.7272727272727272,94,11,0.7272727272727272,ok,0.73 0.73 0.73,FIAT,2,FIAT 500 Convertible,FIAT 500 Abarth
+DINOv3-L k-means,15,96,42,0.6507936507936508,0.0,0.6507936507936508,-1,0,0.6507936507936508,ok,0.62 0.71 0.62,Ferrari,4,Ferrari FF Coupe,
+DINOv3-L k-means,15,97,39,0.8205128205128206,0.0,0.8205128205128206,96,7,0.8205128205128206,ok,0.82 0.82 0.82,Ferrari,4,Ferrari California Convertible,Ferrari FF Coupe
+DINOv3-L k-means,15,98,38,0.3684210526315789,1.0,0.631578947368421,99,31,0.3684210526315789,shared,0.37 0.37 0.37,Ferrari,4,Ferrari 458 Italia Convertible,Ferrari 458 Italia Coupe
+DINOv3-L k-means,15,99,40,0.775,1.0,0.775,98,24,0.775,ok,0.78 0.78 0.78,Ferrari,4,Ferrari 458 Italia Coupe,Ferrari 458 Italia Convertible
+DINOv3-L k-means,17,101,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford F-450 Super Duty Crew Cab,
+DINOv3-L k-means,17,102,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Mustang Convertible,
+DINOv3-L k-means,17,103,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Freestar Minivan,
+DINOv3-L k-means,17,104,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Expedition EL SUV,
+DINOv3-L k-means,17,105,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Edge SUV,
+DINOv3-L k-means,17,106,42,1.0,0.0,1.0,108,1,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Ranger SuperCab,Ford F-150 Regular Cab
+DINOv3-L k-means,17,107,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford GT Coupe,
+DINOv3-L k-means,17,108,87,0.9885057471264368,0.0,0.9885057471264368,-1,0,0.9885057471264368,ok,0.99 0.99 0.99,Ford,11,Ford F-150 Regular Cab,
+DINOv3-L k-means,17,109,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Focus Sedan,
+DINOv3-L k-means,17,110,37,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford E-Series Wagon Van,
+DINOv3-L k-means,17,111,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Fiesta Sedan,
+DINOv3-L k-means,18,112,41,0.975609756097561,0.0,0.975609756097561,114,1,0.975609756097561,ok,0.98 0.98 0.98,GMC,5,GMC Terrain SUV,GMC Yukon Hybrid SUV
+DINOv3-L k-means,18,113,68,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,GMC,5,GMC Savana Van,
+DINOv3-L k-means,18,114,42,0.9761904761904762,0.0,0.9761904761904762,-1,0,0.9761904761904762,ok,0.98 0.98 0.98,GMC,5,GMC Yukon Hybrid SUV,
+DINOv3-L k-means,18,115,44,1.0,0.0,1.0,112,1,1.0,ok,1.00 1.00 1.00,GMC,5,GMC Acadia SUV,GMC Terrain SUV
+DINOv3-L k-means,18,116,39,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,GMC,5,GMC Canyon Extended Cab,
+DINOv3-L k-means,20,118,39,0.4444444444444445,1.0,0.5555555555555555,119,42,0.4444444444444445,shared,0.44 0.44 0.46,HUMMER,2,HUMMER H3T Crew Cab,HUMMER H2 SUT Crew Cab
+DINOv3-L k-means,20,119,42,1.0,1.0,1.0,118,22,1.0,ok,1.00 1.00 1.00,HUMMER,2,HUMMER H2 SUT Crew Cab,HUMMER H3T Crew Cab
+DINOv3-L k-means,21,120,83,0.5180722891566265,0.0,0.5180722891566265,-1,0,0.5180722891566265,ok,0.52 0.52 0.52,Honda,3,Honda Odyssey Minivan,
+DINOv3-L k-means,21,121,39,1.0,1.0,1.0,122,38,1.0,ok,1.00 1.00 1.00,Honda,3,Honda Accord Coupe,Honda Accord Sedan
+DINOv3-L k-means,21,122,38,0.0,1.0,1.0,121,39,0.0,shared,0.00 0.00 0.00,Honda,3,Honda Accord Sedan,Honda Accord Coupe
+DINOv3-L k-means,22,123,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Hyundai,11,Hyundai Veloster Hatchback,
+DINOv3-L k-means,22,124,41,0.8699186991869919,0.0,0.8699186991869919,-1,0,0.8699186991869919,ok,0.80 0.80 1.00,Hyundai,11,Hyundai Santa Fe SUV,
+DINOv3-L k-means,22,125,43,1.0,0.0,1.0,126,2,1.0,ok,1.00 1.00 1.00,Hyundai,11,Hyundai Tucson SUV,Hyundai Veracruz SUV
+DINOv3-L k-means,22,126,42,0.7777777777777777,0.0,0.7777777777777777,-1,0,0.7777777777777777,ok,0.69 0.69 0.95,Hyundai,11,Hyundai Veracruz SUV,
+DINOv3-L k-means,22,127,33,0.8484848484848485,1.0,0.8484848484848485,129,21,0.8484848484848485,ok,0.85 0.85 0.85,Hyundai,11,Hyundai Sonata Hybrid Sedan,Hyundai Accent Sedan
+DINOv3-L k-means,22,128,42,0.8809523809523809,0.0,0.8809523809523809,-1,0,0.8809523809523809,ok,0.88 0.88 0.88,Hyundai,11,Hyundai Elantra Sedan,
+DINOv3-L k-means,22,129,24,0.0,1.0,0.875,127,28,0.0,shared,0.00 0.00 0.00,Hyundai,11,Hyundai Accent Sedan,Hyundai Sonata Hybrid Sedan
+DINOv3-L k-means,22,130,42,1.0,0.0,1.0,133,3,1.0,ok,1.00 1.00 1.00,Hyundai,11,Hyundai Genesis Sedan,Hyundai Azera Sedan
+DINOv3-L k-means,22,131,39,0.8974358974358975,1.0,0.8974358974358975,133,25,0.8974358974358975,ok,0.90 0.90 0.90,Hyundai,11,Hyundai Sonata Sedan,Hyundai Azera Sedan
+DINOv3-L k-means,22,132,41,0.9105691056910569,0.0,0.9105691056910569,-1,0,0.9105691056910569,ok,1.00 1.00 0.73,Hyundai,11,Hyundai Elantra Touring Hatchback,
+DINOv3-L k-means,22,133,42,0.3333333333333333,1.0,0.5952380952380952,131,35,0.3333333333333333,shared,0.33 0.33 0.33,Hyundai,11,Hyundai Azera Sedan,Hyundai Sonata Sedan
+DINOv3-L k-means,23,134,34,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Infiniti,2,Infiniti G Coupe IPL,
+DINOv3-L k-means,23,135,32,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Infiniti,2,Infiniti QX56 SUV,
+DINOv3-L k-means,26,138,44,0.8181818181818182,1.0,0.8181818181818182,140,29,0.8181818181818182,ok,0.82 0.82 0.82,Jeep,5,Jeep Patriot SUV,Jeep Liberty SUV
+DINOv3-L k-means,26,139,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Jeep,5,Jeep Wrangler SUV,
+DINOv3-L k-means,26,140,44,0.3409090909090909,1.0,0.6590909090909091,138,36,0.3409090909090909,shared,0.34 0.34 0.34,Jeep,5,Jeep Liberty SUV,Jeep Patriot SUV
+DINOv3-L k-means,26,141,45,0.9555555555555556,0.0,0.9555555555555556,142,3,0.9555555555555556,ok,0.96 0.96 0.96,Jeep,5,Jeep Grand Cherokee SUV,Jeep Compass SUV
+DINOv3-L k-means,26,142,42,0.9047619047619048,0.0,0.9047619047619048,141,2,0.9047619047619048,ok,0.90 0.90 0.90,Jeep,5,Jeep Compass SUV,Jeep Grand Cherokee SUV
+DINOv3-L k-means,27,143,36,0.5648148148148149,1.0,0.5648148148148149,144,17,0.5648148148148149,ok,0.56 0.58 0.56,Lamborghini,4,Lamborghini Reventon Coupe,Lamborghini Aventador Coupe
+DINOv3-L k-means,27,144,43,0.49612403100775193,0.0,0.49612403100775193,143,10,0.49612403100775193,shared,0.51 0.49 0.49,Lamborghini,4,Lamborghini Aventador Coupe,Lamborghini Reventon Coupe
+DINOv3-L k-means,27,145,35,0.3142857142857143,1.0,0.45714285714285713,143,20,0.3142857142857143,shared,0.31 0.31 0.31,Lamborghini,4,Lamborghini Gallardo LP 570-4 Superleggera,Lamborghini Reventon Coupe
+DINOv3-L k-means,27,146,44,0.8409090909090909,0.0,0.8409090909090909,-1,0,0.8409090909090909,ok,0.84 0.84 0.84,Lamborghini,4,Lamborghini Diablo Coupe,
+DINOv3-L k-means,28,147,42,1.0,0.0,1.0,148,1,1.0,ok,1.00 1.00 1.00,Land Rover,2,Land Rover Range Rover SUV,Land Rover LR2 SUV
+DINOv3-L k-means,28,148,42,0.9761904761904762,0.0,0.9761904761904762,-1,0,0.9761904761904762,ok,0.98 0.98 0.98,Land Rover,2,Land Rover LR2 SUV,
+DINOv3-L k-means,34,154,48,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Mercedes-Benz,6,Mercedes-Benz 300-Class Convertible,
+DINOv3-L k-means,34,155,45,0.8888888888888888,1.0,0.8888888888888888,157,35,0.8888888888888888,ok,0.89 0.89 0.89,Mercedes-Benz,6,Mercedes-Benz C-Class Sedan,Mercedes-Benz E-Class Sedan
+DINOv3-L k-means,34,156,36,0.8055555555555557,0.0,0.8055555555555557,-1,0,0.8055555555555557,ok,0.81 0.81 0.81,Mercedes-Benz,6,Mercedes-Benz SL-Class Coupe,
+DINOv3-L k-means,34,157,43,0.16279069767441862,1.0,0.813953488372093,155,40,0.16279069767441862,shared,0.16 0.16 0.16,Mercedes-Benz,6,Mercedes-Benz E-Class Sedan,Mercedes-Benz C-Class Sedan
+DINOv3-L k-means,34,158,44,0.9090909090909091,0.0,0.9090909090909091,157,1,0.9090909090909091,ok,0.91 0.91 0.91,Mercedes-Benz,6,Mercedes-Benz S-Class Sedan,Mercedes-Benz E-Class Sedan
+DINOv3-L k-means,34,159,40,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Mercedes-Benz,6,Mercedes-Benz Sprinter Van,
+DINOv3-L k-means,36,161,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan Leaf Hatchback,
+DINOv3-L k-means,36,162,38,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan NV Passenger Van,
+DINOv3-L k-means,36,163,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan Juke Hatchback,
+DINOv3-L k-means,36,164,46,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan 240SX Coupe,
+DINOv3-L k-means,40,168,30,0.5666666666666667,0.0,0.5666666666666667,170,8,0.5666666666666667,ok,0.57 0.57 0.57,Rolls-Royce,3,Rolls-Royce Phantom Drophead Coupe Convertible,Rolls-Royce Phantom Sedan
+DINOv3-L k-means,40,169,37,0.9099099099099099,0.0,0.9099099099099099,170,2,0.9099099099099099,ok,0.92 0.89 0.92,Rolls-Royce,3,Rolls-Royce Ghost Sedan,Rolls-Royce Phantom Sedan
+DINOv3-L k-means,40,170,43,0.7674418604651163,0.0,0.7674418604651163,168,13,0.7674418604651163,ok,0.77 0.77 0.77,Rolls-Royce,3,Rolls-Royce Phantom Sedan,Rolls-Royce Phantom Drophead Coupe Convertible
+DINOv3-L k-means,42,172,44,1.0,0.0,1.0,173,14,1.0,ok,1.00 1.00 1.00,Spyker,2,Spyker C8 Convertible,Spyker C8 Coupe
+DINOv3-L k-means,42,173,40,0.65,0.0,0.65,-1,0,0.65,ok,0.65 0.65 0.65,Spyker,2,Spyker C8 Coupe,
+DINOv3-L k-means,43,174,38,0.8947368421052632,0.0,0.8947368421052632,-1,0,0.8947368421052632,ok,0.89 0.89 0.89,Suzuki,4,Suzuki Aerio Sedan,
+DINOv3-L k-means,43,175,46,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Suzuki,4,Suzuki Kizashi Sedan,
+DINOv3-L k-means,43,176,42,0.7142857142857143,1.0,0.7142857142857143,177,25,0.7142857142857143,ok,0.71 0.71 0.71,Suzuki,4,Suzuki SX4 Hatchback,Suzuki SX4 Sedan
+DINOv3-L k-means,43,177,40,0.375,1.0,0.625,176,30,0.375,shared,0.38 0.38 0.38,Suzuki,4,Suzuki SX4 Sedan,Suzuki SX4 Hatchback
+DINOv3-L k-means,45,179,37,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota Sequoia SUV,
+DINOv3-L k-means,45,180,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota Camry Sedan,
+DINOv3-L k-means,45,181,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota Corolla Sedan,
+DINOv3-L k-means,45,182,39,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota 4Runner SUV,
+DINOv3-L k-means,46,183,89,0.5168539325842697,0.0,0.5168539325842697,-1,0,0.5168539325842697,ok,0.52 0.52 0.52,Volkswagen,2,Volkswagen Golf Hatchback,
+DINOv3-L k-means,46,184,42,1.0,0.0,1.0,183,43,1.0,ok,1.00 1.00 1.00,Volkswagen,2,Volkswagen Beetle Hatchback,Volkswagen Golf Hatchback
+DINOv3-L k-means,47,185,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Volvo,3,Volvo C30 Hatchback,
+DINOv3-L k-means,47,186,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Volvo,3,Volvo 240 Sedan,
+DINOv3-L k-means,47,187,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Volvo,3,Volvo XC90 SUV,
+ksub final,1,1,29,0.8620689655172414,0.0,0.8620689655172414,-1,0,0.6206896551724138,ok,0.86 0.86 0.86,Acura,6,Acura RL Sedan,
+ksub final,1,2,41,1.0,0.0,1.0,1,3,0.9674796747967479,ok,1.00 1.00 1.00,Acura,6,Acura TL Sedan,Acura RL Sedan
+ksub final,1,3,42,1.0,0.0,1.0,-1,0,0.9444444444444445,ok,1.00 1.00 1.00,Acura,6,Acura TL Type-S,
+ksub final,1,4,40,0.875,0.0,0.875,-1,0,0.8333333333333334,ok,0.88 0.88 0.88,Acura,6,Acura TSX Sedan,
+ksub final,1,5,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Acura,6,Acura Integra Type R,
+ksub final,1,6,39,0.9743589743589743,0.0,0.9743589743589743,4,2,0.9487179487179486,ok,1.00 0.97 0.95,Acura,6,Acura ZDX Hatchback,Acura TSX Sedan
+ksub final,2,7,45,0.20000000000000004,1.0,0.6814814814814815,8,31,0.19259259259259262,shared,0.20 0.20 0.20,Aston Martin,4,Aston Martin V8 Vantage Convertible,Aston Martin V8 Vantage Coupe
+ksub final,2,8,38,0.8157894736842105,1.0,0.8157894736842105,7,30,0.7894736842105262,ok,0.82 0.82 0.82,Aston Martin,4,Aston Martin V8 Vantage Coupe,Aston Martin V8 Vantage Convertible
+ksub final,2,9,33,0.6969696969696969,1.0,0.6969696969696969,10,23,0.6565656565656566,ok,0.70 0.70 0.70,Aston Martin,4,Aston Martin Virage Convertible,Aston Martin Virage Coupe
+ksub final,2,10,37,0.13513513513513514,1.0,0.6216216216216216,9,23,0.18918918918918917,shared,0.14 0.14 0.14,Aston Martin,4,Aston Martin Virage Coupe,Aston Martin Virage Convertible
+ksub final,3,11,36,0.7407407407407408,1.0,0.7407407407407408,22,32,0.7314814814814815,ok,0.75 0.72 0.75,Audi,13,Audi RS 4 Convertible,Audi S4 Sedan
+ksub final,3,12,35,0.8761904761904762,1.0,0.8761904761904762,21,31,0.6476190476190476,ok,0.89 0.83 0.91,Audi,13,Audi A5 Coupe,Audi S5 Coupe
+ksub final,3,13,39,0.7350427350427351,1.0,0.7350427350427351,23,18,0.905982905982906,ok,0.64 0.92 0.64,Audi,13,Audi TTS Coupe,Audi TT RS Coupe
+ksub final,3,14,43,0.9224806201550387,0.0,0.9224806201550387,-1,0,0.8294573643410853,ok,1.00 1.00 0.77,Audi,13,Audi R8 Coupe,
+ksub final,3,15,38,0.7105263157894738,0.0,0.7105263157894738,16,14,0.7456140350877193,ok,0.71 0.71 0.71,Audi,13,Audi V8 Sedan,Audi 100 Sedan
+ksub final,3,16,37,0.5045045045045046,0.0,0.5045045045045046,17,10,0.5135135135135135,ok,0.49 0.49 0.54,Audi,13,Audi 100 Sedan,Audi 100 Wagon
+ksub final,3,17,41,0.43089430894308944,0.0,0.43089430894308944,15,9,0.47154471544715443,shared,0.44 0.41 0.44,Audi,13,Audi 100 Wagon,Audi V8 Sedan
+ksub final,3,18,36,0.29629629629629634,0.6666666666666666,0.6481481481481483,13,11,0.0,shared,0.61 0.00 0.28,Audi,13,Audi TT Hatchback,Audi TTS Coupe
+ksub final,3,19,46,0.8913043478260869,0.0,0.8913043478260869,22,6,0.6811594202898551,ok,0.89 0.89 0.89,Audi,13,Audi S6 Sedan,Audi S4 Sedan
+ksub final,3,20,41,0.24390243902439024,0.6666666666666666,0.6422764227642276,12,31,0.08943089430894309,shared,0.07 0.61 0.05,Audi,13,Audi S5 Convertible,Audi A5 Coupe
+ksub final,3,21,40,0.225,1.0,0.6666666666666666,12,31,0.39999999999999997,shared,0.23 0.23 0.23,Audi,13,Audi S5 Coupe,Audi A5 Coupe
+ksub final,3,22,84,0.32142857142857145,1.0,0.4047619047619047,11,27,0.24603174603174605,shared,0.32 0.32 0.32,Audi,13,Audi S4 Sedan,Audi RS 4 Convertible
+ksub final,3,23,35,0.4666666666666666,0.6666666666666666,0.5047619047619047,13,25,0.45714285714285713,shared,0.46 0.46 0.49,Audi,13,Audi TT RS Coupe,Audi TTS Coupe
+ksub final,4,24,34,0.303921568627451,1.0,0.607843137254902,27,32,0.0,shared,0.29 0.35 0.26,BMW,13,BMW ActiveHybrid 5 Sedan,BMW 3 Series Sedan
+ksub final,4,25,35,0.22857142857142856,1.0,0.7428571428571429,26,33,0.30476190476190473,shared,0.34 0.00 0.34,BMW,13,BMW 1 Series Convertible,BMW 1 Series Coupe
+ksub final,4,26,41,0.8211382113821138,1.0,0.8211382113821138,25,23,0.804878048780488,ok,0.80 0.85 0.80,BMW,13,BMW 1 Series Coupe,BMW 1 Series Convertible
+ksub final,4,27,42,0.8015873015873015,1.0,0.8015873015873015,24,21,0.7777777777777778,ok,0.76 0.88 0.76,BMW,13,BMW 3 Series Sedan,BMW ActiveHybrid 5 Sedan
+ksub final,4,28,41,0.19512195121951217,0.3333333333333333,0.3252032520325203,32,17,0.34959349593495936,shared,0.15 0.24 0.20,BMW,13,BMW 3 Series Wagon,BMW M3 Coupe
+ksub final,4,29,41,0.7073170731707318,1.0,0.7073170731707318,34,21,0.7235772357723578,ok,0.71 0.71 0.71,BMW,13,BMW 6 Series Convertible,BMW M6 Convertible
+ksub final,4,30,41,0.8536585365853658,0.3333333333333333,0.8536585365853658,-1,0,0.7560975609756099,ok,1.00 0.80 0.76,BMW,13,BMW X5 SUV,
+ksub final,4,31,42,0.6666666666666666,0.3333333333333333,0.8174603174603176,-1,0,0.30158730158730157,fixed,0.98 0.76 0.26,BMW,13,BMW X6 SUV,
+ksub final,4,32,44,0.5984848484848485,0.3333333333333333,0.5984848484848485,28,10,0.6363636363636364,ok,0.59 0.59 0.61,BMW,13,BMW M3 Coupe,BMW 3 Series Wagon
+ksub final,4,33,41,0.8048780487804877,0.0,0.8048780487804877,-1,0,0.8130081300813008,ok,0.73 0.73 0.95,BMW,13,BMW M5 Sedan,
+ksub final,4,34,39,0.452991452991453,1.0,0.547008547008547,29,29,0.4358974358974359,shared,0.46 0.46 0.44,BMW,13,BMW M6 Convertible,BMW 6 Series Convertible
+ksub final,4,35,38,0.912280701754386,0.0,0.912280701754386,-1,0,0.8157894736842106,ok,1.00 0.95 0.79,BMW,13,BMW X3 SUV,
+ksub final,4,36,40,0.8000000000000002,0.0,0.8000000000000002,-1,0,0.8166666666666668,ok,0.80 0.80 0.80,BMW,13,BMW Z4 Convertible,
+ksub final,5,37,36,0.4537037037037037,1.0,0.5462962962962963,40,51,0.47222222222222215,shared,0.44 0.44 0.47,Bentley,5,Bentley Continental Supersports Conv. Convertible,Bentley Continental GT Coupe
+ksub final,5,38,39,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Bentley,5,Bentley Arnage Sedan,
+ksub final,5,39,35,0.9333333333333332,0.0,0.9333333333333332,-1,0,0.9428571428571427,ok,0.94 0.94 0.91,Bentley,5,Bentley Mulsanne Sedan,
+ksub final,5,40,79,0.6455696202531646,1.0,0.6455696202531646,37,20,0.6244725738396624,ok,0.65 0.59 0.70,Bentley,5,Bentley Continental GT Coupe,Bentley Continental Supersports Conv. Convertible
+ksub final,5,41,43,0.7674418604651163,0.0,0.7674418604651163,40,13,0.7906976744186046,ok,0.77 0.77 0.77,Bentley,5,Bentley Continental Flying Spur Sedan,Bentley Continental GT Coupe
+ksub final,6,42,30,0.3333333333333333,1.0,0.6666666666666666,43,38,0.3333333333333333,shared,0.33 0.33 0.33,Bugatti,2,Bugatti Veyron 16.4 Convertible,Bugatti Veyron 16.4 Coupe
+ksub final,6,43,40,0.9499999999999998,1.0,0.9499999999999998,42,20,0.9499999999999998,ok,0.95 0.95 0.95,Bugatti,2,Bugatti Veyron 16.4 Coupe,Bugatti Veyron 16.4 Convertible
+ksub final,7,44,35,0.45714285714285713,0.6666666666666666,0.7238095238095239,46,1,0.3142857142857143,shared,0.77 0.31 0.29,Buick,4,Buick Regal GS,Buick Verano Sedan
+ksub final,7,45,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Buick,4,Buick Rainier SUV,
+ksub final,7,46,36,0.9166666666666666,0.6666666666666666,0.9166666666666666,44,8,0.8888888888888888,ok,0.97 0.89 0.89,Buick,4,Buick Verano Sedan,Buick Regal GS
+ksub final,7,47,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Buick,4,Buick Enclave SUV,
+ksub final,8,48,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Cadillac,3,Cadillac CTS-V Sedan,
+ksub final,8,49,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Cadillac,3,Cadillac SRX SUV,
+ksub final,8,50,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Cadillac,3,Cadillac Escalade EXT Crew Cab,
+ksub final,9,51,39,0.1623931623931624,0.6666666666666666,0.49572649572649574,71,16,0.4871794871794872,shared,0.49 0.00 0.00,Chevrolet,22,Chevrolet Silverado 1500 Hybrid Crew Cab,Chevrolet Silverado 1500 Extended Cab
+ksub final,9,52,39,0.39316239316239315,0.0,0.39316239316239315,53,6,0.4358974358974359,shared,0.38 0.41 0.38,Chevrolet,22,Chevrolet Corvette Convertible,Chevrolet Corvette ZR1
+ksub final,9,53,46,0.32608695652173914,0.3333333333333333,0.42753623188405804,54,6,0.4057971014492754,shared,0.30 0.28 0.39,Chevrolet,22,Chevrolet Corvette ZR1,Chevrolet Corvette Ron Fellows Edition Z06
+ksub final,9,54,37,0.5585585585585585,0.3333333333333333,0.5585585585585585,53,13,0.4594594594594595,fixed,0.51 0.65 0.51,Chevrolet,22,Chevrolet Corvette Ron Fellows Edition Z06,Chevrolet Corvette ZR1
+ksub final,9,55,44,0.9242424242424243,0.0,0.9242424242424243,-1,0,0.9924242424242425,ok,1.00 0.95 0.82,Chevrolet,22,Chevrolet Traverse SUV,
+ksub final,9,56,44,0.7954545454545454,0.0,0.7954545454545454,-1,0,0.8636363636363636,ok,0.89 0.61 0.89,Chevrolet,22,Chevrolet Camaro Convertible,
+ksub final,9,57,36,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet HHR SS,
+ksub final,9,58,43,0.7209302325581395,0.0,0.7209302325581395,-1,0,0.7286821705426356,ok,0.67 0.72 0.77,Chevrolet,22,Chevrolet Impala Sedan,
+ksub final,9,59,37,0.8288288288288288,1.0,0.8378378378378378,62,31,1.0,ok,0.49 1.00 1.00,Chevrolet,22,Chevrolet Tahoe Hybrid SUV,Chevrolet Avalanche Crew Cab
+ksub final,9,60,44,1.0,0.0,1.0,-1,0,0.8333333333333334,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet Sonic Sedan,
+ksub final,9,61,26,0.0,1.0,1.0,68,33,0.5641025641025641,run only,0.00 0.00 0.00,Chevrolet,22,Chevrolet Express Cargo Van,Chevrolet Express Van
+ksub final,9,62,45,0.3037037037037037,1.0,0.7481481481481481,59,19,0.20000000000000004,shared,0.69 0.00 0.22,Chevrolet,22,Chevrolet Avalanche Crew Cab,Chevrolet Tahoe Hybrid SUV
+ksub final,9,63,41,0.8455284552845529,0.0,0.8455284552845529,69,11,0.8373983739837398,ok,1.00 0.76 0.78,Chevrolet,22,Chevrolet Cobalt SS,Chevrolet Monte Carlo Coupe
+ksub final,9,64,38,0.8947368421052632,0.0,0.8947368421052632,70,1,0.8684210526315789,ok,0.92 0.76 1.00,Chevrolet,22,Chevrolet Malibu Hybrid Sedan,Chevrolet Malibu Sedan
+ksub final,9,65,39,0.982905982905983,0.0,0.982905982905983,-1,0,1.0,ok,0.97 0.97 1.00,Chevrolet,22,Chevrolet TrailBlazer SS,
+ksub final,9,66,38,0.49122807017543857,0.6666666666666666,0.49122807017543857,71,18,0.0,shared,0.53 0.47 0.47,Chevrolet,22,Chevrolet Silverado 2500HD Regular Cab,Chevrolet Silverado 1500 Extended Cab
+ksub final,9,67,42,1.0,0.0,1.0,66,2,1.0,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet Silverado 1500 Classic Extended Cab,Chevrolet Silverado 2500HD Regular Cab
+ksub final,9,68,33,1.0,1.0,1.0,61,26,0.5454545454545454,ok,1.00 1.00 1.00,Chevrolet,22,Chevrolet Express Van,Chevrolet Express Cargo Van
+ksub final,9,69,45,0.8148148148148149,0.0,0.8148148148148149,70,1,0.7851851851851852,ok,0.76 0.73 0.96,Chevrolet,22,Chevrolet Monte Carlo Coupe,Chevrolet Malibu Sedan
+ksub final,9,70,44,0.7954545454545454,0.0,0.7954545454545454,-1,0,0.7348484848484849,ok,0.73 0.73 0.93,Chevrolet,22,Chevrolet Malibu Sedan,
+ksub final,9,71,43,0.2713178294573643,0.6666666666666666,0.4186046511627907,66,20,0.689922480620155,run only,0.00 0.42 0.40,Chevrolet,22,Chevrolet Silverado 1500 Extended Cab,Chevrolet Silverado 2500HD Regular Cab
+ksub final,9,72,41,0.5528455284552846,0.6666666666666666,0.5528455284552846,51,14,0.0,fixed,0.56 0.59 0.51,Chevrolet,22,Chevrolet Silverado 1500 Regular Cab,Chevrolet Silverado 1500 Hybrid Crew Cab
+ksub final,10,73,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler Aspen SUV,
+ksub final,10,74,40,1.0,0.0,1.0,77,1,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler Sebring Convertible,Chrysler Crossfire Convertible
+ksub final,10,75,37,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler Town and Country Minivan,
+ksub final,10,76,48,1.0,0.0,1.0,-1,0,0.9791666666666666,ok,1.00 1.00 1.00,Chrysler,6,Chrysler 300 SRT-8,
+ksub final,10,77,43,0.9767441860465116,0.0,0.9767441860465116,-1,0,0.9767441860465116,ok,0.98 0.98 0.98,Chrysler,6,Chrysler Crossfire Convertible,
+ksub final,10,78,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Chrysler,6,Chrysler PT Cruiser Convertible,
+ksub final,12,80,82,0.9024390243902438,0.0,0.9024390243902438,85,1,0.8333333333333334,ok,0.74 0.96 1.00,Dodge,13,Dodge Caliber Wagon,Dodge Journey SUV
+ksub final,12,81,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Dodge,13,Dodge Caravan Minivan,
+ksub final,12,82,42,0.9761904761904762,0.0,0.9761904761904762,83,6,0.9761904761904762,ok,0.98 0.98 0.98,Dodge,13,Dodge Ram Pickup 3500 Crew Cab,Dodge Ram Pickup 3500 Quad Cab
+ksub final,12,83,43,0.8294573643410853,0.0,0.8294573643410853,82,1,0.5736434108527132,ok,0.84 0.84 0.81,Dodge,13,Dodge Ram Pickup 3500 Quad Cab,Dodge Ram Pickup 3500 Crew Cab
+ksub final,12,84,38,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Dodge,13,Dodge Sprinter Cargo Van,
+ksub final,12,85,44,0.9772727272727272,0.0,0.9772727272727272,90,1,0.9924242424242425,ok,0.95 1.00 0.98,Dodge,13,Dodge Journey SUV,Dodge Durango SUV
+ksub final,12,86,39,0.9743589743589743,1.0,0.9743589743589743,87,38,0.9743589743589743,ok,0.97 0.97 0.97,Dodge,13,Dodge Dakota Crew Cab,Dodge Dakota Club Cab
+ksub final,12,87,38,0.0,1.0,0.9912280701754387,86,38,0.0,shared,0.00 0.00 0.00,Dodge,13,Dodge Dakota Club Cab,Dodge Dakota Crew Cab
+ksub final,12,88,40,1.0,0.0,1.0,-1,0,0.9499999999999998,ok,1.00 1.00 1.00,Dodge,13,Dodge Magnum Wagon,
+ksub final,12,89,39,0.9743589743589745,0.0,0.9743589743589745,-1,0,0.982905982905983,ok,1.00 0.92 1.00,Dodge,13,Dodge Challenger SRT8,
+ksub final,12,90,87,0.5057471264367817,0.0,0.5057471264367817,80,2,0.5057471264367817,ok,0.51 0.51 0.51,Dodge,13,Dodge Durango SUV,Dodge Caliber Wagon
+ksub final,12,91,41,0.43902439024390244,0.6666666666666666,0.8130081300813008,92,42,0.2926829268292683,shared,0.00 0.44 0.88,Dodge,13,Dodge Charger Sedan,Dodge Charger SRT-8
+ksub final,12,92,42,0.9365079365079364,0.6666666666666666,0.9365079365079364,91,41,0.888888888888889,ok,1.00 0.83 0.98,Dodge,13,Dodge Charger SRT-8,Dodge Charger Sedan
+ksub final,14,94,27,0.5925925925925926,0.0,0.5925925925925926,95,8,0.5925925925925926,ok,0.59 0.59 0.59,FIAT,2,FIAT 500 Abarth,FIAT 500 Convertible
+ksub final,14,95,33,0.7373737373737373,0.0,0.7373737373737373,94,11,0.7272727272727272,ok,0.76 0.73 0.73,FIAT,2,FIAT 500 Convertible,FIAT 500 Abarth
+ksub final,15,96,42,0.6984126984126985,0.0,0.6984126984126985,-1,0,0.6507936507936508,ok,0.69 0.79 0.62,Ferrari,4,Ferrari FF Coupe,
+ksub final,15,97,39,0.8205128205128206,0.0,0.8205128205128206,-1,0,0.8205128205128206,ok,0.82 0.82 0.82,Ferrari,4,Ferrari California Convertible,
+ksub final,15,98,38,0.3684210526315789,1.0,0.631578947368421,99,31,0.3684210526315789,shared,0.37 0.37 0.37,Ferrari,4,Ferrari 458 Italia Convertible,Ferrari 458 Italia Coupe
+ksub final,15,99,40,0.775,1.0,0.775,98,24,0.775,ok,0.78 0.78 0.78,Ferrari,4,Ferrari 458 Italia Coupe,Ferrari 458 Italia Convertible
+ksub final,17,101,41,1.0,0.0,1.0,106,3,1.0,ok,1.00 1.00 1.00,Ford,11,Ford F-450 Super Duty Crew Cab,Ford Ranger SuperCab
+ksub final,17,102,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Mustang Convertible,
+ksub final,17,103,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Freestar Minivan,
+ksub final,17,104,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Expedition EL SUV,
+ksub final,17,105,43,1.0,0.0,1.0,111,7,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Edge SUV,Ford Fiesta Sedan
+ksub final,17,106,42,0.9682539682539683,0.0,0.9682539682539683,-1,0,1.0,ok,0.93 1.00 0.98,Ford,11,Ford Ranger SuperCab,
+ksub final,17,107,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford GT Coupe,
+ksub final,17,108,87,0.9961685823754789,0.0,0.9961685823754789,-1,0,0.9885057471264368,ok,1.00 1.00 0.99,Ford,11,Ford F-150 Regular Cab,
+ksub final,17,109,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford Focus Sedan,
+ksub final,17,110,37,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Ford,11,Ford E-Series Wagon Van,
+ksub final,17,111,41,0.9349593495934959,0.0,0.9349593495934959,-1,0,1.0,ok,0.83 1.00 0.98,Ford,11,Ford Fiesta Sedan,
+ksub final,18,112,41,0.975609756097561,0.0,0.975609756097561,114,1,0.975609756097561,ok,0.98 0.98 0.98,GMC,5,GMC Terrain SUV,GMC Yukon Hybrid SUV
+ksub final,18,113,68,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,GMC,5,GMC Savana Van,
+ksub final,18,114,42,0.9761904761904762,0.0,0.9761904761904762,-1,0,0.9761904761904762,ok,0.98 0.98 0.98,GMC,5,GMC Yukon Hybrid SUV,
+ksub final,18,115,44,1.0,0.0,1.0,112,1,1.0,ok,1.00 1.00 1.00,GMC,5,GMC Acadia SUV,GMC Terrain SUV
+ksub final,18,116,39,0.9914529914529915,0.0,0.9914529914529915,-1,0,1.0,ok,1.00 1.00 0.97,GMC,5,GMC Canyon Extended Cab,
+ksub final,20,118,39,0.4188034188034188,1.0,0.5811965811965812,119,41,0.4444444444444445,shared,0.41 0.44 0.41,HUMMER,2,HUMMER H3T Crew Cab,HUMMER H2 SUT Crew Cab
+ksub final,20,119,42,0.9761904761904762,1.0,0.9761904761904762,118,23,1.0,ok,0.98 0.98 0.98,HUMMER,2,HUMMER H2 SUT Crew Cab,HUMMER H3T Crew Cab
+ksub final,21,120,83,0.5180722891566265,0.0,0.5180722891566265,-1,0,0.5180722891566265,ok,0.52 0.52 0.52,Honda,3,Honda Odyssey Minivan,
+ksub final,21,121,39,1.0,1.0,1.0,122,38,1.0,ok,1.00 1.00 1.00,Honda,3,Honda Accord Coupe,Honda Accord Sedan
+ksub final,21,122,38,0.0,1.0,0.9824561403508772,121,39,0.0,shared,0.00 0.00 0.00,Honda,3,Honda Accord Sedan,Honda Accord Coupe
+ksub final,22,123,41,0.8536585365853658,0.0,0.8536585365853658,129,1,1.0,ok,0.66 0.90 1.00,Hyundai,11,Hyundai Veloster Hatchback,Hyundai Accent Sedan
+ksub final,22,124,41,0.983739837398374,0.0,0.983739837398374,-1,0,0.8699186991869919,ok,1.00 1.00 0.95,Hyundai,11,Hyundai Santa Fe SUV,
+ksub final,22,125,43,1.0,0.0,1.0,126,2,1.0,ok,1.00 1.00 1.00,Hyundai,11,Hyundai Tucson SUV,Hyundai Veracruz SUV
+ksub final,22,126,42,0.9523809523809522,0.0,0.9523809523809522,-1,0,0.7777777777777777,ok,0.95 0.95 0.95,Hyundai,11,Hyundai Veracruz SUV,
+ksub final,22,127,33,0.8484848484848485,0.6666666666666666,0.8484848484848485,-1,0,0.8484848484848485,ok,0.85 0.85 0.85,Hyundai,11,Hyundai Sonata Hybrid Sedan,
+ksub final,22,128,42,0.9206349206349206,0.0,0.9206349206349206,133,1,0.8809523809523809,ok,0.93 0.93 0.90,Hyundai,11,Hyundai Elantra Sedan,Hyundai Azera Sedan
+ksub final,22,129,24,0.34722222222222227,0.6666666666666666,0.8888888888888888,123,14,0.0,shared,0.88 0.08 0.08,Hyundai,11,Hyundai Accent Sedan,Hyundai Veloster Hatchback
+ksub final,22,130,42,1.0,0.0,1.0,133,2,1.0,ok,1.00 1.00 1.00,Hyundai,11,Hyundai Genesis Sedan,Hyundai Azera Sedan
+ksub final,22,131,39,0.8974358974358975,0.0,0.8974358974358975,-1,0,0.8974358974358975,ok,0.90 0.90 0.90,Hyundai,11,Hyundai Sonata Sedan,
+ksub final,22,132,41,1.0,0.0,1.0,-1,0,0.9105691056910569,ok,1.00 1.00 1.00,Hyundai,11,Hyundai Elantra Touring Hatchback,
+ksub final,22,133,42,0.7222222222222223,0.0,0.7222222222222223,127,5,0.3333333333333333,fixed,0.93 0.62 0.62,Hyundai,11,Hyundai Azera Sedan,Hyundai Sonata Hybrid Sedan
+ksub final,23,134,34,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Infiniti,2,Infiniti G Coupe IPL,
+ksub final,23,135,32,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Infiniti,2,Infiniti QX56 SUV,
+ksub final,26,138,44,0.8181818181818182,1.0,0.8181818181818182,140,29,0.8181818181818182,ok,0.82 0.82 0.82,Jeep,5,Jeep Patriot SUV,Jeep Liberty SUV
+ksub final,26,139,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Jeep,5,Jeep Wrangler SUV,
+ksub final,26,140,44,0.3409090909090909,1.0,0.6590909090909091,138,36,0.3409090909090909,shared,0.34 0.34 0.34,Jeep,5,Jeep Liberty SUV,Jeep Patriot SUV
+ksub final,26,141,45,0.9555555555555556,0.0,0.9555555555555556,142,3,0.9555555555555556,ok,0.96 0.96 0.96,Jeep,5,Jeep Grand Cherokee SUV,Jeep Compass SUV
+ksub final,26,142,42,0.8809523809523809,0.0,0.8809523809523809,141,2,0.9047619047619048,ok,0.88 0.88 0.88,Jeep,5,Jeep Compass SUV,Jeep Grand Cherokee SUV
+ksub final,27,143,36,0.7870370370370371,0.3333333333333333,0.7870370370370371,144,9,0.5648148148148149,ok,0.78 0.83 0.75,Lamborghini,4,Lamborghini Reventon Coupe,Lamborghini Aventador Coupe
+ksub final,27,144,43,0.5658914728682171,1.0,0.6201550387596899,145,19,0.49612403100775193,fixed,0.63 0.35 0.72,Lamborghini,4,Lamborghini Aventador Coupe,Lamborghini Gallardo LP 570-4 Superleggera
+ksub final,27,145,35,0.3142857142857143,1.0,0.49523809523809526,144,27,0.3142857142857143,shared,0.31 0.31 0.31,Lamborghini,4,Lamborghini Gallardo LP 570-4 Superleggera,Lamborghini Aventador Coupe
+ksub final,27,146,44,0.8787878787878788,0.0,0.8787878787878788,-1,0,0.8409090909090909,ok,0.89 0.86 0.89,Lamborghini,4,Lamborghini Diablo Coupe,
+ksub final,28,147,42,1.0,0.0,1.0,148,1,1.0,ok,1.00 1.00 1.00,Land Rover,2,Land Rover Range Rover SUV,Land Rover LR2 SUV
+ksub final,28,148,42,0.9761904761904762,0.0,0.9761904761904762,-1,0,0.9761904761904762,ok,0.98 0.98 0.98,Land Rover,2,Land Rover LR2 SUV,
+ksub final,34,154,48,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Mercedes-Benz,6,Mercedes-Benz 300-Class Convertible,
+ksub final,34,155,45,0.8740740740740741,1.0,0.8740740740740741,157,36,0.8888888888888888,ok,0.89 0.87 0.87,Mercedes-Benz,6,Mercedes-Benz C-Class Sedan,Mercedes-Benz E-Class Sedan
+ksub final,34,156,36,0.8703703703703703,0.0,0.8703703703703703,-1,0,0.8055555555555557,ok,0.81 1.00 0.81,Mercedes-Benz,6,Mercedes-Benz SL-Class Coupe,
+ksub final,34,157,43,0.17054263565891473,1.0,0.8294573643410853,155,40,0.16279069767441862,shared,0.16 0.16 0.19,Mercedes-Benz,6,Mercedes-Benz E-Class Sedan,Mercedes-Benz C-Class Sedan
+ksub final,34,158,44,0.9015151515151515,0.0,0.9015151515151515,-1,0,0.9090909090909091,ok,0.91 0.89 0.91,Mercedes-Benz,6,Mercedes-Benz S-Class Sedan,
+ksub final,34,159,40,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Mercedes-Benz,6,Mercedes-Benz Sprinter Van,
+ksub final,36,161,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan Leaf Hatchback,
+ksub final,36,162,38,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan NV Passenger Van,
+ksub final,36,163,44,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan Juke Hatchback,
+ksub final,36,164,46,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Nissan,4,Nissan 240SX Coupe,
+ksub final,40,168,30,0.5888888888888889,0.0,0.5888888888888889,170,8,0.5666666666666667,ok,0.57 0.60 0.60,Rolls-Royce,3,Rolls-Royce Phantom Drophead Coupe Convertible,Rolls-Royce Phantom Sedan
+ksub final,40,169,37,0.9099099099099099,0.0,0.9099099099099099,170,2,0.9099099099099099,ok,0.92 0.89 0.92,Rolls-Royce,3,Rolls-Royce Ghost Sedan,Rolls-Royce Phantom Sedan
+ksub final,40,170,43,0.7441860465116279,0.0,0.7441860465116279,168,13,0.7674418604651163,ok,0.77 0.77 0.70,Rolls-Royce,3,Rolls-Royce Phantom Sedan,Rolls-Royce Phantom Drophead Coupe Convertible
+ksub final,42,172,44,1.0,0.0,1.0,173,14,1.0,ok,1.00 1.00 1.00,Spyker,2,Spyker C8 Convertible,Spyker C8 Coupe
+ksub final,42,173,40,0.6583333333333333,0.0,0.6583333333333333,-1,0,0.65,ok,0.65 0.68 0.65,Spyker,2,Spyker C8 Coupe,
+ksub final,43,174,38,0.9473684210526315,0.0,0.9473684210526315,-1,0,0.8947368421052632,ok,0.95 0.95 0.95,Suzuki,4,Suzuki Aerio Sedan,
+ksub final,43,175,46,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Suzuki,4,Suzuki Kizashi Sedan,
+ksub final,43,176,42,0.7380952380952381,1.0,0.7380952380952381,177,25,0.7142857142857143,ok,0.74 0.74 0.74,Suzuki,4,Suzuki SX4 Hatchback,Suzuki SX4 Sedan
+ksub final,43,177,40,0.35833333333333334,1.0,0.625,176,31,0.375,shared,0.38 0.38 0.33,Suzuki,4,Suzuki SX4 Sedan,Suzuki SX4 Hatchback
+ksub final,45,179,37,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota Sequoia SUV,
+ksub final,45,180,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota Camry Sedan,
+ksub final,45,181,42,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota Corolla Sedan,
+ksub final,45,182,39,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Toyota,4,Toyota 4Runner SUV,
+ksub final,46,183,89,0.5168539325842697,0.0,0.5168539325842697,-1,0,0.5168539325842697,ok,0.52 0.52 0.52,Volkswagen,2,Volkswagen Golf Hatchback,
+ksub final,46,184,42,1.0,0.0,1.0,183,43,1.0,ok,1.00 1.00 1.00,Volkswagen,2,Volkswagen Beetle Hatchback,Volkswagen Golf Hatchback
+ksub final,47,185,41,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Volvo,3,Volvo C30 Hatchback,
+ksub final,47,186,45,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Volvo,3,Volvo 240 Sedan,
+ksub final,47,187,43,1.0,0.0,1.0,-1,0,1.0,ok,1.00 1.00 1.00,Volvo,3,Volvo XC90 SUV,

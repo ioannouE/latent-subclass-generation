@@ -1,0 +1,26 @@
+# Where the best ksub runs fail on Stanford Cars maskcon_new test, against frozen DINOv3-L (scripts/ksub_failures.py). Run (CPU):
+#   CONFIG=configs/ksub_failures_maskcon_new.yaml sbatch slurm/ksub_failures.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+crop: bbox15_256                  # test images <derived_root>/<crop>/<id>.png; feature dirs <stem>_256
+out_dir: visualisations/ksub_failures_maskcon_new   # under reports_root
+selection: >-
+  ksub runs: the val-chosen ksub final and the three ksub runs with the highest test ACC own. All were scored on test with settings fixed
+  in advance and are not ranked; they are picked here for diagnosis only, not model selection. References: frozen DINOv3-L clustered with
+  K_c by k-means and by diffusion maps (the strongest training-free baseline).
+seeds: [0, 1, 2]
+references: [DINOv3-L k-means, DINOv3-L diffusion]   # the first is the reference of every change and category
+runs:   # name: {clusters: <derived_root>/ksub_clusters/<clusters>_s<seed>.csv, features: <derived_root>/features/<features>_<size>/}
+  DINOv3-L k-means: {clusters: ksub_frozen_bodytype_new_large_refresh, features: dinov3_large}
+  DINOv3-L diffusion: {clusters: ksub_frozen_bodytype_new_large_recluster_diff, features: dinov3_large}
+  ksub final: {clusters: ksub_tau0025_bodytype_new_large_refresh, features: "ksub_tau0025_bodytype_new_large_refresh_s{seed}"}
+  ksub sub_var_coarse01 diffusion: {clusters: ksub_sub_var_coarse01_bodytype_new_large_recluster_diff,
+                                    features: "ksub_sub_var_coarse01_bodytype_new_large_recluster_diff_s{seed}"}
+  ksub grid sub2 c0.1 f0.5: {clusters: ksub_sub2_c01_f05_bodytype_new_large_grid, features: "ksub_sub2_c01_f05_bodytype_new_large_grid_s{seed}"}
+  ksub grid sub1 c0.1 f0.75: {clusters: ksub_sub1_c01_f075_bodytype_new_large_grid, features: "ksub_sub1_c01_f075_bodytype_new_large_grid_s{seed}"}
+k: 20                   # kNN@k coarse, as R1
+max_panels: 8           # coarse classes in subclasses.png (lowest ACC own of the main run first)
+n_contingency: 3        # weakest coarse classes in contingency.png
+n_pairs: 3              # coarse confusions in coarse_errors.png
+n_cards: 10             # subclasses per cards figure
+n_images: 5             # images per side of a card
