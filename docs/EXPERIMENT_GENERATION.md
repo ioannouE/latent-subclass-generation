@@ -130,7 +130,7 @@ reference images, and the generated set alone), and `g7_nn_grid.png` (the 64 sam
 | oracle | fine class (upper bound; uses fine labels) | done 22 Nov 2026 |
 | DiT rungs | coarse, oracle, frozen DINOv3-L clusters (true K, K-hat) on DiT-B/2 | done 30 Nov / 3 Dec 2026 (below, DiT) |
 | DiT encoder comparison | DiT cluster rungs from SimCLR, DINOv3-B and ksub clusters (true K) | done 5 Dec 2026 (below) |
-| DiT guidance sweep | w in {1, 1.5, 2, 3, 4} on the trained coarse, SimCLR, DINOv3-L, ksub and oracle checkpoints (val) | to run (below) |
+| DiT guidance sweep | w in {1, 1.5, 2, 3, 4} on the trained coarse, SimCLR, DINOv3-L, ksub and oracle checkpoints (val) | done 7 Dec 2026: w* = 1 by the rule (below) |
 | next | geosub clusters; support tokens (IP-Adapter-style) for use case B | to do |
 | to revisit | embedding-conditioned (RCG-style) and global-cluster (Self-Guided Diffusion) rungs; see the note below | idea, not planned |
 
@@ -394,3 +394,29 @@ whose G1 FID is within 10% of its FID at w = 1.5; ties go to the smaller w. The 
 Output: `<derived_root>/generation_maskcon_new/dit_<rung>_s<seed>/step075000_ddim25_w<w>/`, scores in
 `reports/generation_maskcon_new/dit_<rung>_s<seed>_step075000_ddim25_w<w>_A/`, summary `reports/generation_maskcon_new/dit_guidance.{csv,md,png}`
 (`scripts/summarize_guidance.py`; the last job to finish summarises all rungs). `scripts/summarize_generation.py` ignores the sweep sets.
+
+Results (7 Dec 2026; jobs 493772-493776; val, seeds 0-2; sampling and scores git `0fa2ada`-dirty; `reports/generation_maskcon_new/dit_guidance.md`).
+Conflicting images excluded (98 / 12 / 101). Mean over seeds; FID on val is higher than on test (fewer real images).
+
+| rung (label ACC) | w | CAS subclass | G3 TV | G6 purity | G1 FID | G1 recall | G5 excess KID | G7 copies |
+|---|---|---|---|---|---|---|---|---|
+| coarse | 1 / 1.5 / 2 / 4 | .070 / .072 / .074 / .069 | .252 / .258 / .287 / .361 | | 27.9 / 27.4 / 27.4 / 28.8 | .568 / .556 / .538 / .511 | 1.58 / 1.49 / 1.50 / 1.60 | .036 / .038 / .040 / .046 |
+| `cluster_simclr` (.500) | 1 / 1.5 / 2 / 4 | .533 / .536 / .537 / .514 | .157 / .141 / .136 / .148 | .585 / .632 / .649 / .675 | 28.7 / 27.9 / 27.8 / 30.0 | .495 / .527 / .544 / .561 | 1.17 / 1.06 / 1.06 / 1.29 | .061 / .116 / .159 / .235 |
+| `cluster_dinov3_large` (.794) | 1 / 1.5 / 2 / 4 | **.683** / .675 / .669 / .629 | .115 / .099 / .097 / .098 | .746 / .805 / .827 / .848 | 28.9 / 28.2 / 28.1 / 31.1 | .506 / .516 / .536 / .563 | 1.12 / 1.02 / 1.05 / 1.31 | .061 / .110 / .148 / .225 |
+| `cluster_ksub` (.814) | 1 / 1.5 / 2 / 4 | .685 / .692 / .681 / .633 | .113 / .091 / .091 / .096 | .751 / .808 / .831 / .853 | 29.3 / 28.3 / 27.9 / 30.2 | .498 / .522 / .533 / .572 | 1.15 / 1.04 / 1.07 / 1.30 | .054 / .100 / .139 / .215 |
+| oracle (1) | 1 / 1.5 / 2 / 4 | .732 / .750 / .749 / .696 | .096 / .071 / .063 / .058 | .813 / .886 / .912 / .933 | 29.2 / 28.3 / 28.2 / 30.8 | .492 / .509 / .532 / .565 | 1.12 / 1.05 / 1.08 / 1.33 | .065 / .115 / .155 / .233 |
+
+w = 3 is in the report.
+- **(1) Guidance matters, but not for CAS.** w = 1 vs 1.5 (bar: 2 x the larger seed std): CAS subclass differs on no rung (|diff| <= 0.019,
+  under the bar everywhere). On every cluster rung and the oracle, w = 1.5 gives better G3 TV (by 0.016-0.025) and G6 purity (by 0.05-0.07) and lower G5 excess KID.
+  The copy rate also doubles (0.05-0.06 to 0.10-0.12), still below the real val rate 0.134. Above w = 2, CAS falls on every rung and
+  copies reach 0.22-0.24, above the real rate.
+- **(2) Guidance neither widens nor narrows the label-quality gap.** Only three cluster rungs were swept (SimCLR, DINOv3-L, ksub; label ACC .500 / .794
+  / .814, train), plus the oracle. The least-squares slope of CAS subclass on label ACC is 0.41 / 0.44 / 0.43 / 0.39 / 0.37 at w = 1 / 1.5 / 2 / 3 / 4,
+  and the G3 TV slope is -0.13 / -0.14 / -0.15 / -0.17 / -0.18. At high w TV leans a little more on label quality and CAS a little less. Either way the
+  rung order and the gaps hold at every w.
+- **(3) Trade-off.** Raising w buys G3 TV, G6 purity and E1 (oracle 0.71 to 0.89) at the cost of copies and, beyond w = 2, FID and KID.
+  G1 recall *rises* with w on the conditioned rungs, so recall does not measure the diversity lost here.
+- **Choice rule:** on `cluster_dinov3_large` CAS subclass is highest at w = 1 (0.683; FID 28.9, within 10% of 28.2 at w = 1.5), so **w* = 1**.
+  By the rule the test rungs are re-sampled at w = 1. Caveat, stated with the result and not acted on: the margin over w = 1.5 (0.007) is
+  below the bar of (1), and at w = 1 G3 TV and G6 purity are clearly worse. w = 1 is the choice by CAS alone, not a better operating point.
