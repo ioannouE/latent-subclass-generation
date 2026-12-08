@@ -1,0 +1,14 @@
+# maskcon_new: R1-R5 of frozen DINOv3-L with CLS vs patch-token pooling (docs/EXPERIMENT_CSPEC.md, step 1). Val only: the pooling choice;
+# copy of configs/eval_repr_maskcon_new.yaml with only report_dir / split / encoders / crop_sizes changed.
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: repr_maskcon_new_pool_val
+split: val
+encoders: [dinov3_large, dinov3_large_patch, dinov3_large_clspatch]
+crop_sizes: [256]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 16
+seed: 0

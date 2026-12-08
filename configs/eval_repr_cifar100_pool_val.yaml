@@ -1,0 +1,14 @@
+# CIFAR-100: R1-R5 of frozen DINOv3-L with CLS vs patch-token pooling (docs/EXPERIMENT_CSPEC.md, step 1). Val only: the pooling choice;
+# copy of configs/eval_repr_cifar100.yaml with only report_dir / split / encoders changed.
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+report_dir: repr_pool_val        # under reports_root = reports/cifar100
+split: val
+encoders: [dinov3_large, dinov3_large_patch, dinov3_large_clspatch]
+crop_sizes: [32]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 16
+seed: 0

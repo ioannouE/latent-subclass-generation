@@ -41,3 +41,10 @@ def test_full_embedding_space_and_graph_fit_on_it():
     z = cluster_space(x, np.zeros(len(x), int), None)  # no PCA
     assert z.shape == x.shape and np.allclose(z, l2norm(x))
     assert hungarian_acc(y, diffusion_fit(z, 3)) == 1 and hungarian_acc(y, leiden_fit(z, 3)) == 1
+
+
+def test_knn_graph_class_smaller_than_n_neighbors():
+    from lsgen.eval.clustering import knn_graph
+    z = np.random.default_rng(0).normal(size=(10, 3))
+    a = knn_graph(z, n_neighbors=15).toarray()  # 9 neighbours each: complete graph without self-loops
+    assert a.shape == (10, 10) and (a > 0).sum() == 90 and np.allclose(a, a.T)

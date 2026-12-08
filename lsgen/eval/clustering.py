@@ -14,11 +14,17 @@ from lsgen.eval.representation import K_MAX, cluster
 
 def knn_graph(z, n_neighbors=15):
     """Symmetric kNN affinity with self-tuning Gaussian weights exp(-d_ij^2 / (s_i s_j)), s_i = distance from i to its n_neighbors-th
-    neighbour (Zelnik-Manor & Perona 2004). Sparse (n, n)."""
-    d, j = NearestNeighbors(n_neighbors=n_neighbors).fit(z).kneighbors()  # no query: a point is not its own neighbour
-    s = np.maximum(d[:, -1], 1e-12)
+    neighbour (Zelnik-Manor & Perona 2004). Sparse (n, n). Classes with n <= n_neighbors (small val subsamples) use n - 1 neighbours."""
+    n_neighbors = min(n_neighbors, len(z) - 1)
+    return neighbour_graph(*NearestNeighbors(n_neighbors=n_neighbors).fit(z).kneighbors())  # no query: a point is not its own neighbour
+
+
+def neighbour_graph(d, j):
+    """knn_graph for given neighbour lists: j (n, k) the neighbours of each point (any order), d (n, k) their distances."""
+    n, k = j.shape
+    s = np.maximum(d.max(1), 1e-12)
     w = np.exp(-d ** 2 / (s[:, None] * s[j]))
-    a = csr_matrix((w.ravel(), (np.repeat(np.arange(len(z)), n_neighbors), j.ravel())), shape=(len(z), len(z)))
+    a = csr_matrix((w.ravel(), (np.repeat(np.arange(n), k), j.ravel())), shape=(n, n))
     return a.maximum(a.T)
 
 
@@ -50,7 +56,12 @@ def leiden_fit(z, k=None, seed=0, n_neighbors=15, resolution=1.0, steps=30):
 
 def diffusion_spectrum(z, n_neighbors=15):
     """Eigenvalues (descending) and right eigenvectors psi_i of the random walk P = D^-1 A on the kNN graph of z."""
-    a = knn_graph(z, n_neighbors).toarray()
+    return graph_spectrum(knn_graph(z, n_neighbors))
+
+
+def graph_spectrum(a):
+    """diffusion_spectrum of a given sparse affinity a."""
+    a = a.toarray()
     d = a.sum(1)
     lam, v = np.linalg.eigh(a / np.sqrt(np.outer(d, d)))  # symmetric conjugate of P: same eigenvalues, deterministic
     return lam[::-1], v[:, ::-1] / np.sqrt(d)[:, None]
@@ -70,7 +81,12 @@ def eigengap_k(z, k_max=K_MAX, seed=0, n_neighbors=15):
 def diffusion_fit(z, k=None, seed=0, n_neighbors=15, t=1):
     """Diffusion-map spectral clustering: diffusion coordinates psi_i lambda_i^t, k-means with k clusters on the first k - 1 non-trivial
     ones. Label-free k: the eigengap over k = 2..K_MAX, the search range of the k-means K-hat."""
-    lam, psi = diffusion_spectrum(z, n_neighbors)
+    return graph_diffusion_fit(knn_graph(z, n_neighbors), k, seed, t)
+
+
+def graph_diffusion_fit(a, k=None, seed=0, t=1):
+    """diffusion_fit on a given sparse affinity a."""
+    lam, psi = graph_spectrum(a)
     k = eigengap(lam) if k is None else k
     return cluster(psi[:, 1:k] * lam[1:k] ** t, k, seed)
 

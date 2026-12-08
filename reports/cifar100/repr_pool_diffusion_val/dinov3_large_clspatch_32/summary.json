@@ -1,0 +1,55 @@
+{
+ "git_hash": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty",
+ "created_utc": "2026-12-07T16:03:53+00:00",
+ "config": {
+  "data_config": "configs/data_cifar100.yaml",
+  "labels": "cifar100",
+  "report_dir": "repr_pool_diffusion_val",
+  "split": "val",
+  "encoders": [
+   "dinov3_large",
+   "dinov3_large_patch",
+   "dinov3_large_clspatch"
+  ],
+  "crop_sizes": [
+   32
+  ],
+  "clustering": {
+   "algorithm": "diffusion",
+   "n_neighbors": 15,
+   "t": 1
+  },
+  "n_boot": 1000,
+  "subsample": 0.632,
+  "tables": [
+   "r2_oracle",
+   "r2_khat",
+   "r5"
+  ],
+  "n_jobs": 16,
+  "seed": 0
+ },
+ "config_path": "configs/eval_repr_cifar100_pool_diffusion_val.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "1cf015739e9b592dcee9dfbf0050118bced8343b8aa77ea080a6f27d1c394038",
+ "excluded_conflicting_images": {
+  "train": 68,
+  "val": 5,
+  "test": 17
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "r2_oracle": 63,
+  "r2_khat": 84,
+  "r5": 21
+ },
+ "table_git_hash": {
+  "r2_oracle": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty",
+  "r2_khat": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty",
+  "r5": "0fa2adaf344322220ad97a8d29f62e237df40616-dirty"
+ },
+ "encoder": "dinov3_large_clspatch_32",
+ "split": "val",
+ "n_train": 44932,
+ "n_test": 4995
+}

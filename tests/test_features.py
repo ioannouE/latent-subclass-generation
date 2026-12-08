@@ -49,3 +49,14 @@ def test_evaluator_transform_is_identity_resize_at_native_size():
     im = Image.fromarray(np.random.default_rng(0).integers(0, 256, (128, 128, 3), dtype=np.uint8))
     assert torch.equal(eval_transform(128)(im), T.Compose([T.ToTensor(), T.Normalize(*MEAN_STD)])(im))
     assert eval_transform(224)(im.resize((32, 32))).shape == (3, 224, 224)
+
+
+def test_pool_tokens_skips_registers():
+    from lsgen.features.encoders import pool_tokens
+    # 1 image: CLS, 2 registers (huge, must be ignored), 2 patches
+    tokens = torch.tensor([[[3.0, 4.0], [100.0, 100.0], [-100.0, 50.0], [1.0, 0.0], [3.0, 2.0]]])
+    assert torch.allclose(pool_tokens(tokens, 3, "cls"), torch.tensor([[3.0, 4.0]]))
+    assert torch.allclose(pool_tokens(tokens, 3, "patch"), torch.tensor([[2.0, 1.0]]))
+    both = pool_tokens(tokens, 3, "clspatch")
+    assert both.shape == (1, 4) and torch.allclose(both[:, :2].norm(dim=1), torch.ones(1))
+    assert torch.allclose(both[:, 2:], torch.tensor([[2.0, 1.0]]) / 5 ** 0.5)

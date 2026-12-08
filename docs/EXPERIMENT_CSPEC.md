@@ -43,6 +43,31 @@ CONFIG=configs/eval_repr_cifar100_pool_diffusion_val.yaml sbatch slurm/eval_repr
 Outputs: `reports/repr_maskcon_new_pool_val/`, `reports/repr_maskcon_new_pool_diffusion_val/`, `reports/cifar100/repr_pool_val/`,
 `reports/cifar100/repr_pool_diffusion_val/`.
 
+**Result step 1 (jobs 493865-493870, Cars diffusion re-run 494189; val, conflicting images excluded): CLS stays under both clusterers.**
+The first Cars diffusion-map job failed because one val class has 15 images, fewer than the 16 points of a 15-NN graph. `knn_graph` now
+clamps the neighbour count to n - 1 (tested). Macro val metrics (R2 ACC oracle K is the primary one; the others are reported but not used for the choice):
+
+| dataset | clusterer | feature | ACC oracle K | ACC K-hat | R5 ARI boot | R4 var ratio |
+|---|---|---|---|---|---|---|
+| Cars maskcon_new | k-means | CLS | **0.810** | 0.686 | 0.772 | 0.421 |
+| | | CLS + patch | 0.779 | 0.664 | 0.720 | 0.509 |
+| | | patch | 0.461 | 0.227 | 0.385 | 0.730 |
+| | diffusion | CLS | **0.770** | 0.277 | 0.695 | |
+| | | CLS + patch | 0.734 | 0.202 | 0.624 | |
+| | | patch | 0.454 | 0.162 | 0.403 | |
+| CIFAR-100 | k-means | CLS | **0.893** | 0.679 | 0.846 | 0.773 |
+| | | CLS + patch | 0.882 | 0.742 | 0.852 | 0.752 |
+| | | patch | 0.850 | 0.743 | 0.849 | 0.723 |
+| | diffusion | CLS | **0.867** | 0.799 | 0.853 | |
+| | | CLS + patch | 0.863 | 0.795 | 0.855 | |
+| | | patch | 0.846 | 0.759 | 0.852 | |
+
+- No pooling beats CLS on ACC oracle K anywhere. CLS + patch is 0.03-0.04 worse on Cars and level on CIFAR-100. The patch mean alone falls
+  apart on Cars (0.46): part identity is lost when the 196 tokens are averaged.
+- Secondary only: on CIFAR-100 the poolings raise k-means ACC K-hat (0.74 vs 0.68) and lower var ratio. With diffusion maps this gain
+  disappears, so it does not change the choice.
+- Step 2 was gated on CLS and on CLS + patch (the closest pooling), see below.
+
 ## Step 2: coarse-contrastive spectrum (spec, not implemented)
 
 Idea: variation that every coarse class shows (framing, lighting, generic pose) is not what separates the subclasses of one class. The pooled
