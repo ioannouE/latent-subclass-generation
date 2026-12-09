@@ -105,24 +105,34 @@ BREEDS Entity-30 & superclass / ImageNet class & 30 / 240 & 8 & 319,828 in all &
 \begin{center}
 \begin{tikzpicture}[
   font=\footnotesize, >={Stealth[length=2mm]},
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=8.5mm, inner sep=3pt},
-  frozen/.style={box, fill=gray!15}, train/.style={box, fill=orange!25},
-  state/.style={box, fill=green!12, text width=3.0cm}, loss/.style={box, fill=red!10, align=left}]
-\node (x) at (0.2,0) {$x_i$};
-\node[frozen] (enc) at (1.75,0) {DINOv3-L\\frozen};
-\node[train] (head) at (5.0,0) {residual head\\$z=\mathrm{norm}(f+g_\theta(f))$};
-\node (z) at (7.6,0) {$z_i$};
-\node[loss, anchor=west] (L) at (8.5,0) {$0.1\,\mathcal{L}_\mathrm{coarse}$: SupCon on coarse labels\\
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
+  frozen/.style={box, fill=gray!15, text width=1.6cm},
+  train/.style={box, fill=orange!25, text width=3.2cm},
+  state/.style={box, fill=green!12, text width=3.2cm, minimum height=11mm},
+  loss/.style={box, fill=red!10, align=left}]
+% top row: forward pass
+\node (x) at (0,0) {$x_i$};
+\node[frozen] (enc) at (1.6,0) {DINOv3-L\\frozen};
+\node[train] (head) at (6.0,0) {residual head\\$z=\mathrm{norm}(f+g_\theta(f))$};
+\node (z) at (9.1,0) {$z_i$};
+\node[loss, anchor=west] (L) at (10.0,0) {$0.1\,\mathcal{L}_\mathrm{coarse}$: SupCon on coarse labels\\
  $+\,\mathcal{L}_\mathrm{sub}$: attract pairs with high $r_i^\top r_j$\\
  $+\,\mathcal{L}_\mathrm{var}$: subclass spread $\geq$ frozen};
-\node[state] (km) at (1.75,-2.0) {$k$-means with $K_c$ per class on current $z$, \textbf{every epoch}};
-\node[state] (proto) at (5.0,-2.0) {prototypes $\mu_{c,g}$\\EMA within the epoch};
-\node[state] (r) at (8.6,-2.0) {soft assignment $r_i$ to own-class prototypes ($\tau_a{=}0.025$)};
-\draw[->] (x) -- (enc); \draw[->] (enc) -- node[above]{$f_i$} (head); \draw[->] (head) -- (z); \draw[->] (z) -- (L);
-\draw[->] (km) -- node[below, font=\scriptsize]{reset} (proto); \draw[->] (proto) -- (r);
-\draw[->] (z.south) -- (z.south |- r.north); \draw[->] (r.east) -| (L.south);
-\draw[->, dashed] (head.south west) -- (km.north east);
-\draw[->, red!70!black, dashed] (L.north) |- (5.0,1.05) node[pos=0.75, above, font=\scriptsize]{gradients update only $g_\theta$} -- (head.north);
+% bottom row: prototype state (no gradient)
+\node[state] (km) at (1.6,-2.4) {$k$-means, $K_c$ per class,\\on current $z$\\\textbf{every epoch}};
+\node[state] (proto) at (6.0,-2.4) {prototypes $\mu_{c,g}$\\EMA within\\the epoch};
+\node[state] (r) at (10.4,-2.4) {soft assignment $r_i$ to\\own-class prototypes\\($\tau_a{=}0.025$)};
+% arrows
+\draw[->] (x) -- (enc);
+\draw[->] (enc) -- node[above]{$f_i$} (head);
+\draw[->] (head) -- (z);
+\draw[->] (z) -- (L);
+\draw[->, dashed] (head.south) ++(-1.0,0) |- (1.6,-1.15) node[pos=0.75, above, font=\scriptsize]{embeddings} -- (km.north);
+\draw[->] (km) -- node[above, font=\scriptsize]{reset} (proto);
+\draw[->] (proto) -- (r);
+\draw[->] (z.south) -- (z.south |- r.north);
+\draw[->] (r.east) -| (L.south);
+\draw[->, red!70!black, dashed] (L.north) |- (6.0,1.1) node[pos=0.75, above, font=\scriptsize]{gradients update only $g_\theta$} -- (head.north);
 \end{tikzpicture}\\[1pt]
 {\small\textbf{Figure 2.} \ksub. Grey: frozen; orange: trained; green: state without gradient. Only the coarse labels and $K_c$ (or its estimate) are used in training.}
 \end{center}

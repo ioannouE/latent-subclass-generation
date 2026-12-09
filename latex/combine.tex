@@ -1,0 +1,23 @@
+% Several documents, one after the other, in one PDF. List the .tex files below, as \whichdoc in main.tex.
+% Every document here is a complete LaTeX document (own \documentclass, preamble and bibliography), so they cannot share one run:
+% each listed file is compiled through main.tex to its own PDF (combine-1.pdf, combine-2.pdf, ...), and its pages are placed here.
+% Compile from latex/ with shell escape (needed to run those builds):
+%   latexmk -pdf -shell-escape combine.tex
+% Each document keeps its own page numbers, headers and references. pdfpages draws the pages but drops their hyperlinks.
+\documentclass[a4paper]{article}
+\usepackage{pdfpages}
+\usepackage[hidelinks]{hyperref}
+\newcounter{doc}
+% \includedoc{<.tex file, as in main.tex>}{<bookmark title>}
+\newcommand{\includedoc}[2]{%
+  \stepcounter{doc}%
+  \immediate\write18{latexmk -pdf -interaction=nonstopmode -jobname=combine-\thedoc\space
+    -usepretex='\string\def\string\whichdoc{#1}' main.tex > combine-\thedoc.build.log 2>&1}%
+  \IfFileExists{combine-\thedoc.pdf}
+    {\includepdf[pages=-, addtotoc={1, section, 1, {#2}, doc:\thedoc}]{combine-\thedoc.pdf}}
+    {\PackageError{combine}{#1 did not build (see combine-\thedoc.log; is -shell-escape on?)}{}}}
+\begin{document}
+% One line per document, in display order.
+\includedoc{updates/summary_12-2026.tex}{Summary of the approach (December 2026)}
+\includedoc{updates/2026-12-08.tex}{Update, 8 December 2026}
+\end{document}

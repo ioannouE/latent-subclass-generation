@@ -1,0 +1,600 @@
+% Condensed summary of the project as of 8 December 2026: problem, objectives, literature, setup,
+% ksub with known and unknown K, ablations, failure analysis and generation.
+% Compiled through main.tex. Figures in figures/summary/ come from the results artifact (not committed:
+% they embed dataset images). Every number is on test unless marked val; conflicting images are excluded.
+\newcommand{\doclabel}{Summary of the approach}
+\newcommand{\documentversion}{1.0}
+\newcommand{\documentdate}{8 December 2026}
+\input{sections/preamble}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{enumitem}
+\usepackage{multicol}
+\captionsetup{labelsep=period}
+\definecolor{bestbg}{HTML}{BFE5C8}\definecolor{secondbg}{HTML}{CFE0F5}
+\DeclareRobustCommand{\best}[1]{{\setlength{\fboxsep}{1pt}\colorbox{bestbg}{\textbf{#1}}}}
+\DeclareRobustCommand{\second}[1]{{\setlength{\fboxsep}{1pt}\colorbox{secondbg}{\underline{#1}}}}
+\captionsetup[table]{font=footnotesize, skip=3pt}
+\captionsetup[figure]{font=footnotesize, skip=4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\definecolor{rlink}{HTML}{1F5FBF}
+\newcommand{\resultsurl}{https://claude.ai/artifact/62DLmAc9qHdAQbF5drxUmf}
+\newcommand{\rlink}[2]{\href{\resultsurl\##1}{\textcolor{rlink}{\underline{#2}\,\raisebox{.1ex}{\scalebox{.8}{$\nearrow$}}}}}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\newcommand{\ksub}{\textsc{KSub}}
+\newcommand{\Khat}{\hat{K}}
+\newcommand{\up}{$\uparrow$}
+\newcommand{\dn}{$\downarrow$}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Learning Latent Subclasses for\\[2pt]
+Distribution-Preserving Image Generation\par}
+\vspace{4pt}
+{\large\itshape Summary of the approach and results to date\par}
+\vspace{3pt}
+{\small\itshape Lefteris and Constantine \enspace|\enspace Version \documentversion\enspace|\enspace \documentdate}
+\end{center}
+
+\textbf{Summary.}
+Training images carry a \emph{coarse} label (``SUV'') but hide finer \emph{subclasses} (``BMW X5 SUV 2007''), whose identity and number are not given.
+We want (i) an embedding whose clusters inside each coarse class recover those subclasses, and (ii) a generator that, conditioned on the recovered subclasses, reproduces the real mix of subclasses and the variation within each.
+Our method, \ksub, trains a small head on a frozen DINOv3-L encoder~\cite{simeoni2025dinov3} with one prototype per subclass.
+\textbf{With the number of subclasses $K$ given,} \ksub{} is the best method we have measured on all three benchmarks, ahead of seven published coarse-to-fine and self-supervised methods (Stanford Cars 0.820, CIFAR-100 0.919 clustering accuracy; frozen DINOv3-L 0.800 / 0.892).
+\textbf{With $K$ unknown,} the gain disappears: the estimate of $K$, not the embedding, limits accuracy (0.71 vs 0.81 on Cars), and no label-free estimator works on every dataset.
+\textbf{For generation,} a DiT~\cite{peebles2023dit} conditioned on cluster labels follows the quality of those labels almost linearly; with true subclass labels it renders the requested car model 81\% of the time (real images 85\%).
+{\small\itshape Unless marked val, all numbers are on test, means over 3 seeds. Images that appear in the data under two different fine labels (``conflicting images'') are excluded from every split and every number: Cars body type 211, Cars make 154, CIFAR-100 90, Living-17 1,215, Entity-30 1,312. Interactive tables: \rlink{make}{results page}.}
+
+% ===========================================================================
+\section{Problem, objectives and goals}
+% ===========================================================================
+\textbf{Problem.} Let $D=\{(x_i,c_i)\}_{i=1}^N$ be images with observed coarse labels $c_i$. Each coarse class $c$ contains $K_c$ latent subclasses $g\in\{1,\dots,K_c\}$; neither the assignments nor $K_c$ are observed. We seek an encoder $E$ and per-class assignments $r(g\mid x,c)$, and a generator $q_\theta(x\mid c,g)$, such that sampling
+\begin{equation}
+q_\theta(x,c)=\hat p(c)\textstyle\sum_{g=1}^{K_c}\hat\pi(g\mid c)\,q_\theta(x\mid c,g)
+\label{eq:factor}
+\end{equation}
+matches the real data: the right coarse classes, the right subclasses in the right proportions $\hat\pi(g\mid c)$, and real variation inside each subclass rather than one prototype per subclass. Two use cases follow: \textbf{(A)} distribution-preserving dataset synthesis, which samples Eq.~\eqref{eq:factor} directly, and \textbf{(B)} example-guided synthesis, where a few images select a learned subclass distribution instead of being edited.
+
+\textbf{Objectives.} With $\Delta_0,\Delta_1,\Delta_2$ the mean squared embedding distances within a subclass, between subclasses of one coarse class, and between coarse classes: \textbf{O1} keep coarse classes apart ($\Delta_1<\Delta_2$); \textbf{O2} make subclasses separable without labels ($\Delta_0<\Delta_1$), with $K_c$ estimated; \textbf{O3} keep the variation inside each subclass ($\tr\Cov(z\mid c,g)$ bounded away from 0), so that generation does not collapse to prototypes.
+
+\textbf{Goals and ground rules.} Fine labels are used \emph{only} to score; methods never see them. Settings are chosen on val by rules written down before the result; test is scored once. Evaluators (classifiers, Inception, CLIP, SSCD) are disjoint from any encoder a method uses. % A result counts as a difference only when it exceeds the seed spread (twice the larger seed std where stated). We do not claim novelty for ``cluster, then generate''; the aim is a measured improvement over the strongest applicable methods on these objectives.
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize, node distance=2.6mm,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=2pt, minimum height=9mm},
+  arr/.style={-{Latex[length=1.6mm]}}]
+\node[box] (d) {images $x$\\with coarse $c$};
+\node[box, right=of d, fill=black!8] (f) {frozen\\DINOv3-L $f$};
+\node[box, right=of f, fill=orange!20] (h) {\ksub{} head\\$z=g_\theta(f)$};
+\node[box, right=of h, fill=green!12] (k) {$K_c$ clusters\\per class\\($K_c$ given or $\Khat_c$)};
+\node[box, right=of k, fill=blue!10] (g) {DiT-B/2\\conditioned\\on $(c,g)$};
+\node[box, right=of g] (s) {samples in\\train prevalence\\$\hat\pi(g\mid c)$};
+\draw[arr] (d)--(f); \draw[arr] (f)--(h); \draw[arr] (h)--(k); \draw[arr] (k)--(g); \draw[arr] (g)--(s);
+\node[draw=red!60!black, dashed, rounded corners=2pt, font=\scriptsize, text=red!50!black, align=center, below=4mm of k, xshift=-14mm] (e)
+  {fine labels: scoring only (R1--R5 on $z$, G1--G7 and CAS on samples)};
+\draw[arr, red!60!black, dashed] (e.north -| h) -- (h.south);
+\draw[arr, red!60!black, dashed] (e.east) -| (s.south);
+\end{tikzpicture}
+\captionof{figure}{The pipeline. Representation (Sections~\ref{sec:method}--\ref{sec:failures}) produces cluster labels; generation (Section~\ref{sec:gen}) uses them as conditioning. The coarse-only and true-fine-label generators bound what cluster labels can achieve.}\label{fig:pipeline}
+\end{center}
+
+% ===========================================================================
+\section{Related work in brief}
+% ===========================================================================
+\textbf{Coarse-to-fine representation learning.} MaskCon~\cite{feng2023maskcon} and FALCON~\cite{grcic2024falcon} learn fine-grained embeddings or fine classes from coarse labels; SCGM~\cite{ni2022scgm} models latent subclasses as a mixture within each coarse class; GEORGE~\cite{sohoni2020nosubclass} clusters the features of a coarse classifier to find hidden subclasses. Supervised (SupCon~\cite{khosla2020supcon}) and self-supervised objectives (SimCLR~\cite{chen2020simclr}, LeJEPA~\cite{balestriero2025lejepa}) and frozen foundation encoders (DINOv3~\cite{simeoni2025dinov3}, CLIP~\cite{radford2021clip}) are the natural references. All are evaluated here on one protocol; none generates images.
+
+\textbf{Choosing the number of clusters.} Silhouette~\cite{rousseeuw1987silhouettes}, the gap statistic~\cite{tibshirani2001gap}, subsample stability~\cite{lange2004stability} and split tests such as G-means~\cite{hamerly2003gmeans}; diffusion maps~\cite{coifman2006diffusion} as a non-linear alternative to $k$-means. Purity-type indices are excluded because they require the hidden fine labels and increase with $K$, trivially favouring over-splitting.
+
+\textbf{Cluster-conditioned generation.} TreeVAE / TreeDiffusion~\cite{manduchi2023treevae,goncalves2026treediffusion}, FineGAN~\cite{singh2019finegan} and C3-GAN~\cite{kim2022c3gan} learn clusters and generate from them; RCG~\cite{li2024rcg}, RCDM~\cite{bordes2022rcdm} and Self-Guided Diffusion~\cite{hu2023selfguided} condition diffusion on self-supervised representations or their clusters. None takes a coarse label and returns the real \emph{mix} of subclasses with their within-subclass variation, which is what our metrics test. Our generator is the latent DiT~\cite{peebles2023dit} on the SD-VAE~\cite{rombach2022ldm}.
+
+% ===========================================================================
+\section{Setup}\label{sec:setup}
+% ===========================================================================
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{The five benchmarks. Each coarse class hides $K_c$ subclasses; \emph{excluded} counts the conflicting images (the same photo under two fine labels), left out of every split.}\label{tab:benchmarks}
+\begin{tabular}{@{}llcccr@{}}
+\toprule
+Benchmark & coarse / hidden subclass & \# coarse / \# fine & $K_c$ & train / test & excluded \\
+\midrule
+Cars~\cite{krause2013cars}, body type & body type / make-model-year & 8 / 196 & 6--50 (mean 24.5) & 7,231 / 7,940 & 211 \\
+Cars, make & make / make-model & 49 / 189 & 1--22 (mean 5.7)$^*$ & 7,270 / 7,954 & 154 \\
+CIFAR-100~\cite{krizhevsky2009cifar} (32 px) & superclass / class & 20 / 100 & 5 & 44,932 / 9,983 & 90 \\
+BREEDS Living-17~\cite{santurkar2021breeds} & superclass / ImageNet class & 17 / 68 & 4 & 91,800 in all & 1,215 \\
+BREEDS Entity-30 & superclass / ImageNet class & 30 / 240 & 8 & 319,828 in all & 1,312 \\
+\bottomrule
+\end{tabular}\\[1pt]
+{\footnotesize $^*$over the 30 makes with $K_c\ge2$. Val is held out from train. BREEDS test is ImageNet val (50 per class). Cars body type is the MaskCon grouping~\cite{feng2023maskcon}.}
+\end{minipage}
+\end{center}
+
+\textbf{Representation metrics} (test embeddings, macro mean over coarse classes). \emph{ACC oracle $K$}: $k$-means with the true $K_c$ inside each coarse class, then Hungarian matching of clusters to subclasses; it measures the embedding alone. \emph{ACC $\Khat$}: the same with a label-free $\Khat_c$ (silhouette, fixed protocol). \emph{ACC own}: Hungarian accuracy of the clusters the method itself outputs, i.e.\ what would be handed to the generator. \emph{ARI boot}: agreement of $k$-means clusterings across bootstrap resamples (stability). \emph{var ratio}: within-subclass variance over within-class variance (O3; lower is tighter, but near 0 means collapse). Coarse kNN / linear probe check O1.
+
+\textbf{Generation metrics} (Cars body type, samples drawn in train prevalence, scored on real test images with evaluators disjoint from the encoders): FID/KID (realism); \emph{E1}, the share of samples in which a fine classifier recognises the requested subclass; \emph{G3 TV}, the total-variation distance between the generated and real subclass mix of each coarse class; \emph{G5 excess KID} within each subclass (CLIP space, minus the real train-to-test value); \emph{G7}, the share of near-copies of training images (SSCD~\cite{pizzi2022sscd}); \emph{CAS subclass}~\cite{ravuri2019cas}, the accuracy on real test images of a probe trained only on generated images. Six controls built from real images (copying, collapse to one image per subclass, wrong mix, degraded images, \dots) were each flagged by the metric meant to catch them before any generator was scored. Plain-language definitions: \rlink{metrics}{Metrics explained}.
+
+% ===========================================================================
+\section{\ksub: prototype-guided subclass separation}\label{sec:method}
+% ===========================================================================
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2mm]},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
+  frozen/.style={box, fill=gray!15, text width=1.6cm},
+  train/.style={box, fill=orange!25, text width=3.2cm},
+  state/.style={box, fill=green!12, text width=3.2cm, minimum height=11mm},
+  loss/.style={box, fill=red!10, align=left}]
+% top row: forward pass
+\node (x) at (0,0) {$x_i$};
+\node[frozen] (enc) at (1.6,0) {DINOv3-L\\frozen};
+\node[train] (head) at (6.0,0) {residual head\\$z=\mathrm{norm}(f+g_\theta(f))$};
+\node (z) at (9.1,0) {$z_i$};
+\node[loss, anchor=west] (L) at (10.0,0) {$0.1\,\mathcal{L}_\mathrm{coarse}$: SupCon on coarse labels\\
+ $+\,\mathcal{L}_\mathrm{sub}$: attract pairs with high $r_i^\top r_j$\\
+ $+\,\mathcal{L}_\mathrm{var}$: subclass spread $\geq$ frozen};
+% bottom row: prototype state (no gradient)
+\node[state] (km) at (1.6,-2.4) {$k$-means, $K_c$ per class,\\on current $z$\\\textbf{every epoch}};
+\node[state] (proto) at (6.0,-2.4) {prototypes $\mu_{c,g}$\\EMA within\\the epoch};
+\node[state] (r) at (10.4,-2.4) {soft assignment $r_i$ to\\own-class prototypes\\($\tau_a{=}0.025$)};
+% arrows
+\draw[->] (x) -- (enc);
+\draw[->] (enc) -- node[above]{$f_i$} (head);
+\draw[->] (head) -- (z);
+\draw[->] (z) -- (L);
+\draw[->, dashed] (head.south) ++(-1.0,0) |- (1.6,-1.15) node[pos=0.75, above, font=\scriptsize]{embeddings} -- (km.north);
+\draw[->] (km) -- node[above, font=\scriptsize]{reset} (proto);
+\draw[->] (proto) -- (r);
+\draw[->] (z.south) -- (z.south |- r.north);
+\draw[->] (r.east) -| (L.south);
+\draw[->, red!70!black, dashed] (L.north) |- (6.0,1.1) node[pos=0.75, above, font=\scriptsize]{gradients update only $g_\theta$} -- (head.north);
+\end{tikzpicture}
+\captionof{figure}{\ksub. Grey: frozen; orange: trained; green: state without gradient. Only the coarse labels and $K_c$ (or its estimate) are used in training.}\label{fig:ksub}
+\end{center}
+
+A residual MLP head (zero-initialised, so $z=f$ at the start) is trained on cached, frozen DINOv3-L CLS features. Each coarse class $c$ keeps $K_c$ prototypes $\mu_{c,g}$, re-initialised by $k$-means on the current embeddings every epoch and moved by EMA (0.99) within it. Each image gets a soft assignment over the prototypes of its own class only, $r_{ig}=\mathrm{softmax}_g\big(\cos(z_i,\mu_{c_i,g})/\tau_a\big)$, which defines a soft pseudo-label. The loss is
+\begin{equation}
+\mathcal L = 0.1\,\mathcal L_\mathrm{coarse} + \mathcal L_\mathrm{sub} + \mathcal L_\mathrm{var},\qquad
+\mathcal L_\mathrm{sub} = -\sum_i\sum_{j\ne i,\,c_j=c_i}\frac{w_{ij}}{\sum_{j'} w_{ij'}}\log\frac{e^{z_i^\top z_j/\tau}}{\sum_{j'\ne i,\,c_{j'}=c_i}e^{z_i^\top z_{j'}/\tau}},\quad w_{ij}=r_i^\top r_j,
+\end{equation}
+where $\mathcal L_\mathrm{coarse}$ is SupCon on coarse labels (O1), $\mathcal L_\mathrm{sub}$ pulls together images that share a prototype, only within their coarse class (O2), and $\mathcal L_\mathrm{var}=\mathrm{mean}_{c,g}\,\mathrm{relu}\big(1-\tr\Cov_r(z)/\tr\Cov_r(f)\big)$ forbids a subclass from becoming tighter than it was in the frozen space (O3). The final clusters are $\arg\max_g r_{ig}$. Settings ($\tau_a$, refresh, coarse weight) were chosen on Cars val and carried unchanged to the make scheme; batch 256 ($8\times32$) on Cars, 320 ($20\times16$) on CIFAR-100; 100 epochs, AdamW.
+
+% ===========================================================================
+\section{Results with known \texorpdfstring{$K$}{K}}\label{sec:known}
+% ===========================================================================
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Subclass recovery on test. \best{best}, \second{second best} per column. ACC $K$: $k$-means with the true $K_c$; ACC $\Khat$: with the label-free silhouette $\Khat_c$; ARI boot: cluster stability. Seed std of \ksub{} $\le$ .009 (ACC $K$). $^\dagger$\ksub{} was trained with $K_c$, so its ACC $\Khat$ is not a label-free result (Section~\ref{sec:unknown} treats unknown $K$). Backbone confound: the baselines fine-tune DINOv3-B, which alone is .07 below DINOv3-L on Cars; SCGM-G-L is the like-for-like trained baseline. On CIFAR-100 the \ksub{} row is the earlier configuration ($\tau_a$ 0.05, EMA prototypes); the Cars settings were not run there. Full tables: \rlink{maskcon-new}{Cars body type}, \rlink{make}{Cars make}, \rlink{cifar}{CIFAR-100}.}\label{tab:sota}
+\begin{tabular}{@{}l ccc ccc ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Cars body type (8 / 196)} & \multicolumn{3}{c}{Cars make (49 / 189)} & \multicolumn{3}{c}{CIFAR-100 (20 / 100)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Method & ACC $K$\up & ACC $\Khat$\up & ARI boot\up & ACC $K$\up & ACC $\Khat$\up & ARI boot\up & ACC $K$\up & ACC $\Khat$\up & ARI boot\up \\
+\midrule
+\multicolumn{10}{@{}l}{\itshape Frozen encoders} \\
+CLIP-L~\cite{radford2021clip} & .674 & .510 & .701 & .717 & .581 & .664 & .547 & .426 & .659 \\
+DINOv3-B & .727 & .659 & .829 & .717 & .619 & .837 & .849 & .738 & .857 \\
+DINOv3-L & .800 & .660 & \second{.874} & \second{.782} & \second{.698} & \second{.886} & .892 & .778 & .891 \\
+DINOv3-L + diffusion maps & \second{.812} & \second{.703} & .864 & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{10}{@{}l}{\itshape Fine-tuned from DINOv3-B (seed 0)} \\
+SimCLR~\cite{chen2020simclr} & .480 & .409 & .582 & .583 & .478 & .709 & .697 & .630 & .729 \\
+LeJEPA~\cite{balestriero2025lejepa} & .688 & .549 & .779 & .683 & .593 & .800 & .838 & .733 & .869 \\
+SupCon~\cite{khosla2020supcon} (coarse) & .728 & .656 & .814 & .718 & .634 & .830 & .879 & .772 & .897 \\
+MaskCon~\cite{feng2023maskcon} & .692 & .575 & .796 & .705 & .582 & .830 & .884 & .775 & \second{.902} \\
+FALCON~\cite{grcic2024falcon} (uses $K$) & .702 & .613 & .785 & .698 & .613 & .812 & .876 & \second{.788} & \second{.902} \\
+GEORGE~\cite{sohoni2020nosubclass} & .690 & .597 & .764 & .746 & .638 & .829 & .862 & .761 & .888 \\
+SCGM-G~\cite{ni2022scgm} (uses $K$) & .655 & .523 & .739 & -- & -- & -- & .874 & .755 & .871 \\
+\midrule
+\multicolumn{10}{@{}l}{\itshape Trained on DINOv3-L, 3 seeds} \\
+SCGM-G-L (uses $K$) & .742 & .661 & .818 & -- & -- & -- & \second{.905} & .759 & .891 \\
+\textbf{\ksub{}} (uses $K$) & \best{.820} & \best{.731}$^\dagger$ & \best{.951} & \best{.803} & \best{.789}$^\dagger$ & \best{.981} & \best{.919} & \best{.918}$^\dagger$ & \best{.990} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\textbf{What Table~\ref{tab:sota} shows.} \ksub{} is first on every subclass column of all three benchmarks: +.020 / +.021 / +.027 ACC $K$ over frozen DINOv3-L (all three Cars seeds above it: .809, .822, .827) and much more stable clusters (ARI boot .874 $\to$ .951 on Cars). Its own clusters also beat frozen $k$-means (ACC own .813 vs .792 Cars body type, .801 vs .787 make, .918 vs .902 CIFAR-100). Coarse accuracy is kept (probe .971 vs .973 on Cars). Among trained baselines only SCGM-G-L on CIFAR-100 beats frozen DINOv3-L (ACC $K$ .905 vs .892). The gain is in \emph{how the clusters are cut}, not in tighter subclasses: d$_0$/d$_1$ rises (.415 $\to$ .473) and var ratio rises (.429 $\to$ .487), so \ksub{} does not collapse subclasses (O3). The remaining gap to a supervised fine classifier is large (make: ACC $K$ .928 vs .803).
+
+\begin{center}\begin{minipage}{\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\captionof{table}{Ablations of \ksub{} with known $K$. \best{best}, \second{second best} per column (the frozen reference and the make-scheme cells are not ranked). $^m$Cars make scheme (the body-type run of these two rows was not made). Choices were made on val (refresh: .767 every 5 epochs vs .816 every epoch; $\tau_a$: .529 / .816 / .834 for 0.10 / 0.05 / 0.025; coarse weight: 0 / .03 / .10 within one seed std, .10 kept for the coarse probe .958 vs .341). A $2\times2\times3$ grid of $\lambda_\mathrm{sub}$, $\lambda_\mathrm{coarse}$ and the variance floor, and re-clustering with diffusion maps (.819), gave no clear gain over these settings. All variants: \rlink{ksub-overview}{ksub overview}.}\label{tab:ablation}
+\begin{tabular}{@{}lcccc l@{}}
+\toprule
+ & \multicolumn{2}{c}{CIFAR-100} & \multicolumn{2}{c}{Cars body type} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Configuration (DINOv3-L, 3 seeds, test) & ACC $K$ & coarse probe & ACC $K$ & coarse probe & reading \\
+\midrule
+frozen DINOv3-L & .892 & .966 & .800 & .973 & reference \\
+$\mathcal L_\mathrm{coarse}$ only & .224 & \second{.970} & .410$^m$ & .985$^m$ & coarse SupCon collapses subclasses \\
+$\mathcal L_\mathrm{coarse}+\mathcal L_\mathrm{sub}+\mathcal L_\mathrm{var}$ & .269 & \best{.971} & .543$^m$ & .979$^m$ & coarse term still dominates \\
+$\mathcal L_\mathrm{sub}$ only & .575 & .579 & .605 & .550 & unstable (std .12 on CIFAR) \\
+$\mathcal L_\mathrm{sub}+\mathcal L_\mathrm{var}$ & \second{.917} & .338 & .653 & .445 & coarse classes lost \\
+$0.1\,\mathcal L_\mathrm{coarse}+\mathcal L_\mathrm{sub}+\mathcal L_\mathrm{var}$, EMA prototypes & \best{.919} & .951 & .652 & \best{.979} & both kept on CIFAR; Cars drifts \\
+\quad + batch $\times4$ & .912 & .909 & .788 & .925 & larger batch slows the drift \\
+\quad + $k$-means refresh every epoch & .911 & .952 & \second{.810} & \second{.973} & no drift at batch 256 \\
+\quad + $\tau_a$ 0.025 (final, chosen on val) & -- & -- & \best{.820} & .971 & sharper assignments \\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+% ===========================================================================
+\section{Unknown \texorpdfstring{$K$}{K}: the estimate of \texorpdfstring{$K$}{K} is the bottleneck}\label{sec:unknown}
+% ===========================================================================
+$K_c$ is unknown in practice, but \ksub{} needs it for \textcircled{1} the number of training prototypes and \textcircled{2} the number of final clusters. Each row of Table~\ref{tab:arms} (an \emph{arm}, in the order tried) fills both from an estimate $\Khat_c$ on frozen train features.
+\begin{itemize}[nosep, leftmargin=*]
+\item \emph{Plug-in:} $\Khat_c$ for both; \emph{better estimator}: the same with the estimator chosen per dataset (Table~\ref{tab:kest}).
+\item \emph{Over-split:} train with more prototypes, $\lceil k\,\Khat_c\rceil$ ($k\in\{1, 1.5, 2\}$), and re-estimate $K$ on the trained embedding for the output: too few prototypes merge subclasses for good, extra ones only cut them into pieces the output can rejoin. On val no $k>1$ helped, so the fixed rule kept $k=1$ (only the output step differs from plug-in).
+\item \emph{Merge:} over-split ($k=2$), then per class merge the closest two clusters while their silhouette as a pair is below 0.10 (R2's fixed threshold for ``one group'').
+\item \emph{a2f:} over-split training ($k=2$) and the frozen-feature $\Khat_c$ for the output.
+\end{itemize}
+\emph{ACC own} scores the clusters an arm finally outputs; the \emph{frozen} column applies the same output step to frozen DINOv3-L, so an arm helps only if its \ksub{} column is higher. a2f went to test (Table~\ref{tab:a2f}): it improves the embedding, not ACC own.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Unknown-$K$ arms of \ksub{} against frozen DINOv3-L read out with the same $\Khat$. \best{best}, \second{second best} per column among the test arms (val arms are not ranked against them). All choices were made on val; test was scored once.}\label{tab:arms}
+\begin{tabularx}{\linewidth}{@{}L{4.3cm} c cc cc X@{}}
+\toprule
+ & & \multicolumn{2}{c}{Cars body type} & \multicolumn{2}{c}{CIFAR-100} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Arm (ACC own \up) & split & \ksub & frozen & \ksub & frozen & why \\
+\midrule
+Plug in $\Khat$ for \textcircled{1} and \textcircled{2} & test & \best{.721} & \best{.719} & .725 & .720 & too few prototypes merge subclasses (Cab: $\Khat$ 6.7 vs 18) \\
+Over-split ($k{=}1$), $K$ re-estimated & test & .657 & .659 & \second{.789} & \second{.725} & on Cars the readout cap of 25 binds (Sedan has 50) \\
+Plug-in, per-dataset estimator & test & \second{.715} & \best{.719} & \best{.796} & \best{.791} & frozen gains just as much (CIFAR-100: +.07 on both) \\
+Over-split, then merge clusters & val & .669 & .749 & .702 & .792 & merge rule hardly merges (Sedan keeps 87--100) \\
+a2f: train with $2\Khat$, read out $\Khat$ & val & .743 & .749 & .793 & .792 & $z$ fine (ACC $K$ .817 / .894); $\Khat$ output caps it \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\textbf{How to read Table~\ref{tab:kest}.} Every arm depends on $\Khat_c$, so we compared estimators on val with frozen DINOv3-L. \emph{Silhouette} picks the $K$ with the most compact, best-separated clusters; \emph{stability}, the $K$ whose clusterings agree most across random halves of the data; the \emph{split tests} keep halving a cluster while a test (Anderson--Darling or BIC, on held-out points) rejects a single Gaussian. Each cell gives the mean error $|\Khat_c-K_c|$ (lower is better) / the ACC own of frozen features clustered with that $\Khat_c$, i.e.\ what the error costs.
+
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Label-free estimators of $K_c$ (val, current work): $|\Khat_c-K_c|$\,\dn{} / ACC own\,\up; \best{best}, \second{second best} per dataset and number. Silhouette variants (full features, biased upwards) and the diffusion eigengap were also compared on Cars and CIFAR-100 and not chosen; the fixed R2 protocol falls back to the gap statistic~\cite{tibshirani2001gap} when the silhouette is weak.}\label{tab:kest}
+\begin{tabular}{@{}l ccccc@{}}
+\toprule
+$K$ estimator (frozen DINOv3-L, val) & Cars body type & Cars make & CIFAR-100 & Living-17 & Entity-30 \\
+\midrule
+silhouette on PCA-50~\cite{rousseeuw1987silhouettes} & 5.50 / .748 & 2.08 / .727 & \second{3.05} / \second{.721} & \second{1.96} / \best{.778} & \second{1.56} / \best{.855} \\
+subsample stability~\cite{lange2004stability} & 14.83 / .463 & 2.49 / .644 & \best{0.85} / \best{.792} & \best{1.00} / \second{.746} & \best{0.93} / \second{.850} \\
+split test, Anderson--Darling (G-means~\cite{hamerly2003gmeans}) & \best{1.67} / \best{.806} & \best{0.91} / \second{.759} & 9.90 / .485 & 22.18 / .283 & 46.80 / .264 \\
+split test, 1-D BIC & \second{3.88} / \second{.803} & \second{1.22} / \best{.764} & 18.13 / .352 & 36.82 / .200 & 51.94 / .246 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\textbf{No single estimator works everywhere.} The split test is best on Cars, where subclasses have about 40 images each (body type: $K$ error 5.50 $\to$ 1.67, val ACC own +.058), but over-splits CIFAR-100 and BREEDS, where subclasses have 400--1,300 images: DINOv3 sees real structure \emph{below} the labelled level, up to the cap of 60 clusters on Entity-30 (also with the test capped at 500 points). Stability is best on CIFAR-100 and BREEDS but collapses on Cars (Sedan $\Khat=2$). A significance test asks ``is there any structure?'', not ``is it at the granularity of the labels?''. By the rule fixed in advance, the estimator is chosen per dataset.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Unknown $K$ on test. a2f trains with $2\Khat_c$ prototypes and reads out $\Khat_c$ clusters, with the estimator of Table~\ref{tab:kest} chosen on val (silhouette on Cars, stability on CIFAR-100). \best{Best}: the better of the two unknown-$K$ methods, where the difference is above twice the seed std (known $K$ is a reference). BREEDS frozen DINOv3-L with the true $K$: ACC $K$ .877 / .883; $\Khat$ overshoots (5.1 for 4, 10.2 for 8), the opposite of Cars. All unknown-$K$ runs, per class: \rlink{unk}{Unknown K}.}\label{tab:a2f}
+\begin{tabular}{@{}l c ccc ccc c@{}}
+\toprule
+ & & \multicolumn{3}{c}{frozen DINOv3-L} & \multicolumn{3}{c}{\ksub{} a2f, unknown $K$} & \ksub{}, known $K$ \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-9}
+Dataset & mean $K_c$ & ACC $\Khat$\up & ARI boot\up & ACC own\up & ACC $\Khat$\up & ARI boot\up & ACC own\up & ACC own\up \\
+\midrule
+Cars body type & 24.5 & .660 & .874 & .719 & .679 & .890 & .713 & .813 \\
+Cars make & 5.7 & .698 & .886 & .705 & \best{.715} & .849 & .705 & .801 \\
+CIFAR-100 & 5 & .778 & .891 & .791 & \best{.858} & \best{.978} & .788 & .918 \\
+Living-17 & 4 & .775 & .920 & & \multicolumn{3}{c}{in progress} & in progress \\
+Entity-30 & 8 & .812 & .907 & & \multicolumn{3}{c}{in progress} & in progress \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\textbf{Reading.} Over-splitting makes $z$ easier to cut when subclasses are distinct (CIFAR-100: ACC $\Khat$ .778 $\to$ .858, ARI boot .891 $\to$ .978); on Cars the frozen space is already as good. ACC own is level with frozen on all three datasets, and \textbf{estimating $K$ costs most of the known-$K$ accuracy} (Cars .71 vs .81, CIFAR-100 .79 vs .92). The loss sits in a few classes whose $K$ is badly under-estimated: Cab $\Khat$ 6.7 of 18; CIFAR aquatic mammals, food containers, small mammals and trees 2--3 of 5; Audi 2 of 13.
+
+% ===========================================================================
+\section{Where subclass recovery fails}\label{sec:failures}
+% ===========================================================================
+A subclass \emph{fails} when fewer than half of its test images land in its matched cluster (diagnostic only).
+\begin{center}\footnotesize
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Failed subclasses on test: frozen DINOv3-L $k$-means vs \ksub{}, with known and with unknown $K$; \best{fewer} failures of each pair. Heatmaps and image cards of every failed subclass: \rlink{fail}{ksub failures}.}\label{tab:failcount}
+\begin{tabular}{@{}l ccc@{}}
+\toprule
+Failed subclasses (out of) & Cars body type (196) & Cars make (170) & CIFAR-100 (100) \\
+\midrule
+Known $K$: frozen $k$-means / \ksub & 33 / \best{27} & 35 / \best{32} & 4 / \best{3} \\
+Unknown $K$: frozen $k$-means / \ksub{} a2f & 42 / \best{34} & 47 / \best{43} & \best{16} / 17 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+\begin{figure}[!b]\centering
+\begin{minipage}[t]{.47\linewidth}\centering
+\includegraphics[width=.9\linewidth]{figures/summary/fail_cars_rows.jpg}\\[-1pt]
+{\scriptsize Cars, known $K$: Maybach Landaulet merged with Bentley Continental; BMW X5 2007 merged with X6 2012; Toyota Corolla split over two clusters.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.5\linewidth}\centering
+\includegraphics[width=.9\linewidth]{figures/summary/fail_cifar_rows.jpg}\\[-1pt]
+{\scriptsize CIFAR-100, unknown $K$ (a2f): maple merged with oak; squirrel with rabbit; boy with girl.}
+\end{minipage}
+\caption{Subclasses that \ksub{} loses but frozen DINOv3-L $k$-means recovers (seed 0, test). Blue: images of subclass A in its largest cluster. Orange: images of subclass B in the same cluster (a merge). Grey: A's images in other clusters (a split).}\label{fig:failures}
+\end{figure}
+\begin{itemize}
+\item \textbf{Most failures are shared} with frozen DINOv3-L: near-twins that the frozen features already confuse (model years, trims and cab styles of one model, rebadged cars; CIFAR boy/girl, maple/oak, otter/beaver).
+\item \textbf{\ksub's own losses} (8 of its 27 on Cars body type) are merges of one close relative that $k$-means kept apart, often in only one or two of three seeds (Figure~\ref{fig:failures}, left). \ksub{} raises the similarity of the pair, e.g.\ Maybach/Bentley from .57 to .80.
+\item \textbf{Coarse confusion drops} with \ksub{} (Wagon$\to$Sedan 17\% $\to$ 5\%), except for rebadges on the make scheme (GMC$\to$Chevrolet 15\% $\to$ 26\%).
+\item \textbf{With $K$ unknown,} under-estimated classes force merges that no method recovers (Figure~\ref{fig:failures}, right).
+\end{itemize}
+
+
+
+
+% ===========================================================================
+\section{Generation: does better subclass discovery give better generation?}\label{sec:gen}
+% ===========================================================================
+\textbf{Protocol.} Does a better cluster label give better generated data? Only the conditioning label changes.
+\begin{itemize}[nosep, leftmargin=*]
+\item \textbf{Rungs} (a generator each): the coarse class only (lower bound); the coarse class plus a cluster id from an encoder's clusters of the train images (SimCLR, DINOv3-B/L, \ksub{}); the true subclass (oracle).
+\item \textbf{Data and scoring:} Cars body type; 8{,}000 samples per run in train prevalence (Eq.~\eqref{eq:factor}, use case A), scored on real test images (Section~\ref{sec:setup}); 3 seeds.
+\item \textbf{Generator:} a 64M-parameter latent UNet was the bottleneck: even with true labels only 54\% of its samples showed the requested model. We replaced it by DiT-B/2~\cite{peebles2023dit} on SD-VAE latents (75k steps and 25 DDIM steps, chosen on val with the UNet's rules; guidance $w=1.5$ as published).
+\end{itemize}
+
+\begin{center}\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{4.5pt}
+\captionof{table}{DiT closes most of the gap to real images; \best{better} generator per column (real images are a reference). The prototype-collapse control scores 2.09 on G5; the UNet was worse than collapse, DiT is not. DiT copies less than real test images resemble train (G7 .115 vs .130). Samples of every rung: \rlink{gen}{Generation}.}\label{tab:gen}
+\begin{tabular}{@{}l cc ccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Coarse label} & \multicolumn{5}{c}{Oracle fine label} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-8}
+Generator & FID\dn & KID\dn & E1 fine acc.\up & G3 TV\dn & G5 excess KID\dn & CAS sub.\up & G7 copies \\
+\midrule
+UNet (64M, 0.4 GPU-h) & 22.5 & .0158 & .539 & .130 & 2.82 & -- & .164 \\
+DiT-B/2 (8.7 h on 4 GPUs) & \best{11.1} & \best{.0063} & \best{.814} & \best{.056} & \best{1.03} & .747 & .115 \\
+\midrule
+Real images (reference) & -- & -- & .847 & .049 & -- & .873 & .130 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+\begin{center}
+\begin{minipage}[c]{.45\linewidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5.0cm, xmin=.45, xmax=1.03, ymin=0, ymax=.92,
+  xlabel={label ACC (train)}, ylabel={CAS subclass (test)}, tick label style={font=\scriptsize},
+  label style={font=\footnotesize}]
+\addplot[gray, dashed, domain=.45:1.03] {0.231+0.529*x};
+\addplot[black!45, densely dotted, thick, domain=.45:1.03] {0.067} node[pos=.08, above, font=\scriptsize, black!60, anchor=south west] {coarse only};
+\addplot[black!45, densely dotted, thick, domain=.45:1.03] {0.873} node[pos=.08, below, font=\scriptsize, black!60, anchor=north west] {real train};
+\addplot[only marks, mark=*, mark size=1.8pt, color=blue!70!black] coordinates
+  {(.500,.485) (.720,.618) (.724,.617) (.794,.662) (.814,.666) (1.0,.747)};
+\begin{scope}[font=\scriptsize]
+\node[anchor=west] at (axis cs:.51,.485) {SimCLR};
+\node[anchor=north] at (axis cs:.72,.605) {B / L,~$\Khat$};
+\node[anchor=south east] at (axis cs:.80,.67) {L};
+\node[anchor=north west] at (axis cs:.81,.655) {\ksub};
+\node[anchor=north east] at (axis cs:1.0,.735) {oracle};
+\end{scope}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+DiT conditioned on & label ACC & CAS sub.\up & G3 TV\dn \\
+\midrule
+coarse only & -- & .067 & .253 \\
+SimCLR clusters & .500 & .485 & .128 \\
+DINOv3-L clusters, $\Khat$ & .720 & .618 & .096 \\
+DINOv3-B clusters & .724 & .617 & .096 \\
+DINOv3-L clusters & \second{.794} & \second{.662} & \second{.084} \\
+\ksub{} clusters & \best{.814} & \best{.666} & \best{.079} \\
+oracle & 1 & .747 & .056 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\\[3pt]
+\captionof{figure}{Generation follows label quality (Spearman $\rho=.94$ with CAS and with TV; dashed: $\text{CAS}=.23+.53\,\text{ACC}$). Any cluster label beats the coarse label by far. In the table, \best{best}, \second{second best} among the cluster labels (coarse only and oracle are the bounds).}\label{fig:labelquality}
+\end{center}
+
+\textbf{Does a better encoder help?} Only as much as its label accuracy. \ksub{} vs frozen DINOv3-L clusters: CAS +.004 (noise bar .024) and G3 TV $-.005$ (bar .004), both what the line predicts for +.02 label ACC. A weak encoder costs a lot (SimCLR $-.18$ CAS). \textbf{Guidance} ($w\in\{1,\dots,4\}$, val) leaves CAS unchanged up to $w=1.5$, improves the mix at 1.5 but doubles copying, and hurts above 2; the rung order holds at every $w$.
+
+\begin{figure}[!tb]\centering\setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}r cccccccc@{}}
+ & {\scriptsize Cab} & {\scriptsize Sedan} & {\scriptsize SUV} & {\scriptsize Convertible} & {\scriptsize Coupe} & {\scriptsize Hatchback} & {\scriptsize Wagon} & {\scriptsize Van} \\
+\raisebox{3.2ex}{\scriptsize real} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r0.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r1.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r2.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r3.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r4.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r5.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r6.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/r7.jpg} \\
+\raisebox{3.2ex}{\scriptsize UNet} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u0.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u1.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u2.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u3.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u4.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u5.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u6.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/u7.jpg} \\
+\raisebox{3.2ex}{\scriptsize DiT} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d0.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d1.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d2.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d3.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d4.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d5.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d6.jpg} & \includegraphics[width=.078\linewidth]{figures/summary/gen/d7.jpg} \\
+\end{tabular}
+\caption{Oracle rung, seed 0, one uncurated sample per body type for the same requested model (Dodge Dakota Club Cab 2007, Buick Verano 2012, GMC Acadia 2012, Ferrari 458 Italia 2012, Spyker C8 2009, Volvo C30 2012, Audi 100 Wagon 1994, GMC Savana 2012). Top: a real train image of the model, for reference (the generator receives only the label).}\label{fig:samples}
+\end{figure}
+
+% ===========================================================================
+\section{Conclusions and current work}
+% ===========================================================================
+\begin{itemize}
+\item \textbf{Known $K$:} \ksub{} is the strongest subclass-discovery method we have measured, on three benchmarks, without collapsing within-subclass variation. The gain over frozen DINOv3-L is consistent but modest (+.02--.03 ACC), and most remaining failures are near-twins that the frozen features already confuse.
+\item \textbf{Unknown $K$:} the bottleneck is the estimate of $K$, not the embedding. Over-split training helps the embedding where subclasses are distinct (CIFAR-100), but no readout turns that into better final clusters, and no estimator works on every dataset.
+\item \textbf{Generation:} with DiT the generator is no longer the bottleneck, and generation quality is set by the accuracy of the conditioning labels. Better subclass discovery will therefore help generation in proportion to its label accuracy.
+\item \textbf{In progress:} BREEDS dataset (\ksub{} with known and unknown $K$, stability estimator, settings fixed on val); an effect-size split criterion for $K$, fixed in advance; DiT cluster rungs re-sampled at the val-chosen guidance $w=1$; stronger generators (SiT + REPA, RAE) and example-guided generation (use case B).
+\end{itemize}
+
+{\scriptsize
+\begin{multicols}{2}
+\bibliographystyle{plainnat}
+\setlength{\bibsep}{0pt}
+\bibliography{references}
+\end{multicols}}
+
+% ===========================================================================
+\clearpage
+\appendix
+\setcounter{table}{0}\renewcommand{\thetable}{S\arabic{table}}
+\section{Supplementary: all representation metrics (R1--R5)}\label{sec:supp}
+% ===========================================================================
+Tables~\ref{tab:supp-body}--\ref{tab:supp-cifar} extend Table~\ref{tab:sota} to every representation metric, on test, macro-averaged over coarse classes (classes with $K_c=1$ are left out of the clustering columns). All rows are computed by the same evaluation code on the same splits (interactive versions: \rlink{maskcon-new}{Cars body type}, \rlink{make}{Cars make}, \rlink{cifar}{CIFAR-100}); the numbers in Table~\ref{tab:sota} are the ACC oracle $K_c$, ACC $\Khat_c$ and ARI boot columns here.
+\textbf{R1} coarse kNN@20 accuracy and linear-probe accuracy (O1).
+\textbf{R2 within class} uses the fine labels as a probe of how much subclass information the embedding holds: Recall@1 of the nearest same-class neighbour and a linear fine probe trained within each coarse class.
+\textbf{R2 oracle $K_c$ / $\Khat_c$}: per-class $k$-means (PCA-50) with the true $K_c$ or the silhouette estimate, scored by Hungarian ACC, NMI and ARI; $\Khat$ is the mean estimate (to compare with the mean $K_c$ in each caption).
+\textbf{R3} mean squared distances: d$_0$ within a subclass, d$_1$ between subclasses of the same class, d$_2$ between classes; lower d$_0$/d$_1$ means better-separated subclasses, lower d$_1$/d$_2$ means subclasses are close relative to the class gap.
+\textbf{R4} var ratio: within-subclass over within-class variance (O3; lower is tighter, near 0 would be collapse).
+\textbf{R5} ARI between $k$-means runs with different seeds and across bootstrap resamples (stability).
+R3 and R4 are diagnostics with no preferred direction and are not ranked; $\Khat$ is judged by its distance to $K_c$. \best{best}, \second{second best} method in each ranked column. Fine-tuned baselines are scored on their backbone features (SCGM: backbone, not head); multi-seed rows are means of seed-level macro values. Diffusion maps were scored only on R2 and R5. As in Table~\ref{tab:sota}, \ksub{} is trained with $K_c$, so its $\Khat_c$ columns are not label-free. Conflicting images are excluded from every split.
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Cars body type (8 coarse / 196 fine, mean $K_c$ 24.5, 211 conflicting images excluded). \best{best}, \second{second best} per ranked column.}\label{tab:supp-body}
+\begin{tabular}{@{}l cc cc ccc cccc cc c cc@{}}
+\toprule
+ & \multicolumn{2}{c}{R1 coarse} & \multicolumn{2}{c}{R2 within class} & \multicolumn{3}{c}{R2 oracle $K_c$} & \multicolumn{4}{c}{R2 silhouette $\Khat_c$} & \multicolumn{2}{c}{R3} & R4 & \multicolumn{2}{c}{R5} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(lr){9-12}\cmidrule(lr){13-14}\cmidrule(lr){15-15}\cmidrule(l){16-17}
+Method & kNN\up & probe\up & R@1\up & probe\up & ACC\up & NMI\up & ARI\up & ACC\up & NMI\up & ARI\up & $\Khat$ & d$_0$/d$_1$ & d$_1$/d$_2$ & var & seeds\up & boot\up \\
+\midrule
+\multicolumn{17}{@{}l}{\itshape Frozen encoders} \\
+CLIP-L & .890 & .928 & .823 & .912 & .674 & .771 & .597 & .510 & .714 & .483 & 13.8 & .668 & .857 & .678 & .741 & .701 \\
+DINOv3-B & .932 & .953 & \second{.934} & \second{.950} & .727 & .830 & .658 & .659 & .807 & .601 & 20.4 & .507 & .858 & .521 & .865 & .829 \\
+DINOv3-L & .944 & \best{.973} & \best{.935} & \second{.950} & .800 & .886 & \second{.759} & .660 & .848 & .641 & 17.0 & .415 & .877 & .429 & .917 & \second{.874} \\
+DINOv3-L + diff.\ maps & -- & -- & -- & -- & \second{.812} & \best{.890} & .751 & \second{.703} & \second{.868} & \second{.659} & 17.6 & -- & -- & -- & \best{.998} & .864 \\
+\multicolumn{17}{@{}l}{\itshape Fine-tuned from DINOv3-B (seed 0)} \\
+SimCLR & .826 & .897 & .828 & .926 & .480 & .606 & .353 & .409 & .586 & .325 & 19.1 & .712 & .888 & .723 & .650 & .582 \\
+LeJEPA & .916 & .943 & .923 & .946 & .688 & .793 & .600 & .549 & .744 & .494 & 20.4 & .553 & .893 & .567 & .829 & .779 \\
+SupCon & .967 & .967 & .929 & \best{.952} & .728 & .830 & .658 & .656 & .816 & .609 & 19.8 & .551 & .812 & .565 & .851 & .814 \\
+MaskCon & .954 & .961 & .928 & \second{.950} & .692 & .798 & .598 & .575 & .765 & .521 & 20.2 & .558 & .856 & .572 & .844 & .796 \\
+FALCON & .963 & \second{.972} & .928 & \second{.950} & .702 & .810 & .615 & .613 & .787 & .549 & 20.0 & .595 & .811 & .609 & .824 & .785 \\
+GEORGE & \second{.973} & .971 & .911 & .947 & .690 & .804 & .613 & .597 & .774 & .542 & 21.1 & .593 & .642 & .606 & .830 & .764 \\
+SCGM-G & .928 & .941 & .914 & .939 & .655 & .766 & .554 & .523 & .733 & .466 & 21.8 & .649 & .902 & .662 & .791 & .739 \\
+\multicolumn{17}{@{}l}{\itshape Trained on DINOv3-L (mean of 3 seeds)} \\
+SCGM-G-L & .949 & .969 & .915 & .947 & .742 & .841 & .674 & .661 & .831 & .621 & 20.0 & .592 & .916 & .606 & .861 & .818 \\
+\ksub{} & \best{.974} & .971 & .929 & .944 & \best{.820} & \second{.887} & \best{.768} & \best{.731} & \best{.869} & \best{.702} & 17.7 & .473 & .937 & .487 & \second{.952} & \best{.951} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Cars make (49 / 189, mean $K_c$ 5.7 over the 30 makes with $K_c\ge2$, 154 excluded). \best{best}, \second{second best} per ranked column. The fine classifier is an upper reference: penultimate features of the ConvNeXt-T fine evaluator, trained with the fine labels on 128 px crops, so it is not ranked.}\label{tab:supp-make}
+\begin{tabular}{@{}l cc cc ccc cccc cc c cc@{}}
+\toprule
+ & \multicolumn{2}{c}{R1 coarse} & \multicolumn{2}{c}{R2 within class} & \multicolumn{3}{c}{R2 oracle $K_c$} & \multicolumn{4}{c}{R2 silhouette $\Khat_c$} & \multicolumn{2}{c}{R3} & R4 & \multicolumn{2}{c}{R5} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(lr){9-12}\cmidrule(lr){13-14}\cmidrule(lr){15-15}\cmidrule(l){16-17}
+Method & kNN\up & probe\up & R@1\up & probe\up & ACC\up & NMI\up & ARI\up & ACC\up & NMI\up & ARI\up & $\Khat$ & d$_0$/d$_1$ & d$_1$/d$_2$ & var & seeds\up & boot\up \\
+\midrule
+\multicolumn{17}{@{}l}{\itshape Frozen encoders} \\
+CLIP-L & .921 & .947 & .856 & .928 & .717 & .612 & .541 & .581 & .556 & .426 & 3.1 & .767 & .743 & .813 & .787 & .664 \\
+DINOv3-B & .949 & .973 & \second{.947} & \second{.969} & .717 & .613 & .526 & .619 & .554 & .439 & 6.5 & .630 & .744 & .690 & .924 & .837 \\
+DINOv3-L & .973 & \best{.983} & \best{.948} & .967 & \second{.782} & \second{.703} & \second{.634} & \second{.698} & \second{.650} & \second{.551} & 5.4 & .570 & .709 & .635 & \second{.959} & \second{.886} \\
+\multicolumn{17}{@{}l}{\itshape Fine-tuned from DINOv3-B (seed 0)} \\
+SimCLR & .813 & .929 & .869 & .945 & .583 & .423 & .324 & .478 & .420 & .287 & 7.3 & .778 & .847 & .821 & .844 & .709 \\
+LeJEPA & .938 & .964 & .942 & .966 & .683 & .568 & .472 & .593 & .557 & .433 & 7.7 & .670 & .780 & .727 & .914 & .800 \\
+SupCon & .968 & .975 & .946 & \second{.969} & .718 & .604 & .517 & .634 & .579 & .472 & 6.3 & .645 & .719 & .703 & .900 & .830 \\
+MaskCon & .953 & .972 & .946 & \best{.971} & .705 & .592 & .500 & .582 & .526 & .408 & 6.3 & .648 & .744 & .707 & .938 & .830 \\
+FALCON & .967 & .979 & .941 & .967 & .698 & .589 & .494 & .613 & .561 & .454 & 6.5 & .700 & .710 & .754 & .890 & .812 \\
+GEORGE & \second{.977} & \second{.982} & .938 & .968 & .746 & .652 & .563 & .638 & .610 & .495 & 6.5 & .678 & .653 & .734 & .924 & .829 \\
+\multicolumn{17}{@{}l}{\itshape Trained on DINOv3-L (mean of 3 seeds)} \\
+\ksub{} & \best{.980} & .979 & .936 & .959 & \best{.803} & \best{.710} & \best{.649} & \best{.789} & \best{.705} & \best{.639} & 5.2 & .656 & .794 & .707 & \best{.988} & \best{.981} \\
+\multicolumn{17}{@{}l}{\itshape Reference (uses fine labels)} \\
+fine classifier (128 px) & .901 & .860 & .922 & .929 & .928 & .827 & .829 & .849 & .792 & .764 & 5.2 & .526 & .824 & .601 & .967 & .921 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{CIFAR-100 (20 / 100, $K_c=5$, 90 excluded). \best{best}, \second{second best} per ranked column. The \ksub{} row is the earlier configuration ($\tau_a$ 0.05, EMA prototypes), as in Table~\ref{tab:sota}.}\label{tab:supp-cifar}
+\begin{tabular}{@{}l cc cc ccc cccc cc c cc@{}}
+\toprule
+ & \multicolumn{2}{c}{R1 coarse} & \multicolumn{2}{c}{R2 within class} & \multicolumn{3}{c}{R2 oracle $K_c$} & \multicolumn{4}{c}{R2 silhouette $\Khat_c$} & \multicolumn{2}{c}{R3} & R4 & \multicolumn{2}{c}{R5} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(lr){9-12}\cmidrule(lr){13-14}\cmidrule(lr){15-15}\cmidrule(l){16-17}
+Method & kNN\up & probe\up & R@1\up & probe\up & ACC\up & NMI\up & ARI\up & ACC\up & NMI\up & ARI\up & $\Khat$ & d$_0$/d$_1$ & d$_1$/d$_2$ & var & seeds\up & boot\up \\
+\midrule
+\multicolumn{17}{@{}l}{\itshape Frozen encoders} \\
+CLIP-L & .874 & .910 & .782 & .914 & .547 & .365 & .274 & .426 & .240 & .190 & 3.4 & .835 & .872 & .863 & .810 & .659 \\
+DINOv3-B & .943 & .938 & .894 & .946 & .849 & .727 & .699 & .738 & .705 & .636 & 6.1 & .790 & .916 & .824 & .938 & .857 \\
+DINOv3-L & .964 & \second{.966} & .923 & \second{.961} & .892 & .800 & .777 & .778 & .764 & \second{.706} & 5.8 & .733 & .921 & .773 & .963 & .891 \\
+\multicolumn{17}{@{}l}{\itshape Fine-tuned from DINOv3-B (seed 0)} \\
+SimCLR & .893 & .923 & .828 & .928 & .697 & .529 & .487 & .630 & .522 & .457 & 5.7 & .829 & .918 & .858 & .868 & .729 \\
+LeJEPA & .946 & .952 & .896 & .946 & .838 & .716 & .692 & .733 & .684 & .624 & 5.8 & .733 & .927 & .773 & .938 & .869 \\
+SupCon & .966 & .963 & .919 & .953 & .879 & .778 & .762 & .772 & .739 & .677 & 4.7 & .733 & .900 & .773 & .969 & .897 \\
+MaskCon & .965 & .960 & .923 & .952 & .884 & .789 & .772 & .775 & .741 & .682 & 4.7 & .723 & .916 & .764 & \second{.970} & \second{.902} \\
+FALCON & .967 & \second{.966} & .918 & .951 & .876 & .781 & .762 & \second{.788} & .751 & .696 & 4.8 & .694 & .861 & .737 & .951 & \second{.902} \\
+GEORGE & .966 & .964 & .913 & .950 & .862 & .763 & .739 & .761 & .731 & .666 & 4.7 & .705 & .786 & .747 & .955 & .888 \\
+SCGM-G & .962 & .962 & .914 & .953 & .874 & .762 & .742 & .755 & .716 & .658 & 5.8 & .781 & .940 & .816 & .959 & .871 \\
+\multicolumn{17}{@{}l}{\itshape Trained on DINOv3-L (mean of 3 seeds)} \\
+SCGM-G-L & \best{.978} & \best{.979} & \best{.935} & \best{.965} & \second{.905} & \second{.828} & \second{.815} & .759 & \second{.775} & .698 & 7.8 & .756 & .948 & .794 & .955 & .891 \\
+\ksub{} & \second{.968} & .951 & \second{.928} & .949 & \best{.919} & \best{.840} & \best{.835} & \best{.918} & \best{.841} & \best{.836} & 5.0 & .683 & .998 & .728 & \best{.998} & \best{.990} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+
+% ===========================================================================
+\clearpage
+\section{Supplementary: unknown \texorpdfstring{$K$}{K}, all representation metrics}\label{sec:supp-unknownk}
+% ===========================================================================
+Table~\ref{tab:supp-unknownk} gives every R1--R5 metric for the best unknown-$K$ version of \ksub{} (a2f, Section~\ref{sec:unknown}) next to the two comparisons that matter: frozen DINOv3-L clustered with the same estimate $\Khat_c$ (the training-free alternative), and \ksub{} trained with the true $K_c$ (what a perfect estimate of $K$ would give). The metrics are those of Tables~\ref{tab:supp-body}--\ref{tab:supp-cifar}; two columns are added for the clusters the method actually outputs: \emph{ACC own} (Hungarian accuracy of the final clusters, with the method's own number of clusters) and \emph{K err} (mean $|\Khat_c-K_c|$ of that number). Frozen DINOv3-L and a2f use the same estimate $\Khat_c$, so their K err is equal. Note that the R2 $\Khat_c$ columns use the fixed evaluation protocol (silhouette, at most 25 clusters), not the run's own estimate. Per-seed values: \rlink{unk}{Unknown K} tab.
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{1.5pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Unknown $K$ on test, all R1--R5 metrics (3 seeds for the trained rows). \best{Better} of the two unknown-$K$ methods per dataset where they differ at three decimals; known $K$ is a reference and is not ranked. Conflicting images excluded (Cars body type 211, Cars make 154, CIFAR-100 90). As in Table~\ref{tab:sota}, the CIFAR-100 known-$K$ row is the earlier configuration.}\label{tab:supp-unknownk}
+\begin{tabular}{@{}l cc cc ccc cccc cc c cc cc@{}}
+\toprule
+ & \multicolumn{2}{c}{R1 coarse} & \multicolumn{2}{c}{R2 within} & \multicolumn{3}{c}{R2 oracle $K_c$} & \multicolumn{4}{c}{R2 $\Khat_c$ (silhouette)} & \multicolumn{2}{c}{R3} & R4 & \multicolumn{2}{c}{R5} & \multicolumn{2}{c}{own output} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(lr){9-12}\cmidrule(lr){13-14}\cmidrule(lr){15-15}\cmidrule(lr){16-17}\cmidrule(l){18-19}
+Method & kNN\up & probe\up & R@1\up & probe\up & ACC\up & NMI\up & ARI\up & ACC\up & NMI\up & ARI\up & $\Khat$ & d$_0$/d$_1$ & d$_1$/d$_2$ & var & seeds\up & boot\up & ACC\up & K err\dn \\
+\midrule
+\multicolumn{19}{@{}l}{\itshape Cars body type (mean $K_c$ 24.5, $\Khat_c$ by silhouette)} \\
+frozen DINOv3-L & .944 & .973 & \best{.935} & \best{.950} & .800 & \best{.886} & \best{.759} & .660 & .848 & .641 & 17.0 & .415 & .877 & .429 & \best{.917} & .874 & \best{.719} & 5.42 \\
+\ksub{} a2f & \best{.974} & \best{.976} & .929 & .947 & \best{.810} & .872 & .748 & \best{.679} & \best{.858} & \best{.673} & 18.3 & .449 & .922 & .462 & .909 & \best{.890} & .713 & 5.42 \\
+\ksub{}, known $K$ (ref.) & .974 & .971 & .929 & .944 & .820 & .887 & .768 & .731 & .869 & .702 & 17.7 & .473 & .937 & .487 & .952 & .951 & .813 & 0.00 \\
+\multicolumn{19}{@{}l}{\itshape Cars make (mean $K_c$ 5.7, silhouette)} \\
+frozen DINOv3-L & \best{.973} & \best{.983} & \best{.948} & \best{.967} & .782 & .703 & .634 & .698 & .650 & .551 & 5.4 & .570 & .709 & .635 & \best{.959} & \best{.886} & .705 & 2.03 \\
+\ksub{} a2f & .960 & .981 & .938 & .963 & \best{.802} & \best{.711} & \best{.646} & \best{.715} & \best{.706} & \best{.608} & 6.5 & .636 & .794 & .692 & .953 & .849 & .705 & 2.03 \\
+\ksub{}, known $K$ (ref.) & .980 & .979 & .936 & .959 & .803 & .710 & .649 & .789 & .705 & .639 & 5.2 & .656 & .794 & .707 & .988 & .981 & .801 & 0.00 \\
+\multicolumn{19}{@{}l}{\itshape CIFAR-100 ($K_c=5$, stability)} \\
+frozen DINOv3-L & .964 & \best{.966} & \best{.923} & \best{.961} & \best{.892} & .800 & .777 & .778 & .764 & .706 & 5.8 & .733 & .921 & .773 & .963 & .891 & \best{.791} & 0.85 \\
+\ksub{} a2f & \best{.965} & .915 & .922 & .949 & .886 & \best{.807} & \best{.789} & \best{.858} & \best{.809} & \best{.782} & 5.3 & .692 & 1.00 & .737 & \best{.995} & \best{.978} & .788 & 0.85 \\
+\ksub{}, known $K$ (ref.) & .968 & .951 & .928 & .949 & .919 & .840 & .835 & .918 & .841 & .836 & 5.0 & .683 & .998 & .728 & .998 & .990 & .918 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\textbf{Reading.} a2f makes the embedding easier to cluster with a label-free $K$, strongly on CIFAR-100 (R2 $\Khat_c$ ACC .778 $\to$ .858, ARI boot .891 $\to$ .978) and mildly on Cars (.660 $\to$ .679 body type, .698 $\to$ .715 make). The coarse structure is mostly kept, except the coarse probe on CIFAR-100 (.966 $\to$ .915). Its ACC own, however, stays at the frozen level (.713 / .705 / .788 vs .719 / .705 / .791), far below known $K$ (.813 / .801 / .918): the readout with the estimated $K$, not the embedding, limits the final clusters.
+
+% ===========================================================================
+\section{Supplementary: all generation metrics}\label{sec:supp-gen}
+% ===========================================================================
+Table~\ref{tab:supp-gen} lists every generation metric for every generator we scored on Cars body type (test, 3 seeds, 8{,}000 samples in train prevalence, guidance $w=1.5$, 25 DDIM steps). Evaluators are disjoint from the encoders used for conditioning; samples and per-seed values are in the \rlink{gen}{Generation} tab. \textbf{G1} realism: FID and KID on Inception features, and recall (the share of real images covered by the samples). \textbf{G2}: share of samples that a classifier assigns to the requested coarse class. \textbf{G3}: distance between the generated and real subclass mix inside each coarse class (TV, KL). \textbf{G4}: share of subclasses (and of rare subclasses, the bottom quartile by train count) that receive at least 5 confidently classified samples. \textbf{G5}: within-subclass quality in CLIP space: excess KID over a real-vs-real ceiling (0 = as good as real) and coverage relative to real (1 = as good as real). \textbf{G6} (cluster-conditioned generators only): generated groups matched to real subclasses by KID; mean matched KID, purity of each group's subclass histogram, and the number of real subclasses left unmatched. \textbf{G7}: share of samples that are near-copies of a training image (SSCD); real test images give .130, so values near it mean no copying. \textbf{CAS}: accuracy on real test images of a probe trained only on generated images, for the coarse class and for the subclass. \textbf{E1}: share of samples recognised as the requested subclass (only when the true subclass is requested).
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{1.8pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{All generation metrics, Cars body type, test, mean of 3 seeds (KID $\times10^3$). \best{best}, \second{second best} among the cluster-conditioned DiT generators; bounds, the UNet and real images are not ranked. Real images: a held-out half of test scored as if generated (G1, G3--G5), the real-train CAS ceiling, the evaluator's accuracy on real val (E1) and the G7 null of real test images. 211 conflicting images excluded.}\label{tab:supp-gen}
+\begin{tabular}{@{}l ccc c cc cc cc ccc c cc c@{}}
+\toprule
+ & \multicolumn{3}{c}{G1} & G2 & \multicolumn{2}{c}{G3} & \multicolumn{2}{c}{G4} & \multicolumn{2}{c}{G5} & \multicolumn{3}{c}{G6} & G7 & \multicolumn{2}{c}{CAS} & E1 \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-14}\cmidrule(lr){15-15}\cmidrule(lr){16-17}\cmidrule(l){18-18}
+Generator & FID\dn & KID\dn & rec.\up & coarse\up & TV\dn & KL\dn & cov.\up & rare\up & exc.\dn & cov.\up & KID\dn & pur.\up & unm.\dn & copies & coarse\up & sub.\up & acc.\up \\
+\midrule
+\multicolumn{18}{@{}l}{\itshape DiT-B/2: bounds} \\
+coarse only (lower bound) & 11.1 & 6.27 & .450 & .803 & .253 & .237 & .780 & .721 & 1.46 & .105 & -- & -- & -- & .038 & .807 & .067 & -- \\
+oracle (upper bound) & 11.9 & 6.84 & .414 & .847 & .056 & .013 & 1.00 & 1.00 & 1.03 & .274 & 1.08 & .886 & 0.0 & .115 & .866 & .747 & .814 \\
+\multicolumn{18}{@{}l}{\itshape DiT-B/2: cluster labels} \\
+SimCLR clusters & \best{11.4} & \best{6.53} & .400 & \best{.864} & .128 & .063 & .990 & .981 & 1.06 & .238 & 1.35 & .631 & \best{0.0} & .115 & .853 & .485 & -- \\
+DINOv3-L clusters, $\Khat$ & \second{11.7} & 6.80 & \best{.418} & \second{.852} & .096 & .043 & .990 & .990 & 1.03 & .272 & \best{1.13} & .774 & 2.4 & .109 & .867 & .618 & -- \\
+DINOv3-B clusters & 11.8 & \second{6.79} & .411 & \second{.852} & .096 & .041 & \second{.994} & .989 & \best{1.01} & \second{.273} & 1.24 & .769 & \best{0.0} & .111 & .866 & .617 & -- \\
+DINOv3-L clusters & 11.9 & 6.84 & .411 & .851 & \second{.084} & \second{.037} & \best{.995} & \best{.994} & \second{1.02} & \best{.277} & 1.23 & \second{.805} & \best{0.0} & .110 & \best{.870} & \second{.662} & -- \\
+\ksub{} clusters & 11.9 & 6.95 & \second{.414} & .840 & \best{.079} & \best{.029} & \best{.995} & \second{.992} & 1.04 & \second{.273} & \second{1.20} & \best{.808} & \best{0.0} & .100 & \second{.869} & \best{.666} & -- \\
+\multicolumn{18}{@{}l}{\itshape Latent UNet (first generator, not ranked)} \\
+coarse only & 22.5 & 15.77 & .419 & .720 & .265 & .272 & .684 & .579 & 3.09 & .009 & -- & -- & -- & .031 & -- & -- & -- \\
+DINOv3-B clusters, $\Khat$ & 21.2 & 14.49 & .479 & .718 & .143 & .079 & .953 & .931 & 2.81 & .021 & 2.98 & .622 & 0.8 & .165 & -- & -- & -- \\
+DINOv3-L clusters, $\Khat$ & 21.1 & 14.44 & .483 & .728 & .149 & .079 & .945 & .893 & 2.81 & .016 & 2.92 & .620 & 2.4 & .152 & -- & -- & -- \\
+DINOv3-B clusters & 20.8 & 14.23 & .484 & .728 & .151 & .085 & .945 & .926 & 2.83 & .016 & 3.03 & .611 & 0.0 & .154 & -- & -- & -- \\
+DINOv3-L clusters & 21.2 & 14.47 & .480 & .719 & .148 & .085 & .955 & .913 & 2.80 & .016 & 3.03 & .635 & 0.0 & .162 & -- & -- & -- \\
+oracle & 21.2 & 14.56 & .485 & .720 & .130 & .060 & .973 & .936 & 2.82 & .017 & 2.96 & .704 & 0.0 & .164 & -- & -- & .539 \\
+\midrule
+real images (reference) & 5.0 & 0.01 & .797 & -- & .049 & .008 & 1.00 & 1.00 & 0.01 & 1.03 & -- & -- & -- & .130 & -- & .873 & .847 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\end{document}
