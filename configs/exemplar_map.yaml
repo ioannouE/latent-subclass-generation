@@ -1,0 +1,13 @@
+# Same-subclass retrieval of the trained exemplar embeddings on val (docs/EXPERIMENT_EXEMPLAR.md, M2): as configs/exemplar_gate.yaml.
+#   CONFIG=configs/exemplar_map.yaml sbatch slurm/exemplar_gate.sh
+datasets:                        # the verdict line repeats the frozen gate; only the mAP of z is new
+  - {data_config: configs/data.yaml, labels: maskcon_new, crop_size: 256, report_dir: exemplar_map_maskcon_new_val}
+  - {data_config: configs/data_cifar100.yaml, labels: cifar100, crop_size: 32, report_dir: exemplar_map_val}
+encoders: [dinov3_large, exemplar_chain_large_s0, exemplar_chain_large_s1, exemplar_chain_large_s2, exemplar_cos_large_s0, exemplar_cos_large_s1, exemplar_cos_large_s2]
+n_neighbors: 15                  # kNN graph, as docs/EXPERIMENT_CLUSTERING.md (not tuned)
+steps: [1, 2, 4, 8]
+n_boot: 1000
+n_jobs: 8                        # = --cpus-per-task in slurm/exemplar_gate.sh
+seed: 0
+decision:
+  min_gain: 0.02

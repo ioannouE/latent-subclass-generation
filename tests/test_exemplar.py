@@ -1,10 +1,12 @@
 """Exemplar similarities (lsgen/methods/exemplar.py) and same-subclass retrieval (lsgen/eval/retrieval.py)."""
 import numpy as np
+import torch
 from sklearn.metrics import average_precision_score
 
 from lsgen.eval.clustering import knn_graph
 from lsgen.eval.retrieval import retrieval_scores
-from lsgen.methods.exemplar import chained, self_tuned
+from lsgen.methods.exemplar import chained, self_tuned, train_similarity
+from lsgen.methods.repr.ksub.losses import batch_weights, exemplar_loss, pair_loss, variance_floor
 
 
 def arcs(n):
@@ -51,3 +53,37 @@ def test_chained_is_the_matrix_power():
     enter = np.where(s >= np.sort(s, 1)[:, [-4]], s, 0)
     want = enter / enter.sum(1, keepdims=True) @ np.linalg.matrix_power(p, 3) / a.sum(1)
     assert np.allclose(chained(x[:3], x, [3], 4)[3], want)
+
+
+def test_train_similarity_links_the_arc_where_cosine_crosses_over():
+    x, arc = arcs(60)
+    same = (arc[:, None] == arc[None]) & ~np.eye(len(x), dtype=bool)
+    for kind in ("chained", "cosine"):
+        s = train_similarity(x, kind, n_neighbors=5)
+        assert np.allclose(s.max(1), 1) and (np.diag(s) == 0).all()
+    s = train_similarity(x, "chained", n_neighbors=5)
+    assert s[~same].max() == 0  # the graph of the arcs is not connected: no weight across
+    assert s[30, 31] > s[30, 45] > 0  # fades along the arc
+
+
+def test_exemplar_loss_prefers_the_target_neighbours():
+    coarse = torch.tensor([0, 0, 0, 0, 1, 1])
+    g = torch.tensor([0, 0, 1, 1, 2, 2])
+    w = ((g[:, None] == g[None]) & ~torch.eye(6, dtype=torch.bool)).float()
+    z = torch.nn.functional.one_hot(g, 4).float()
+    swapped = z[[0, 2, 1, 3, 4, 5]]
+    assert pair_loss(z, coarse, w) < pair_loss(swapped, coarse, w)
+    f = torch.nn.functional.normalize(torch.randn(6, 4, generator=torch.Generator().manual_seed(0)), dim=1)
+    x = f.clone().requires_grad_()
+    loss, _ = exemplar_loss(x, f, coarse, w, {"coarse": 0.1, "sub": 1.0, "var": 1.0})
+    loss.backward()
+    assert torch.isfinite(x.grad).all() and x.grad.abs().sum() > 0
+    assert variance_floor(f, f, torch.ones(6, 1)) == 0 and variance_floor(0.1 * f, f, torch.ones(6, 1)) > 0.9
+
+
+def test_batch_weights_match_the_class_matrices():
+    coarse = torch.tensor([0, 1, 0, 1, 0])
+    sims = [torch.arange(9.0).view(3, 3), 10 + torch.arange(4.0).view(2, 2)]
+    position = torch.tensor([0, 0, 1, 1, 2])
+    w = batch_weights(sims, position, coarse, torch.tensor([4, 1, 0]))
+    assert torch.equal(w, torch.tensor([[8.0, 0, 6], [0, 10, 0], [2, 0, 0]]))

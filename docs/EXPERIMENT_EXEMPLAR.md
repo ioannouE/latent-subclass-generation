@@ -78,8 +78,50 @@ DINOv3-L with k-means, frozen + diffusion maps, `a2f`; known-K ksub as the upper
 below either by more than that on the other. Otherwise stop, and use the chained similarity training-free (M3). If `exemplar_cos` is within one seed
 std of `exemplar`, chaining is not what helps, and that is reported.
 
+**Notes added before any run.**
+- On Cars val the diffusion reference is void: its ACC K-hat is 0.277 (about 100 val images per class are too few for its eigengap), so there the rule
+  rests on k-means (0.686). On CIFAR-100 val diffusion is the harder reference (0.799 vs k-means 0.679), and `a2f` has 0.872 ± 0.009. The rule is unchanged.
+- L_var skips anchors whose weights amount to fewer than 2 images, (sum w)^2 / sum w^2 < 2 (ksub's bar of 2 images per group).
+
+**Code.** `scripts/train_exemplar.py`, `configs/exemplar_{maskcon_new,cifar100}.yaml`; runs `exemplar_{chain,cos}_large_s<seed>` (`chain` = `exemplar` above).
+```
+CONFIG=configs/exemplar_maskcon_new.yaml sbatch slurm/train_exemplar.sh                       # and exemplar_cifar100.yaml
+CONFIG=configs/eval_repr_exemplar_maskcon_new_val.yaml sbatch slurm/eval_representation.sh    # and ..._cifar100_val.yaml
+CONFIG=configs/exemplar_map.yaml sbatch slurm/exemplar_gate.sh                                # mAP of z
+```
+
 **Risks, stated in advance.**
 - Cars batches hold 32 images per body type, of up to 50 subclasses: many anchors have no true partner in the batch, and row normalisation then puts the
   full weight on a wrong one. Known-K ksub has the same problem; batch 1024 runs exist (docs/EXPERIMENT_KSUB.md).
 - The targets are fixed and label-free, so z can at best absorb the chained similarity; if z's mAP stays below frozen `chain8`, training lost some of it.
 - Subclasses DINO confuses stay confused; R2 ACC K-hat still estimates K at scoring time, and Cars val is small.
+
+**Result (11 Dec 2026; jobs 502209/502210 training, 502219/502220 R1-R5, 502213 mAP; git `7d5b2bd`-dirty): the rule passes, `exemplar` goes to test.**
+`reports/exemplar_maskcon_new_val/`, `reports/cifar100/exemplar_val/`, `reports/{,cifar100/}exemplar_map*_val/` (the verdict line in the map reports repeats
+M0). Val, mean ± std of 3 seeds; conflicting images excluded (211 / 90). Frozen, `a2f`: existing reports.
+
+| Cars `maskcon_new` | ACC K-hat | ACC oracle K | NMI K-hat | ARI boot | var ratio | coarse probe | mAP cosine | mAP chain8 |
+|---|---|---|---|---|---|---|---|---|
+| frozen, k-means | 0.686 | 0.810 | 0.868 | **0.772** | **0.421** | 0.974 | 0.800 | **0.858** |
+| `a2f` | 0.691 ± 0.025 | 0.817 ± 0.021 | 0.877 | 0.752 | 0.467 | 0.965 | - | - |
+| `exemplar_cos` | 0.732 ± 0.009 | 0.819 ± 0.005 | 0.888 | 0.770 | 0.456 | **0.977** | 0.803 | 0.853 |
+| **`exemplar`** | **0.735 ± 0.0004** | **0.846 ± 0.005** | **0.904** | 0.753 | 0.501 | 0.967 | 0.848 | 0.847 |
+
+| CIFAR-100 | ACC K-hat | ACC oracle K | NMI K-hat | ARI boot | var ratio | coarse probe | mAP cosine | mAP chain8 |
+|---|---|---|---|---|---|---|---|---|
+| frozen, k-means | 0.679 | 0.893 | 0.726 | 0.846 | 0.773 | 0.967 | 0.765 | **0.851** |
+| frozen, diffusion maps | 0.799 | 0.867 | - | - | - | - | - | - |
+| `a2f` | **0.872 ± 0.009** | 0.894 ± 0.011 | **0.830** | **0.959** | **0.735** | 0.918 | - | - |
+| `exemplar_cos` | 0.756 ± 0.008 | **0.908 ± 0.013** | 0.770 | 0.868 | 0.745 | **0.969** | 0.791 | 0.848 |
+| **`exemplar`** | 0.797 ± 0.008 | 0.902 ± 0.001 | 0.784 | 0.911 | 0.773 | 0.966 | 0.845 | 0.848 |
+
+- **Rule:** Cars +0.049 over k-means, 2 x std = 0.001 (diffusion void). CIFAR-100: +0.117 over k-means, -0.002 against diffusion, within 2 x std = 0.016.
+- **The Cars pass is weak evidence.** Seed std measures only retraining, not which val images there are: the bootstrap intervals overlap
+  (frozen [0.683, 0.790], `exemplar` seeds about [0.711, 0.804]), and 0.0004 from 3 seeds is probably luck. The rule should have included image sampling.
+- **Training adds nothing over chaining the frozen features.** Cosine on z (0.848 / 0.845) is far above frozen cosine but below frozen `chain8`
+  (0.858 / 0.851), and chaining z does not recover it. This is the risk stated above: z absorbs the target, with some loss. On CIFAR-100, training-free
+  diffusion maps also match it on ACC K-hat.
+- **Is chaining what helps?** CIFAR-100 ACC K-hat: yes (+0.041 over `exemplar_cos`). Cars ACC K-hat: not separable (+0.003; inside `cos`'s std, outside
+  `exemplar`'s). Chaining does help Cars at oracle K (+0.028) and mAP on both, but not CIFAR-100 oracle K.
+- **Against `a2f`:** Cars +0.044 (a2f std 0.025), CIFAR-100 -0.076. `exemplar` keeps the coarse probe on CIFAR-100 that `a2f` loses (0.966 vs 0.918).
+- The last-epoch checkpoint is scored; no selection on val metrics.

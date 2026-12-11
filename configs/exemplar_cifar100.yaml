@@ -1,0 +1,22 @@
+# Exemplar ksub, cifar100 (docs/EXPERIMENT_EXEMPLAR.md, M2): ksub's losses with a label-free similarity between images in place of prototypes, so no K.
+# Everything not about the similarity is as a2f in configs/ksub_cifar100_merge.yaml. Val only, rule fixed before any run.
+#   CONFIG=configs/exemplar_cifar100.yaml sbatch slurm/train_exemplar.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+tag: _large                    # run names exemplar_<method>_large_s<seed>
+backbone: dinov3_large         # frozen; clean cached features
+crop: native_32
+methods:
+  chain: {similarity: chained, coarse: 0.1, sub: 1.0, var: 1.0}   # chained through the 15-NN graph
+  cos: {similarity: cosine, coarse: 0.1, sub: 1.0, var: 1.0}      # ablation: no chaining
+seeds: [0, 1, 2]
+classes_per_batch: 20           # every superclass in every batch
+per_class: 16                  # batch 320
+hidden: 2048
+tau: 0.1                       # L_sub softmax temperature
+temperature: 0.1               # L_coarse (SupCon)
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)

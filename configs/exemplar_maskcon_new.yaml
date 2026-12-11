@@ -1,0 +1,22 @@
+# Exemplar ksub, maskcon_new (docs/EXPERIMENT_EXEMPLAR.md, M2): ksub's losses with a label-free similarity between images in place of prototypes, so no K.
+# Everything not about the similarity is as a2f in configs/ksub_maskcon_new_merge.yaml. Val only, rule fixed before any run.
+#   CONFIG=configs/exemplar_maskcon_new.yaml sbatch slurm/train_exemplar.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+tag: _large                    # run names exemplar_<method>_large_s<seed>
+backbone: dinov3_large         # frozen; clean cached features
+crop: bbox15_256
+methods:
+  chain: {similarity: chained, coarse: 0.1, sub: 1.0, var: 1.0}   # chained through the 15-NN graph
+  cos: {similarity: cosine, coarse: 0.1, sub: 1.0, var: 1.0}      # ablation: no chaining
+seeds: [0, 1, 2]
+classes_per_batch: 8           # every body type in every batch
+per_class: 32                  # batch 256
+hidden: 2048
+tau: 0.1                       # L_sub softmax temperature
+temperature: 0.1               # L_coarse (SupCon)
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)

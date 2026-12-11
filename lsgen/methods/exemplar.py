@@ -33,3 +33,19 @@ def chained(q, x, steps, n_neighbors=15):
         if t in steps:
             out[t] = p.T.toarray() / deg
     return out
+
+
+def train_similarity(x, kind, n_neighbors=15, steps=9, tau=0.05):
+    """(N, N) float32 target similarity between the train images of one coarse class, rows scaled to a maximum of 1, zero diagonal. "chained":
+    P^steps D^-1 of the kNN graph (as `chained`, but the walk starts at the image itself, so its entry hop is one more step); "cosine":
+    exp(cos / tau), no chaining."""
+    if kind == "chained":
+        a = knn_graph(x, n_neighbors)
+        deg = np.asarray(a.sum(1)).ravel()
+        s, p = np.diag(1 / deg), diags(1 / deg) @ a
+        for _ in range(steps):
+            s = p @ s
+    else:
+        s = np.exp(x @ x.T / tau)
+    np.fill_diagonal(s, 0)
+    return (s / s.max(1, keepdims=True)).astype(np.float32)
