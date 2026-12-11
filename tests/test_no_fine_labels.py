@@ -19,7 +19,7 @@ ALLOWED = {"lsgen/eval", "lsgen/data/stanford_cars.py", "lsgen/data/cifar100.py"
            "lsgen/data/labels.py", "scripts/reproduce_maskcon.py", "scripts/visualize_embeddings.py",
            "scripts/identity_check.py", "scripts/eval_geosub.py", "scripts/summarize_ksub.py", "scripts/compare_ksub_classes.py", "scripts/compare_k_estimators.py",
            "scripts/ksub_failures.py", "scripts/diagnose_geosub.py", "scripts/reconstruct_val.py", "scripts/oracle_labels.py", "scripts/cspec_gate.py",
-           "scripts/patch_rerank.py"}
+           "scripts/patch_rerank.py", "scripts/exemplar_gate.py"}
 
 
 def test_dataset_returns_only_image_and_make(tmp_path):

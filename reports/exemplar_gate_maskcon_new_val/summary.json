@@ -1,0 +1,56 @@
+{
+ "git_hash": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+ "created_utc": "2026-12-11T15:41:09+00:00",
+ "config": {
+  "datasets": [
+   {
+    "data_config": "configs/data.yaml",
+    "labels": "maskcon_new",
+    "crop_size": 256,
+    "report_dir": "exemplar_gate_maskcon_new_val"
+   },
+   {
+    "data_config": "configs/data_cifar100.yaml",
+    "labels": "cifar100",
+    "crop_size": 32,
+    "report_dir": "exemplar_gate_val"
+   }
+  ],
+  "encoders": [
+   "dinov3_large",
+   "dinov3_base",
+   "clip_l"
+  ],
+  "n_neighbors": 15,
+  "steps": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "n_boot": 1000,
+  "n_jobs": 8,
+  "seed": 0,
+  "decision": {
+   "min_gain": 0.02
+  },
+  "labels": "maskcon_new"
+ },
+ "config_path": "configs/exemplar_gate.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "053a42cff21ab0f03c69b2c250be3e71672b9ba87740686f3e78d7fd75912fea",
+ "excluded_conflicting_images": {
+  "train": 98,
+  "val": 12,
+  "test": 101
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "retrieval": 702
+ },
+ "table_git_hash": {
+  "retrieval": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty"
+ },
+ "split": "val",
+ "verdict": "go: gain_chain8 mAP gain over cosine maskcon_new +0.058 [+0.050, +0.066], cifar100 +0.086 [+0.083, +0.089]"
+}

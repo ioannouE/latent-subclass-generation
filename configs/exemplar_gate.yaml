@@ -1,0 +1,14 @@
+# Milestone 0 of docs/EXPERIMENT_EXEMPLAR.md: same-subclass retrieval within the coarse class, val queries against train images, for plain
+# cosine, the self-tuned kernel and similarity chained through neighbours. The decision rule was fixed before any run.
+#   sbatch slurm/exemplar_gate.sh
+datasets:                        # steps are chosen on the first; the second checks that choice
+  - {data_config: configs/data.yaml, labels: maskcon_new, crop_size: 256, report_dir: exemplar_gate_maskcon_new_val}
+  - {data_config: configs/data_cifar100.yaml, labels: cifar100, crop_size: 32, report_dir: exemplar_gate_val}
+encoders: [dinov3_large, dinov3_base, clip_l]  # the first decides; the others check that mAP orders encoders as R2 does
+n_neighbors: 15                  # kNN graph, as docs/EXPERIMENT_CLUSTERING.md (not tuned)
+steps: [1, 2, 4, 8]
+n_boot: 1000
+n_jobs: 8                        # = --cpus-per-task in slurm/exemplar_gate.sh
+seed: 0
+decision:
+  min_gain: 0.02
