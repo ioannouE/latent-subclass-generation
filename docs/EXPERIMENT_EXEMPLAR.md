@@ -125,3 +125,17 @@ M0). Val, mean ± std of 3 seeds; conflicting images excluded (211 / 90). Frozen
   `exemplar`'s). Chaining does help Cars at oracle K (+0.028) and mAP on both, but not CIFAR-100 oracle K.
 - **Against `a2f`:** Cars +0.044 (a2f std 0.025), CIFAR-100 -0.076. `exemplar` keeps the coarse probe on CIFAR-100 that `a2f` loses (0.966 vs 0.918).
 - The last-epoch checkpoint is scored; no selection on val metrics.
+
+**Test, scored once (12 Dec 2026; jobs 502839 / 502840, git `ec28906`).** `exemplar` only (`configs/eval_repr_exemplar_{maskcon_new,cifar100}_test.yaml`,
+`reports/exemplar_maskcon_new_test/`, `reports/cifar100/exemplar_test/`); frozen and `a2f` from `reports/{ksub_maskcon_new_a2f_test,cifar100/ksub_a2f_test}/`.
+No diffusion-map run on test exists. Conflicting images excluded (211 / 90). Mean ± std of 3 seeds; [ ] = bootstrap 95% CI (mean over seeds).
+
+| test | Cars ACC K-hat | ACC oracle K | NMI | ARI boot | CIFAR-100 ACC K-hat | ACC oracle K | NMI | ARI boot | coarse probe |
+|---|---|---|---|---|---|---|---|---|---|
+| frozen, k-means | 0.660 [0.641, 0.726] | 0.800 | 0.848 | 0.874 | 0.778 [0.693, 0.777] | 0.892 | 0.764 | 0.891 | 0.966 |
+| `a2f` | 0.679 ± 0.046 | 0.810 ± 0.026 | 0.858 | 0.890 | **0.858 ± 0.008** | 0.886 | **0.809** | **0.978** | 0.915 |
+| **`exemplar`** | **0.727 ± 0.007** [0.714, 0.761] | **0.830 ± 0.004** | **0.893** | **0.921** | 0.799 ± 0.009 [0.782, 0.821] | **0.901** | 0.781 | 0.940 | **0.967** |
+
+- **Cars: the val result holds.** +0.067 over frozen and +0.048 over `a2f`, with seed std 6x smaller than `a2f`'s; the intervals now barely overlap.
+- **CIFAR-100: +0.021 over frozen, -0.059 below `a2f`.** Frozen k-means is much higher on test (0.778) than on val (0.679), so the val gain was partly a weak val reference.
+- Without K anywhere in training, `exemplar` is the best label-free (K-hat) encoder on Cars and second to `a2f` on CIFAR-100, keeping the coarse probe that `a2f` loses.
