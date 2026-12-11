@@ -1,0 +1,38 @@
+# ksub hyperparameter sweep on BREEDS Living-17, known K, val only (docs/EXPERIMENT_BREEDS.md, "Living-17 sweep"): around cifar_best, the
+# assignment (tau_a, prototype refresh) and the loss weights, one change at a time. frozen / cifar_best / cars_final are existing runs.
+# Choice on val, fixed before any result: highest mean val ACC own; if cifar_best is within one seed std of it -> keep cifar_best.
+# Run: train the new arms, then R1-R5 on val, then the summary:
+#   CONFIG=configs/ksub_breeds_living17_tune.yaml METHODS="ta0025 r10 ta0025_r10 c003 c03 sub2 f05" sbatch slurm/train_ksub.sh
+#   CONFIG=configs/eval_repr_ksub_breeds_living17_tune_val.yaml sbatch slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_breeds_living17_tune.yaml
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17              # configs/labels.yaml: also picks the exclusion list
+tag: _large                    # run names ksub_<method>_large_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: center_224
+report_dir: ksub_tune_val           # under reports_root: R1-R5 on val (configs/eval_repr_ksub_breeds_living17_tune_val.yaml) and scripts/summarize_ksub.py
+eval_split: val                # scripts/summarize_ksub.py: ACC own and R1-R5 on val (the arm is chosen here)
+methods:
+  frozen: {}                                                                        # existing: k-means with K_c on f (z = f)
+  cifar_best: {coarse: 0.1, sub: 1.0, var: 1.0}                                     # existing: the centre of the sweep
+  cars_final: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025}   # existing
+  ta0025: {coarse: 0.1, sub: 1.0, var: 1.0, tau_a: 0.025}                           # assignment: sharper
+  r10: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 10}                       # assignment: k-means refresh every 10 epochs
+  ta0025_r10: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 10, tau_a: 0.025}  # both
+  c003: {coarse: 0.03, sub: 1.0, var: 1.0}                                          # loss: weaker L_coarse
+  c03: {coarse: 0.3, sub: 1.0, var: 1.0}                                            # loss: stronger L_coarse
+  sub2: {coarse: 0.1, sub: 2.0, var: 1.0}                                           # loss: stronger L_sub
+  f05: {coarse: 0.1, sub: 1.0, var: 1.0, var_floor: 0.5}                            # loss: looser variance floor
+seeds: [0, 1, 2]
+classes_per_batch: 17          # P: every superclass in every batch
+per_class: 12                  # m = 3 K_c images per class: batch 204
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.05                    # soft-assignment temperature (cars_final: 0.025)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100                    # optimiser and schedule as configs/ksub_cifar100.yaml
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only: no model selection, last epoch is used)

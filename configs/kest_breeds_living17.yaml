@@ -1,0 +1,21 @@
+# Label-free K estimators on frozen DINOv3-L, BREEDS Living-17 (17 / 68) (scripts/compare_k_estimators.py, docs/EXPERIMENT_BREEDS.md milestone 3,
+# docs/EXPERIMENT_KSUB.md "K estimators"): the estimators of configs/kest_cifar100.yaml that configs/kest_split_breeds_living17.yaml did not run, with
+# sil_pca50 and stability again as references. K-hat per coarse class on the frozen train features, scored with K_c (evaluation only) and by the val
+# ACC own of ksub's frozen readout. Test is not used. Choice rule, fixed before any result: lowest mean K err; estimators within one seed std of the
+# lowest -> the lower share of under-estimated classes; then the higher val ACC own. The winner is ksub's K estimator (training and readout).
+#   CONFIG=configs/kest_breeds_living17.yaml sbatch slurm/compare_k_estimators.sh
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17
+backbone: dinov3_large
+crop: center_224
+report_dir: kest_val
+seeds: [0, 1, 2]
+k_max: 60                       # search range of every estimator unless set
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  sil_pca50_k25: {k_max: 25}    # R2's K-hat
+  sil_pca50: {}                 # reference (configs/kest_split_breeds_living17.yaml)
+  sil_full: {pcs: null}         # silhouette on the full L2-normalised features instead of the class's PCA-50
+  sil_up: {tol: 0.1}            # largest K with silhouette >= 0.9 x the best: biased upwards
+  stability: {criterion: stability, n_splits: 10}  # reference (configs/kest_split_breeds_living17.yaml)
+  eigengap: {criterion: eigengap}                  # diffusion-map eigengap (R2's diffusion K-hat), kNN graph on PCA-50
+n_jobs: 16                      # = --cpus-per-task in slurm/compare_k_estimators.sh

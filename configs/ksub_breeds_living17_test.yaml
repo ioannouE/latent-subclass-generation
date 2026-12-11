@@ -1,0 +1,17 @@
+# ksub on BREEDS Living-17, known K, on test (milestone 2 of docs/EXPERIMENT_BREEDS.md). Val choice by the rule fixed in advance
+# (reports/breeds_living17/ksub_val/summary.md): mean val ACC own cars_final 0.876 ± 0.007 vs cifar_best 0.875 ± 0.004, within one seed std
+# -> cifar_best. No training: the runs of configs/ksub_breeds_living17.yaml wrote their test embeddings at training time.
+#   CONFIG=configs/eval_repr_ksub_breeds_living17_test.yaml sbatch slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_breeds_living17_test.yaml
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17
+tag: _large                    # = configs/ksub_breeds_living17.yaml
+backbone: dinov3_large
+crop: center_224
+report_dir: ksub_test          # under reports_root: R1-R5 on test and scripts/summarize_ksub.py
+methods:
+  frozen: {}                                     # existing run: k-means with K_c on f (z = f)
+  cifar_best: {coarse: 0.1, sub: 1.0, var: 1.0}  # val choice between the first two candidates
+  cars_final: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025}  # added after the cifar_best test result: report only
+  ta0025: {coarse: 0.1, sub: 1.0, var: 1.0, tau_a: 0.025}  # val winner of the sweep (configs/ksub_breeds_living17_tune.yaml)
+seeds: [0, 1, 2]

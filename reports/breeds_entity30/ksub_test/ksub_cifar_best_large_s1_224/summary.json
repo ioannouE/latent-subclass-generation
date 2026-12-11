@@ -1,0 +1,63 @@
+{
+ "git_hash": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty",
+ "created_utc": "2026-12-11T15:55:00+00:00",
+ "config": {
+  "data_config": "configs/data_breeds_entity30.yaml",
+  "labels": "breeds_entity30",
+  "report_dir": "ksub_test",
+  "encoders": [
+   "dinov3_large",
+   "ksub_cifar_best_large_s0",
+   "ksub_cifar_best_large_s1",
+   "ksub_cifar_best_large_s2"
+  ],
+  "crop_sizes": [
+   224
+  ],
+  "knn_k": 20,
+  "n_boot": 1000,
+  "subsample": 0.632,
+  "tables": [
+   "r1",
+   "r2_within_make",
+   "r2_oracle",
+   "r2_khat",
+   "r3",
+   "r4",
+   "r5"
+  ],
+  "n_jobs": 16,
+  "seed": 0
+ },
+ "config_path": "configs/eval_repr_ksub_breeds_entity30_test.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "80a680a51b0df11ef44af6aab5927e4d88a66fde4c80f22ef1b9b56ad0ef6068",
+ "excluded_conflicting_images": {
+  "train": 1064,
+  "val": 125,
+  "test": 123
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "r1": 62,
+  "r2_within_make": 62,
+  "r2_oracle": 93,
+  "r2_khat": 124,
+  "r3": 217,
+  "r4": 62,
+  "r5": 31
+ },
+ "table_git_hash": {
+  "r1": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty",
+  "r2_within_make": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty",
+  "r2_oracle": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty",
+  "r2_khat": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty",
+  "r3": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty",
+  "r4": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty",
+  "r5": "7d5b2bde2e3b23ba945cc7b61e119f98bfee904b-dirty"
+ },
+ "encoder": "ksub_cifar_best_large_s1_224",
+ "split": "test",
+ "n_train": 275981,
+ "n_test": 11877
+}

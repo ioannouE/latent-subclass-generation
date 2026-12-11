@@ -1,0 +1,13 @@
+# R1-R5 on test for frozen DINOv3-L and the val winner of configs/ksub_breeds_entity30.yaml (cifar_best; configs/ksub_breeds_entity30_test.yaml).
+# Run: CONFIG=configs/eval_repr_ksub_breeds_entity30_test.yaml sbatch --mem=64G slurm/eval_representation.sh
+data_config: configs/data_breeds_entity30.yaml
+labels: breeds_entity30
+report_dir: ksub_test           # = report_dir in configs/ksub_breeds_entity30_test.yaml
+encoders: [dinov3_large, ksub_cifar_best_large_s0, ksub_cifar_best_large_s1, ksub_cifar_best_large_s2]
+crop_sizes: [224]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 16            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0

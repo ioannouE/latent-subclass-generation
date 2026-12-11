@@ -1,0 +1,16 @@
+# R1-R5 on val (fit on train) for the arms of configs/ksub_breeds_living17.yaml; frozen = dinov3_large. Val only: the arm is chosen here.
+# Run: CONFIG=configs/eval_repr_ksub_breeds_living17_val.yaml sbatch slurm/eval_representation.sh
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17
+report_dir: ksub_val           # = report_dir in configs/ksub_breeds_living17.yaml
+split: val
+encoders: [dinov3_large,
+           ksub_cars_final_large_s0, ksub_cars_final_large_s1, ksub_cars_final_large_s2,
+           ksub_cifar_best_large_s0, ksub_cifar_best_large_s1, ksub_cifar_best_large_s2]
+crop_sizes: [224]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 16            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0

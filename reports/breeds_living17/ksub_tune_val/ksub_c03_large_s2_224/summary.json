@@ -1,0 +1,88 @@
+{
+ "git_hash": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+ "created_utc": "2026-12-11T08:46:25+00:00",
+ "config": {
+  "data_config": "configs/data_breeds_living17.yaml",
+  "labels": "breeds_living17",
+  "report_dir": "ksub_tune_val",
+  "split": "val",
+  "encoders": [
+   "dinov3_large",
+   "ksub_cifar_best_large_s0",
+   "ksub_cifar_best_large_s1",
+   "ksub_cifar_best_large_s2",
+   "ksub_cars_final_large_s0",
+   "ksub_cars_final_large_s1",
+   "ksub_cars_final_large_s2",
+   "ksub_ta0025_large_s0",
+   "ksub_ta0025_large_s1",
+   "ksub_ta0025_large_s2",
+   "ksub_r10_large_s0",
+   "ksub_r10_large_s1",
+   "ksub_r10_large_s2",
+   "ksub_ta0025_r10_large_s0",
+   "ksub_ta0025_r10_large_s1",
+   "ksub_ta0025_r10_large_s2",
+   "ksub_c003_large_s0",
+   "ksub_c003_large_s1",
+   "ksub_c003_large_s2",
+   "ksub_c03_large_s0",
+   "ksub_c03_large_s1",
+   "ksub_c03_large_s2",
+   "ksub_sub2_large_s0",
+   "ksub_sub2_large_s1",
+   "ksub_sub2_large_s2",
+   "ksub_f05_large_s0",
+   "ksub_f05_large_s1",
+   "ksub_f05_large_s2"
+  ],
+  "crop_sizes": [
+   224
+  ],
+  "knn_k": 20,
+  "n_boot": 1000,
+  "subsample": 0.632,
+  "tables": [
+   "r1",
+   "r2_within_make",
+   "r2_oracle",
+   "r2_khat",
+   "r3",
+   "r4",
+   "r5"
+  ],
+  "n_jobs": 16,
+  "seed": 0
+ },
+ "config_path": "configs/eval_repr_ksub_breeds_living17_tune_val.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "80a680a51b0df11ef44af6aab5927e4d88a66fde4c80f22ef1b9b56ad0ef6068",
+ "excluded_conflicting_images": {
+  "train": 1032,
+  "val": 106,
+  "test": 77
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "r1": 36,
+  "r2_within_make": 36,
+  "r2_oracle": 54,
+  "r2_khat": 72,
+  "r3": 126,
+  "r4": 36,
+  "r5": 18
+ },
+ "table_git_hash": {
+  "r1": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+  "r2_within_make": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+  "r2_oracle": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+  "r2_khat": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+  "r3": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+  "r4": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty",
+  "r5": "8ef1f71c4ba37c5792f0ba625a66ee8e0b580566-dirty"
+ },
+ "encoder": "ksub_c03_large_s2_224",
+ "split": "val",
+ "n_train": 78528,
+ "n_test": 8734
+}
