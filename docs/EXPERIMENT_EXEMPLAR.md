@@ -15,7 +15,7 @@ neighbours does better. Conflicting images (Cars `maskcon_new` 211, CIFAR-100 90
 - **M3 Exemplar-conditioned generation** (use case B): given a support set S, draw train exemplars of its coarse class with
   p(j | S) proportional to (sum_{s in S} sim(s, j))^gamma and condition the DiT on their embeddings. sim = chained if M0 passes, else cosine.
 
-M1-M3 get their own spec here, with rules fixed, before they run.
+Order (11 Dec 2026): M2 before M1. M1-M3 get their own spec here, with rules fixed, before they run.
 
 ## M0: gate
 `sbatch slurm/exemplar_gate.sh` (`configs/exemplar_gate.yaml`, `scripts/exemplar_gate.py`; CPU). Cars `maskcon_new` and CIFAR-100. Each val image
@@ -57,3 +57,29 @@ Limits, known in advance: t is picked on the Cars val queries that also test it 
 - `selftuned`, the GCM kernel without chaining, does not help (0.000 Cars, -0.059 CIFAR-100).
 - t = 8 is the longest chain tried, so the best t may be longer. t stays 8: the grid was fixed in advance.
 - Not shown: that training on this similarity improves z. Diffusion-map clustering already uses chaining and beats k-means only in some settings.
+
+## M2: exemplar ksub (spec, 11 Dec 2026, before any code or run)
+Does training on the chained similarity give a better embedding z, with no K anywhere in training? Run before M1. Val only; DINOv3-L, seeds 0-2, Cars
+`maskcon_new` and CIFAR-100. Conflicting images excluded (211 / 90).
+
+**Method.** ksub without prototypes: same head, batches, optimiser, temperatures and loss weights (L_coarse 0.1, L_sub 1, L_var 1) as the `a2f` runs. Changes:
+- **Pair weights.** w_ij = r_i . r_j becomes the chained similarity (P^9 D^-1)_ij on the class's frozen train features, 15-NN graph, computed once. Nine steps
+  from the image itself = the gate's entry hop plus t = 8. Used as `sub_loss` uses w: pairs of one coarse class, rows normalised over the batch.
+- **L_var.** ksub's floor per (class, prototype) group becomes one per anchor: the same trace-covariance ratio, weighted by the anchor's row w_i.
+- No K-hat, prototypes, EMA or refresh.
+
+**Arms.** `exemplar` (above); `exemplar_cos`, the ablation without chaining: w_ij = exp(cos(f_i, f_j) / 0.05). References, all existing settings: frozen
+DINOv3-L with k-means, frozen + diffusion maps, `a2f`; known-K ksub as the upper reference (uses K).
+
+**Metrics.** Primary: R2 ACC K-hat of z. Secondary: R2 ACC oracle K, R5 ARI boot, R4 var ratio, R1 coarse probe, and the gate's mAP with cosine on z
+(reported next to frozen cosine and frozen `chain8`). No "ACC own": the method has no clusters.
+
+**Rule.** `exemplar` goes to test if, on val ACC K-hat, it beats both frozen references by more than twice its seed std on at least one dataset and is not
+below either by more than that on the other. Otherwise stop, and use the chained similarity training-free (M3). If `exemplar_cos` is within one seed
+std of `exemplar`, chaining is not what helps, and that is reported.
+
+**Risks, stated in advance.**
+- Cars batches hold 32 images per body type, of up to 50 subclasses: many anchors have no true partner in the batch, and row normalisation then puts the
+  full weight on a wrong one. Known-K ksub has the same problem; batch 1024 runs exist (docs/EXPERIMENT_KSUB.md).
+- The targets are fixed and label-free, so z can at best absorb the chained similarity; if z's mAP stays below frozen `chain8`, training lost some of it.
+- Subclasses DINO confuses stay confused; R2 ACC K-hat still estimates K at scoring time, and Cars val is small.
