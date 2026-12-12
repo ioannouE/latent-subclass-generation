@@ -139,3 +139,39 @@ No diffusion-map run on test exists. Conflicting images excluded (211 / 90). Mea
 - **Cars: the val result holds.** +0.067 over frozen and +0.048 over `a2f`, with seed std 6x smaller than `a2f`'s; the intervals now barely overlap.
 - **CIFAR-100: +0.021 over frozen, -0.059 below `a2f`.** Frozen k-means is much higher on test (0.778) than on val (0.679), so the val gain was partly a weak val reference.
 - Without K anywhere in training, `exemplar` is the best label-free (K-hat) encoder on Cars and second to `a2f` on CIFAR-100, keeping the coarse probe that `a2f` loses.
+
+## BREEDS (spec, 12 Dec 2026, before any run)
+Does M2 carry over to a third benchmark? BREEDS Living-17 (17 superclasses, K_c = 4) and Entity-30 (30, K_c = 8), DINOv3-L, 224 px centre crops,
+seeds 0-2 (docs/DATA_BREEDS.md). Conflicting images excluded (Living-17 val 106 / test 77, Entity-30 val 125 / test 123).
+- **Method unchanged, nothing tuned:** `chain` and the ablation `cos` with M2's settings; batch as the unknown-K ksub runs of docs/EXPERIMENT_BREEDS.md
+  milestone 3 (every superclass, 12 / 24 images each). Similarities are dense per superclass (about 4.7k / 9.2k train images), hence 96 GB.
+- **No val choice:** the method was chosen on Cars and CIFAR-100, so `chain` is scored once on test whatever val shows (as BREEDS milestone 3). Val
+  holds `chain` and `cos`; `cos` is not scored on test.
+- **Primary:** R2 ACC K-hat on test against frozen DINOv3-L with k-means (Living-17 0.775, Entity-30 0.812) and with diffusion maps (0.804 / 0.783),
+  and against `a2f` with K-hat once BREEDS milestone 3 has it. A difference counts above 2 x the larger seed std. Secondary as M2.
+- **Expected:** Cars and CIFAR-100 suggest `chain` beats frozen k-means but not `a2f`; BREEDS frozen DINOv3 is already strong (see docs/EXPERIMENT_BREEDS.md caveat).
+```
+CONFIG=configs/exemplar_breeds_living17.yaml sbatch --mem=96G slurm/train_exemplar.sh                    # and _entity30
+CONFIG=configs/eval_repr_exemplar_breeds_living17_val.yaml sbatch slurm/eval_representation.sh         # and _test, and _entity30
+```
+
+**BREEDS result (12 Dec 2026; jobs 504154 / 504157 training, 504155-6 / 504158-9 R1-R5, git `280ca95`-dirty).** `reports/breeds_{living17,entity30}/exemplar_{val,test}/`.
+Conflicting images excluded. ACC K-hat, mean ± std of 3 seeds; frozen from `ksub_val/` and `ksub_test/`, diffusion from `repr_diffusion/`, `a2f` (K-hat,
+stability estimator) from BREEDS milestone 3 (`ksub_khat_test/`; Entity-30 has 2 of 3 seeds at the time of writing).
+
+| ACC K-hat (K-hat) | Living-17 val | Living-17 test | Entity-30 val | Entity-30 test |
+|---|---|---|---|---|
+| frozen, k-means | 0.761 (5.9) | 0.775 (5.1) | 0.836 (9.4) | 0.812 (10.2) |
+| frozen, diffusion maps | - | 0.804 (4.3) | - | 0.783 (10.4) |
+| `a2f`, K-hat | - | **0.848 ± 0.010** (4.5) | - | **0.877 ± 0.017** (8.1) |
+| `exemplar_cos` | **0.801 ± 0.002** (5.4) | not scored | **0.854 ± 0.007** (9.3) | not scored |
+| `exemplar` (`chain`) | 0.755 ± 0.002 (6.3) | 0.786 ± 0.022 (6.0) | 0.802 ± 0.004 (11.1) | 0.832 ± 0.004 (10.1) |
+
+True K_c: 4 (Living-17), 8 (Entity-30). ACC oracle K, test: `exemplar` 0.882 / 0.904, frozen 0.877 / 0.883, `a2f` 0.877 / 0.889.
+- **Test:** Living-17 +0.011 over frozen k-means (inside 2 x std = 0.044), below diffusion maps; Entity-30 +0.020 over frozen (> 0.008) and +0.049 over
+  diffusion, but -0.045 below `a2f`. So on BREEDS `exemplar` is a modest gain over frozen at best, and `a2f` is clearly better on both subsets.
+- **Chaining hurts on BREEDS.** On val `exemplar_cos` beats `exemplar` by 0.046 / 0.052, the reverse of CIFAR-100. `exemplar` over-estimates K
+  (6.3 vs 4, 11.1 vs 8) while being better at oracle K: z breaks subclasses into tight pieces.
+- **Likely reason (not tested):** the walk length is fixed (9 steps on a 15-NN graph) while subclass size is not: about 40 train images per subclass on
+  Cars, 450 on CIFAR-100, 1,200 on BREEDS. On BREEDS the walk covers only part of a subclass, so the target similarity splits it. A walk length
+  set by class size (or by the graph's mixing) would be the fix; it was not tried, since the method was fixed before BREEDS.

@@ -1,0 +1,21 @@
+# Exemplar ksub on BREEDS Living17 (docs/EXPERIMENT_EXEMPLAR.md, "BREEDS"): the M2 method unchanged, nothing tuned. Batch as configs/ksub_breeds_living17_khat.yaml.
+#   CONFIG=configs/exemplar_breeds_living17.yaml sbatch --mem=96G slurm/train_exemplar.sh
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17
+tag: _large                    # run names exemplar_<method>_large_s<seed>
+backbone: dinov3_large         # frozen; clean cached features
+crop: center_224
+methods:
+  chain: {similarity: chained, coarse: 0.1, sub: 1.0, var: 1.0}   # chained through the 15-NN graph
+  cos: {similarity: cosine, coarse: 0.1, sub: 1.0, var: 1.0}      # ablation: no chaining
+seeds: [0, 1, 2]
+classes_per_batch: 17          # every superclass in every batch
+per_class: 12                  # batch 204
+hidden: 2048
+tau: 0.1                       # L_sub softmax temperature
+temperature: 0.1               # L_coarse (SupCon)
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
