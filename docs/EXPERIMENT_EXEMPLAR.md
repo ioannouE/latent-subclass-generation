@@ -246,3 +246,40 @@ is not scored on test.** Val, mean ± std of 3 seeds; `chain` and `cos` from M2 
   loss then pulls a subclass together only weakly. On BREEDS the plain cosine target (`cos`) stays the best exemplar variant.
 - **What stands:** the walk length matters for the training-free similarity (step A: mAP up to +0.074 on BREEDS), so M3 should use the
   per-benchmark t. For training, the exemplar family ends here: `chain` on Cars and CIFAR-100, below `a2f` except on Cars.
+
+## Chaining inside ksub (spec, 13 Dec 2026, before any run)
+Unknown-K ksub fails mostly where K-hat is wrong (under-estimating merges subclasses; docs/EXPERIMENT_KSUB.md). Instead of a silhouette or stability
+K-hat, let the chained walk decide which over-split pieces belong together. Step 0 checks this without training; step 1 (only if step 0 passes)
+puts it into ksub, either as its K estimator or as an over-split-then-merge readout (spec then). Conflicting images excluded everywhere.
+
+**Chained K-hat** (`chain_k`, `lsgen/methods/exemplar.py`; criterion `chain` of `estimate_k`). Per coarse class, on the full L2-normalised frozen train
+features: k-means into min(150, n / 5) pieces (more than the largest K_c, 50); t-step walks on the 15-NN graph from each piece; M_ab = share of
+a walk started uniformly in piece a that ends in piece b. The pair with the highest density ratio (M_ab / n_b + M_ba / n_a) / (M_aa / n_a + M_bb / n_b),
+which is 1 when walks have mixed the two completely, is merged while the ratio is >= 0.5; K-hat = the number of groups left. The 0.5 and the 150 are
+fixed now, not tuned. t = the walk length chosen on val mAP (step A): 8 Cars, 32 CIFAR-100, 64 BREEDS; t / 2 and 2t are reported only.
+
+**Step 0** (`configs/kest_chain_<benchmark>.yaml`, `scripts/compare_k_estimators.py`; val, seeds 0-2). Per benchmark against the estimator ksub
+uses there now (Cars silhouette PCA-50, CIFAR-100 stability, Living-17 silhouette on full f, Entity-30 stability): K err (mean |K-hat - K_c|), share
+under-estimated, and val ACC own (ksub's frozen readout: k-means with K-hat on train f, val to the nearest centroid). Rule, fixed now: `chain` passes on a
+benchmark if its K err is lower by more than the larger seed std and its ACC own is not lower by more than 2 x the larger seed std. Step 1 if it passes
+on at least two benchmarks and its ACC own is not lower by more than that on any. Otherwise stop.
+
+**Step 0 result (13 Dec 2026; jobs 505877/505878, BREEDS rerun 505946/505947 after a node failure of 505879/505880; tests 505876; git `9e56826`-dirty):
+passes on Cars only, so stop.** `reports/{kest_chain_val, cifar100/kest_chain_val, breeds_living17/kest_chain_val, breeds_entity30/kest_chain_val}/`.
+Val, mean ± std of 3 seeds; conflicting images excluded.
+
+| | K err current / `chain` | under current / `chain` | ACC own current / `chain` | `chain` at t/2, 2t: K err (ACC own) |
+|---|---|---|---|---|
+| Cars (t 8) | 5.50 / **2.33** | 0.50 / **0.08** | 0.748 / **0.812** | 7.88 (0.773), 2.04 (0.803) |
+| CIFAR-100 (t 32) | **0.85** / 2.03 | 0.38 / 0.20 | **0.792** / 0.752 | 4.73 (0.651), 1.58 (0.703) |
+| Living-17 (t 64) | **1.00** / 2.39 | 0.18 / 0.02 | **0.799** / 0.750 | 7.49 (0.515), 0.92 (0.778) |
+| Entity-30 (t 64) | **0.93** / 5.98 | 0.20 / 0.00 | **0.850** / 0.714 | 16.0 (0.498), 2.32 (0.771) |
+
+- **Cars passes clearly:** K err halves and ACC own +0.064, above every unknown-K ksub readout on Cars val so far (`a2f` 0.69-0.72). Here silhouette
+  under-estimates half the classes, and chaining almost never does.
+- **The other three fail:** stability / silhouette on full f are already within about 1 of K_c there, and `chain` over-estimates (+1.3 to +6.0).
+- **The walk length that is best for retrieval is too short for K-hat:** doubling t lowers K err on every benchmark (Living-17 0.92, below the
+  current 1.00, but ACC own 0.778 vs 0.799) and starts under-estimating (under 0.41-0.63). There is no single walk length that does both.
+- So chaining helps where subclasses are small and many (Cars: up to 50 per class, about 40 train images each), which is the case silhouette handles
+  worst. As a general K estimator it does not beat stability. Not tried, and it would be a new spec: `chain` on Cars only, or the walk length set
+  per class from step A's plateau.

@@ -4,6 +4,7 @@ import numpy as np
 from scipy.sparse import csr_matrix, diags
 
 from lsgen.eval.clustering import knn_graph
+from lsgen.eval.representation import cluster
 
 
 def self_tuned(q, x, n_neighbors=15):
@@ -72,3 +73,31 @@ def train_similarity(x, kind, n_neighbors=15, steps=9, tau=0.05):
         s = np.exp(x @ x.T / tau)
     np.fill_diagonal(s, 0)
     return (s / s.max(1, keepdims=True)).astype(np.float32)
+
+
+def chain_k(z, k_max=60, seed=0, t=8, n_neighbors=15, min_ratio=0.5):
+    """Label-free K-hat by chaining: over-split the class into min(k_max, n // 5) k-means pieces, follow t-step walks on the kNN graph from each
+    piece, and merge pieces the walks mix. M_ab = share of a t-step walk started uniformly in piece a that ends in b; the pair's density ratio
+    (M_ab / n_b + M_ba / n_a) / (M_aa / n_a + M_bb / n_b) is 1 when the walks have mixed them completely. The pair with the highest ratio is merged
+    while it is >= min_ratio. Returns the number of groups left."""
+    labels = cluster(z, max(2, min(k_max, len(z) // 5)), seed, n_init=3)
+    a = knn_graph(z, n_neighbors)
+    p = diags(1 / np.asarray(a.sum(1)).ravel()) @ a
+    onehot = np.eye(labels.max() + 1)[labels]  # (n, k0)
+    n = onehot.sum(0)
+    v = onehot.T / n[:, None]  # walks start uniformly in each piece
+    for _ in range(t):
+        v = np.asarray(v @ p)
+    m = v @ onehot  # (k0, k0) M_ab
+    while len(n) > 1:
+        dens = m / n[None]  # density of a's walk in b
+        ratio = (dens + dens.T) / (np.diag(dens)[:, None] + np.diag(dens)[None])
+        np.fill_diagonal(ratio, -np.inf)
+        i, j = np.unravel_index(np.argmax(ratio), ratio.shape)
+        if ratio[i, j] < min_ratio:
+            break
+        m[i] = (n[i] * m[i] + n[j] * m[j]) / (n[i] + n[j])  # walks from the union start uniformly in it
+        m[:, i] += m[:, j]
+        n[i] += n[j]
+        m, n = np.delete(np.delete(m, j, 0), j, 1), np.delete(n, j)
+    return len(n)

@@ -5,7 +5,7 @@ from sklearn.metrics import average_precision_score
 
 from lsgen.eval.clustering import knn_graph
 from lsgen.eval.retrieval import retrieval_scores
-from lsgen.methods.exemplar import chained, plateau_steps, self_tuned, train_similarity, walk_support
+from lsgen.methods.exemplar import chain_k, chained, plateau_steps, self_tuned, train_similarity, walk_support
 from lsgen.methods.repr.ksub.losses import batch_weights, exemplar_loss, pair_loss, variance_floor
 
 
@@ -98,3 +98,12 @@ def test_plateau_steps_stops_when_the_walk_has_filled_its_group():
     t = plateau_steps(support, len(x))
     assert support[t] > 100 and support[2 * t] / support[t] < 1.1
     assert plateau_steps({1: 10.0, 2: 400.0, 4: 600.0}, 600) == 1  # beyond half the class it is not a group
+
+
+def test_chain_k_merges_the_pieces_of_each_group():
+    """Four far-apart groups of 150 images, over-split into 30 pieces: walks mix the pieces of a group and never cross groups -> K-hat 4;
+    one group alone -> 1."""
+    rng = np.random.default_rng(0)
+    groups = [rng.normal(size=(150, 2)) + 20 * np.array(c) for c in [(0, 0), (0, 1), (1, 0), (1, 1)]]
+    assert chain_k(np.concatenate(groups), k_max=30, t=64) == 4
+    assert chain_k(groups[0], k_max=30, t=64) == 1

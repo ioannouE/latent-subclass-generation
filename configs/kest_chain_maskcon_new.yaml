@@ -1,0 +1,16 @@
+# Chained K-hat on frozen DINOv3-L, maskcon_new (docs/EXPERIMENT_EXEMPLAR.md, "Chaining inside ksub", step 0; scripts/compare_k_estimators.py): K-hat per coarse
+# class from walks on the train kNN graph (chain_k, lsgen/methods/exemplar.py), against the estimator ksub uses on this benchmark now. Val only.
+#   CONFIG=configs/kest_chain_maskcon_new.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+backbone: dinov3_large
+crop: bbox15_256
+report_dir: kest_chain_val
+seeds: [0, 1, 2]
+k_max: 60                       # search range of the reference estimators (above the largest K_c, 50)
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  current_silhouette_pca50: {}     # ksub's estimator on this benchmark now (reference)
+  chain: {criterion: chain, pcs: null, k_max: 150, t: 8}        # primary: walk length chosen on val mAP (configs/exemplar_walk.yaml)
+  chain_half: {criterion: chain, pcs: null, k_max: 150, t: 4}   # sensitivity (report only)
+  chain_double: {criterion: chain, pcs: null, k_max: 150, t: 16} # sensitivity (report only)
+n_jobs: 16                      # = --cpus-per-task in slurm/compare_k_estimators.sh
