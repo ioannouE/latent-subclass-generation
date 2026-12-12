@@ -175,3 +175,46 @@ True K_c: 4 (Living-17), 8 (Entity-30). ACC oracle K, test: `exemplar` 0.882 / 0
 - **Likely reason (not tested):** the walk length is fixed (9 steps on a 15-NN graph) while subclass size is not: about 40 train images per subclass on
   Cars, 450 on CIFAR-100, 1,200 on BREEDS. On BREEDS the walk covers only part of a subclass, so the target similarity splits it. A walk length
   set by class size (or by the graph's mixing) would be the fix; it was not tried, since the method was fixed before BREEDS.
+
+## Adaptive walk length (spec, 12 Dec 2026, before any run)
+On BREEDS the 9-step walk seems too short for subclasses of about 1,200 images (above). Can a walk length chosen per coarse class without
+labels fix this, on all four benchmarks? DINOv3-L; conflicting images excluded everywhere.
+
+**Label-free walk length** (`walk_support`, `plateau_steps` in `lsgen/methods/exemplar.py`). For walks of t = 1, 2, ..., 256 steps from 256 random train
+images of the class, the reach of the walk = median participation ratio 1 / sum_j p_j^2 of its visit distribution. A walk that has filled a group
+of similar images and not yet left it barely reaches further when doubled, so t_c = the t in {1, ..., 128} with the smallest reach(2t) / reach(t),
+among t whose reach is at most half the class (beyond that it fills the whole class). Uses train images and the coarse label only; no K, no fine labels.
+Close in spirit to Markov stability (Delvenne et al. 2010), which reads communities off the Markov time at which partitions stay stable.
+
+**Step A (training-free, val; `configs/exemplar_walk.yaml`).** The M0 retrieval mAP on all four benchmarks for chain t in {1, ..., 128} and
+`chainauto` (t_c per class). Cars and CIFAR-100 chain1-8 must reproduce M0 (a code check). Rule, fixed now:
+- `chainauto` is used in step B if its mAP is within 0.01 of the best fixed t on each benchmark and not below chain8 on any.
+- Otherwise, if one fixed t is within 0.01 of the best on all four, step B uses it (a val-chosen constant, reported as such).
+- Otherwise stop: the walk length is benchmark-specific; report.
+mAP is a proxy for what training needs; step B checks the real target.
+
+**Step B (only after A).** Exemplar ksub as M2 with the chosen walk (train_similarity with t + 1 steps per class), seeds 0-2, all four
+benchmarks. Val first, `chain` and `cos` from M2 as references; primary ACC K-hat. If it beats M2 `chain` by more than 2 x the larger seed std
+on at least one benchmark and is not below it by that on any, it is scored once on test against frozen, diffusion, `a2f` and M2 `chain`.
+
+**Step A result (12 Dec 2026; job 505271, tests 505270; git `df451b2`-dirty): stop by the rule, narrowly.** `reports/{exemplar_walk_maskcon_new_val,
+cifar100/exemplar_walk_val, breeds_living17/exemplar_walk_val, breeds_entity30/exemplar_walk_val}/`. Val mAP, DINOv3-L, macro; conflicting images excluded.
+
+| mAP | Cars | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|
+| cosine | 0.800 | 0.765 | 0.793 | 0.813 |
+| chain8 (M0, M2) | **0.858** | 0.851 | 0.809 | 0.824 |
+| chain16 | 0.856 | 0.876 | 0.829 | 0.856 |
+| chain32 | 0.851 | **0.886** | 0.845 | 0.877 |
+| chain64 | 0.829 | 0.869 | **0.852** | **0.887** |
+| chain128 | 0.777 | 0.823 | 0.848 | 0.877 |
+| `chainauto` (mean t_c) | 0.852 (21.5) | 0.869 (17.4) | 0.839 (32.9) | 0.866 (43.7) |
+
+- Chain1-8 on Cars and CIFAR-100 reproduce M0 exactly.
+- **The best walk length grows with subclass size:** 8 on Cars (about 40 train images per subclass), 32 on CIFAR-100 (450), 64 on BREEDS (1,200).
+  This supports the explanation of the BREEDS result. With the right length, chaining helps on BREEDS too (+0.059 / +0.074 over cosine; chain8 only +0.016 / +0.011).
+- **`chainauto` fails the rule:** 0.006 below chain8 on Cars, and 0.017 / 0.013 / 0.021 below the best fixed t elsewhere. It does follow the trend
+  (mean t_c 17-22 on Cars / CIFAR-100, 33-44 on BREEDS) and beats chain8 by +0.018 / +0.030 / +0.042 on the other three, but it picks lengths that are too short on BREEDS and CIFAR-100, and too long on Cars.
+- **No single fixed t passes either, by a hair:** chain32 is within 0.01 of the best on Cars (-0.007), CIFAR-100 (0) and Living-17 (-0.007), but
+  0.01001 below on Entity-30; chain16 is 0.01002 below on CIFAR-100. By the rule as written: stop, no step B without a new decision.
+- p@5 stays a little below cosine for `chainauto` (Cars 0.877 vs 0.902, Living-17 0.888 vs 0.910), as for chain8 in M0.

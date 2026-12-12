@@ -18,7 +18,7 @@ from lsgen.eval.report import write_results
 from lsgen.eval.representation import l2norm
 from lsgen.eval.retrieval import retrieval_scores
 from lsgen.eval.stats import bootstrap_table
-from lsgen.methods.exemplar import chained, self_tuned
+from lsgen.methods.exemplar import chained, plateau_steps, self_tuned, walk_support
 from lsgen.utils import REPO_ROOT, load_config, setup_logging
 
 log = logging.getLogger("exemplar_gate")
@@ -28,9 +28,17 @@ def query_table(q, x, rel, cfg, rng):
     """One coarse class: per query, every retrieval score of every similarity, and its AP gain over cosine."""
     cos = q @ x.T
     sims = {"random": rng.random(cos.shape), "cosine": cos, "selftuned": self_tuned(q, x, cfg["n_neighbors"])}
-    sims |= {f"chain{t}": s for t, s in chained(q, x, cfg["steps"], cfg["n_neighbors"]).items()}
+    chain = chained(q, x, cfg["steps"], cfg["n_neighbors"])
+    sims |= {f"chain{t}": s for t, s in chain.items()}
+    t_auto = None
+    if cfg.get("adaptive"):  # walk length per coarse class from the train images alone (label-free)
+        support = walk_support(x, cfg["steps"] + [2 * max(cfg["steps"])], cfg["n_neighbors"], seed=cfg["seed"])
+        t_auto = plateau_steps(support, len(x))
+        sims["chainauto"] = chain[t_auto]
+        log.info("class of %d train images: walk reach %s -> t %d", len(x), {t: round(v) for t, v in support.items()}, t_auto)
     df = pd.DataFrame({f"{m}_{name}": v for name, s in sims.items() for m, v in retrieval_scores(s, cos, rel).items()})
-    return df.assign(**{f"gain_{n}": df[f"ap_{n}"] - df.ap_cosine for n in sims if n not in ("random", "cosine")})
+    df = df.assign(**{f"gain_{n}": df[f"ap_{n}"] - df.ap_cosine for n in sims if n not in ("random", "cosine")})
+    return df if t_auto is None else df.assign(t_auto=t_auto)
 
 
 def score_dataset(cfg, ds):
@@ -65,6 +73,11 @@ def main():
     cfg = load_config(ap.parse_args().config)
     setup_logging()
     results = [score_dataset(cfg, ds) for ds in cfg["datasets"]]
+    if "decision" not in cfg:  # report only (docs/EXPERIMENT_EXEMPLAR.md applies the rule)
+        for ds, (table, out, dataset_hash, splits_dir) in zip(cfg["datasets"], results):
+            write_results(out, {"retrieval": table}, {**cfg, "labels": ds["labels"]}, cfg["seed"], dataset_hash, splits_dir, split="val")
+            log.info("%s\n%s", ds["labels"], table[table.group == "macro"].pivot(index="metric", columns="encoder", values="mean").round(3).to_string())
+        return
     macros = [t[(t.group == "macro") & (t.encoder == cfg["encoders"][0])].set_index("metric") for t, *_ in results]
 
     chains = [f"gain_chain{t}" for t in cfg["steps"]]

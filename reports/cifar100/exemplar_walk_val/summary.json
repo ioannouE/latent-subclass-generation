@@ -1,0 +1,67 @@
+{
+ "git_hash": "df451b2bed8b214cc40d8e2edbf37acb9ac4b6fb-dirty",
+ "created_utc": "2026-12-12T15:58:52+00:00",
+ "config": {
+  "datasets": [
+   {
+    "data_config": "configs/data.yaml",
+    "labels": "maskcon_new",
+    "crop_size": 256,
+    "report_dir": "exemplar_walk_maskcon_new_val"
+   },
+   {
+    "data_config": "configs/data_cifar100.yaml",
+    "labels": "cifar100",
+    "crop_size": 32,
+    "report_dir": "exemplar_walk_val"
+   },
+   {
+    "data_config": "configs/data_breeds_living17.yaml",
+    "labels": "breeds_living17",
+    "crop_size": 224,
+    "report_dir": "exemplar_walk_val"
+   },
+   {
+    "data_config": "configs/data_breeds_entity30.yaml",
+    "labels": "breeds_entity30",
+    "crop_size": 224,
+    "report_dir": "exemplar_walk_val"
+   }
+  ],
+  "encoders": [
+   "dinov3_large"
+  ],
+  "n_neighbors": 15,
+  "steps": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128
+  ],
+  "adaptive": true,
+  "n_boot": 1000,
+  "n_jobs": 8,
+  "seed": 0,
+  "labels": "cifar100"
+ },
+ "config_path": "configs/exemplar_walk.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "1cf015739e9b592dcee9dfbf0050118bced8343b8aa77ea080a6f27d1c394038",
+ "excluded_conflicting_images": {
+  "train": 68,
+  "val": 5,
+  "test": 17
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "retrieval": 987
+ },
+ "table_git_hash": {
+  "retrieval": "df451b2bed8b214cc40d8e2edbf37acb9ac4b6fb-dirty"
+ },
+ "split": "val"
+}

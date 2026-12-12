@@ -1,0 +1,15 @@
+# Walk length (docs/EXPERIMENT_EXEMPLAR.md, "Adaptive walk length", step A): same-subclass retrieval as configs/exemplar_gate.yaml on all four
+# benchmarks, with longer walks and a label-free walk length per coarse class (`chainauto`). Val only; report only, the rule is in the doc.
+#   CONFIG=configs/exemplar_walk.yaml sbatch --mem=64G -t 08:00:00 slurm/exemplar_gate.sh
+datasets:
+  - {data_config: configs/data.yaml, labels: maskcon_new, crop_size: 256, report_dir: exemplar_walk_maskcon_new_val}
+  - {data_config: configs/data_cifar100.yaml, labels: cifar100, crop_size: 32, report_dir: exemplar_walk_val}
+  - {data_config: configs/data_breeds_living17.yaml, labels: breeds_living17, crop_size: 224, report_dir: exemplar_walk_val}
+  - {data_config: configs/data_breeds_entity30.yaml, labels: breeds_entity30, crop_size: 224, report_dir: exemplar_walk_val}
+encoders: [dinov3_large]
+n_neighbors: 15                  # kNN graph, as docs/EXPERIMENT_CLUSTERING.md (not tuned)
+steps: [1, 2, 4, 8, 16, 32, 64, 128]
+adaptive: true                   # chainauto: walk length per coarse class from walk_support / plateau_steps (lsgen/methods/exemplar.py)
+n_boot: 1000
+n_jobs: 8                        # = --cpus-per-task in slurm/exemplar_gate.sh
+seed: 0

@@ -5,7 +5,7 @@ from sklearn.metrics import average_precision_score
 
 from lsgen.eval.clustering import knn_graph
 from lsgen.eval.retrieval import retrieval_scores
-from lsgen.methods.exemplar import chained, self_tuned, train_similarity
+from lsgen.methods.exemplar import chained, plateau_steps, self_tuned, train_similarity, walk_support
 from lsgen.methods.repr.ksub.losses import batch_weights, exemplar_loss, pair_loss, variance_floor
 
 
@@ -87,3 +87,14 @@ def test_batch_weights_match_the_class_matrices():
     position = torch.tensor([0, 0, 1, 1, 2])
     w = batch_weights(sims, position, coarse, torch.tensor([4, 1, 0]))
     assert torch.equal(w, torch.tensor([[8.0, 0, 6], [0, 10, 0], [2, 0, 0]]))
+
+
+def test_plateau_steps_stops_when_the_walk_has_filled_its_group():
+    """Four far-apart groups of 150 images: the walk's reach levels off at one group, and the chosen length is where it has (nearly) filled it."""
+    rng = np.random.default_rng(0)
+    x = np.concatenate([rng.normal(size=(150, 2)) + 20 * np.array(c) for c in [(0, 0), (0, 1), (1, 0), (1, 1)]])
+    support = walk_support(x, [1, 2, 4, 8, 16, 32, 64, 128, 256])
+    assert support[1] < 30 and 140 < support[256] <= 150
+    t = plateau_steps(support, len(x))
+    assert support[t] > 100 and support[2 * t] / support[t] < 1.1
+    assert plateau_steps({1: 10.0, 2: 400.0, 4: 600.0}, 600) == 1  # beyond half the class it is not a group

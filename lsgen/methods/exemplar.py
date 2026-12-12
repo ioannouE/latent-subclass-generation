@@ -26,13 +26,36 @@ def chained(q, x, steps, n_neighbors=15):
     enter = np.argsort(-s, 1, kind="stable")[:, :n_neighbors]
     w = np.take_along_axis(s, enter, 1)
     w /= w.sum(1, keepdims=True)
-    p = csr_matrix((w.ravel(), (np.repeat(np.arange(len(q)), n_neighbors), enter.ravel())), shape=s.shape).T
+    p = csr_matrix((w.ravel(), (np.repeat(np.arange(len(q)), n_neighbors), enter.ravel())), shape=s.shape).T.toarray()
     out = {}
     for t in range(1, max(steps) + 1):
         p = step_t @ p
         if t in steps:
-            out[t] = p.T.toarray() / deg
+            out[t] = p.T / deg
     return out
+
+
+def walk_support(x, steps, n_neighbors=15, n_start=256, seed=0):
+    """{t: median effective number of images a t-step walk from one image reaches}, the participation ratio 1 / sum_j p_j^2 of its visit
+    distribution on the kNN graph of x, over n_start random start images. Label-free."""
+    a = knn_graph(x, n_neighbors)
+    p = diags(1 / np.asarray(a.sum(1)).ravel()) @ a
+    start = np.random.default_rng(seed).choice(len(x), min(n_start, len(x)), replace=False)
+    v = np.zeros((len(start), len(x)))
+    v[np.arange(len(start)), start] = 1
+    out = {}
+    for t in range(1, max(steps) + 1):
+        v = np.asarray(v @ p)
+        if t in steps:
+            out[t] = float(np.median(1 / (v ** 2).sum(1)))
+    return out
+
+
+def plateau_steps(support, n):
+    """Walk length at which the walk's reach grows least when the walk is doubled (the walk has filled a group of similar images and not yet
+    left it), among lengths t with 2t in `support` that reach at most half of the n images (beyond, it fills the whole class)."""
+    ts = [t for t in sorted(support) if 2 * t in support and support[t] <= n / 2]
+    return min(ts, key=lambda t: support[2 * t] / support[t]) if ts else min(support)
 
 
 def train_similarity(x, kind, n_neighbors=15, steps=9, tau=0.05):
