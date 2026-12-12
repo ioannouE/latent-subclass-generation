@@ -218,3 +218,31 @@ cifar100/exemplar_walk_val, breeds_living17/exemplar_walk_val, breeds_entity30/e
 - **No single fixed t passes either, by a hair:** chain32 is within 0.01 of the best on Cars (-0.007), CIFAR-100 (0) and Living-17 (-0.007), but
   0.01001 below on Entity-30; chain16 is 0.01002 below on CIFAR-100. By the rule as written: stop, no step B without a new decision.
 - p@5 stays a little below cosine for `chainauto` (Cars 0.877 vs 0.902, Living-17 0.888 vs 0.910), as for chain8 in M0.
+
+**Decision after step A (12 Dec 2026, by the user):** step B runs with the walk length chosen per benchmark on val mAP: t = 8 (Cars), 32 (CIFAR-100),
+64 (Living-17, Entity-30). This is a hyperparameter tuned on val with fine labels (as other ksub settings), not label-free; reported as such.
+Cars t = 8 is M2's `chain` (train_similarity with 9 steps), so Cars is not retrained. Method `walk` in `configs/exemplar_{cifar100,breeds_*}.yaml`;
+step B's rule (above) unchanged. Grid of powers of 2 only, not refined.
+```
+CONFIG=configs/exemplar_cifar100.yaml METHODS=walk sbatch slurm/train_exemplar.sh             # BREEDS: --mem=96G
+CONFIG=configs/eval_repr_exemplar_walk_cifar100_val.yaml sbatch slurm/eval_representation.sh
+```
+
+**Step B result (13 Dec 2026; jobs 505314/505316/505318 training, 505315/505317/505319 R1-R5, tests 505320; git `a029b3e`-dirty): stop, `walk`
+is not scored on test.** Val, mean ± std of 3 seeds; `chain` and `cos` from M2 / BREEDS above (same report directories). Conflicting images excluded.
+
+| val | CIFAR-100 (t 32) | Living-17 (t 64) | Entity-30 (t 64) |
+|---|---|---|---|
+| ACC K-hat: `chain` (t 8) | **0.797 ± 0.008** | 0.755 ± 0.003 | 0.802 ± 0.004 |
+| ACC K-hat: `walk` | 0.759 ± 0.008 | 0.726 ± 0.009 | 0.812 ± 0.011 |
+| ACC K-hat: `cos` | 0.756 ± 0.008 | **0.801 ± 0.002** | **0.854 ± 0.007** |
+| K-hat `chain` / `walk` / `cos` (true K_c) | 5.0 / 4.5 / 7.0 (5) | 6.3 / 3.4 / 5.4 (4) | 11.1 / 8.0 / 9.3 (8) |
+| ACC oracle K `chain` / `walk` / `cos` | 0.902 / 0.867 / 0.908 | 0.886 / 0.827 / 0.903 | 0.909 / 0.898 / 0.910 |
+| R4 var ratio `chain` / `walk` / `cos` | 0.773 / 0.841 / 0.745 | 0.753 / 0.839 / 0.728 | 0.678 / 0.768 / 0.653 |
+
+- **Rule:** `walk` is below `chain` on CIFAR-100 (-0.038) and Living-17 (-0.029), and +0.010 on Entity-30, inside 2 x std (0.022). Stop.
+- **A better retrieval similarity is not a better training target.** The longer walk fixes the over-estimated K (K-hat now 4.5 / 3.4 / 8.0 vs 5 / 4 / 8),
+  but subclasses get looser (R4 var ratio +0.07 to +0.09) and ACC at oracle K drops. A long walk spreads each image's weight over many images; the
+  loss then pulls a subclass together only weakly. On BREEDS the plain cosine target (`cos`) stays the best exemplar variant.
+- **What stands:** the walk length matters for the training-free similarity (step A: mAP up to +0.074 on BREEDS), so M3 should use the
+  per-benchmark t. For training, the exemplar family ends here: `chain` on Cars and CIFAR-100, below `a2f` except on Cars.

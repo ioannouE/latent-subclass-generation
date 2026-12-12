@@ -18,5 +18,6 @@ cd /nvme/h/eioannou/code/latent-subclass-generation
 source activate diffusion
 
 CONFIG=${CONFIG:-configs/exemplar_maskcon_new.yaml}
+METHODS=${METHODS:-}               # subset of the methods in the config, e.g. "walk"; empty = all
 
-python scripts/train_exemplar.py --config $CONFIG
+python scripts/train_exemplar.py --config $CONFIG --methods $METHODS

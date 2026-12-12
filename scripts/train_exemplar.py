@@ -64,7 +64,9 @@ def train(cfg, weights, seed, f, coarse, sims, device, val):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/exemplar_maskcon_new.yaml")
-    cfg = load_config(ap.parse_args().config)
+    ap.add_argument("--methods", nargs="*", help="subset of the methods in the config (default: all)")
+    args = ap.parse_args()
+    cfg = load_config(args.config)
     dcfg = load_config(REPO_ROOT / cfg["data_config"])
     setup_logging()
     if not torch.cuda.is_available():
@@ -82,8 +84,10 @@ def main():
     feats = {s: load_features(derived / "features" / f"{cfg['backbone']}_{size}" / f"{s}.csv", ids[s]) for s in ids}
     coarse = {s: torch.from_numpy(coarse_of[ids[s]].to_numpy()) for s in ids}
     for method, weights in cfg["methods"].items():
-        x = feats["train"].numpy()
-        sims = [torch.from_numpy(train_similarity(x[coarse["train"].numpy() == c], weights["similarity"])) for c in range(n_coarse)]
+        if args.methods and method not in args.methods:
+            continue
+        x, steps = feats["train"].numpy(), weights.get("walk", 8) + 1  # the walk starts at the image itself: one step more than the gate's t
+        sims = [torch.from_numpy(train_similarity(x[coarse["train"].numpy() == c], weights["similarity"], steps=steps)) for c in range(n_coarse)]
         for seed in cfg["seeds"]:
             run = f"exemplar_{method}{cfg['tag']}_s{seed}"
             log.info("%s: %s, seed %d", run, weights, seed)
