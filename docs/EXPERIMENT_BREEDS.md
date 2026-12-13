@@ -64,6 +64,18 @@ the full-data estimate.
 - Baselines, after ksub (milestone 4), CIFAR-100 protocol unchanged: SupCon, SimCLR, SupCon + SimCLR, MaskCon, FALCON, GEORGE, SCGM-G, LeJEPA on
   DINOv3-B (seed 0), and SCGM-G-L on DINOv3-L (seeds 0-2).
 
+### Milestone 4 spec (13 Dec 2026, before any baseline run)
+- Configs per subset, copies of the CIFAR-100 ones with only data_config / labels / crop (`center_224`) and the K-using settings changed:
+  `configs/repr_baselines_breeds_<subset>.yaml` (FALCON and SCGM-G `num_fine` = 68 / 240, the total number of ImageNet classes),
+  `configs/repr_george_breeds_<subset>.yaml` (`max_k` = K_c + 2: 6 / 10), `configs/repr_scgm_large_breeds_<subset>.yaml`,
+  `configs/eval_repr_breeds_<subset>_baselines.yaml` (R1-R5 on test -> `reports/breeds_<subset>/repr/`). Recipe unchanged: last 4 blocks + head,
+  50 epochs, batch 256, last epoch used (no model selection); uses K: FALCON, SCGM-G (and GEORGE's search range).
+- Nothing is chosen: every baseline is scored once on test. Primary R2 ACC K-hat against frozen DINOv3-B (the same backbone; Living-17 0.730,
+  Entity-30 0.771) and, for SCGM-G-L, against frozen DINOv3-L and ksub a2f (milestone 3). A difference counts above 2 x the larger seed std
+  (seed-0 baselines: outside the bootstrap CI of the frozen row).
+- Cost (CIFAR-100: about 1 h per method on 45k images): Living-17 (78.5k train) about 2 h per method; Entity-30 (276k) about 6 h per method,
+  one method per job with 24 h. SCGM-G-L on Entity-30 (3 seeds of DINOv3-L in one job) is submitted after the Living-17 run gives its time.
+
 ## ksub, known K (milestone 2; DINOv3-L, seeds 0-2)
 - Batch: every superclass in every batch, m = 3 K_c images per class (about 3 per subclass, as CIFAR-100's 16 / 5): Living-17 17 x 12 = 204,
   Entity-30 30 x 24 = 720. Other settings as `configs/ksub_cifar100.yaml`.
