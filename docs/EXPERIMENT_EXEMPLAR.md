@@ -283,3 +283,31 @@ Val, mean ± std of 3 seeds; conflicting images excluded.
 - So chaining helps where subclasses are small and many (Cars: up to 50 per class, about 40 train images each), which is the case silhouette handles
   worst. As a general K estimator it does not beat stability. Not tried, and it would be a new spec: `chain` on Cars only, or the walk length set
   per class from step A's plateau.
+
+**Step 1, Cars only (spec, 13 Dec 2026, decided by the user after step 0).** ksub's K estimator is already chosen per benchmark on val by lowest
+K err (docs/EXPERIMENT_KSUB.md "K estimators", docs/EXPERIMENT_BREEDS.md); with `chain` among the candidates that rule picks it on Cars only
+(2.33 vs 5.50) and keeps stability / silhouette elsewhere, so only Cars is rerun. `configs/ksub_maskcon_new_chain.yaml`: the frozen and `a2f` arms of
+configs/ksub_maskcon_new_merge.yaml with only the K estimator changed (chain_k, t = 8, training and readout). Seeds 0-2, val.
+- Primary: val ACC own (the model's own assignment, the number the estimator changes); secondary R2 ACC K-hat, ACC oracle K, ARI boot, K err.
+- References on val: `a2f` with silhouette 0.743 ± 0.040 (ACC own), frozen with silhouette 0.749 ± 0.033, frozen with `chain` 0.812 ± 0.014 (step 0).
+- Rule, fixed now: `a2f` with `chain` goes to test if its ACC own beats `a2f` with silhouette by more than 2 x the larger seed std. On test, scored
+  once with frozen + `chain`, against frozen and `a2f` (silhouette) of configs/ksub_maskcon_new_a2f_test.yaml; primary R2 ACC K-hat and ACC own.
+
+**Step 1 result (13 Dec 2026; job 506438 training, 506439 val R1-R5, 506762 test R1-R5; git `686ad11`-dirty): passes on val, holds on test.**
+`reports/ksub_maskcon_new_chain_{val,test}/` (summary.md from scripts/summarize_ksub.py); silhouette rows from `reports/ksub_maskcon_new_{merge_val,a2f_test}/`.
+Cars `maskcon_new`, DINOv3-L, mean ± std of 3 seeds; conflicting images excluded (211).
+
+| | val ACC own | val ACC oracle K | test ACC own | test ACC K-hat (R2) | test ACC oracle K | test ARI boot | K err |
+|---|---|---|---|---|---|---|---|
+| frozen, silhouette K-hat | 0.749 ± 0.033 | 0.810 | 0.719 ± 0.034 | 0.660 | 0.800 | 0.874 | 5.42 |
+| `a2f`, silhouette K-hat | 0.743 ± 0.040 | 0.817 | 0.713 ± 0.042 | 0.679 ± 0.046 | 0.810 ± 0.026 | 0.890 | 5.42 |
+| frozen, chained K-hat | 0.811 ± 0.008 | 0.810 | 0.788 ± 0.009 | 0.660 | 0.800 | 0.874 | 1.42 |
+| **`a2f`, chained K-hat** | **0.836 ± 0.011** | **0.845** | **0.813 ± 0.007** | **0.701 ± 0.010** | **0.830 ± 0.007** | **0.916** | 2.33 |
+
+- **Rule:** val ACC own +0.093 over `a2f` with silhouette (bar 2 x 0.040 = 0.080): to test. **Test: +0.100** (0.813 vs 0.713), with a seed std six times smaller.
+- The chained K-hat helps twice: frozen with it gains +0.069 on test without training, and training with 2 x the chained K-hat adds +0.025 on top.
+  ACC oracle K also rises (0.830 vs 0.810): training with about the right number of prototypes gives a better z.
+- R2 ACC K-hat re-estimates K on z with R2's own silhouette, so it does not see the estimator; it still rises (0.701 vs 0.679) but within std.
+  Against M2 `exemplar` on test (0.727 ± 0.007) it is lower: R2's silhouette K-hat is the weak part there, which ACC own avoids.
+- The frozen-chain row re-estimates K at readout with 60 pieces instead of 150 (`readout_k_max`), hence K err 1.42 vs 2.33; ACC own as step 0.
+- Cars only: on the other three benchmarks the val rule keeps stability / silhouette (step 0), so their ksub runs are unchanged.
