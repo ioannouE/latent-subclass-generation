@@ -798,3 +798,18 @@ committed: they show dataset images; tables and summary.md are). Failed subclass
 - ksub lowers coarse confusion (maskcon_new Wagon -> Sedan 17% -> 3-5%); the exception is make, GMC -> Chevrolet 15% -> 26% (rebadges).
 - Unknown K: the K-hat under-estimates (Cab 6.7 / 18; CIFAR aquatic_mammals, trees 2 / 5; make Audi 2 / 13) force the shared failures; a1
   adds Sedan failures by re-estimating K there (33 / 50).
+
+## a2f with split_ad (spec, 13 Dec 2026, before any run)
+The split test above chose `split_ad` on both Cars schemes (rule 1, val), but no ksub run used it; the chained K-hat run that followed
+(docs/EXPERIMENT_EXEMPLAR.md, "Chaining inside ksub" and its correction) compared against `sil_pca50` only. This is the run the val rule calls for.
+**Cars maskcon_new** (`configs/ksub_maskcon_new_split.yaml`): the `frozen` and `a2f` arms of `configs/ksub_maskcon_new_chain.yaml` with only the K
+estimator changed (`split_k`, Anderson-Darling, PCA-50, k_max 60; training and readout). Seeds 0-2, val first. **Rule, fixed now:** to test if val
+ACC own beats `a2f` with `sil_pca50` (0.743 ± 0.040) by more than 2 x the larger seed std, as the chained run. On test, scored once, against `a2f`
+with `sil_pca50` (0.713 ± 0.042) and with the chained K-hat (0.813 ± 0.007); primary ACC own, a difference counts above 2 x the larger seed std.
+**Cars make:** whichever estimator step 0 of "Chained K-hat on Cars make" picks (docs/EXPERIMENT_EXEMPLAR.md) is trained with `a2f` and scored
+once on test against `reports/ksub_make_a2f/`. Conflicting images excluded (maskcon_new 211, make 154).
+```
+CONFIG=configs/ksub_maskcon_new_split.yaml sbatch -p a100 slurm/train_ksub.sh
+CONFIG=configs/eval_repr_ksub_maskcon_new_split_val.yaml sbatch -p cpu --gres=none slurm/eval_representation.sh   # after training
+python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_split.yaml                                       # then _test.yaml
+```

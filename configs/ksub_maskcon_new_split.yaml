@@ -1,0 +1,33 @@
+# Unknown K with the split_ad K-hat (docs/EXPERIMENT_KSUB.md, "a2f with split_ad"): configs/ksub_maskcon_new_merge.yaml's frozen and a2f arms,
+# unchanged except the K estimator (training and readout): split_k with the Anderson-Darling test (val choice, reports/kest_split_maskcon_new_val/).
+#   CONFIG=configs/ksub_maskcon_new_split.yaml sbatch slurm/train_ksub.sh
+#   CONFIG=configs/eval_repr_ksub_maskcon_new_split_val.yaml sbatch slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_split.yaml
+data_config: configs/data.yaml
+labels: maskcon_new            # configs/labels.yaml: also picks the exclusion list
+tag: _bodytype_new_large_split # run names ksub_<method>_bodytype_new_large_split_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: bbox15_256
+report_dir: ksub_maskcon_new_split_val  # under reports_root: R1-R5 on val and scripts/summarize_ksub.py
+eval_split: val                # scripts/summarize_ksub.py: ACC own and R1-R5 on val
+methods:
+  frozen: {}                                                     # reference: k-means with the split_ad K-hat on train f
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # trains with 2 x K-hat, frozen K-hat readout
+seeds: [0, 1, 2]
+classes_per_batch: 8           # P: every body type in every batch
+per_class: 32                  # m images per class: batch 256
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.025                   # soft-assignment temperature (val choice, configs/ksub_maskcon_new_tau.yaml)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # split_k: at most this many clusters per class (configs/kest_split_maskcon_new.yaml)
+readout_k_max: 60              # unused by a2f (frozen K-hat readout)
+k_estimator: {criterion: split}   # estimate_k arguments, training and readout: split_ad on PCA-50 (val, K err 1.67 vs silhouette 5.50)
