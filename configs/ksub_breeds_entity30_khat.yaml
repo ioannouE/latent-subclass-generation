@@ -1,0 +1,35 @@
+# ksub on BREEDS Entity-30, unknown K (milestone 3 of docs/EXPERIMENT_BREEDS.md): coarse labels only, K_c replaced by a K-hat per superclass
+# estimated on the frozen train features with the val-chosen estimator (k_estimator below). Weights and prototype updates are the milestone 2
+# choice (cifar_best: EMA prototypes, no k-means refresh); arms fixed in advance, as configs/ksub_cifar100_a2f_test.yaml. No val choice here:
+# scored once on test, primary R2 ACC K-hat; a difference counts above 2 x the larger seed std. Run (one arm per job), then
+#   CONFIG=configs/eval_repr_ksub_breeds_entity30_khat_test.yaml sbatch slurm/eval_representation.sh and
+#   python scripts/summarize_ksub.py --config configs/ksub_breeds_entity30_khat.yaml
+#   CONFIG=configs/ksub_breeds_entity30_khat.yaml METHODS=frozen sbatch slurm/train_ksub.sh   (then METHODS=a1, METHODS=a2f)
+data_config: configs/data_breeds_entity30.yaml
+labels: breeds_entity30              # configs/labels.yaml: also picks the exclusion list
+tag: _large_khat               # run names ksub_<method>_large_khat_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: center_224
+report_dir: ksub_khat_test     # under reports_root: R1-R5 on test (configs/eval_repr_ksub_breeds_entity30_khat_test.yaml) and scripts/summarize_ksub.py
+eval_split: test               # scripts/summarize_ksub.py: arms fixed in advance, scored once on test
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat on train f
+  a1: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.0}             # trains with K-hat, readout K-hat re-estimated on trained z
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # trains with 2 x K-hat, frozen K-hat readout
+seeds: [0, 1, 2]
+classes_per_batch: 30          # P: every superclass in every batch
+per_class: 24                  # as milestone 2 (m = 3 K_c): batch 720
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.05                    # soft-assignment temperature (cifar_best, milestone 2 choice)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100                    # optimiser and schedule as configs/ksub_cifar100.yaml
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only: no model selection, last epoch is used)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # training K-hat search range on frozen f
+readout_k_max: 60              # readout K-hat search range on trained z (a1)
+k_estimator: {criterion: stability, n_splits: 10}  # estimate_k arguments, training and readout: stability (val choice, reports/breeds_entity30/kest_val/: K err 0.93 +- 0.25 vs sil_pca50 1.56)

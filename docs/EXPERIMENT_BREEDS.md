@@ -110,8 +110,46 @@ excluded (test: Living-17 77, Entity-30 123). Val choices: Living-17 `cifar_best
 1. K estimators on val (`scripts/compare_k_estimators.py`): sil_pca50_k25, sil_pca50, sil_full, sil_up, stability, eigengap (k_max 60). The choice
    rule is the one in docs/EXPERIMENT_KSUB.md "K estimators": lowest K err; within one seed std -> lower under share; then higher val ACC own.
    Run 11-12 Dec 2026 (`configs/kest_breeds_<subset>.yaml` -> `reports/breeds_<subset>/kest_val/`); the split tests are in `kest_split_val/`.
+   Result (val, K err / under / ACC own): Living-17 sil_full 1.00 ± 0.20 / 0.18 / 0.799 and stability 1.00 ± 0.18 / 0.49 / 0.746 tie on
+   K err, so the lower under share picks **sil_full**; sil_pca50 (= sil_pca50_k25) 1.96 / 0.14 / 0.778. Entity-30 **stability** 0.93 ± 0.25 /
+   0.20 / 0.850, ahead of sil_pca50 1.56 / 0.17 / 0.855 and sil_full 2.77. sil_up and eigengap over-split on both (K err 4.8-24), as do the
+   split tests (K err 22-52). The two subsets choose different estimators.
 2. Test with the chosen estimator: frozen, a1 and a2f (k_over 2, `readout: frozen`). Analysis as in "a2f on test": primary R2 ACC K-hat; secondary
    R5 ARI boot and R4 var ratio; alongside ACC own, K err, ACC oracle K. A difference counts above 2 x the larger seed std.
+   Configs `configs/ksub_breeds_<subset>_khat.yaml` (milestone 2 weights: Living-17 ta0025, Entity-30 cifar_best; EMA prototypes, no refresh)
+   and `configs/eval_repr_ksub_breeds_<subset>_khat_test.yaml` -> `reports/breeds_<subset>/ksub_khat_test/`.
+   Report only (decided after the estimator results, before any unknown-K result): Living-17 also with stability
+   (`configs/ksub_breeds_living17_khat_stab.yaml` -> `ksub_khat_stab_test/`), so one estimator covers every benchmark; no choice is made from it.
+
+### Milestone 3 results (test, DINOv3-L, seeds 0-2; 12-13 Dec 2026)
+`reports/breeds_<subset>/ksub_khat_test/summary.md`, `reports/breeds_living17/ksub_khat_stab_test/summary.md` (training jobs 504119-504124,
+504146-504148; R1-R5 504125, 504126, 504149; summaries 508534-508536). Mean ± seed std. Conflicting images are excluded (test: Living-17 77,
+Entity-30 123). ACC K-hat (R2) = the evaluator's own silhouette K-hat on z; ACC own = the run's own readout with the run's estimator.
+
+| subset (estimator) | run | ACC K-hat (R2) | K-hat (R2) | ACC own | K err (own) | ACC oracle K | ARI boot | probe coarse |
+|---|---|---|---|---|---|---|---|---|
+| Living-17 (sil_full) | frozen | 0.775 | 5.1 | 0.804 ± 0.011 | 1.00 | **0.877** | 0.920 | **0.991** |
+| | a1 | 0.827 ± 0.005 | **4.1** | **0.833 ± 0.009** | **0.39** | 0.844 ± 0.013 | 0.948 | **0.991** |
+| | a2f | **0.848 ± 0.010** | 4.5 | 0.809 ± 0.012 | 1.00 | **0.877 ± 0.007** | **0.986** | 0.989 |
+| Living-17 (stability, report only) | frozen | 0.775 | 5.1 | 0.745 ± 0.036 | 1.00 | 0.877 | 0.920 | 0.991 |
+| | a1 | 0.743 ± 0.034 | 3.6 | 0.641 ± 0.012 | 1.31 | 0.769 ± 0.034 | 0.833 | 0.991 |
+| | a2f | 0.851 ± 0.007 | 4.4 | 0.740 ± 0.031 | 1.00 | 0.874 ± 0.009 | 0.981 | 0.990 |
+| Entity-30 (stability) | frozen | 0.812 | 10.2 | **0.848 ± 0.017** | **0.93** | 0.883 | 0.907 | **0.965** |
+| | a1 | 0.856 ± 0.017 | 7.7 | 0.659 ± 0.031 | 2.49 | 0.867 ± 0.015 | 0.943 | 0.774 |
+| | a2f | **0.880 ± 0.012** | **8.1** | 0.844 ± 0.020 | **0.93** | **0.891 ± 0.010** | **0.968** | 0.861 |
+
+- **Primary (R2 ACC K-hat): a2f beats frozen on both subsets**, +0.073 on Living-17 and +0.068 on Entity-30 (bar 2 x std = 0.020 / 0.024),
+  and a1 by +0.021 / +0.024. Same picture as CIFAR-100 test (0.858 vs 0.778).
+- **The gain is in how readable K is, not in the partition at a given K.** a2f's own readout keeps the frozen K-hat and is level with frozen
+  (ACC own 0.809 vs 0.804, 0.844 vs 0.848). On a2f's z the evaluator's silhouette finds K close to K_c (4.5 vs 5.1, 8.1 vs 10.2), and that is
+  where the +0.07 comes from. ACC oracle K is level with frozen (0.877, 0.891 vs 0.883).
+- **a1 depends on the estimator; a2f does not.** With stability, a1 re-estimates K on its trained z and under-estimates (Entity-30 K err 2.49:
+  in several superclasses 4 for K_c = 8), so ACC own drops to 0.66. a2f with stability on Living-17 matches a2f with sil_full on R2 (0.851 vs 0.848).
+  On Living-17 with sil_full, a1 has the best own readout (0.833, K err 0.39).
+- **Cost:** the linear coarse probe on Entity-30 falls (0.965 -> 0.861 a2f, 0.774 a1); kNN coarse is unchanged (0.966 / 0.970).
+- **Chaining on BREEDS:** the chained K-hat fails its val gate on both subsets (docs/EXPERIMENT_EXEMPLAR.md, "Chaining inside ksub", step 0:
+  K err 2.39 / 5.98 vs 1.00 / 0.93), so by the rule fixed there, ksub on BREEDS keeps sil_full / stability; no chained ksub run is owed.
+  Exemplar ksub (`chain`) on test: 0.786 ± 0.022 / 0.832 ± 0.004 ACC K-hat, below a2f.
 
 ## Failure analysis (milestone 5)
 `scripts/ksub_failures.py` with known and unknown K on both subsets; a BREEDS tab on the results artifact. Diagnostic only.

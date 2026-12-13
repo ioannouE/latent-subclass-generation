@@ -1,0 +1,34 @@
+# Report only (added after the K-estimator results, before any unknown-K result): configs/ksub_breeds_living17_khat.yaml with the stability
+# estimator instead of the val-chosen sil_full, so that one estimator (stability: CIFAR-100 and Entity-30 val choice) covers every benchmark.
+# Same arms and weights; scored once on test next to the main run; no choice is made from it. Run (one arm per job), then
+#   CONFIG=configs/eval_repr_ksub_breeds_living17_khat_stab_test.yaml sbatch slurm/eval_representation.sh and
+#   python scripts/summarize_ksub.py --config configs/ksub_breeds_living17_khat_stab.yaml
+#   CONFIG=configs/ksub_breeds_living17_khat_stab.yaml METHODS=frozen sbatch slurm/train_ksub.sh   (then METHODS=a1, METHODS=a2f)
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17              # configs/labels.yaml: also picks the exclusion list
+tag: _large_khat_stab          # run names ksub_<method>_large_khat_stab_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: center_224
+report_dir: ksub_khat_stab_test  # under reports_root: R1-R5 on test (configs/eval_repr_ksub_breeds_living17_khat_stab_test.yaml) and scripts/summarize_ksub.py
+eval_split: test               # scripts/summarize_ksub.py: arms fixed in advance, scored once on test
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat on train f
+  a1: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 1.0}             # trains with K-hat, readout K-hat re-estimated on trained z
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # trains with 2 x K-hat, frozen K-hat readout
+seeds: [0, 1, 2]
+classes_per_batch: 17          # P: every superclass in every batch
+per_class: 12                  # as milestone 2 (m = 3 K_c): batch 204
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.025                   # soft-assignment temperature (ta0025, milestone 2 choice)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100                    # optimiser and schedule as configs/ksub_cifar100.yaml
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only: no model selection, last epoch is used)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # training K-hat search range on frozen f
+readout_k_max: 60              # readout K-hat search range on trained z (a1)
+k_estimator: {criterion: stability, n_splits: 10}  # estimate_k arguments, training and readout: stability (the one estimator for all benchmarks; tied on Living-17 val K err)
