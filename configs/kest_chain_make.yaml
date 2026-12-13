@@ -1,0 +1,17 @@
+# Chained K-hat on frozen DINOv3-L, Cars make (docs/EXPERIMENT_EXEMPLAR.md, "Chained K-hat on Cars make", step 0; scripts/compare_k_estimators.py):
+# against ksub's estimator on this scheme (sil_pca50) and the 8 Dec val choice (split_ad). Val only.
+#   CONFIG=configs/kest_chain_make.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh
+data_config: configs/data.yaml
+labels: make
+backbone: dinov3_large
+crop: bbox15_256
+report_dir: kest_chain_make_val
+seeds: [0, 1, 2]
+k_max: 60                       # search range of the reference estimators
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  sil_pca50: {}                                                  # ksub's estimator in configs/ksub_make_a2f.yaml
+  split_ad: {criterion: split}                                   # 8 Dec val choice on this scheme (configs/kest_split_make.yaml)
+  chain: {criterion: chain, pcs: null, k_max: 150, t: 8}         # primary: maskcon_new walk length, carried over
+  chain_half: {criterion: chain, pcs: null, k_max: 150, t: 4}    # sensitivity (report only)
+  chain_double: {criterion: chain, pcs: null, k_max: 150, t: 16} # sensitivity (report only)
+n_jobs: 15                      # one worker per (estimator, seed)

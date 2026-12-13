@@ -311,3 +311,41 @@ Cars `maskcon_new`, DINOv3-L, mean ± std of 3 seeds; conflicting images exclude
   Against M2 `exemplar` on test (0.727 ± 0.007) it is lower: R2's silhouette K-hat is the weak part there, which ACC own avoids.
 - The frozen-chain row re-estimates K at readout with 60 pieces instead of 150 (`readout_k_max`), hence K err 1.42 vs 2.33; ACC own as step 0.
 - Cars only: on the other three benchmarks the val rule keeps stability / silhouette (step 0), so their ksub runs are unchanged.
+
+**Correction (13 Dec 2026, after step 1).** Step 0 compared `chain` with `sil_pca50` only. The split-test experiment of 8 Dec
+(docs/EXPERIMENT_KSUB.md, "Split-test K estimators") had already chosen `split_ad` on Cars by the same lowest-K-err rule, on val: K err 1.67 and
+ACC own 0.806 ± 0.008, against `chain` 2.33 and 0.812 ± 0.014 (`reports/kest_split_maskcon_new_val/`). It was never used in a ksub run. So the
+step 1 statement "the rule picks `chain` on Cars" is wrong: with all candidates, the rule picks `split_ad`, and ACC own is tied within one std.
+The step 1 test result stands as measured (a2f with `chain` 0.813 ± 0.007), but it does not show that chaining is the best K estimator on Cars;
+a2f with `split_ad` was never run.
+
+## Chained K-hat on Cars make (spec, 13 Dec 2026, before any run)
+Does the Cars result carry over to the other Cars label scheme (coarse = 49 makes, subclass = 189 make-models, K_c 1-22, ~40 train images per
+subclass)? Conflicting images excluded (make list: 154).
+
+**Step 0 (val, frozen DINOv3-L, seeds 0-2; `configs/kest_chain_make.yaml`).** Candidates: `sil_pca50` (ksub's estimator in `ksub_make_a2f`),
+`split_ad` (the 8 Dec val choice on this scheme: K err 0.91, ACC own 0.759), `chain` with t = 8 (carried over from maskcon_new: same images, same
+subclass size; not tuned here); `chain` at t = 4 and 16 report only. **Rule, fixed now** (rule 1 of the split test): lowest mean K err; within one seed
+std of the next -> lower share under-estimated; then higher val ACC own.
+**Step 1, only if `chain` is chosen:** the `a2f` and `frozen` arms of `configs/ksub_make_a2f.yaml` with only the K estimator changed, scored once on
+test against `reports/ksub_make_a2f/` (`sil_pca50`: ACC own frozen 0.705, a2f 0.705 ± 0.016); primary ACC own, a difference counts above 2 x the
+larger seed std. If `split_ad` is chosen: stop and report; a2f with `split_ad` (on both Cars schemes) would be the next spec.
+```
+CONFIG=configs/kest_chain_make.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh
+```
+
+## M1: DeepDPM baseline (spec, 13 Dec 2026, before any code or run)
+A published method that infers K while clustering (Ronen, Finder & Freifeld, CVPR 2022; official code https://github.com/BGU-CS-VIL/DeepDPM, commit
+`95c9376`, cloned to `external/DeepDPM`, not committed). Its `DeepDPM.py` clusters precomputed embeddings with a Dirichlet-process GMM fitted by
+a clustering net plus split / merge moves. Here it replaces "k-means with a K estimator" inside each coarse class, on frozen DINOv3-L. All five
+benchmarks (Cars maskcon_new and make, CIFAR-100, Living-17, Entity-30); conflicting images excluded (`load_split`).
+- **Input, per coarse class:** L2-normalised frozen train features, PCA fitted on that class's train images, to d dimensions (a 1024-d Gaussian per
+  cluster is not estimable from ~40-1,200 images per subclass). DeepDPM sees no labels (`--use_labels_for_eval` off). Val / test images are only
+  assigned (argmax of the trained clustering net), never fitted.
+- **Settings:** the repo's defaults for embeddings (init_k 1, 500 epochs, isotropic NIW prior, its default input normalisation), seeds 0-2. The one
+  choice, fixed now: d in {16, 32, 50}, chosen per benchmark on val ACC own (as other baselines' settings are chosen on val), then scored once on test.
+- **Metrics:** ACC own (Hungarian ACC of its own assignment, classes with K_c >= 2) and K err, as ksub's summaries; references on the same split:
+  frozen k-means with the val-chosen K-hat, and `a2f`. No R1-R5: DeepDPM does not change the embedding.
+- **Question:** does a method that learns K beat a K estimator + k-means? Reported whatever it shows; nothing downstream depends on it.
+- Environment: separate conda env `deepdpm` (Python 3.9, torch 1.11, pytorch-lightning 1.2.10 as the repo pins). Our code only exports the
+  per-class PCA features and scores the assignments; DeepDPM runs unmodified.
