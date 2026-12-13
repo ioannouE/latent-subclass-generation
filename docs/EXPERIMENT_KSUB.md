@@ -813,3 +813,32 @@ CONFIG=configs/ksub_maskcon_new_split.yaml sbatch -p a100 slurm/train_ksub.sh
 CONFIG=configs/eval_repr_ksub_maskcon_new_split_val.yaml sbatch -p cpu --gres=none slurm/eval_representation.sh   # after training
 python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_split.yaml                                       # then _test.yaml
 ```
+
+## Baselines on DINOv3-L: FALCON and GEORGE (spec, 13 Dec 2026, before any run)
+**Question:** on the same backbone and with the same number of seeds, does ksub beat the two published methods it competes with:
+FALCON (Grcić et al., ICML 2024; fine classes from coarse labels, K given) and GEORGE (Sohoni et al., NeurIPS 2020; subclasses by silhouette
+K-hat, then group DRO)? Until now these ran on DINOv3-B with one seed, and ksub on DINOv3-L with three, so the comparison was not fair: the B -> L
+change alone is worth about +0.07, and against its own backbone FALCON's gain on CIFAR-100 ACC oracle K (+0.027) equals ksub's.
+The outcome decides the paper: a clear ksub win opens a method paper; a tie means the benchmark-and-analysis paper.
+- **Runs:** CIFAR-100 and Cars `maskcon_new`, seeds 0-2, `configs/repr_{falcon,george}_large_{cifar100,maskcon_new}.yaml`: the DINOv3-B
+  configs with only backbone, tag and seeds changed, as SCGM-G-L (`configs/repr_scgm_large_*.yaml`, already run). Not tuned: the recipe and
+  every method setting are unchanged; last 4 blocks + head fine-tuned, 50 epochs, last epoch used. FALCON gets num_fine = 100 / 196 (uses K);
+  GEORGE searches K up to max_k 7 / 52. Note the asymmetry: ksub trains a head on frozen DINOv3-L and its settings (tau_a, lambda_coarse) were
+  chosen on val; the baselines fine-tune the backbone with published settings. It is reported, not corrected.
+- **Scored once on test** (fit on train, no choice made): R1-R5 (`scripts/eval_representation.py`) of each run's embedding; and each method's
+  own subclass assignment as "ACC own", like ksub's: FALCON's fine-head argmax on test (from its saved weights; a short scoring script, no change
+  to training); GEORGE's own clusters (train images only, `scripts/eval_george_clusters.py` with reference frozen DINOv3-L), with K err.
+- **References** (test, DINOv3-L, seeds 0-2): frozen DINOv3-L; SCGM-G-L; ksub known K (Cars final 0.820 ± 0.009 ACC oracle K, 0.813 ± 0.011 ACC
+  own; CIFAR-100 `sub_var_coarse01` 0.919 ± 0.001 / 0.918 ± 0.001); ksub unknown K (`a2f`: Cars with the chained K-hat 0.813 ± 0.007 ACC own, and
+  with `split_ad` if that run reaches test; CIFAR-100 0.788 ACC own, R2 ACC K-hat 0.858).
+- **Comparisons and rule, fixed now:** known K: FALCON vs ksub known K on ACC oracle K and on ACC own. Unknown K: GEORGE's own clusters (ACC,
+  K err) and its embedding's R2 ACC K-hat vs `a2f`. Also reported: coarse probe / kNN (ksub must not lose coarse accuracy). A difference counts
+  above 2 x the larger seed std; "ksub wins" needs that on both datasets for the primary metric of the comparison (ACC oracle K for FALCON,
+  ACC own for GEORGE). Conflicting images excluded (Cars 211, CIFAR-100 90).
+```
+CONFIG=configs/repr_falcon_large_cifar100.yaml    sbatch -p a100 -t 24:00:00 slurm/train_repr.sh
+CONFIG=configs/repr_falcon_large_maskcon_new.yaml sbatch -p a100 -t 24:00:00 slurm/train_repr.sh
+CONFIG=configs/repr_george_large_cifar100.yaml    sbatch -p a100 -t 24:00:00 slurm/train_george.sh
+CONFIG=configs/repr_george_large_maskcon_new.yaml sbatch -p a100 -t 24:00:00 slurm/train_george.sh
+```
+Evaluation configs and the FALCON scoring script are written once training has finished.
