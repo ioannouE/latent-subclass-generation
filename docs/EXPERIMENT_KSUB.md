@@ -867,3 +867,29 @@ so no earlier result changes). Cars maskcon_new scoring:
 CONFIG=configs/eval_repr_maskcon_new_baselines.yaml sbatch -p cpu --gres=none slurm/eval_representation.sh            # R1-R5 on test
 CONFIG=configs/eval_george_clusters_maskcon_new_large.yaml sbatch -p cpu --gres=none slurm/eval_george_clusters.sh    # GEORGE's own clusters (train)
 ```
+
+## Baselines on frozen DINOv3-L: FALCON and GEORGE with ksub's protocol (spec, 14 Dec 2026, before any run)
+**Why.** FALCON fine-tuned on CIFAR-100 with DINOv3-L runs at ~1.8 h per epoch (each step embeds the image and 5 neighbours), ~90 h per seed:
+job 509018 was cancelled after 8 of 50 epochs of seed 0. It also differs from ksub's protocol (ksub trains a head on cached frozen features).
+Here both baselines get exactly ksub's inputs: same cached clean DINOv3-L features, no augmentation, ksub's residual head (width 2048) plus a
+linear classifier (`scripts/train_frozen_baselines.py`, `configs/frozen_baselines_{cifar100,maskcon_new}.yaml`). Method settings unchanged
+from the fine-tuned configs; the baselines' schedule (50 epochs, batch 256, lr 1e-3, warmup 3). Not tuned. Seeds 0-2, CIFAR-100 and Cars
+maskcon_new; conflicting images excluded (90 / 211).
+- FALCON: both views = f (no augmentation, so its strong / weak views coincide); neighbours from the 20 same-coarse nearest in f. Its own
+  assignment = fine-classifier argmax (now saved), scored as "ACC own"; its z for R1-R5.
+- GEORGE: ERM -> UMAP + GMM per coarse class on the ERM z (its own K) -> group DRO with a fresh head; z of both stages for R1-R5, its clusters
+  scored with `scripts/eval_george_clusters.py`.
+- Scored once on test, compared as fixed in "Baselines on DINOv3-L" above (primary: FALCON ACC oracle K and ACC own vs ksub known K; GEORGE
+  ACC own and K err vs `a2f`; a difference counts above 2 x the larger seed std, on both datasets). The fine-tuned runs stay as the
+  "published recipe" variant (Cars only; CIFAR-100 fine-tuned FALCON is not run).
+
+**Bug found while writing this (14 Dec): FALCON's EMA teacher was never updated** (`Falcon.loss` never called `ema.update()`, unlike
+MaskCon). Its pseudo-labels, neighbour targets and the fine -> coarse assignment M all came from the network at initialisation (pretrained
+backbone + random fine head) for the whole run. Fixed in `lsgen/methods/repr/falcon.py` (update every step, as MaskCon), with a test.
+**Every FALCON result so far is affected**: DINOv3-B on make / maskcon / maskcon_new / CIFAR-100, the BREEDS milestone 4 runs
+(docs/EXPERIMENT_BREEDS.md) and the fine-tuned DINOv3-L Cars runs above (job 509019). They are to be read as "FALCON without its EMA teacher"
+until re-run. The frozen-feature runs here use the fixed code.
+```
+CONFIG=configs/frozen_baselines_maskcon_new.yaml sbatch slurm/train_frozen_baselines.sh
+CONFIG=configs/frozen_baselines_cifar100.yaml    sbatch slurm/train_frozen_baselines.sh
+```

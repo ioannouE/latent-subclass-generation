@@ -127,6 +127,12 @@ def test_maskcon_and_falcon_step():
     assert torch.isfinite(loss) and all(p.grad is not None and torch.isfinite(p.grad).all() for p in net.parameters())
     fc.end_step(0), fc.end_step(1)  # step 1 re-solves M from the collected predictions
     assert (fc.m.sum(1) == 1).all() and (fc.m.sum(0) >= 1).all()
+    teacher = [p.clone() for p in fc.ema.net.parameters()]
+    with torch.no_grad():
+        for p in net.parameters():
+            p.add_(1.0)  # an optimiser step on the student
+    fc.loss((x, x + 0.1, torch.randn(8, 3, 3, 2, 2), make))
+    assert all(not torch.equal(a, b) for a, b in zip(teacher, fc.ema.net.parameters()))  # the EMA teacher follows the student
 
 
 def test_replace_background_keeps_the_box_and_replaces_the_rest():

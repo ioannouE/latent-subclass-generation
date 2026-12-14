@@ -1,0 +1,33 @@
+# FALCON and GEORGE on frozen DINOv3-L features, ksub's protocol (docs/EXPERIMENT_KSUB.md, "Baselines on frozen DINOv3-L";
+# scripts/train_frozen_baselines.py): ksub's residual head (width 2048) + a linear classifier on the cached clean features, no augmentation.
+# Method settings copied unchanged from configs/repr_baselines_cifar100.yaml (FALCON) and configs/repr_george_cifar100.yaml (GEORGE); the
+# baselines' schedule (50 epochs, warmup 3, batch 256) with their head learning rate (= ksub's). Not tuned.
+#   CONFIG=configs/frozen_baselines_cifar100.yaml sbatch slurm/train_frozen_baselines.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+tag: _large
+backbone: dinov3_large         # cached frozen features <backbone>_<size>
+crop: native_32
+seeds: [0, 1, 2]               # 3 seeds, as ksub
+hidden: 2048                   # width of g, as ksub
+epochs: 50
+batch_size: 256
+lr: 1.0e-3                     # = lr_head of the baselines = ksub's lr
+weight_decay: 0.05
+warmup_epochs: 3
+methods:
+  falcon:                      # uses K: num_fine = the 100 classes
+    num_fine: 100
+    neighbor_pool: 20          # same-coarse nearest neighbours in the frozen features, 5 drawn per step
+    n_neighbors: 5
+    lambdas: [0.5, 0.5, 2.0]   # coarse CE, fine CE + consistency, entropy regulariser
+    temperature: 0.9
+    beta_reg: 0.1              # size penalty of the fine -> coarse assignment M (first half of training only)
+    solve_every: 20            # steps between re-estimates of M
+    soft_epochs: 25            # soft pseudo-labels (tau 1 -> 0) for this many epochs, then hard
+    ema_decay: 0.99
+  george:
+    umap_components: 2         # UMAP per coarse class on the ERM z (GEORGE defaults)
+    max_k: 7                     # upper end of the silhouette search over GMM components: largest K_c (5) + 2
+    robust_lr: 0.01            # group-DRO step size
+    size_adjustment: 2         # group-DRO generalisation adjustment, C / sqrt(group size)

@@ -67,6 +67,7 @@ class Falcon:
         x, x_weak, neighbors, make = batch
         n, k = neighbors.shape[:2]
         l1, l2, l3 = self.lambdas
+        self.ema.update()  # teacher follows the student (as MaskCon's key encoder); it was never updated before 14 Dec 2026
         logits_ema = self.ema(x_weak)
         neighbor_probs = self.ema(neighbors.flatten(0, 1)).softmax(-1).view(n, k, -1)
         self.preds.append(logits_ema.softmax(-1)), self.makes.append(make)
