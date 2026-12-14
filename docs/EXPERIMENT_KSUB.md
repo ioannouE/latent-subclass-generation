@@ -893,3 +893,43 @@ until re-run. The frozen-feature runs here use the fixed code.
 CONFIG=configs/frozen_baselines_maskcon_new.yaml sbatch slurm/train_frozen_baselines.sh
 CONFIG=configs/frozen_baselines_cifar100.yaml    sbatch slurm/train_frozen_baselines.sh
 ```
+
+### Results (14 Dec 2026; test, DINOv3-L, seeds 0-2; conflicting images excluded: Cars 211, CIFAR-100 90)
+Frozen-feature runs: jobs 510817 / 510818 train, 510823 / 510826 R1-R5, 510824 GEORGE clusters, 510825 / 510828 summaries
+(`reports/frozen_baselines/summary.md`, `reports/cifar100/frozen_baselines/summary.md`). Fine-tuned runs: 509019 / 509020 / 509021 train,
+509952 / 510807 R1-R5, 510806 / 510808 GEORGE clusters (`reports/repr_maskcon_new/`, `reports/cifar100/repr/`). GEORGE "ACC own" is on train
+(its clusters are fit there); ksub's is on test.
+
+**Frozen-feature baselines collapse.** With ksub's head trained by a coarse loss for 50 epochs on cached features, the coarse-supervised
+representation loses its within-class structure (d1/d2 0.04 Cars, 0.08 CIFAR-100, vs 0.88 / 0.92 frozen) and k-means on it is near chance:
+
+| (test) | Cars ACC oracle K | Cars ACC own | Cars K err | CIFAR ACC oracle K | CIFAR ACC own | CIFAR K err |
+|---|---|---|---|---|---|---|
+| frozen DINOv3-L | 0.800 | | | 0.892 | | |
+| FALCON (frozen) | 0.193 ± 0.006 | 0.083 ± 0.000 | 23.5 | 0.227 ± 0.001 | 0.215 ± 0.000 | 4.0 |
+| GEORGE ERM (frozen) | 0.181 ± 0.004 | | | 0.226 ± 0.002 | | |
+| GEORGE (frozen) | 0.246 ± 0.028 | 0.295 ± 0.033 | 18.1 | 0.236 ± 0.001 | 0.592 ± 0.023 | 1.43 |
+| ksub known K | 0.820 ± 0.009 | 0.813 ± 0.011 | | 0.919 ± 0.001 | 0.918 ± 0.001 | |
+| ksub a2f (unknown K) | 0.830 ± 0.007 | 0.813 ± 0.007 | 2.33 | 0.886 ± 0.012 | 0.788 ± 0.017 | 0.85 |
+
+FALCON's fine head puts every image of a coarse class into one fine class (K err = mean K_c - 1 on both datasets): its entropy term on the mean
+prediction is met by spreading each image's probability over its parent's fine classes without separating images. By the fixed rule ksub wins
+both comparisons on both datasets, but against collapsed baselines: this says the baselines do not work under ksub's protocol (no augmentation,
+coarse loss on a wide head), not that ksub beats the methods. Not tuned to rescue them (as specified).
+
+**Fine-tuned baselines (published recipe) are healthy** (FALCON still without its EMA teacher):
+
+| (test) | Recall@1 | fine probe | ACC oracle K | ACC K-hat (R2) | GEORGE own clusters (train): ACC, mean K |
+|---|---|---|---|---|---|
+| Cars frozen DINOv3-L | 0.935 | 0.950 | 0.800 | 0.660 | |
+| Cars FALCON | 0.932 ± 0.004 | 0.952 ± 0.002 | 0.791 ± 0.002 | 0.700 ± 0.007 | |
+| Cars GEORGE ERM | 0.930 ± 0.001 | 0.955 ± 0.000 | 0.780 ± 0.008 | 0.654 ± 0.003 | |
+| Cars GEORGE | 0.933 ± 0.001 | 0.955 ± 0.001 | 0.791 ± 0.002 | 0.675 ± 0.028 | 0.786 ± 0.011, 23.0 (true 24.5) |
+| CIFAR frozen DINOv3-L | 0.923 | 0.961 | 0.892 | 0.778 | |
+| CIFAR GEORGE ERM | 0.939 ± 0.000 | 0.965 ± 0.001 | 0.906 ± 0.001 | 0.801 ± 0.004 | |
+| CIFAR GEORGE | 0.939 ± 0.001 | 0.965 ± 0.001 | 0.908 ± 0.001 | 0.786 ± 0.017 | 0.790 ± 0.003 (seeds 0-1; seed 2 rerun 511503), 4.6 (true 5) |
+
+- **FALCON vs ksub known K (ACC oracle K):** Cars 0.791 vs 0.820, ksub +0.029 > 2 x 0.009; CIFAR-100 fine-tuned FALCON not run. Not decided
+  on both datasets; FALCON without its teacher.
+- **GEORGE vs a2f (ACC own):** Cars 0.786 vs 0.813, +0.027 > 2 x 0.011 (ksub); CIFAR-100 0.790 vs 0.788, tie. **Not a ksub win** by the rule.
+  On R2 ACC K-hat a2f leads on both (Cars 0.701 vs 0.675, CIFAR 0.858 vs 0.786), but that is the secondary metric.

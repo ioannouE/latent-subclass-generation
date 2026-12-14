@@ -364,3 +364,17 @@ Conflicting images excluded (59 / 8 / 87).
 **The rule picks `chain`:** lowest K err, 0.067 below `split_ad`, more than one seed std (0.051), so the tie-breaks are not reached; it also has the
 highest ACC own (+0.035 over `split_ad`, +0.067 over `sil_pca50`). t = 8 carried over from maskcon_new without tuning; t = 4 over-splits,
 t = 16 under-splits (K err close, ACC own -0.034). Step 1 runs: `configs/ksub_make_chain.yaml`, test once against `reports/ksub_make_a2f/`.
+
+### Step 1 result on Cars make (test, DINOv3-L, seeds 0-2; jobs 509904 train, 509905 R1-R5, 509906 summary; `reports/ksub_make_chain/summary.md`)
+Conflicting images excluded (59 / 8 / 87). Against `reports/ksub_make_a2f/` (same arms, `sil_pca50` K-hat):
+
+| arm | K estimator | ACC own | K err | ACC oracle K | ACC K-hat (R2) |
+|---|---|---|---|---|---|
+| frozen | sil_pca50 | 0.705 ± 0.004 | 2.034 ± 0.116 | 0.782 | 0.698 |
+| a2f | sil_pca50 | 0.705 ± 0.016 | 2.034 ± 0.116 | 0.802 ± 0.004 | 0.715 ± 0.006 |
+| frozen | **chain t = 8** | **0.764 ± 0.005** | **0.537 ± 0.012** | 0.782 | 0.698 |
+| a2f | **chain t = 8** | **0.767 ± 0.015** | 0.537 ± 0.031 | 0.810 ± 0.006 | 0.727 ± 0.005 |
+
+**The chained K-hat holds on test:** ACC own +0.059 (frozen) and +0.062 (a2f) over `sil_pca50`, above 2 x the larger seed std (0.010 / 0.032);
+K err falls from 2.03 to 0.54. As on maskcon_new, training does not add to ACC own beyond the better K (a2f vs frozen +0.003, a tie); it does
+raise R2's own clustering (ACC oracle K +0.028, ACC K-hat +0.029 over frozen). `chain` is now ksub's K estimator on both Cars schemes.

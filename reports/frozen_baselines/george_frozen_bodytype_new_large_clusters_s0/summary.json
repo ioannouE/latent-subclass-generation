@@ -1,0 +1,41 @@
+{
+ "git_hash": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty",
+ "created_utc": "2026-12-14T14:54:38+00:00",
+ "config": {
+  "data_config": "configs/data.yaml",
+  "labels": "maskcon_new",
+  "run": "george_frozen_bodytype_new_large",
+  "report_dir": "frozen_baselines",
+  "reference": "dinov3_large_256",
+  "n_boot": 1000,
+  "subsample": 0.632,
+  "n_jobs": 12,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "config_path": "configs/eval_george_clusters_maskcon_new_frozen.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "053a42cff21ab0f03c69b2c250be3e71672b9ba87740686f3e78d7fd75912fea",
+ "excluded_conflicting_images": {
+  "train": 98,
+  "val": 12,
+  "test": 101
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "george": 28,
+  "reference_oracle": 27,
+  "reference_khat": 36
+ },
+ "table_git_hash": {
+  "george": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty",
+  "reference_oracle": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty",
+  "reference_khat": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty"
+ },
+ "reference": "dinov3_large_256",
+ "split": "train",
+ "n": 7231
+}
