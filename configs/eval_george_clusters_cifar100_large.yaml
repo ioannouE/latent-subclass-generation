@@ -1,0 +1,12 @@
+# GEORGE's own clusters on DINOv3-L, CIFAR-100 (docs/EXPERIMENT_KSUB.md, "Baselines on DINOv3-L"; runs of configs/repr_george_large_cifar100.yaml),
+# scored on train against k-means on frozen DINOv3-L with the oracle K and R2's K-hat. Copy of configs/eval_george_clusters_maskcon_new_large.yaml.
+#   CONFIG=configs/eval_george_clusters_cifar100_large.yaml sbatch -p cpu --gres=none slurm/eval_george_clusters.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100               # configs/labels.yaml: fine = the 100 classes
+run: george_large              # george_clusters/<run>_s<seed>.csv
+report_dir: repr
+reference: dinov3_large_32
+n_boot: 1000
+subsample: 0.632      # K-hat CIs, see configs/eval_representation.yaml
+n_jobs: 12          # = --cpus-per-task in slurm/eval_george_clusters.sh
+seeds: [0, 1, 2]
