@@ -1,0 +1,33 @@
+# Unknown K with the chained K-hat on the make scheme (docs/EXPERIMENT_EXEMPLAR.md, "Chained K-hat on Cars make", step 1): configs/ksub_make_a2f.yaml
+# unchanged except the K estimator (training and readout): chain_k with t = 8 (val choice, reports/kest_chain_make_val/). Test scored once,
+# against reports/ksub_make_a2f/ (sil_pca50); primary ACC own.
+#   CONFIG=configs/ksub_make_chain.yaml sbatch slurm/train_ksub.sh
+#   CONFIG=configs/eval_repr_ksub_make_chain.yaml sbatch slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_make_chain.yaml
+data_config: configs/data.yaml
+labels: make                   # configs/labels.yaml: also picks the exclusion list
+tag: _make_large_chain          # run names ksub_<method>_make_large_chain_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: bbox15_256
+report_dir: ksub_make_chain  # under reports_root: R1-R5 on test and scripts/summarize_ksub.py
+methods:
+  frozen: {}                                                     # reference: k-means with K-hat on train f, nearest centroid
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # trains with 2 x K-hat, frozen K-hat readout
+seeds: [0, 1, 2]
+classes_per_batch: 16          # P makes per batch (of 49)
+per_class: 16                  # m images per class: batch 256
+hidden: 2048
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.025                   # soft-assignment temperature (maskcon_new val choice)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 150                     # chain_k: at most this many k-means pieces per class (reports/kest_chain_make_val/)
+readout_k_max: 60              # = k_max; with `readout: frozen` only frozen's own readout uses it
+k_estimator: {criterion: chain, pcs: null, t: 8}  # estimate_k arguments, training and readout: chained K-hat (make val, K err 0.84 vs split_ad 0.91, sil_pca50 2.08)

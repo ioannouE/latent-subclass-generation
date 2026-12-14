@@ -842,3 +842,18 @@ CONFIG=configs/repr_george_large_cifar100.yaml    sbatch -p a100 -t 24:00:00 slu
 CONFIG=configs/repr_george_large_maskcon_new.yaml sbatch -p a100 -t 24:00:00 slurm/train_george.sh
 ```
 Evaluation configs and the FALCON scoring script are written once training has finished.
+
+### Result on Cars maskcon_new val (jobs 508935 train, 508936 R1-R5; `reports/ksub_maskcon_new_split_val/summary.md`)
+Seeds 0-2; conflicting images excluded (211).
+
+| val | ACC own | K err | ACC oracle K | ACC K-hat (R2) | ARI boot | probe coarse |
+|---|---|---|---|---|---|---|
+| frozen, `split_ad` | **0.806 ± 0.008** | 1.67 | 0.810 | 0.686 | **0.772** | **0.974** |
+| `a2f`, `split_ad` | 0.795 ± 0.021 | 1.67 | **0.829 ± 0.005** | **0.722 ± 0.011** | 0.756 | 0.966 |
+| `a2f`, `sil_pca50` (reference) | 0.743 ± 0.040 | 5.50 | | | | |
+| `a2f`, chained K-hat (reference) | 0.836 | 2.33 | | | | |
+
+**The gate fails:** +0.052 over `a2f` with `sil_pca50`, below the bar of 2 x 0.040 = 0.080; not scored on test. Training adds nothing with
+this K-hat (`a2f` 0.795 vs frozen 0.806 at the same K), whereas with the chained K-hat it did (0.836 vs 0.812). Per class, `split_ad`
+under-splits Cab (K 13.3 of 18: ACC own 0.64 for both arms). So on Cars maskcon_new the chained K-hat stays the better
+estimator to train ksub with, though `split_ad` is the better pure K estimator on frozen features (lower K err, same frozen ACC own).

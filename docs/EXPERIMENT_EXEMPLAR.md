@@ -349,3 +349,18 @@ benchmarks (Cars maskcon_new and make, CIFAR-100, Living-17, Entity-30); conflic
 - **Question:** does a method that learns K beat a K estimator + k-means? Reported whatever it shows; nothing downstream depends on it.
 - Environment: separate conda env `deepdpm` (Python 3.9, torch 1.11, pytorch-lightning 1.2.10 as the repo pins). Our code only exports the
   per-class PCA features and scores the assignments; DeepDPM runs unmodified.
+
+### Step 0 result on Cars make (val, frozen DINOv3-L, seeds 0-2; job 508901, `reports/kest_chain_make_val/summary.md`)
+Conflicting images excluded (59 / 8 / 87).
+
+| estimator | K err | under | bias | ACC own (val) |
+|---|---|---|---|---|
+| sil_pca50 (ksub's current) | 2.078 ± 0.195 | 0.378 | +0.17 | 0.727 ± 0.003 |
+| split_ad (8 Dec choice) | 0.911 ± 0.038 | 0.222 | -0.11 | 0.759 ± 0.003 |
+| **chain, t = 8** | **0.844 ± 0.051** | 0.267 | +0.09 | **0.794 ± 0.004** |
+| chain t = 4 (report only) | 1.633 ± 0.067 | 0.000 | +1.63 | 0.759 ± 0.004 |
+| chain t = 16 (report only) | 0.878 ± 0.019 | 0.333 | -0.74 | 0.760 ± 0.005 |
+
+**The rule picks `chain`:** lowest K err, 0.067 below `split_ad`, more than one seed std (0.051), so the tie-breaks are not reached; it also has the
+highest ACC own (+0.035 over `split_ad`, +0.067 over `sil_pca50`). t = 8 carried over from maskcon_new without tuning; t = 4 over-splits,
+t = 16 under-splits (K err close, ACC own -0.034). Step 1 runs: `configs/ksub_make_chain.yaml`, test once against `reports/ksub_make_a2f/`.
