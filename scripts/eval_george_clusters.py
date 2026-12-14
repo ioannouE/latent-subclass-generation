@@ -34,7 +34,7 @@ def main():
     dataset_hash = json.loads((splits_dir.parent / "manifests" / "raw_manifest.json").read_text())["manifest_hash"]
     meta = load_labels(derived, dcfg["data_root"], cfg.get("labels", "make"))[["make_id", "fine_id"]]
     nb, nj, run = cfg["n_boot"], cfg["n_jobs"], cfg.get("run", "george")
-    for seed in cfg.get("seeds", [cfg["seed"]]):
+    for seed in cfg.get("seeds") or [cfg["seed"]]:
         score(cfg, derived, splits_dir, dataset_hash, meta, run, seed, nb, nj, Path(dcfg["reports_root"]) / cfg.get("report_dir", "repr"))
 
 
