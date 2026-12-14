@@ -857,3 +857,13 @@ Seeds 0-2; conflicting images excluded (211).
 this K-hat (`a2f` 0.795 vs frozen 0.806 at the same K), whereas with the chained K-hat it did (0.836 vs 0.812). Per class, `split_ad`
 under-splits Cab (K 13.3 of 18: ACC own 0.64 for both arms). So on Cars maskcon_new the chained K-hat stays the better
 estimator to train ksub with, though `split_ad` is the better pure K estimator on frozen features (lower K err, same frozen ACC own).
+
+**Deviation, found before any scoring (14 Dec):** FALCON's fine head is not in its saved weights (`scripts/train_repr.py` saves only the
+backbone's trainable parameters), so FALCON's own fine predictions (its "ACC own") cannot be scored from these runs; its comparison is
+on R1-R5 (primary ACC oracle K, as fixed above). `scripts/eval_george_clusters.py` now takes the run name, seeds, report_dir and label
+scheme from the config (it read the make scheme's fine labels whatever the run's scheme; only the make-scheme DINOv3-B run had been scored,
+so no earlier result changes). Cars maskcon_new scoring:
+```
+CONFIG=configs/eval_repr_maskcon_new_baselines.yaml sbatch -p cpu --gres=none slurm/eval_representation.sh            # R1-R5 on test
+CONFIG=configs/eval_george_clusters_maskcon_new_large.yaml sbatch -p cpu --gres=none slurm/eval_george_clusters.sh    # GEORGE's own clusters (train)
+```

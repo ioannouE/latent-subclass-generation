@@ -1,9 +1,9 @@
-"""Scores GEORGE's own clusters (george_clusters/george_s<seed>.csv, written by scripts/train_george.py) against the hidden subclasses:
+"""Scores GEORGE's own clusters (george_clusters/<run>_s<seed>.csv, written by scripts/train_george.py) against the hidden subclasses:
 ACC (Hungarian) / NMI / ARI per make with K_c >= 2, macro mean with bootstrap CIs, as R2 but for the clusters GEORGE chose (its own K).
-GEORGE clusters only the train images, so this is scored on train; for a like-for-like reference, k-means on the frozen DINOv3-B train
+GEORGE clusters only the train images, so this is scored on train; for a like-for-like reference, k-means on the frozen `reference` train
 embeddings is scored the same way, with the oracle K and with the label-free K-hat (r2_metric). CPU:
     sbatch slurm/eval_george_clusters.sh
-Output: <reports_root>/repr/george_clusters_s<seed>/{george,reference_oracle,reference_khat}.csv + summary.json.
+Output: <reports_root>/<report_dir>/<run>_clusters_s<seed>/ (defaults: repr, george)/{george,reference_oracle,reference_khat}.csv + summary.json.
 """
 import argparse
 import json
@@ -32,10 +32,14 @@ def main():
     setup_logging()
     derived, splits_dir = Path(dcfg["derived_root"]), Path(dcfg["data_root"]) / "splits"
     dataset_hash = json.loads((splits_dir.parent / "manifests" / "raw_manifest.json").read_text())["manifest_hash"]
-    meta = load_labels(derived, dcfg["data_root"])[["make_id", "fine_id"]]
-    nb, nj, seed = cfg["n_boot"], cfg["n_jobs"], cfg["seed"]
+    meta = load_labels(derived, dcfg["data_root"], cfg.get("labels", "make"))[["make_id", "fine_id"]]
+    nb, nj, run = cfg["n_boot"], cfg["n_jobs"], cfg.get("run", "george")
+    for seed in cfg.get("seeds", [cfg["seed"]]):
+        score(cfg, derived, splits_dir, dataset_hash, meta, run, seed, nb, nj, Path(dcfg["reports_root"]) / cfg.get("report_dir", "repr"))
 
-    clusters = pd.read_csv(derived / "george_clusters" / f"george_s{seed}.csv", index_col="id")
+
+def score(cfg, derived, splits_dir, dataset_hash, meta, run, seed, nb, nj, out):
+    clusters = pd.read_csv(derived / "george_clusters" / f"{run}_s{seed}.csv", index_col="id")
     fine, make, assign = meta.fine_id[clusters.index].to_numpy(), clusters.make_id.to_numpy(), clusters.cluster.to_numpy()
     groups = {c: np.flatnonzero(make == c) for c in np.unique(make)}
     k_of_make = {c: len(np.unique(fine[i])) for c, i in groups.items()}
@@ -52,7 +56,7 @@ def main():
     tables = {"george": george,
               "reference_oracle": bootstrap(r2_metric(z, make, fine, k_of_make, seed), multi, nb, seed, nj),
               "reference_khat": bootstrap(r2_metric(z, make, fine, k_of_make, seed, label_free=True), multi, nb, seed, nj, cfg["subsample"])}
-    write_results(Path(dcfg["reports_root"]) / "repr" / f"george_clusters_s{seed}", tables, cfg, seed, dataset_hash, splits_dir,
+    write_results(out / f"{run}_clusters_s{seed}", tables, cfg, seed, dataset_hash, splits_dir,
                   reference=cfg["reference"], split="train", n=len(make))
     for name, t in tables.items():
         log.info("%s\n%s", name, t[t.group == "macro"].round(3).to_string(index=False))
