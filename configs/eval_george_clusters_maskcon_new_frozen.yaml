@@ -1,0 +1,12 @@
+# GEORGE's own clusters on frozen DINOv3-L, Cars maskcon_new (docs/EXPERIMENT_KSUB.md, "Baselines on DINOv3-L"; runs of configs/frozen_baselines_maskcon_new.yaml),
+# scored on train against k-means on frozen DINOv3-L with the oracle K and R2's K-hat. Copy of configs/eval_george_clusters.yaml.
+#   CONFIG=configs/eval_george_clusters_maskcon_new_frozen.yaml sbatch -p cpu --gres=none slurm/eval_george_clusters.sh
+data_config: configs/data.yaml
+labels: maskcon_new            # configs/labels.yaml: fine = the 196 classes
+run: george_frozen_bodytype_new_large          # george_clusters/<run>_s<seed>.csv (configs/frozen_baselines_maskcon_new.yaml)
+report_dir: frozen_baselines
+reference: dinov3_large_256
+n_boot: 1000
+subsample: 0.632      # K-hat CIs, see configs/eval_representation.yaml
+n_jobs: 12          # = --cpus-per-task in slurm/eval_george_clusters.sh
+seeds: [0, 1, 2]
