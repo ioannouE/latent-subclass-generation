@@ -351,9 +351,12 @@ benchmarks (Cars maskcon_new and make, CIFAR-100, Living-17, Entity-30); conflic
   repo's pinned pytorch-lightning 1.2.10, torchmetrics 0.2.0 and kmeans-pytorch 0.3 sit in `external/deepdpm_libs` (6 MB, not committed) and are seen
   only by `scripts/run_deepdpm.py`. Version check before the runs: same inputs (3 Cars classes, d = 32, seeds 0-2) in `diffusion` and in the
   repo's pinned versions; compared label-free (K, ARI of the two assignments against the ARI between seeds).
+  **Passed** (jobs 512630, 512661): K 4/4/5 vs 4/4/4, 14/14/10 vs 13/13/11, 2/2/2 vs 2/2/2 (`diffusion` vs pinned); ARI across versions
+  0.58 / 0.55 / 0.61, between seeds within a version 0.60 / 0.59 / 0.59 and 0.70 / 0.55 / 0.63. Not bit-identical, but no further apart than two seeds.
 - **Around the unmodified code** (`scripts/run_deepdpm.py`): val / test are never given to DeepDPM (its test loader is for logging only); loader
   worker processes off; the trained net is kept to assign val / test; the seed is set outside too, because `DeepDPM.py` ignores `--seed 0`.
-- **Order:** Cars maskcon_new and CIFAR-100 first (`configs/deepdpm_{maskcon_new,cifar100}.yaml`, `slurm/run_deepdpm.sh`, CPU); the other three after.
+- **Order:** Cars maskcon_new and CIFAR-100 first (`configs/deepdpm_{maskcon_new,cifar100}.yaml`, `slurm/run_deepdpm.sh`, CPU); the other three after
+  (jobs 512672, 512673).
 
 ### Step 0 result on Cars make (val, frozen DINOv3-L, seeds 0-2; job 508901, `reports/kest_chain_make_val/summary.md`)
 Conflicting images excluded (59 / 8 / 87).

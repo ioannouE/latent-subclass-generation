@@ -1,0 +1,10 @@
+# DeepDPM inside each coarse class, frozen DINOv3-L, cifar100 (docs/EXPERIMENT_EXEMPLAR.md, M1; scripts/run_deepdpm.py): the repo's default settings.
+#   CONFIG=configs/deepdpm_cifar100.yaml sbatch slurm/run_deepdpm.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+tag: _cifar100
+backbone: dinov3_large
+crop: native_32
+dims: [16, 32, 50]     # PCA dimension per coarse class, chosen on val ACC own
+seeds: [0, 1, 2]
+n_jobs: 20             # = --cpus-per-task in slurm/run_deepdpm.sh, one fit each
