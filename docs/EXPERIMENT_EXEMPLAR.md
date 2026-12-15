@@ -347,8 +347,13 @@ benchmarks (Cars maskcon_new and make, CIFAR-100, Living-17, Entity-30); conflic
 - **Metrics:** ACC own (Hungarian ACC of its own assignment, classes with K_c >= 2) and K err, as ksub's summaries; references on the same split:
   frozen k-means with the val-chosen K-hat, and `a2f`. No R1-R5: DeepDPM does not change the embedding.
 - **Question:** does a method that learns K beat a K estimator + k-means? Reported whatever it shows; nothing downstream depends on it.
-- Environment: separate conda env `deepdpm` (Python 3.9, torch 1.11, pytorch-lightning 1.2.10 as the repo pins). Our code only exports the
-  per-class PCA features and scores the assignments; DeepDPM runs unmodified.
+- **Environment (changed 15 Dec, before any run, on the user's request):** the `diffusion` env (Python 3.10, torch 2.9), not a separate one. The
+  repo's pinned pytorch-lightning 1.2.10, torchmetrics 0.2.0 and kmeans-pytorch 0.3 sit in `external/deepdpm_libs` (6 MB, not committed) and are seen
+  only by `scripts/run_deepdpm.py`. Version check before the runs: same inputs (3 Cars classes, d = 32, seeds 0-2) in `diffusion` and in the
+  repo's pinned versions; compared label-free (K, ARI of the two assignments against the ARI between seeds).
+- **Around the unmodified code** (`scripts/run_deepdpm.py`): val / test are never given to DeepDPM (its test loader is for logging only); loader
+  worker processes off; the trained net is kept to assign val / test; the seed is set outside too, because `DeepDPM.py` ignores `--seed 0`.
+- **Order:** Cars maskcon_new and CIFAR-100 first (`configs/deepdpm_{maskcon_new,cifar100}.yaml`, `slurm/run_deepdpm.sh`, CPU); the other three after.
 
 ### Step 0 result on Cars make (val, frozen DINOv3-L, seeds 0-2; job 508901, `reports/kest_chain_make_val/summary.md`)
 Conflicting images excluded (59 / 8 / 87).
