@@ -933,3 +933,9 @@ coarse loss on a wide head), not that ksub beats the methods. Not tuned to rescu
   on both datasets; FALCON without its teacher.
 - **GEORGE vs a2f (ACC own):** Cars 0.786 vs 0.813, +0.027 > 2 x 0.011 (ksub); CIFAR-100 0.790 vs 0.788, tie. **Not a ksub win** by the rule.
   On R2 ACC K-hat a2f leads on both (Cars 0.701 vs 0.675, CIFAR 0.858 vs 0.786), but that is the secondary metric.
+
+**FALCON re-run with its EMA teacher (spec, 15 Dec 2026, before the run).** Fine-tuned Cars FALCON, `configs/repr_falcon_large_maskcon_new.yaml`
+unchanged, with the fixed code (job 512605 after `make test` 512604; R1-R5 on test 512606). `scripts/train_repr.py` now also saves the head and
+FALCON's own assignment (fine-head argmax, `ksub_clusters/<run>.csv`), so FALCON gets ACC own and K err. The runs overwrite the teacherless
+`falcon_bodytype_new_large_s*` features and reports (the earlier numbers stay in the table above and in git). Compared as fixed above: ACC oracle K
+and ACC own vs ksub known K (0.820 ± 0.009 / 0.813 ± 0.011), a difference counts above 2 x the larger seed std.

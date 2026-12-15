@@ -158,7 +158,7 @@ def train(cfg, kind, params, seed, ids, meta, derived, device, val=None):
             xtr, xva = (exports(model, embed_split(model, derived, cfg["crop"], i, cfg, device)) for i in (ids, val[0]))
             msg += "".join(f" | val kNN@20 make acc{name} {knn_accuracy(xtr[name], make_of[ids], xva[name], val[1]):.4f}" for name in xtr)
         log.info(msg)
-    return model, float(np.mean(losses))
+    return model, head, float(np.mean(losses))
 
 
 def main():
@@ -186,12 +186,19 @@ def main():
         for seed in cfg["seeds"]:
             run = f"{name}{cfg.get('tag', '')}_s{seed}"
             log.info("%s: %s, seed %d", run, params, seed)
-            model, final_loss = train(cfg, params["kind"], params, seed, ids["train"], meta, derived, device,
+            model, head, final_loss = train(cfg, params["kind"], params, seed, ids["train"], meta, derived, device,
                                       val=(ids["val"], make_of[ids["val"]].to_numpy()))
             (derived / "repr_models").mkdir(exist_ok=True)
-            torch.save({n: p for n, p in model.named_parameters() if p.requires_grad}, derived / "repr_models" / f"{run}.pt")  # trained weights only
+            torch.save({**{n: p for n, p in model.named_parameters() if p.requires_grad},  # trained weights only
+                        **{f"head.{n}": p for n, p in head.named_parameters()}}, derived / "repr_models" / f"{run}.pt")
+            own = []  # FALCON's own assignment (fine-head argmax), in ksub's format, scored by scripts/summarize_frozen_baselines.py
             for split, split_ids in ids.items():
-                for suffix, emb in exports(model, embed_split(model, derived, cfg["crop"], split_ids, cfg, device)).items():
+                emb_all = embed_split(model, derived, cfg["crop"], split_ids, cfg, device)
+                if params["kind"] == "falcon":
+                    with torch.no_grad():
+                        fine = head(torch.from_numpy(emb_all).to(device)).argmax(1).cpu().numpy()
+                    own.append(pd.DataFrame({"id": split_ids, "split": split, "make_id": make_of[split_ids].to_numpy(), "cluster": fine}))
+                for suffix, emb in exports(model, emb_all).items():
                     out = derived / "features" / f"{run}{suffix}_{size}"
                     out.mkdir(parents=True, exist_ok=True)
                     write_csv(out / f"{split}.csv", [f"{i}.png" for i in split_ids], emb)
@@ -201,6 +208,9 @@ def main():
                         "n": len(split_ids), "dim": emb.shape[1], "labels": f"coarse only ({cfg.get('labels', 'make')} scheme)",
                         "exclude_sha256": sha256_file(splits_dir / scheme(cfg.get("labels", "make"))["exclude"])})
                     log.info("%s %s: %s", run + suffix, split, emb.shape)
+            if own:
+                (derived / "ksub_clusters").mkdir(exist_ok=True)
+                pd.concat(own).to_csv(derived / "ksub_clusters" / f"{run}.csv", index=False)
 
 
 if __name__ == "__main__":
