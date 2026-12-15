@@ -1,6 +1,6 @@
 {
- "git_hash": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty",
- "created_utc": "2026-12-14T17:14:52+00:00",
+ "git_hash": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty",
+ "created_utc": "2026-12-14T23:29:50+00:00",
  "config": {
   "data_config": "configs/data_cifar100.yaml",
   "labels": "cifar100",
@@ -31,9 +31,9 @@
   "reference_khat": 84
  },
  "table_git_hash": {
-  "george": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty",
-  "reference_oracle": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty",
-  "reference_khat": "a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty"
+  "george": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty",
+  "reference_oracle": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty",
+  "reference_khat": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty"
  },
  "reference": "dinov3_large_32",
  "split": "train",

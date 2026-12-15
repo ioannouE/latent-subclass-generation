@@ -1,0 +1,41 @@
+{
+ "git_hash": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty",
+ "created_utc": "2026-12-15T04:27:42+00:00",
+ "config": {
+  "data_config": "configs/data_cifar100.yaml",
+  "labels": "cifar100",
+  "run": "george_large",
+  "report_dir": "repr",
+  "reference": "dinov3_large_32",
+  "n_boot": 1000,
+  "subsample": 0.632,
+  "n_jobs": 12,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "config_path": "configs/eval_george_clusters_cifar100_large.yaml",
+ "seed": 2,
+ "dataset_manifest_hash": "1cf015739e9b592dcee9dfbf0050118bced8343b8aa77ea080a6f27d1c394038",
+ "excluded_conflicting_images": {
+  "train": 68,
+  "val": 5,
+  "test": 17
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "george": 64,
+  "reference_oracle": 63,
+  "reference_khat": 84
+ },
+ "table_git_hash": {
+  "george": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty",
+  "reference_oracle": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty",
+  "reference_khat": "d71f6ed616e3cc1db43aa67d3fdebb9d6556d144-dirty"
+ },
+ "reference": "dinov3_large_32",
+ "split": "train",
+ "n": 44932
+}

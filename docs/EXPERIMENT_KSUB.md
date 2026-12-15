@@ -897,7 +897,7 @@ CONFIG=configs/frozen_baselines_cifar100.yaml    sbatch slurm/train_frozen_basel
 ### Results (14 Dec 2026; test, DINOv3-L, seeds 0-2; conflicting images excluded: Cars 211, CIFAR-100 90)
 Frozen-feature runs: jobs 510817 / 510818 train, 510823 / 510826 R1-R5, 510824 GEORGE clusters, 510825 / 510828 summaries
 (`reports/frozen_baselines/summary.md`, `reports/cifar100/frozen_baselines/summary.md`). Fine-tuned runs: 509019 / 509020 / 509021 train,
-509952 / 510807 R1-R5, 510806 / 510808 GEORGE clusters (`reports/repr_maskcon_new/`, `reports/cifar100/repr/`). GEORGE "ACC own" is on train
+509952 / 510807 R1-R5, 510806 / 511503 GEORGE clusters (511504 frozen CIFAR-100: 0.592 ± 0.019, as the training-time value) (`reports/repr_maskcon_new/`, `reports/cifar100/repr/`). GEORGE "ACC own" is on train
 (its clusters are fit there); ksub's is on test.
 
 **Frozen-feature baselines collapse.** With ksub's head trained by a coarse loss for 50 epochs on cached features, the coarse-supervised
@@ -927,7 +927,7 @@ coarse loss on a wide head), not that ksub beats the methods. Not tuned to rescu
 | Cars GEORGE | 0.933 ± 0.001 | 0.955 ± 0.001 | 0.791 ± 0.002 | 0.675 ± 0.028 | 0.786 ± 0.011, 23.0 (true 24.5) |
 | CIFAR frozen DINOv3-L | 0.923 | 0.961 | 0.892 | 0.778 | |
 | CIFAR GEORGE ERM | 0.939 ± 0.000 | 0.965 ± 0.001 | 0.906 ± 0.001 | 0.801 ± 0.004 | |
-| CIFAR GEORGE | 0.939 ± 0.001 | 0.965 ± 0.001 | 0.908 ± 0.001 | 0.786 ± 0.017 | 0.790 ± 0.003 (seeds 0-1; seed 2 rerun 511503), 4.6 (true 5) |
+| CIFAR GEORGE | 0.939 ± 0.001 | 0.965 ± 0.001 | 0.908 ± 0.001 | 0.786 ± 0.017 | 0.790 ± 0.002, 4.6 (true 5) |
 
 - **FALCON vs ksub known K (ACC oracle K):** Cars 0.791 vs 0.820, ksub +0.029 > 2 x 0.009; CIFAR-100 fine-tuned FALCON not run. Not decided
   on both datasets; FALCON without its teacher.
