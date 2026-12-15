@@ -386,3 +386,25 @@ Conflicting images excluded (59 / 8 / 87). Against `reports/ksub_make_a2f/` (sam
 **The chained K-hat holds on test:** ACC own +0.059 (frozen) and +0.062 (a2f) over `sil_pca50`, above 2 x the larger seed std (0.010 / 0.032);
 K err falls from 2.03 to 0.54. As on maskcon_new, training does not add to ACC own beyond the better K (a2f vs frozen +0.003, a tie); it does
 raise R2's own clustering (ACC oracle K +0.028, ACC K-hat +0.029 over frozen). `chain` is now ksub's K estimator on both Cars schemes.
+
+### M1 result: DeepDPM on Cars maskcon_new and CIFAR-100 (15 Dec 2026; frozen DINOv3-L, seeds 0-2; jobs 512672, 512673)
+`reports/deepdpm/summary.md`, `reports/cifar100/deepdpm/summary.md`. Conflicting images excluded (98 / 12 / 101 and 68 / 5 / 17).
+
+| val ACC own (K err) | d = 16 | d = 32 | d = 50 |
+|---|---|---|---|
+| Cars maskcon_new | **0.492 ± 0.017** (11.92) | 0.303 ± 0.012 (17.58) | 0.223 ± 0.012 (20.04) |
+| CIFAR-100 | 0.716 ± 0.005 (2.65) | **0.791 ± 0.004** (1.02) | 0.734 ± 0.005 (1.12) |
+
+| test, d chosen on val | Cars ACC own | Cars K err | CIFAR-100 ACC own | CIFAR-100 K err |
+|---|---|---|---|---|
+| DeepDPM | 0.476 ± 0.018 | 11.92 ± 0.19 | 0.793 ± 0.004 | 1.02 ± 0.08 |
+| frozen, val-chosen K-hat + k-means | 0.788 ± 0.009 | 1.42 ± 0.26 | 0.791 ± 0.015 | 0.85 ± 0.05 |
+| ksub a2f | 0.813 ± 0.007 | 2.33 ± 0.07 | 0.788 ± 0.017 | 0.85 ± 0.05 |
+
+- **CIFAR-100 (5 subclasses, ~450 train images each): a tie** with K estimator + k-means and with `a2f` (differences <= 0.005).
+- **Cars (6-50 subclasses, ~37 train images each): it fails,** -0.31 below K estimator + k-means. K is too small in every class (12.6 on average,
+  true 24.5).
+- Answer to the M1 question: learning K does not beat a K estimator + k-means on either dataset.
+- Limits: on Cars the chosen d is the edge of the fixed grid, so d < 16 might do better (not run); settings are the repo's defaults, whose example
+  embeddings are UMAP, not PCA. The claim is about DeepDPM with its default settings.
+- Not run: Cars make, Living-17, Entity-30.
