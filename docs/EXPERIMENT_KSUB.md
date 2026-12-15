@@ -930,7 +930,7 @@ coarse loss on a wide head), not that ksub beats the methods. Not tuned to rescu
 | CIFAR GEORGE | 0.939 ± 0.001 | 0.965 ± 0.001 | 0.908 ± 0.001 | 0.786 ± 0.017 | 0.790 ± 0.002, 4.6 (true 5) |
 
 - **FALCON vs ksub known K (ACC oracle K):** Cars 0.791 vs 0.820, ksub +0.029 > 2 x 0.009; CIFAR-100 fine-tuned FALCON not run. Not decided
-  on both datasets; FALCON without its teacher.
+  on both datasets; FALCON without its teacher. **Superseded by the re-run with the teacher below: a tie on this metric.**
 - **GEORGE vs a2f (ACC own):** Cars 0.786 vs 0.813, +0.027 > 2 x 0.011 (ksub); CIFAR-100 0.790 vs 0.788, tie. **Not a ksub win** by the rule.
   On R2 ACC K-hat a2f leads on both (Cars 0.701 vs 0.675, CIFAR 0.858 vs 0.786), but that is the secondary metric.
 
@@ -939,3 +939,24 @@ unchanged, with the fixed code (job 512605 after `make test` 512604; R1-R5 on te
 FALCON's own assignment (fine-head argmax, `ksub_clusters/<run>.csv`), so FALCON gets ACC own and K err. The runs overwrite the teacherless
 `falcon_bodytype_new_large_s*` features and reports (the earlier numbers stay in the table above and in git). Compared as fixed above: ACC oracle K
 and ACC own vs ksub known K (0.820 ± 0.009 / 0.813 ± 0.011), a difference counts above 2 x the larger seed std.
+
+**Result (15 Dec 2026; test, seeds 0-2; 211 conflicting images excluded).** Jobs actually used: `make test` 512627 (512604 failed on the
+allow list, fixed in 4ed4ead), training 512748 (512628 cancelled after 39 min: 17-18 min/epoch, waiting on NFS; restarted with the same config and
+the images copied to node memory, the first two epoch losses identical), R1-R5 512749, own assignment 513630 (`own_accuracy` of
+`scripts/summarize_ksub.py` on `ksub_clusters/falcon_bodytype_new_large_s*.csv`, K from train). R1-R5 in `reports/repr_maskcon_new/`.
+
+| Cars maskcon_new (test) | Recall@1 | fine probe | ACC oracle K | ACC K-hat (R2) | ACC own | K err |
+|---|---|---|---|---|---|---|
+| FALCON, no teacher (bug) | 0.932 ± 0.004 | 0.952 ± 0.002 | 0.791 ± 0.002 | 0.700 ± 0.007 | not saved | |
+| **FALCON, teacher fixed** | 0.934 ± 0.002 | 0.952 ± 0.000 | 0.804 ± 0.012 | 0.711 ± 0.005 | 0.637 ± 0.020 | 5.6 |
+| ksub known K | | | 0.820 ± 0.009 | | 0.813 ± 0.011 | |
+| ksub a2f (unknown K) | | | 0.830 ± 0.007 | 0.701 | 0.813 ± 0.007 | 2.33 |
+
+FALCON per seed (0, 1, 2): ACC oracle K 0.795, 0.818, 0.800; ACC own 0.655, 0.616, 0.639; K err 6.0, 5.5, 5.4.
+- **ACC oracle K: tie** (0.804 vs 0.820: 0.016 < 2 x 0.012). The earlier ksub lead on this metric was against the broken FALCON.
+- **ACC own: ksub** (0.637 vs 0.813: 0.176 > 2 x 0.020). FALCON's fine head uses about 162 of its 196 fine classes (20.2 per body type, true 24.5),
+  too few in the large classes (30-33 of 50, 24-26 of 36).
+- The two own assignments do not get the same information: FALCON is given only the total, 196, and ksub known K the K_c of every class. a2f, which is
+  given neither, also reaches 0.813.
+- Teacher vs no teacher: ACC oracle K +0.013 (< 2 x 0.012) and ACC K-hat +0.011 (< 2 x 0.007): no measurable change.
+- One dataset only: fine-tuned FALCON is not run on CIFAR-100, so the two-dataset rule stays undecided.
