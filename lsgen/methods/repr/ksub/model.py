@@ -125,3 +125,21 @@ def ema_update(mu, z, coarse, r, momentum=0.99):
     w, flat = a.sum(0), mu.view(-1, mu.shape[2])
     hit = w > 0
     flat[hit] = F.normalize(momentum * flat[hit] + (1 - momentum) * (a.T[hit] @ z) / w[hit, None], dim=1)
+
+
+def prototype_totals(z, coarse, mu, k_c, per_class):
+    """(n_coarse, K, d) start of mass_update's running totals: each prototype's sum of the train z nearest to it, scaled to what a batch with
+    per_class images of the class holds on average."""
+    hard = F.one_hot(soft_assign(z, coarse, mu, k_c).argmax(1), mu.shape[1]).to(z.dtype)
+    share = per_class / torch.bincount(coarse, minlength=len(mu)).clamp_min(1)
+    return (group_weights(hard, coarse, len(mu)).T @ z).view_as(mu) * share[:, None, None]
+
+
+@torch.no_grad()
+def mass_update(mu, total, z, coarse, r, momentum=0.99):
+    """In place, instead of ema_update: total_g <- m total_g + (1 - m) sum_i r_ig z_i and mu_g = total_g / |total_g|, for the classes in the batch.
+    A prototype moves in proportion to the weight of its images, and stays put without any (docs/EXPERIMENT_SOFT.md, M1)."""
+    c = coarse.unique()
+    batch = (group_weights(r, coarse, len(mu)).T @ z).view_as(mu)
+    total[c] = momentum * total[c] + (1 - momentum) * batch[c]
+    mu[c] = F.normalize(total[c], dim=2)

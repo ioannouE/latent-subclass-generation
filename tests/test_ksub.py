@@ -4,8 +4,8 @@ import torch.nn.functional as F
 
 from lsgen.data.labels import coarse_classes
 from lsgen.methods.repr.ksub.losses import ksub_loss, pair_weights, sub_loss, var_loss
-from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, merge_clusters,
-                                           oversplit_k, soft_assign)
+from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, mass_update,
+                                           merge_clusters, oversplit_k, prototype_totals, soft_assign)
 from lsgen.methods.repr.losses import supcon_loss
 from lsgen.utils import REPO_ROOT
 
@@ -88,6 +88,29 @@ def test_ema_update_moves_only_prototypes_in_the_batch():
     assert torch.equal(mu[2], before[2])
     assert not torch.equal(mu[0, :2], before[0, :2])
     assert torch.allclose(mu[:2].norm(dim=2)[K_C[:2, None] > torch.arange(3)], torch.ones(5))
+
+
+def test_prototype_totals_are_scaled_cluster_sums():
+    f, coarse, _ = batch()
+    mu = init_prototypes(f, coarse, K_C.tolist(), seed=0)
+    total = prototype_totals(f, coarse, mu, K_C, per_class=4)  # 8 images per class
+    assert torch.allclose(total.sum(1)[0], f[coarse == 0].sum(0) * 4 / 8, atol=1e-6)
+    assert torch.equal(total[2, 1:], torch.zeros(2, f.shape[1]))  # padding
+
+
+def test_mass_update_step_grows_with_the_weight_of_the_images():
+    x, y = torch.eye(2)
+    start = torch.stack([x, x, x])[None]  # one class, 3 prototypes at x; the batch holds 10 images at y
+    z, coarse = y.expand(10, 2), torch.zeros(10, dtype=torch.long)
+    r = torch.tensor([[0.0, 0.1, 0.9]]).expand(10, 3)
+    mu, total = start.clone(), start.clone()
+    mass_update(mu, total, z, coarse, r, momentum=0.9)
+    assert torch.allclose(mu[0, 0], x)  # no images: stays put
+    assert 0 < mu[0, 1] @ y < mu[0, 2] @ y
+    assert torch.allclose(mu[0, 2], F.normalize(0.9 * x + 0.1 * 9 * y, dim=0))
+    two_mu, two_total = torch.cat([mu, mu]), torch.cat([total, total])
+    mass_update(two_mu, two_total, z, coarse + 1, r)
+    assert torch.equal(two_mu[0], mu[0]) and torch.equal(two_total[0], total[0])  # class 0 is not in the batch: unchanged
 
 
 def test_k_c_per_scheme():

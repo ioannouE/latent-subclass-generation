@@ -8,7 +8,8 @@ with `readout: merge` instead merges its over-split clusters on the trained trai
 frozen` keeps the K-hat of the frozen features (k-means on train z). Both
 K-hats use the estimate_k arguments in `k_estimator` (e.g. {criterion: stability}; default: silhouette on the class's PCA-50). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
 entry (e.g. diffusion maps, lsgen/eval/clustering.py). A method may set `var_floor` (L_var floor, default 1), and its own `momentum`,
-`recluster_every` and `tau_a` (default: the config's). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
+`recluster_every` and `tau_a` (default: the config's), and `update: mass` (prototypes move by the weight of their images, mass_update; default:
+ema_update). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
     CONFIG=configs/ksub_cifar100.yaml sbatch slurm/train_ksub.sh
 Input: <derived_root>/features/<backbone>_<size>/{train,val,test}.csv (scripts/extract_features.py). No augmentation: f is the clean crop.
 Output per method and seed (run = ksub_<method><tag>_s<seed>):
@@ -33,8 +34,8 @@ from lsgen.eval.clustering import fitter
 from lsgen.eval.representation import knn_accuracy
 from lsgen.features.extract import write_csv
 from lsgen.methods.repr.ksub.losses import ksub_loss, trains
-from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, merge_prototypes,
-                                           oversplit_k, soft_assign)
+from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, mass_update,
+                                           merge_prototypes, oversplit_k, prototype_totals, soft_assign)
 from lsgen.utils import REPO_ROOT, load_config, provenance, setup_logging, sha256_file, write_json
 from train_geosub import load_features
 from train_repr import lr_factor
@@ -61,9 +62,11 @@ def train(cfg, weights, seed, f, coarse, k_c, device, val=None):
         return net.eval(), mu, float("nan"), []
     momentum, refresh = weights.get("momentum", cfg["momentum"]), weights.get("recluster_every", cfg.get("recluster_every"))
     tau_a = weights.get("tau_a", cfg["tau_a"])
+    mass = weights.get("update") == "mass"
     ari_rows = []
     rows_of = [torch.nonzero(coarse == c).squeeze(1) for c in range(len(k_c))]
     f, coarse, k_c = f.to(device), coarse.to(device), k_c.to(device)
+    total = prototype_totals(f, coarse, mu, k_c, cfg["per_class"]) if mass else None  # z = f before training
     opt = torch.optim.AdamW(net.g.parameters(), cfg["lr"], weight_decay=cfg["weight_decay"])
     steps = len(coarse) // (cfg["classes_per_batch"] * cfg["per_class"])
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_factor(s, cfg["warmup_epochs"] * steps, cfg["epochs"] * steps))
@@ -78,7 +81,10 @@ def train(cfg, weights, seed, f, coarse, k_c, device, val=None):
             loss.backward()
             opt.step()
             sched.step()
-            ema_update(mu, z.detach(), c, r, momentum)
+            if mass:
+                mass_update(mu, total, z.detach(), c, r, momentum)
+            else:
+                ema_update(mu, z.detach(), c, r, momentum)
             logs.append({"loss": loss.item(), **{k: v.item() for k, v in terms.items()}})
         msg = f"epoch {epoch + 1}/{cfg['epochs']} " + " ".join(f"{k} {np.mean([t[k] for t in logs]):.4f}" for k in logs[0])
         if val is not None and ((epoch + 1) % cfg["eval_every"] == 0 or epoch + 1 == cfg["epochs"]):
@@ -97,7 +103,9 @@ def train(cfg, weights, seed, f, coarse, k_c, device, val=None):
         log.info(msg)
         if refresh and (epoch + 1) % refresh == 0:  # variant: prototypes reset to a fresh clustering of z
             with torch.no_grad():
-                mu = init_prototypes(net(f).cpu(), coarse.cpu(), k_c.tolist(), seed, fit).to(device)
+                z_all = net(f)
+                mu = init_prototypes(z_all.cpu(), coarse.cpu(), k_c.tolist(), seed, fit).to(device)
+                total = prototype_totals(z_all, coarse, mu, k_c, cfg["per_class"]) if mass else None
     return net.eval(), mu, float(np.mean([t["loss"] for t in logs])), ari_rows
 
 

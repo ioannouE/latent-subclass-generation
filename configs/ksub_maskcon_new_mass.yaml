@@ -1,0 +1,32 @@
+# M1 of docs/EXPERIMENT_SOFT.md: prototypes moved by the weight of their images (update: mass), Stanford Cars maskcon_new, known K, val only.
+# mass = ema099 and mass_refresh = tau0025 with only the update changed; the references are existing runs of
+# configs/ksub_maskcon_new_{refresh,tau}.yaml (same tag and settings). Only the two new arms are trained:
+#   CONFIG=configs/ksub_maskcon_new_mass.yaml METHODS=mass sbatch slurm/train_ksub.sh   (and METHODS=mass_refresh; never the references)
+data_config: configs/data.yaml
+labels: maskcon_new            # configs/labels.yaml: also picks the exclusion list
+tag: _bodytype_new_large_refresh  # = configs/ksub_maskcon_new_{refresh,tau}.yaml: run names ksub_<method>_bodytype_new_large_refresh_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: bbox15_256
+report_dir: ksub_maskcon_new_mass_val  # under reports_root: R1-R5 on val (configs/eval_repr_ksub_maskcon_new_mass_val.yaml) and scripts/summarize_ksub.py
+eval_split: val                # scripts/summarize_ksub.py: ACC own and R1-R5 on val
+methods:
+  frozen: {}                                                                      # existing run: k-means with K_c on f (z = f)
+  ema099: {coarse: 0.1, sub: 1.0, var: 1.0}                                       # existing runs: current update, no refresh, tau_a 0.05
+  refresh1: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1}                 # existing runs, for reading
+  tau0025: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025}    # existing runs: the final Cars configuration
+  mass: {coarse: 0.1, sub: 1.0, var: 1.0, update: mass}
+  mass_refresh: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025, update: mass}
+seeds: [0, 1, 2]
+classes_per_batch: 8           # P: every body type in every batch
+per_class: 32                  # m images per class: batch 256
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.05                    # soft-assignment temperature (default)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100                    # optimiser and schedule as configs/geosub_maskcon.yaml
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only: no model selection, last epoch is used)
+ari_every: 1                   # epochs between assignment ARI / entropy logs (k-means on z per class: diagnostic only, adds time)

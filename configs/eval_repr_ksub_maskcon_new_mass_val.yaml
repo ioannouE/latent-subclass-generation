@@ -1,0 +1,20 @@
+# R1-R5 on val (fit on train) for configs/ksub_maskcon_new_mass.yaml (docs/EXPERIMENT_SOFT.md, M1); frozen = dinov3_large. The references are
+# re-scored with the settings of their own val reports (deterministic: should match them). Val only. Run:
+#   CONFIG=configs/eval_repr_ksub_maskcon_new_mass_val.yaml sbatch -p cpu --gres=none slurm/eval_representation.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: ksub_maskcon_new_mass_val  # = report_dir in configs/ksub_maskcon_new_mass.yaml
+split: val
+encoders: [dinov3_large,
+           ksub_ema099_bodytype_new_large_refresh_s0, ksub_ema099_bodytype_new_large_refresh_s1, ksub_ema099_bodytype_new_large_refresh_s2,
+           ksub_refresh1_bodytype_new_large_refresh_s0, ksub_refresh1_bodytype_new_large_refresh_s1, ksub_refresh1_bodytype_new_large_refresh_s2,
+           ksub_tau0025_bodytype_new_large_refresh_s0, ksub_tau0025_bodytype_new_large_refresh_s1, ksub_tau0025_bodytype_new_large_refresh_s2,
+           ksub_mass_bodytype_new_large_refresh_s0, ksub_mass_bodytype_new_large_refresh_s1, ksub_mass_bodytype_new_large_refresh_s2,
+           ksub_mass_refresh_bodytype_new_large_refresh_s0, ksub_mass_refresh_bodytype_new_large_refresh_s1, ksub_mass_refresh_bodytype_new_large_refresh_s2]
+crop_sizes: [256]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 12            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0
