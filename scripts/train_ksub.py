@@ -9,7 +9,7 @@ frozen` keeps the K-hat of the frozen features (k-means on train z). Both
 K-hats use the estimate_k arguments in `k_estimator` (e.g. {criterion: stability}; default: silhouette on the class's PCA-50). Prototypes (initial and re-clustered) come from k-means, or from the algorithm of a `clustering`
 entry (e.g. diffusion maps, lsgen/eval/clustering.py). A method may set `var_floor` (L_var floor, default 1), and its own `momentum`,
 `recluster_every` and `tau_a` (default: the config's), and `update: mass` (prototypes move by the weight of their images, mass_update; default:
-ema_update). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
+ema_update) and `soften` (initial and re-clustered prototypes from a soft mixture instead of k-means, soft_prototypes). Settings in configs/ksub_*.yaml; a run with no loss term ("frozen") is the k-means initialisation itself. Needs a GPU:
     CONFIG=configs/ksub_cifar100.yaml sbatch slurm/train_ksub.sh
 Input: <derived_root>/features/<backbone>_<size>/{train,val,test}.csv (scripts/extract_features.py). No augmentation: f is the clean crop.
 Output per method and seed (run = ksub_<method><tag>_s<seed>):
@@ -35,7 +35,7 @@ from lsgen.eval.representation import knn_accuracy
 from lsgen.features.extract import write_csv
 from lsgen.methods.repr.ksub.losses import ksub_loss, trains
 from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, mass_update,
-                                           merge_prototypes, oversplit_k, prototype_totals, soft_assign)
+                                           merge_prototypes, oversplit_k, prototype_totals, soft_assign, soft_prototypes)
 from lsgen.utils import REPO_ROOT, load_config, provenance, setup_logging, sha256_file, write_json
 from train_geosub import load_features
 from train_repr import lr_factor
@@ -55,7 +55,16 @@ def train(cfg, weights, seed, f, coarse, k_c, device, val=None):
     torch.manual_seed(seed)
     gen = torch.Generator().manual_seed(seed)
     fit = fitter(**cfg["clustering"]) if "clustering" in cfg else None  # None: k-means
-    mu = init_prototypes(f, coarse, k_c.tolist(), seed, fit).to(device)
+
+    def prototypes(z, coarse, k_c):  # with `soften` also the weights r of the images, else None
+        if "soften" not in weights:
+            return init_prototypes(z.cpu(), coarse.cpu(), k_c.tolist(), seed, fit).to(device), None
+        mu, r = soft_prototypes(z.cpu(), coarse.cpu(), k_c.tolist(), seed, weights["soften"])
+        h = -(r * r.clamp_min(1e-12).log()).sum(1) / k_c.cpu()[coarse.cpu()].log()
+        log.info("soft prototypes: entropy / log K_c %.4f, images with max r < 0.9: %.4f", h.nanmean(), (r.max(1).values < 0.9).float().mean())
+        return mu.to(device), r.to(device)
+
+    mu, r_all = prototypes(f, coarse, k_c)
     mu0 = mu.clone()  # initial k-means, for the optional assignment ARI (ari_every)
     net = head(f.shape[1], cfg["hidden"]).to(device)
     if not trains(weights):
@@ -66,7 +75,7 @@ def train(cfg, weights, seed, f, coarse, k_c, device, val=None):
     ari_rows = []
     rows_of = [torch.nonzero(coarse == c).squeeze(1) for c in range(len(k_c))]
     f, coarse, k_c = f.to(device), coarse.to(device), k_c.to(device)
-    total = prototype_totals(f, coarse, mu, k_c, cfg["per_class"]) if mass else None  # z = f before training
+    total = prototype_totals(f, coarse, mu, k_c, cfg["per_class"], r_all) if mass else None  # z = f before training
     opt = torch.optim.AdamW(net.g.parameters(), cfg["lr"], weight_decay=cfg["weight_decay"])
     steps = len(coarse) // (cfg["classes_per_batch"] * cfg["per_class"])
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_factor(s, cfg["warmup_epochs"] * steps, cfg["epochs"] * steps))
@@ -104,8 +113,8 @@ def train(cfg, weights, seed, f, coarse, k_c, device, val=None):
         if refresh and (epoch + 1) % refresh == 0:  # variant: prototypes reset to a fresh clustering of z
             with torch.no_grad():
                 z_all = net(f)
-                mu = init_prototypes(z_all.cpu(), coarse.cpu(), k_c.tolist(), seed, fit).to(device)
-                total = prototype_totals(z_all, coarse, mu, k_c, cfg["per_class"]) if mass else None
+                mu, r_all = prototypes(z_all, coarse, k_c)
+                total = prototype_totals(z_all, coarse, mu, k_c, cfg["per_class"], r_all) if mass else None
     return net.eval(), mu, float(np.mean([t["loss"] for t in logs])), ari_rows
 
 

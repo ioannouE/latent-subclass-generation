@@ -11,7 +11,7 @@ from scipy.sparse import csr_matrix, triu
 from scipy.special import gammaln, ive, logsumexp
 from sklearn.neighbors import NearestNeighbors
 
-from lsgen.eval.representation import K_MAX, cluster, l2norm
+from lsgen.eval.representation import K_MAX, cluster, cluster_space, l2norm
 
 
 def knn_graph(z, n_neighbors=15):
@@ -136,14 +136,14 @@ def mixture_m_step(x, r, k, kappa=None):
             "kappa": vmf_kappa(length.sum() / r[:, :k].sum(), x.shape[1]) if kappa is None else kappa}
 
 
-def fit_mixture(x, r, k, steps=200, tol=1e-6):
-    """EM from the responsibilities r until the mean log-likelihood changes by less than tol."""
-    p, last = mixture_m_step(x, r, k), -np.inf
+def fit_mixture(x, r, k, steps=200, tol=1e-6, kappa=None):
+    """EM from the responsibilities r until the mean log-likelihood changes by less than tol. kappa: keep it fixed at this value."""
+    p, last = mixture_m_step(x, r, k, kappa), -np.inf
     for _ in range(steps):
         r, ll = mixture_e_step(x, p)
         if abs(ll - last) < tol:
             break
-        p, last = mixture_m_step(x, r, k), ll
+        p, last = mixture_m_step(x, r, k, kappa), ll
     return p
 
 
@@ -159,3 +159,14 @@ def anneal_mixture(x, k, kappa, seed=0, stages=20, steps=10, noise=0.1):
         for _ in range(steps):
             p = mixture_m_step(x, mixture_e_step(x, p)[0], k, stage)
     return fit_mixture(x, mixture_e_step(x, p)[0], k)
+
+
+def soft_clusters(z, k, seed=0, soften=1.0, n_pcs=50):
+    """(n, k) responsibilities of the mixture on z's top PCs (re-normalised), started from k-means. soften > 1: EM continues with kappa fixed at
+    the fitted value / soften, so that images between groups are shared; 1 = the fitted mixture."""
+    x = l2norm(cluster_space(z, np.zeros(len(z)), n_pcs, seed).astype(float))
+    p = fit_mixture(x, np.eye(k)[cluster(x, k, seed)], k)
+    if soften > 1:
+        p["kappa"] /= soften
+        p = fit_mixture(x, mixture_e_step(x, p)[0], k, kappa=p["kappa"])
+    return mixture_e_step(x, p)[0]

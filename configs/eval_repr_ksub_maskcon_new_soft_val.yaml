@@ -1,0 +1,16 @@
+# R1-R5 on val (fit on train) for the new arms of configs/ksub_maskcon_new_soft.yaml (docs/EXPERIMENT_SOFT.md, M3). The references were scored with the
+# same settings by configs/eval_repr_ksub_maskcon_new_mass_val.yaml: copy their folders into this report_dir instead of re-scoring. Val only.
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: ksub_maskcon_new_soft_val  # = report_dir in configs/ksub_maskcon_new_soft.yaml
+split: val
+encoders: [ksub_soft1_bodytype_new_large_refresh_s0, ksub_soft1_bodytype_new_large_refresh_s1, ksub_soft1_bodytype_new_large_refresh_s2,
+           ksub_soft4_bodytype_new_large_refresh_s0, ksub_soft4_bodytype_new_large_refresh_s1, ksub_soft4_bodytype_new_large_refresh_s2,
+           ksub_soft8_bodytype_new_large_refresh_s0, ksub_soft8_bodytype_new_large_refresh_s1, ksub_soft8_bodytype_new_large_refresh_s2]
+crop_sizes: [256]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 12            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0

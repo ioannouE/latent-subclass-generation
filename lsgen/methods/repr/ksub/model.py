@@ -7,7 +7,7 @@ import torch.nn.functional as F
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 
-from lsgen.eval.clustering import eigengap_k
+from lsgen.eval.clustering import eigengap_k, soft_clusters
 from lsgen.methods.exemplar import chain_k
 from lsgen.eval.representation import SIL_MIN, cluster_space, select_k, split_k, stability_k
 from lsgen.methods.geosub.model import GeoSub
@@ -32,6 +32,15 @@ def init_prototypes(f, coarse, k_c, seed, fit=None):
             centres = torch.zeros(k, f.shape[1]).index_add_(0, labels, x) / torch.bincount(labels, minlength=k).clamp_min(1)[:, None]
         mu[c, :k] = F.normalize(centres, dim=1)
     return mu
+
+
+def soft_prototypes(z, coarse, k_c, seed, soften=1.0):
+    """init_prototypes with a soft mixture instead of k-means: the prototypes are the r-weighted means of z (normalised), r = soft_clusters of each
+    class. Also returns r (N, K), zero-padded."""
+    r = torch.zeros(len(z), max(k_c))
+    for c, k in enumerate(k_c):
+        r[coarse == c, :k] = torch.from_numpy(soft_clusters(z[coarse == c].numpy(), k, seed, soften)).float()
+    return F.normalize((group_weights(r, coarse, len(k_c)).T @ z).view(len(k_c), max(k_c), -1), dim=2), r
 
 
 CRITERIA = {"silhouette": select_k, "stability": stability_k, "eigengap": eigengap_k, "split": split_k, "chain": chain_k}  # label-free K-hat rules, (z, k_max, seed, **params)
@@ -127,12 +136,12 @@ def ema_update(mu, z, coarse, r, momentum=0.99):
     flat[hit] = F.normalize(momentum * flat[hit] + (1 - momentum) * (a.T[hit] @ z) / w[hit, None], dim=1)
 
 
-def prototype_totals(z, coarse, mu, k_c, per_class):
-    """(n_coarse, K, d) start of mass_update's running totals: each prototype's sum of the train z nearest to it, scaled to what a batch with
-    per_class images of the class holds on average."""
-    hard = F.one_hot(soft_assign(z, coarse, mu, k_c).argmax(1), mu.shape[1]).to(z.dtype)
+def prototype_totals(z, coarse, mu, k_c, per_class, r=None):
+    """(n_coarse, K, d) start of mass_update's running totals: each prototype's sum of the train z nearest to it (or weighted by r, (N, K)), scaled
+    to what a batch with per_class images of the class holds on average."""
+    r = F.one_hot(soft_assign(z, coarse, mu, k_c).argmax(1), mu.shape[1]).to(z.dtype) if r is None else r
     share = per_class / torch.bincount(coarse, minlength=len(mu)).clamp_min(1)
-    return (group_weights(hard, coarse, len(mu)).T @ z).view_as(mu) * share[:, None, None]
+    return (group_weights(r, coarse, len(mu)).T @ z).view_as(mu) * share[:, None, None]
 
 
 @torch.no_grad()

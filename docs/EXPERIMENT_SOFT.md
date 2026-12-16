@@ -1,4 +1,4 @@
-# Soft clustering in ksub (spec, 16 Dec 2026, written before any run; M1 and M2 done: stopped after M2)
+# Soft clustering in ksub (spec, 16 Dec 2026, written before any run; M3 redefined before it ran; all done)
 
 Question: on Cars, ksub loses most of its accuracy in the clustering, even with the true K. Does a probabilistic (soft) clustering, with a prototype
 update weighted by how much each image really belongs to the subclass, recover part of it?
@@ -25,7 +25,7 @@ Everything runs on Cars `maskcon_new` first (decided 16 Dec 2026): ksub's Cars s
 |---|---|---|
 | M1 | Is the drift caused by the update? | 2 arms x 3 seeds of ksub on Cars |
 | M2 | Does a soft mixture beat k-means on frozen features, and can better clustering help at all? | no training, CPU |
-| M3 | Does it help inside ksub? | only if M2 passes |
+| M3 | Does it help inside ksub? | 3 arms x 3 seeds of ksub on Cars (M2 failed; run at the user's request) |
 
 ## M1: prototype update weighted by membership
 A running total per prototype instead of a normalised mean (`update: mass`, `mass_update`):
@@ -149,15 +149,55 @@ images (1,000 resamples within coarse class, seeds averaged; 95% CI of the macro
 - `movmf_anneal` lost, as expected from the synthetic check. Its bootstrap interval does not contain the point estimate (-0.122, CI -0.111 to -0.071):
   re-matching clusters on resamples with duplicated images favours poor partitions. The CIs of the near-identical arms are much less affected.
 
-## M3: the mixture inside ksub (only if M2 passes)
-Cars `maskcon_new`, the final configuration (`tau0025`) with one change: the k-means refresh becomes the M2 mixture on z.
-- Initial prototypes: the mixture on f. Each epoch: the mixture on z, starting from the current prototypes instead of from scratch (`movmf_anneal`: full
-  schedule). Prototypes are the r-weighted means of z in the full space; S_g is reset from the same r.
-- Batch updates as M1 decides; loss, tau_a and batch unchanged. Final labels: argmax of the mixture fitted on train z, as in M2.
-- **Val rule:** to test if ACC own beats `tau0025` (0.824 ± 0.010) by more than 2 x the larger seed std and the M2 bootstrap CI is above 0.
-- **Test, once,** primary ACC own, against ksub known K (0.813 ± 0.011), frozen k-means (0.792 ± 0.002), the M2 mixture on frozen f, and
-  frozen DINOv3-L + diffusion maps (0.829 ± 0.001). The last is the bar for a claim: below it, a training-free method is still better.
-- Cars make next, with unchanged settings, as the planned confirmation; the other benchmarks and unknown K need their own spec.
+## M3: does soft clustering during training improve the embedding? (known K)
+M2's rule said to stop here. Run anyway at the user's request (16 Dec 2026): M2 tested frozen features only, not what soft prototypes do to the embedding
+they train. This section replaces the original M3 plan and was written before any run.
+
+Cars `maskcon_new`, known K, seeds 0-2, val. Every arm is `mass_refresh` with one change: the prototypes come from the soft mixture instead of
+k-means, **both at the start (on f) and at every epoch's refresh (on z)**. `soft_prototypes`: r = the M2 mixture on the class's PCA-50, started from
+k-means; mu_g = the normalised r-weighted mean of z in the full space; S_g of the batch update starts from the same r.
+
+| arm | softness |
+|---|---|
+| `mass_refresh` (existing runs) | none: hard k-means |
+| `soft1` | the fitted mixture; nearly hard on f (M2: entropy / log K_c < 0.001), so on its own not a test of softness |
+| `soft4`, `soft8` | EM continued with kappa fixed at the fitted value / 4 and / 8: images between subclasses are shared |
+
+- Changed from the original plan: each refresh starts from k-means, not from the current prototypes, so that only the softness differs from the
+  reference; the final labels stay argmax_g cos(z, mu_g), as in every ksub run.
+- Not changed: the batch assignment in the loss stays at tau_a 0.025. Softening that one failed before (tau_a 0.10: ACC oracle K 0.529).
+- Logged at every refresh: entropy / log K_c of r, and the share of images with max r below 0.9. An arm whose entropy stays below 0.02 was not soft.
+
+**Rules, fixed now.** Bar: 2 x the larger seed std, against `mass_refresh`.
+1. **Embedding** (the question): better if ACC oracle K (fresh k-means on z; reference 0.825 ± 0.013) is above the bar, worse if below it, otherwise
+   no difference. Recall@1 (0.833 ± 0.005) and the fine probe (0.943 ± 0.006) are read the same way, as support only.
+2. **Clusters:** the same for ACC own (0.829 ± 0.011).
+3. Three arms are tried on 803 val images, so a win is a candidate only: it needs the same win on Cars make (val, unchanged settings) before test.
+
+```
+CONFIG=configs/ksub_maskcon_new_soft.yaml METHODS=soft1 sbatch slurm/train_ksub.sh        # and soft4, soft8
+CONFIG=configs/eval_repr_ksub_maskcon_new_soft_val.yaml sbatch slurm/eval_representation.sh   # after all three
+# copy the folders of the references from reports/ksub_maskcon_new_mass_val/, then
+python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_soft.yaml              # reports/ksub_maskcon_new_soft_val/summary.md
+```
+
+### M3 result (16 Dec 2026, val, 3 seeds; 211 conflicting images excluded)
+`reports/ksub_maskcon_new_soft_val/summary.md`. Softness: mean over all refreshes and seeds (0 = hard, 1 = uniform).
+
+| run | ACC oracle K | ACC own | Recall@1 | fine probe | entropy / log K_c (highest) | images with max r < 0.9 |
+|---|---|---|---|---|---|---|
+| frozen | 0.810 | 0.818 ± 0.002 | 0.846 | 0.951 | - | - |
+| `mass_refresh` (reference) | 0.825 ± 0.013 | 0.829 ± 0.011 | 0.833 ± 0.005 | 0.943 ± 0.006 | hard | 0 |
+| `soft1` | 0.834 ± 0.006 | 0.847 ± 0.006 | 0.832 ± 0.010 | 0.939 ± 0.001 | 0.0002 (0.0007) | 0.04% |
+| `soft4` | 0.821 ± 0.007 | 0.840 ± 0.006 | 0.837 ± 0.011 | 0.941 ± 0.003 | 0.0021 (0.0050) | 0.8% |
+| `soft8` | 0.835 ± 0.008 | 0.844 ± 0.007 | 0.833 ± 0.004 | 0.937 ± 0.004 | 0.0069 (0.0170) | 2.8% |
+
+1. **Embedding: no difference.** ACC oracle K +0.010 / -0.004 / +0.010 (bar 0.025). Recall@1 and the fine probe do not differ either.
+2. **Clusters: no difference.** ACC own +0.018 / +0.011 / +0.015 (bar 0.022): all three are higher, none passes. The gain does not grow with softness
+   (`soft1`, practically hard, has the largest), so it is not evidence for sharing images.
+3. **No candidate, so no run on make and no test run.**
+4. **No arm was soft** by the definition above: entropy / log K_c stayed below 0.02 at every refresh. M3 therefore shows that replacing k-means with
+   this nearly hard mixture does not change the embedding; it does not show what real sharing between subclasses would do.
 
 ## Risks, stated in advance
 - **Twins that overlap stay confused.** They get weights near 50/50, but the final label is still a guess.

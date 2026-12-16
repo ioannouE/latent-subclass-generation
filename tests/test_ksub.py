@@ -1,11 +1,12 @@
 import numpy as np
 import torch
 import torch.nn.functional as F
+from sklearn.metrics import adjusted_rand_score
 
 from lsgen.data.labels import coarse_classes
 from lsgen.methods.repr.ksub.losses import ksub_loss, pair_weights, sub_loss, var_loss
 from lsgen.methods.repr.ksub.model import (assignment_ari, assignment_entropy, ema_update, estimate_k, head, init_prototypes, mass_update,
-                                           merge_clusters, oversplit_k, prototype_totals, soft_assign)
+                                           merge_clusters, oversplit_k, prototype_totals, soft_assign, soft_prototypes)
 from lsgen.methods.repr.losses import supcon_loss
 from lsgen.utils import REPO_ROOT
 
@@ -96,6 +97,21 @@ def test_prototype_totals_are_scaled_cluster_sums():
     total = prototype_totals(f, coarse, mu, K_C, per_class=4)  # 8 images per class
     assert torch.allclose(total.sum(1)[0], f[coarse == 0].sum(0) * 4 / 8, atol=1e-6)
     assert torch.equal(total[2, 1:], torch.zeros(2, f.shape[1]))  # padding
+
+
+def test_soft_prototypes_are_weighted_means_and_soften_shares_images():
+    gen = torch.Generator().manual_seed(0)
+    y = torch.arange(3).repeat_interleave(30)
+    z = F.normalize(4 * torch.eye(12)[y] + torch.randn(90, 12, generator=gen), dim=1)
+    coarse = torch.cat([torch.zeros(60, dtype=torch.long), torch.ones(30, dtype=torch.long)])  # 2 groups in class 0, 1 in class 1
+    mu, r = soft_prototypes(z, coarse, [2, 1], seed=0)
+    assert torch.allclose(r.sum(1), torch.ones(90)) and not r[60:, 1].any() and not mu[1, 1].any()  # padding
+    assert torch.allclose(mu[0, 0], F.normalize(r[:60, 0] @ z[:60], dim=0), atol=1e-5)
+    assert adjusted_rand_score(y[:60], r[:60].argmax(1)) == 1
+    softer = soft_prototypes(z, coarse, [2, 1], seed=0, soften=4)[1]
+    assert softer[:60].max(1).values.mean() < r[:60].max(1).values.mean()
+    total = prototype_totals(z, coarse, mu, torch.tensor([2, 1]), per_class=6, r=r)
+    assert torch.allclose(F.normalize(total, dim=2), mu, atol=1e-5)
 
 
 def test_mass_update_step_grows_with_the_weight_of_the_images():
