@@ -1,6 +1,7 @@
 import numpy as np
 
-from lsgen.eval.clustering import diffusion_fit, fitter, knn_graph, leiden_fit
+from lsgen.eval.clustering import (anneal_mixture, diffusion_fit, fit_mixture, fitter, knn_graph, leiden_fit, mixture_e_step,
+                                   mixture_m_step)
 from lsgen.eval.representation import cluster_space, hungarian_acc, l2norm, r2_metric, r5_make
 from tests.test_representation import blobs
 
@@ -48,3 +49,40 @@ def test_knn_graph_class_smaller_than_n_neighbors():
     z = np.random.default_rng(0).normal(size=(10, 3))
     a = knn_graph(z, n_neighbors=15).toarray()  # 9 neighbours each: complete graph without self-loops
     assert a.shape == (10, 10) and (a > 0).sum() == 90 and np.allclose(a, a.T)
+
+
+def sphere_groups(sizes, d=10, sep=10.0, seed=0):
+    """Groups of the given sizes around orthogonal directions, on the unit sphere."""
+    y = np.repeat(np.arange(len(sizes)), sizes)
+    return l2norm(sep * np.eye(d)[y] + np.random.default_rng(seed).normal(size=(len(y), d))), y
+
+
+def test_mixture_em_never_lowers_the_likelihood():
+    x, _ = sphere_groups([80, 30, 10], sep=2.0)
+    for background in (0, 1):
+        r = np.random.default_rng(1).dirichlet(np.ones(3 + background), len(x))
+        ll = []
+        for _ in range(50):
+            r, value = mixture_e_step(x, mixture_m_step(x, r, 3))
+            ll.append(value)
+        assert np.allclose(r.sum(1), 1) and np.diff(ll).min() > -1e-9 and ll[-1] > ll[0]
+
+
+def test_mixture_recovers_groups_of_unequal_size():
+    x, y = sphere_groups([80, 30, 10])
+    p = fit_mixture(x, 0.6 * np.eye(3)[y] + 0.4 / 3, 3)
+    assert hungarian_acc(y, mixture_e_step(x, p)[0].argmax(1)) == 1
+    assert np.allclose(np.sort(p["pi"]), [10 / 120, 30 / 120, 80 / 120], atol=0.01)
+
+
+def test_annealed_mixture_separates_two_groups():  # with more groups it may leave centres merged (docs/EXPERIMENT_SOFT.md, M2)
+    x, y = sphere_groups([60, 40])
+    assert hungarian_acc(y, mixture_e_step(x, anneal_mixture(x, 2, kappa=50.0))[0].argmax(1)) == 1
+
+
+def test_mixture_background_takes_the_outliers():
+    x, y = sphere_groups([60, 60], sep=20.0)
+    out = l2norm(np.random.default_rng(2).normal(size=(12, 10)) - 2 * np.eye(10)[:2].sum(0))  # away from both groups
+    r = np.column_stack([0.95 * np.eye(2)[np.r_[y, np.zeros(12, int)]], np.full(132, 0.05)])
+    r = mixture_e_step(np.concatenate([x, out]), fit_mixture(np.concatenate([x, out]), r, 2))[0]
+    assert r[:120, 2].max() < 0.5 < r[120:, 2].min()

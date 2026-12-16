@@ -1,15 +1,17 @@
 """Graph-based alternatives to k-means for R2 / R5 (docs/EXPERIMENT_CLUSTERING.md): Leiden community detection (Traag et al. 2019) and
 diffusion-map spectral clustering (Coifman & Lafon 2006), both on the same kNN graph of the R2 feature space. fit(z, k, seed) returns cluster
-labels: k clusters (the oracle K), or the method's own label-free number of clusters if k is None."""
+labels: k clusters (the oracle K), or the method's own label-free number of clusters if k is None.
+Below them, a soft alternative: a von Mises-Fisher mixture on the unit sphere, fitted by EM (docs/EXPERIMENT_SOFT.md, M2)."""
 import random
 from functools import partial
 
 import igraph as ig
 import numpy as np
 from scipy.sparse import csr_matrix, triu
+from scipy.special import gammaln, ive, logsumexp
 from sklearn.neighbors import NearestNeighbors
 
-from lsgen.eval.representation import K_MAX, cluster
+from lsgen.eval.representation import K_MAX, cluster, l2norm
 
 
 def knn_graph(z, n_neighbors=15):
@@ -97,3 +99,63 @@ FITS = {"leiden": leiden_fit, "diffusion": diffusion_fit}
 def fitter(algorithm, **params):
     """fit(z, k, seed) of `algorithm` with the parameters of a config's `clustering` entry."""
     return partial(FITS[algorithm], **params)
+
+
+# ---- von Mises-Fisher mixture: x (n, d) on the unit sphere, K components with means mu_g and weights pi_g, one kappa for all, optionally plus
+# a uniform background as the last component. Parameters p = {mu (K, d), kappa, pi (K,) or (K + 1,) with the background}.
+def vmf_kappa(r_bar, d):
+    """Maximum-likelihood kappa for a mean resultant length r_bar: Banerjee et al. (JMLR 2005), refined by 3 Newton steps (Sra 2012) so that
+    the M-step is exact and EM cannot lower the likelihood. r_bar is capped at 0.999 (near-duplicate groups)."""
+    r_bar = min(r_bar, 0.999)
+    kappa = r_bar * (d - r_bar ** 2) / (1 - r_bar ** 2)
+    for _ in range(3):
+        a = ive(d / 2, kappa) / ive(d / 2 - 1, kappa)
+        kappa -= (a - r_bar) / (1 - a ** 2 - (d - 1) / kappa * a)
+    return kappa
+
+
+def mixture_e_step(x, p):
+    """Responsibilities (one column per component) and the mean log-likelihood per image."""
+    k, d = p["mu"].shape
+    v = d / 2 - 1
+    log_c = v * np.log(p["kappa"]) - d / 2 * np.log(2 * np.pi) - np.log(ive(v, p["kappa"])) - p["kappa"]
+    log_p = log_c + p["kappa"] * x @ p["mu"].T
+    if len(p["pi"]) > k:  # uniform density: 1 / area of the sphere
+        log_p = np.column_stack([log_p, np.full(len(x), gammaln(d / 2) - np.log(2) - d / 2 * np.log(np.pi))])
+    with np.errstate(divide="ignore"):  # pi = 0: an empty component stays empty
+        log_p = log_p + np.log(p["pi"])
+    total = logsumexp(log_p, axis=1)
+    return np.exp(log_p - total[:, None]), total.mean()
+
+
+def mixture_m_step(x, r, k, kappa=None):
+    """Parameters from responsibilities r (n, k), or (n, k + 1) with the background last; kappa: keep it fixed at this value."""
+    s = r[:, :k].T @ x
+    length = np.linalg.norm(s, axis=1)
+    return {"mu": s / np.maximum(length, 1e-12)[:, None], "pi": r.mean(0),
+            "kappa": vmf_kappa(length.sum() / r[:, :k].sum(), x.shape[1]) if kappa is None else kappa}
+
+
+def fit_mixture(x, r, k, steps=200, tol=1e-6):
+    """EM from the responsibilities r until the mean log-likelihood changes by less than tol."""
+    p, last = mixture_m_step(x, r, k), -np.inf
+    for _ in range(steps):
+        r, ll = mixture_e_step(x, p)
+        if abs(ll - last) < tol:
+            break
+        p, last = mixture_m_step(x, r, k), ll
+    return p
+
+
+def anneal_mixture(x, k, kappa, seed=0, stages=20, steps=10, noise=0.1):
+    """Deterministic annealing: all centres start at the class mean plus noise (of length about 0.1); kappa rises geometrically from the value for
+    a single group to the given one, with a few EM steps per stage; then fit_mixture."""
+    m, d = x.mean(0), x.shape[1]
+    start = np.linalg.norm(m)
+    mu = l2norm(m / start + noise * np.random.default_rng(seed).normal(size=(k, d)) / np.sqrt(d))
+    p = {"mu": mu, "pi": np.full(k, 1 / k), "kappa": vmf_kappa(start, d)}
+    for stage in np.geomspace(p["kappa"], kappa, stages):
+        p["kappa"] = stage
+        for _ in range(steps):
+            p = mixture_m_step(x, mixture_e_step(x, p)[0], k, stage)
+    return fit_mixture(x, mixture_e_step(x, p)[0], k)

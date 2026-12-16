@@ -1,4 +1,4 @@
-# Soft clustering in ksub (spec, 16 Dec 2026, written before any run; M1 done)
+# Soft clustering in ksub (spec, 16 Dec 2026, written before any run; M1 and M2 done: stopped after M2)
 
 Question: on Cars, ksub loses most of its accuracy in the clustering, even with the true K. Does a probabilistic (soft) clustering, with a prototype
 update weighted by how much each image really belongs to the subclass, recover part of it?
@@ -90,6 +90,8 @@ M: S_g = sum_i r_ig x_i ;  mu_g = S_g / |S_g| ;  pi_g = sum_i r_ig / n
    R = sum_g |S_g| / n ;  kappa = R (d - R^2) / (1 - R^2)           (Banerjee et al., JMLR 2005)
 ```
 - One kappa per coarse class, not per subclass: about 40 train images per subclass on Cars are too few for a stable per-subclass value.
+- The kappa formula is an approximation; 3 Newton steps (Sra 2012) make it exact, so that EM cannot lower the likelihood. With the background,
+  R divides by the weight of the subclasses instead of n.
 - PCA-50 because in 1,024 dimensions the fitted kappa is likely so large that r becomes hard again.
 - EM stops when the mean log-likelihood changes by less than 1e-6, or after 200 steps.
 
@@ -101,6 +103,10 @@ M: S_g = sum_i r_ig x_i ;  mu_g = S_g / |S_g| ;  pi_g = sum_i r_ig / n
 | `movmf_bg` | plus a uniform background component (weight fitted, starts at 0.05): images that fit no subclass move no prototype |
 | `movmf_anneal` | starts soft and hardens: centres start at the class mean plus noise; kappa rises geometrically in 20 stages (10 EM steps each) from the value for one group to `movmf`'s; then EM as above |
 | `centroid_true`, `kmeans_true`, `movmf_true` | **diagnostic, uses fine labels, never a method:** true train subclass means on x as they are, and as the start of k-means and of the mixture |
+
+**Known before the run (16 Dec 2026, synthetic data only):** `movmf_anneal` leaves centres merged even on well-separated groups: ACC 0.77 on 6 groups and
+0.81 on 20, where a single random k-means start gets 0.97 and 0.87. Slower schedules and other noise levels did not fix it reliably. The arm stays as
+specified; it is expected to lose, and then it says nothing about softness.
 
 Labels: argmax_g r_ig over the subclasses (never the background). Reported per dataset: val ACC own (mean ± std), the shares of wrong images without a
 cluster / in a surplus cluster / in another subclass's cluster, entropy / log K_c, number of components in use, background share, and the objective
@@ -121,6 +127,28 @@ images (1,000 resamples within coarse class, seeds averaged; 95% CI of the macro
   on any other scheme. Otherwise stop: soft clustering does not fix Cars, and the table above says what to try instead.
 - If entropy / log K_c is below 0.02, the fitted mixture is hard in practice; this is reported, and kappa is not tuned to make it softer.
 
+### M2 result (16 Dec 2026, Cars `maskcon_new` val, uses K, 211 conflicting images excluded; reports/soft_maskcon_new_val/)
+
+| arm | ACC own | no cluster / surplus / other's cluster | objective (train) | entropy / log K_c |
+|---|---|---|---|---|
+| `kmeans` | 0.818 ± 0.002 | 0.079 / 0.040 / 0.063 | (on f) | - |
+| `kmeans_pca` | 0.823 ± 0.005 | 0.079 / 0.037 / 0.061 | inertia 227.2 | - |
+| `movmf` | 0.823 ± 0.003 | 0.080 / 0.037 / 0.060 | log-lik. 54.69 | 0.000 |
+| `movmf_bg` | 0.825 ± 0.005 | 0.079 / 0.036 / 0.060 | (background) | 0.001 |
+| `movmf_anneal` | 0.696 ± 0.020 | 0.187 / 0.060 / 0.057 | log-lik. 49.74 | 0.002 |
+| `centroid_true` (diagnostic) | 0.915 | 0.015 / 0.014 / 0.056 | - | - |
+| `kmeans_true` (diagnostic) | 0.870 | 0.036 / 0.024 / 0.070 | inertia 234.3 | - |
+| `movmf_true` (diagnostic) | 0.866 ± 0.001 | 0.036 / 0.037 / 0.061 | log-lik. 54.27 | 0.001 |
+
+1. **M2 fails; M3 is not run.** Candidate `movmf` (`movmf_bg` is within 0.005): +0.006 [-0.004, 0.014] against `kmeans`, 0.000 [-0.002, 0.002] against
+   `kmeans_pca`.
+2. **The fitted mixture is hard in practice** (entropy / log K_c far below 0.02; kappa about 157), so it is nearly k-means. As decided, kappa is not tuned.
+3. **The objective prefers a wrong partition** (second row of the table above): from the true means ACC is 0.047 (k-means) and 0.043 (mixture) higher,
+   but the objective is worse. Better starts or a longer search on the same objective would therefore not help.
+4. **There is room in the embedding:** the true means give 0.915, with few split or missing subclasses; even from there, k-means moves away to 0.870.
+- `movmf_anneal` lost, as expected from the synthetic check. Its bootstrap interval does not contain the point estimate (-0.122, CI -0.111 to -0.071):
+  re-matching clusters on resamples with duplicated images favours poor partitions. The CIs of the near-identical arms are much less affected.
+
 ## M3: the mixture inside ksub (only if M2 passes)
 Cars `maskcon_new`, the final configuration (`tau0025`) with one change: the k-means refresh becomes the M2 mixture on z.
 - Initial prototypes: the mixture on f. Each epoch: the mixture on z, starting from the current prototypes instead of from scratch (`movmf_anneal`: full
@@ -140,8 +168,11 @@ Cars `maskcon_new`, the final configuration (`tau0025`) with one change: the k-m
 ## Planned code (minimal)
 - M1 (written): `mass_update`, `prototype_totals` in `lsgen/methods/repr/ksub/model.py`; `update: mass` per method in `scripts/train_ksub.py`. Without it,
   training is unchanged.
-- `lsgen/eval/clustering.py`: the mixture. `scripts/compare_clusterings.py` + `configs/soft_<dataset>.yaml`: M2 (reads fine labels for evaluation and the
+- M2 (written): `lsgen/eval/clustering.py`: the mixture; `error_shares` in `lsgen/eval/representation.py`: where the wrong images are. `scripts/compare_clusterings.py` + `configs/soft_<dataset>.yaml`: M2 (reads fine labels for evaluation and the
   diagnostic arms only, so it joins the allow list of `tests/test_no_fine_labels.py`).
 - Tests on synthetic data: M1 in `tests/test_ksub.py` (a prototype without members does not move, the step grows with the batch weight); M2: EM never lowers the
   likelihood and recovers separated groups of unequal size; the background takes the outliers.
-- Slurm: `slurm/train_ksub.sh` (M1, M3) and one CPU script for M2.
+- Slurm: `slurm/train_ksub.sh` (M1, M3) and `slurm/compare_clusterings.sh` (M2, CPU):
+```
+CONFIG=configs/soft_maskcon_new.yaml sbatch slurm/compare_clusterings.sh      # reports/soft_maskcon_new_val/summary.md
+```

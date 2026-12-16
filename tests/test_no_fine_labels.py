@@ -17,7 +17,7 @@ ALLOWED = {"lsgen/eval", "lsgen/data/stanford_cars.py", "lsgen/data/cifar100.py"
            "lsgen/data/episodes.py", "lsgen/data/reports.py", "scripts/prepare_data.py", "scripts/build_episodes.py", "scripts/train_eval_classifier.py", "scripts/analyze_features.py",
            "scripts/eval_representation.py", "scripts/eval_george_clusters.py", "scripts/eval_generation.py", "scripts/make_controls.py", "scripts/gram_check.py",
            "lsgen/data/labels.py", "scripts/reproduce_maskcon.py", "scripts/visualize_embeddings.py",
-           "scripts/identity_check.py", "scripts/eval_geosub.py", "scripts/summarize_ksub.py", "scripts/compare_ksub_classes.py", "scripts/compare_k_estimators.py",
+           "scripts/identity_check.py", "scripts/eval_geosub.py", "scripts/summarize_ksub.py", "scripts/compare_ksub_classes.py", "scripts/compare_k_estimators.py", "scripts/compare_clusterings.py",
            "scripts/ksub_failures.py", "scripts/diagnose_geosub.py", "scripts/reconstruct_val.py", "scripts/oracle_labels.py", "scripts/cspec_gate.py",
            "scripts/patch_rerank.py", "scripts/exemplar_gate.py", "scripts/summarize_frozen_baselines.py", "scripts/summarize_deepdpm.py"}
 

@@ -1,0 +1,12 @@
+# M2 of docs/EXPERIMENT_SOFT.md: soft mixture vs k-means on frozen DINOv3-L, Stanford Cars maskcon_new, known K, val only (scripts/compare_clusterings.py).
+# The rule that picks the arm for M3 is fixed in the spec.
+#   CONFIG=configs/soft_maskcon_new.yaml sbatch slurm/compare_clusterings.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+backbone: dinov3_large
+crop: bbox15_256
+report_dir: soft_maskcon_new_val
+seeds: [0, 1, 2]
+n_pcs: 50        # top PCs per coarse class, fitted on train
+n_boot: 1000
+n_jobs: 12       # = --cpus-per-task in slurm/compare_clusterings.sh

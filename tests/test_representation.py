@@ -1,7 +1,7 @@
 import numpy as np
 from sklearn.metrics import silhouette_score
 
-from lsgen.eval.representation import (cluster, cluster_space, deltas_per_make, distance_matrix, hungarian_acc, khat_error,
+from lsgen.eval.representation import (cluster, cluster_space, deltas_per_make, distance_matrix, error_shares, hungarian_acc, khat_error,
                                        knn_accuracy, knn_correct, l2norm, participation_ratio, probe_correct, r2_metric,
                                        r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, select_k, split_k, stability_k,
                                        trace_cov)
@@ -146,3 +146,12 @@ def test_recall_at_k_known_values():
     x = np.array([[1, 0], [0.9, 0.1], [0.8, 0.3], [0, 1]], dtype=np.float32)
     r = recall_at_k(x, np.array([0, 0, 1, 1]), ks=(1, 2, 3), chunk=3)  # chunk < n: offsets must not leak self-matches
     assert r == {1: 0.75, 2: 0.75, 3: 1.0}
+
+
+def test_error_shares_split_the_wrong_images():
+    y = np.repeat([0, 1, 2], 10)
+    c = np.r_[[0] * 6 + [1] * 4, [2] * 9 + [0], [2] * 4 + [0] * 5 + [1]]  # class 0 in two clusters, class 2 without one
+    s = error_shares(y, c)
+    # rows of the contingency table (6, 4, 0), (1, 0, 9), (5, 1, 4): matching 0-1, 1-2, 2-0 (18 right); clusters 0 and 1 are mostly class 0
+    assert np.isclose(hungarian_acc(y, c), 18 / 30) and np.isclose(sum(s.values()), 12 / 30)
+    assert np.allclose([s["surplus"], s["other"], s["no_cluster"]], [6 / 30, 1 / 30, 5 / 30])

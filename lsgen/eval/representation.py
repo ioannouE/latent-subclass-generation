@@ -90,6 +90,21 @@ def hungarian_acc(y, c):
     return m[r, col].sum() / len(y)
 
 
+def error_shares(y, c):
+    """Where the images that hungarian_acc counts as wrong are, as shares of all images: "no_cluster" = their class is the majority of no cluster,
+    "surplus" = in a second cluster of their own class (the class is split), "other" = in another class's cluster although theirs has one."""
+    y, c = np.unique(y, return_inverse=True)[1], np.unique(c, return_inverse=True)[1]
+    m = np.zeros((y.max() + 1, c.max() + 1), int)
+    np.add.at(m, (y, c), 1)
+    matched = np.zeros_like(m, bool)
+    matched[linear_sum_assignment(-m)] = True
+    majority = np.zeros_like(matched)
+    majority[m.argmax(0), np.arange(m.shape[1])] = True
+    owned = majority.any(1, keepdims=True)
+    wrong = {"no_cluster": ~matched & ~owned, "surplus": ~matched & majority, "other": ~matched & ~majority & owned}
+    return {k: m[w].sum() / len(y) for k, w in wrong.items()}
+
+
 def gap_k(z, k_max=K_MAX, seed=0, n_ref=10):
     """Gap statistic (Tibshirani et al.), uniform reference in the data's bounding box; smallest K with
     gap(K) >= gap(K+1) - s(K+1). Can return 1."""
