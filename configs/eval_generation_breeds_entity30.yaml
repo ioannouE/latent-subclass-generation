@@ -1,0 +1,23 @@
+# Real-image ceiling (docs/EXPERIMENT_GENERATION.md), BREEDS Entity-30 (30 superclasses, 240 ImageNet classes):
+# generation metrics. Copy of configs/eval_generation_cifar100.yaml with
+# data_config / labels / crop changed.
+data_config: configs/data_breeds_entity30.yaml
+labels: breeds_entity30             # label scheme (configs/labels.yaml): its evaluators, episodes and exclusion list; output <reports_root>/generation[_<labels>]/
+validation_config: configs/metric_validation.yaml   # its `headline` metrics are written to headline.csv
+use_case: A                  # A | B
+samples_dir: outputs/samples/example
+crop: center
+crop_size: 224                # reference embeddings are the cached crops of this size
+tau_target: 0.9              # G4: tau = smallest confidence at which the calibrated fine classifier has this val accuracy
+min_samples: 5               # G4: samples needed to call a fine class covered
+copy_threshold: 0.5          # G7
+prdc_k: 5                    # G1 neighbourhood size
+viz: {max_points: 5000, umap_neighbors: 15, tsne_perplexity: 30}   # figures (lsgen/eval/sample_plots.py), descriptive only
+coverage_k: 3                # G4/G5/B2 neighbourhood size (small sets)
+n_episodes_images: 16        # B: expected generated images per episode
+subsample: 0.632              # G4/G5 CIs of KID: draws without replacement of this fraction of a make (resampling duplicates biases it)
+n_boot: 1000
+n_jobs: 16                   # = --cpus-per-task in slurm/eval_generation.sh
+batch_size: 128
+num_workers: 8
+seed: 0

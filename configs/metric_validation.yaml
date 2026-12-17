@@ -28,6 +28,8 @@ metrics:
     G7 copies: [g7, frac_gt, lower]
     CAS coarse: [cas, cas_coarse, higher]
     CAS subclass: [cas, cas_sub, higher]
+    G6 purity: [g6, purity, higher]               # added 17 Dec 2026 for the ceiling table; no control must fail it
+    G6 matched KID: [g6, matched_kid, lower]
   B:
     B1 hit rate: [by_set, hit, higher]
     B2 KID vs T: [by_set, kid_T, lower]
@@ -47,6 +49,12 @@ expected:
     c1b_copy_support: [B2 KID vs T, B3 ratio to S]
     c1b_retrieve_nn: [B2 KID vs T, B3 ratio to S]
     c4_prototype_collapse: [B4 diversity ratio]
+# Ceiling (added 17 Dec 2026, before C0 was scored): what a perfect generator scores, i.e. new real images. Default: the floor C2, held-out real
+# images that no evaluator was trained on. Exceptions, read from C0 (distinct train images, as many as test): metrics that depend on the number
+# of images, since C2 has only half of test. They use no trained evaluator, so train images do not flatter them.
+ceiling:
+  A: {G1 FID: c0_real_train, G1 KID: c0_real_train, G1 recall: c0_real_train, CAS coarse: c0_real_train, CAS subclass: c0_real_train}
+  B: {}
 # Headline metrics (what eval_generation.py writes to headline.csv and the report shows), grouped by what they evaluate. Every other
 # metric stays in the result CSVs as a diagnostic. B1 is reported but no control exercises it (it is marked unvalidated).
 headline:

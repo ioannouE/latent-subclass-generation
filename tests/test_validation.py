@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from lsgen.eval.validation import headline_table, read_metric, verdict, worse_than
+from lsgen.eval.validation import ceiling, headline_table, read_metric, verdict, worse_than
 
 nan = np.nan
 
@@ -33,3 +33,10 @@ def test_headline_table(tmp_path):
            "expected": {"A": {"c6": ["G1 FID"]}}}
     t = headline_table(tmp_path, cfg, "A")
     assert t.metric.tolist() == ["G1 FID"] and t.evaluates.iloc[0] == "realism" and t.validated.iloc[0]  # KID is not a headline metric
+
+
+def test_ceiling_uses_the_named_control_or_the_floor():
+    df = pd.DataFrame([dict(use_case="A", metric=m, better="lower", value=v, lo=nan, hi=nan, control=c)
+                       for m in ("FID", "TV") for c, v in (("c0", 1), ("c2", 2), ("c5", 3))])
+    cfg = {"baseline": {"A": "c2"}, "ceiling": {"A": {"FID": "c0"}}}
+    assert ceiling(df, cfg).set_index("metric").value.to_dict() == {"FID": 1, "TV": 2}

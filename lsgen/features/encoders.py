@@ -48,7 +48,7 @@ class Embedder(torch.nn.Module):
         self.family, self.timm_name, self.input_size = ENCODERS[name]
         self.input_size = input_size or self.input_size
         if self.family == "inception":
-            self.model = InceptionV3W("/tmp", download=True, resize_inside=False)
+            self.model = InceptionV3W(torch.hub.get_dir(), download=True, resize_inside=False)
         elif self.family == "sscd":
             self.model, (mean, std) = torch.jit.load(str(weights), map_location="cpu"), IMAGENET
         elif self.family == "classifier":

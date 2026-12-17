@@ -1,5 +1,5 @@
 fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
-52,False,744,True,0.07940416575765674,0.7727272727272727,0.01851753312721449,0.7727272727272727
+52,False,744,True,0.07940532275040191,0.7727272727272727,0.01851753312721449,0.7727272727272727
 53,False,0,False,,,,
 64,False,0,False,,,,
 68,True,0,False,,,,
@@ -39,7 +39,7 @@ fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
 62,False,0,False,,,,
 66,True,0,False,,,,
 72,False,0,False,,,,
-78,False,2026,True,0.04004976261114274,0.8958333333333334,-0.009546534742888468,0.8958333333333334
+78,False,2026,True,0.040134530869004974,0.8958333333333334,-0.009546534742888468,0.8958333333333334
 95,False,0,False,,,,
 96,False,0,False,,,,
 104,False,0,False,,,,
@@ -81,7 +81,7 @@ fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
 75,False,0,False,,,,
 88,False,0,False,,,,
 93,False,0,False,,,,
-94,False,1488,True,0.06416979184197187,0.8181818181818182,-0.011641994601696126,0.8181818181818182
+94,False,1488,True,0.06419643019512965,0.8181818181818182,-0.011641994601696126,0.8181818181818182
 108,False,0,False,,,,
 109,False,0,False,,,,
 117,False,0,False,,,,
@@ -129,7 +129,7 @@ fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
 151,True,0,False,,,,
 156,True,0,False,,,,
 157,True,0,False,,,,
-160,False,1176,True,0.05933161229772283,0.8333333333333334,-0.0037423922463766246,0.8333333333333334
+160,False,1176,True,0.05938543507615046,0.8333333333333334,-0.0037423922463766246,0.8333333333333334
 174,True,0,False,,,,
 178,False,0,False,,,,
 195,False,0,False,,,,
@@ -151,7 +151,7 @@ fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
 92,True,0,False,,,,
 100,False,0,False,,,,
 103,False,0,False,,,,
-111,False,1167,True,0.07570050816348389,1.0,0.009656810963292628,1.0
+111,False,1167,True,0.07546104921094708,1.0,0.009656810963292628,1.0
 127,True,0,False,,,,
 140,True,0,False,,,,
 149,True,0,False,,,,
@@ -164,7 +164,7 @@ fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
 179,False,0,False,,,,
 6,True,0,False,,,,
 18,True,0,False,,,,
-97,False,571,True,0.0429348320641445,0.9130434782608695,-0.006762844009340796,0.9130434782608695
+97,False,571,True,0.04290465711579472,0.9130434782608695,-0.006762844009340796,0.9130434782608695
 98,True,0,False,,,,
 129,False,0,False,,,,
 138,False,0,False,,,,
@@ -178,7 +178,7 @@ fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
 192,False,0,False,,,,
 17,False,0,False,,,,
 29,False,0,False,,,,
-81,False,241,True,0.08165783083599365,0.6666666666666666,0.021346270855969962,0.6666666666666666
+81,False,241,True,0.08171668116307984,0.6666666666666666,0.021346270855969962,0.6666666666666666
 82,True,0,False,,,,
 83,True,0,False,,,,
 91,False,0,False,,,,
@@ -189,7 +189,7 @@ fine_id,rare,n,covered,kid,coverage,kid_ceiling,coverage_ceiling
 87,False,0,False,,,,
 107,False,0,False,,,,
 115,True,0,False,,,,
-118,False,527,True,0.03677958434624351,0.8382352941176471,-0.012958620831627243,0.8382352941176471
+118,False,527,True,0.03677934279023454,0.8382352941176471,-0.012958620831627243,0.8382352941176471
 125,False,0,False,,,,
 126,False,0,False,,,,
 165,False,0,False,,,,

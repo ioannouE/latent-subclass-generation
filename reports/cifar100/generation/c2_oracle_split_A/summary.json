@@ -1,6 +1,6 @@
 {
- "git_hash": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
- "created_utc": "2026-11-20T16:18:49+00:00",
+ "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+ "created_utc": "2026-12-17T12:15:22+00:00",
  "config": {
   "data_config": "configs/data_cifar100.yaml",
   "labels": "cifar100",
@@ -13,6 +13,11 @@
   "min_samples": 5,
   "copy_threshold": 0.5,
   "prdc_k": 5,
+  "viz": {
+   "max_points": 5000,
+   "umap_neighbors": 15,
+   "tsne_perplexity": 30
+  },
   "coverage_k": 3,
   "n_episodes_images": 16,
   "subsample": 0.632,
@@ -39,22 +44,28 @@
   "g4_g5": 168,
   "g4_g5_per_class": 100,
   "g7": 1,
-  "g7_samples": 4994
+  "g7_samples": 4994,
+  "g6": 105,
+  "cas": 42,
+  "cas_real_train": 42
  },
  "table_git_hash": {
-  "g1": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "g2_make_acc": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "g2_prevalence": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "g3": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "g4_g5": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "g4_g5_per_class": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "g7": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "g7_samples": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty"
+  "g1": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g2_make_acc": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g2_prevalence": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g3": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g4_g5": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g4_g5_per_class": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g7": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g7_samples": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g6": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "cas": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "cas_real_train": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty"
  },
  "method": {
   "name": "c2_oracle_split",
   "uses": [],
-  "git_hash": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
+  "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
   "seed": 0,
   "reference_split": "test_B"
  },

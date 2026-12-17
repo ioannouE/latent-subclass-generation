@@ -1,0 +1,74 @@
+{
+ "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+ "created_utc": "2026-12-17T12:40:56+00:00",
+ "config": {
+  "data_config": "configs/data_breeds_entity30.yaml",
+  "labels": "breeds_entity30",
+  "validation_config": "configs/metric_validation.yaml",
+  "use_case": "A",
+  "samples_dir": "/nvme/h/eioannou/data_p315/BREEDS/entity30/lsgen_derived/controls/c4_prototype_collapse_A",
+  "crop": "center",
+  "crop_size": 224,
+  "tau_target": 0.9,
+  "min_samples": 5,
+  "copy_threshold": 0.5,
+  "prdc_k": 5,
+  "viz": {
+   "max_points": 5000,
+   "umap_neighbors": 15,
+   "tsne_perplexity": 30
+  },
+  "coverage_k": 3,
+  "n_episodes_images": 16,
+  "subsample": 0.632,
+  "n_boot": 1000,
+  "n_jobs": 16,
+  "batch_size": 128,
+  "num_workers": 8,
+  "seed": 0
+ },
+ "config_path": "configs/eval_generation_breeds_entity30.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "80a680a51b0df11ef44af6aab5927e4d88a66fde4c80f22ef1b9b56ad0ef6068",
+ "excluded_conflicting_images": {
+  "train": 1064,
+  "val": 125,
+  "test": 123
+ },
+ "note": "conflicting images (same photo under different fine labels) are left out of every split",
+ "tables": {
+  "g1": 1,
+  "g2_make_acc": 31,
+  "g2_prevalence": 1,
+  "g3": 62,
+  "g4_g5": 248,
+  "g4_g5_per_class": 240,
+  "g6": 155,
+  "cas": 62,
+  "cas_real_train": 62,
+  "g7": 1,
+  "g7_samples": 11877
+ },
+ "table_git_hash": {
+  "g1": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g2_make_acc": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g2_prevalence": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g3": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g4_g5": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g4_g5_per_class": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g6": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "cas": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "cas_real_train": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g7": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "g7_samples": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty"
+ },
+ "method": {
+  "name": "c4_prototype_collapse",
+  "uses": [
+   "dinov3_base"
+  ],
+  "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "seed": 0
+ },
+ "same_family_warnings": []
+}

@@ -1,6 +1,6 @@
 {
- "git_hash": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
- "created_utc": "2026-11-20T16:34:23+00:00",
+ "git_hash": "871a269244180ec29b7660ea22293b0722196b8b-dirty",
+ "created_utc": "2026-12-16T18:47:37+00:00",
  "config": {
   "data_config": "configs/data.yaml",
   "labels": "maskcon_new",
@@ -13,6 +13,11 @@
   "min_samples": 5,
   "copy_threshold": 0.5,
   "prdc_k": 5,
+  "viz": {
+   "max_points": 5000,
+   "umap_neighbors": 15,
+   "tsne_perplexity": 30
+  },
   "coverage_k": 3,
   "n_episodes_images": 16,
   "subsample": 0.632,
@@ -36,13 +41,13 @@
   "by_set": 468
  },
  "table_git_hash": {
-  "episodes": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "by_set": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty"
+  "episodes": "871a269244180ec29b7660ea22293b0722196b8b-dirty",
+  "by_set": "871a269244180ec29b7660ea22293b0722196b8b-dirty"
  },
  "method": {
   "name": "c2_oracle_real",
   "uses": [],
-  "git_hash": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
+  "git_hash": "871a269244180ec29b7660ea22293b0722196b8b-dirty",
   "seed": 0
  },
  "same_family_warnings": []

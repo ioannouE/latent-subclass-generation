@@ -29,6 +29,12 @@ def read_metric(run_dir, table, name, b_set=None):
     return float(t[name].iloc[0]), np.nan, np.nan
 
 
+def ceiling(df, cfg):
+    """What real images score on every metric: the rows of the control that `ceiling` names for it (default: the floor)."""
+    keep = [r.control == cfg["ceiling"][r.use_case].get(r.metric, cfg["baseline"][r.use_case]) for r in df.itertuples()]
+    return df.loc[keep, ["use_case", "metric", "better", "value", "control"]]
+
+
 def headline_table(run_dir, cfg, case):
     """Headline metrics of one result directory: group (what it evaluates), metric, value, CI, and whether a control validates it.
     Use case B has one block per episode set."""

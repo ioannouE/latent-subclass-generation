@@ -214,6 +214,48 @@ record the fine class of each source image as `group` (so G6 and CAS sub are com
 | controls x metrics (must show CAS subclass `ok` for C4, C5) | `python scripts/metric_validation.py --config configs/eval_generation$BENCH.yaml` | CPU |
 | finished rungs re-scored and re-summarised (sets are not regenerated) | `BENCH=$BENCH sbatch slurm/rescore_generation.sh` | GPU |
 
+### CAS validation and real-image ceilings (17 Dec 2026, test; conflicting images excluded)
+
+**CAS passes on every benchmark:** CAS subclass falls clearly below real images (C2) for one image per subclass (C4) and for the largest subclass
+only (C5). C2 / C4 / C5: Cars make .909 / .632 / .554, Cars `maskcon_new` .850 / .528 / .074, CIFAR-100 .815 / .501 / .192, Living-17
+.875 / .723 / .254, Entity-30 .880 / .719 / .125. It does not see wrong subclass proportions (C3), as expected.
+
+**Ceilings** (rule in docs/METRICS.md; use case A; BREEDS has no episodes, so no use case B):
+
+| metric | Cars make | Cars `maskcon_new` | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|---|
+| G1 FID (lower) | 2.78 | 2.81 | 6.03 | 13.3 | 7.03 |
+| G1 KID (lower) | .000 | .000 | .000 | .000 | .000 |
+| G1 recall | .792 | .791 | .775 | .773 | .771 |
+| G2 coarse acc | .877 | .855 | .935 | .982 | .944 |
+| G2 prevalence TV (lower) | .026 | .029 | .011 | .014 | .009 |
+| G3 TV (lower) | .019 | .049 | .023 | .044 | .031 |
+| G3 KL (lower) | .002 | .008 | .002 | .007 | .004 |
+| G4 covered / rare | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| G5 excess KID (lower) | .019 | .005 | -.004 | -.105 | -.111 |
+| G5 coverage ratio | 1.03 | 1.03 | 1.01 | 1.10 | 1.10 |
+| G6 purity | .960 | .892 | .927 | .905 | .920 |
+| G6 matched KID (lower) | .015 | .007 | -.006 | -.001 | .004 |
+| CAS coarse | .936 | .916 | .898 | .974 | .934 |
+| CAS subclass | .923 | .873 | .832 | .862 | .868 |
+| E1 fine acc, B1 hit rate | .859 | .849 | .884 | .895 | .881 |
+| G7 copies (reference, not a bound) | .136 | .134 | .714 | .036 | .034 |
+| B2 KID vs T (lower) / coverage | .000 / .678 | .002 / .687 | .003 / .385 | | |
+| B3 ratio to S (reference 1) | 1.00 | 1.01 | 1.00 | | |
+| B4 diversity ratio (reference 1) | 1.03 | 1.02 | 1.00 | | |
+
+- **G3 cannot judge subclass proportions on BREEDS, and hardly on CIFAR-100.** On Living-17 the uniform control C3 is MISSED for G3 TV (.052 vs
+  .044) and KL: the classes are nearly balanced. Entity-30 passes by the rule (.051 vs .031), but real train images score worse than C3 there
+  (C0 .059, C1 .056), so the pass is not evidence; on CIFAR-100 C3 (.036) is close to C1 (.032). G3 still catches a collapse to one
+  subclass (C5 .42-.93) on every benchmark. Use CAS subclass as the primary metric on BREEDS.
+- **On BREEDS real test images differ from real train images.** C2 (test against test) beats the train-against-test reference of G5 (-.10 to -.11,
+  coverage ratio 1.10). A generator that learns the train distribution reaches C0: excess KID -.009 / -.004, coverage ratio 1.01 / 1.00.
+  C2 also beats C0 on CAS subclass (.875 vs .862, .880 vs .868), with half the images.
+- FID ceilings are not comparable across benchmarks (different numbers of test images).
+- **DiT-B/2 oracle on Cars `maskcon_new` against the ceiling:** close on G2 (.847), G3 TV (.056), G4 and G6 purity (.89); short on E1 (.81), CAS
+  subclass (.747 vs .873); far on FID (11.9 vs 2.8), recall (.41 vs .79) and G5 (1.03 vs .005, coverage ratio .27 vs 1.03). With perfect
+  labels, what is missing is realism and variation within the subclass.
+
 ## Generator backbones from the literature (official code)
 
 The ladder shows that the generator, not the subclass signal, is the bound (oracle E1 0.54 on Cars vs 0.85 real). Stronger published

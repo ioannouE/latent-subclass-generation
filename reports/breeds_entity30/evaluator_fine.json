@@ -1,0 +1,66 @@
+{
+ "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+ "created_utc": "2026-12-17T11:37:21+00:00",
+ "config": {
+  "data_config": "configs/data_breeds_entity30.yaml",
+  "labels": "breeds_entity30",
+  "heads": [
+   "fine",
+   "make"
+  ],
+  "crop": "center_224",
+  "input_size": 224,
+  "arch": "convnext_tiny.fb_in1k",
+  "epochs": 5,
+  "batch_size": 128,
+  "lr": 0.0002,
+  "weight_decay": 0.05,
+  "num_workers": 8,
+  "seed": 0
+ },
+ "config_path": "configs/classifier_breeds_entity30.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "80a680a51b0df11ef44af6aab5927e4d88a66fde4c80f22ef1b9b56ad0ef6068",
+ "label": "fine",
+ "labels": "breeds_entity30",
+ "n_classes": 240,
+ "n": {
+  "train": 275981,
+  "val": 30658,
+  "test": 11877
+ },
+ "val_top1": 0.951040506362915,
+ "temperature": 1.1358722448349,
+ "test_top1": 0.8811147809028625,
+ "test_ece_uncalibrated": 0.05692858004207747,
+ "test_ece_calibrated": 0.044378636235548344,
+ "test_nll_uncalibrated": 0.492025226354599,
+ "test_nll_calibrated": 0.46656304597854614,
+ "history": [
+  {
+   "epoch": 0,
+   "train_loss": 0.3329758942127228,
+   "val_acc": 0.9377976655960083
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.12939941883087158,
+   "val_acc": 0.9423967599868774
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.11125454306602478,
+   "val_acc": 0.9469306468963623
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.04464191198348999,
+   "val_acc": 0.9509426355361938
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.02593095786869526,
+   "val_acc": 0.951040506362915
+  }
+ ]
+}

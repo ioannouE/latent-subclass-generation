@@ -1,0 +1,15 @@
+# Real-image ceiling (docs/EXPERIMENT_GENERATION.md), BREEDS Entity-30 (30 superclasses, 240 ImageNet classes):
+# evaluator classifiers. Copy of configs/classifier_cifar100.yaml with
+# data_config / labels / crop changed and 5 epochs: the ImageNet init already knows these classes. Evaluation only.
+data_config: configs/data_breeds_entity30.yaml
+labels: breeds_entity30
+heads: [fine, make]
+crop: center_224
+input_size: 224                 # = the crop: no resize
+arch: convnext_tiny.fb_in1k     # ImageNet init
+epochs: 5
+batch_size: 128
+lr: 2.0e-4
+weight_decay: 0.05
+num_workers: 8                  # = --cpus-per-task in slurm/train_eval_classifier.sh
+seed: 0

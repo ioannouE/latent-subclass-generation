@@ -1,0 +1,11 @@
+# Real-image ceiling (docs/EXPERIMENT_GENERATION.md), BREEDS Entity-30 (30 superclasses, 240 ImageNet classes):
+# control sets. Copy of configs/controls_cifar100.yaml with
+# data_config / labels / crop changed; use case A only (no episodes are built for BREEDS).
+data_config: configs/data_breeds_entity30.yaml
+labels: breeds_entity30                # label scheme (configs/labels.yaml); output <derived_root>/controls[_<labels>]/, episodes from <data_root>/episodes[_<labels>]/
+crop: center
+crop_size: 224
+features: dinov3_base          # embeddings for the C4 medoids and C1b retrieve-NN (cached by scripts/extract_features.py)
+episode_sets: []                # no use case B
+n_episodes_images: 16          # images per episode, as in configs/eval_generation.yaml
+seed: 0

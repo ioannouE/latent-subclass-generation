@@ -16,7 +16,7 @@ import pandas as pd
 
 from lsgen.data.labels import suffix
 from lsgen.eval.report import exclusion_note
-from lsgen.eval.validation import read_metric, verdict, worse_than
+from lsgen.eval.validation import ceiling, read_metric, verdict, worse_than
 from lsgen.utils import REPO_ROOT, git_hash, load_config, setup_logging
 
 matplotlib.use("Agg")
@@ -31,7 +31,9 @@ def collect(cfg, runs_dir):
     rows = []
     for case, specs in cfg["metrics"].items():
         base_dir = runs_dir / f"{cfg['baseline'][case]}_{case}"
-        controls = sorted({p.name[:-2] for p in runs_dir.glob(f"*_{case}")} - {cfg["baseline"][case]})
+        if not base_dir.exists():  # BREEDS: use case A only
+            continue
+        controls = sorted({p.name[:-2] for p in runs_dir.glob(f"c[0-9]*_{case}")} - {cfg["baseline"][case]})
         for name, (table, column, better) in specs.items():
             b_set = cfg["b_set"] if case == "B" else None
             base = read_metric(base_dir, table, column, b_set)
@@ -49,6 +51,9 @@ def heatmap(df, path, b_set):
     fig, axes = plt.subplots(1, 2, figsize=(15, 4.5), gridspec_kw={"width_ratios": [12, 5]})
     for ax, case in zip(axes, "AB"):
         d = df[(df.use_case == case) & (df.verdict != "floor")]
+        if d.empty:
+            ax.axis("off")
+            continue
         controls, metrics = list(dict.fromkeys(d.control)), list(dict.fromkeys(d.metric))
         for i, c in enumerate(controls):
             for j, m in enumerate(metrics):
@@ -80,6 +85,7 @@ def main():
     heatmap(df, out.with_suffix(".png"), cfg["b_set"])
     missed = df[df.verdict == "MISSED"]
     removed = exclusion_note(splits_dir, labels=labels)
+    evaluator_acc = json.loads((Path(dcfg["reports_root"]) / f"evaluator{sfx}_fine.json").read_text())["test_top1"]
     out.with_suffix(".md").write_text(
         f"# Metric validation (controls x metrics)\n\nProvenance: git `{git_hash()}`, seed {json.loads((runs_dir / (cfg['baseline']['A'] + '_A') / 'summary.json').read_text())['seed']}, "
         f"config `{cfg['_config_path']}`, eval config `{ecfg['_config_path']}`, label scheme `{labels}`. {removed['note']}: "
@@ -87,6 +93,9 @@ def main():
         f"Floor = {cfg['baseline']['A']} (A), {cfg['baseline']['B']} (B, set {cfg['b_set']}). Verdicts: ok = expected and clearly worse than the floor; "
         f"MISSED = expected, not worse; also = worse though not expected; same = unchanged.\n\n"
         f"## Expected failures that were missed: {len(missed)}\n\n{missed[['use_case', 'control', 'metric', 'value', 'floor']].to_markdown(index=False) if len(missed) else 'none'}\n\n"
+        f"## Ceiling: what real images score\n\nE1 and B1 are bounded by the fine evaluator's accuracy on real test images, {evaluator_acc:.3f} (the B1 row "
+        f"uses train images, which the evaluator has seen). G7 is the rate of unseen real images, a reference and not a bound.\n\n"
+        f"{ceiling(df, cfg).round(4).to_markdown(index=False)}\n\n"
         f"## All controls\n\n{df.round(4).drop(columns=['better', 'floor_lo', 'floor_hi']).to_markdown(index=False)}\n")
     log.info("wrote %s.{csv,md,png}; %d expected failures missed", out, len(missed))
     sys.exit(1 if len(missed) else 0)

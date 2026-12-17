@@ -1,0 +1,66 @@
+{
+ "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+ "created_utc": "2026-12-17T11:19:17+00:00",
+ "config": {
+  "data_config": "configs/data_breeds_living17.yaml",
+  "labels": "breeds_living17",
+  "heads": [
+   "fine",
+   "make"
+  ],
+  "crop": "center_224",
+  "input_size": 224,
+  "arch": "convnext_tiny.fb_in1k",
+  "epochs": 5,
+  "batch_size": 128,
+  "lr": 0.0002,
+  "weight_decay": 0.05,
+  "num_workers": 8,
+  "seed": 0
+ },
+ "config_path": "configs/classifier_breeds_living17.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": "80a680a51b0df11ef44af6aab5927e4d88a66fde4c80f22ef1b9b56ad0ef6068",
+ "label": "fine",
+ "labels": "breeds_living17",
+ "n_classes": 68,
+ "n": {
+  "train": 78528,
+  "val": 8734,
+  "test": 3323
+ },
+ "val_top1": 0.9373711943626404,
+ "temperature": 1.1256859302520752,
+ "test_top1": 0.894974410533905,
+ "test_ece_uncalibrated": 0.04789931133984989,
+ "test_ece_calibrated": 0.03586827909120045,
+ "test_nll_uncalibrated": 0.3954937160015106,
+ "test_nll_calibrated": 0.37794971466064453,
+ "history": [
+  {
+   "epoch": 0,
+   "train_loss": 0.20010864734649658,
+   "val_acc": 0.9196244478225708
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.15752555429935455,
+   "val_acc": 0.9308449625968933
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.05118301510810852,
+   "val_acc": 0.9346233010292053
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.10094861686229706,
+   "val_acc": 0.9373711943626404
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.07806918025016785,
+   "val_acc": 0.9369131922721863
+  }
+ ]
+}

@@ -88,6 +88,7 @@ Real images are symlinked from the stored bbox15 crops; the 178 conflicting imag
 
 | Control | Use case A (N = number of test images, requested makes follow test) | Use case B (16 images per episode, test-support episodes) |
 |---|---|---|
+| C0 real train | distinct random train images, min(n_train, n_test), their own labels (added 17 Dec 2026; ceiling only) | -- |
 | C1 copy-train | random train image of a subclass drawn with train prevalence in the make | -- |
 | C1b copy-support | -- | the support images cycled to 16, each flipped / cropped (70-100%) / brightness-jittered |
 | C1b retrieve-NN | -- | the 16 train images nearest (cosine, DINOv3-B) to the mean support embedding |
@@ -103,3 +104,13 @@ with non-overlapping 95% CIs, or, for set-level numbers without CI, by more than
 failure that moved; `MISSED` = listed but did not move (the script exits with 1; stop and report, do not tune);
 `also` = moved though not listed (for example every control that returns train images also raises G7). C3 is listed for
 G3 only: uniform sampling covers every subclass of a make, so G4 cannot fail by construction (the plan listed G3 and G4).
+
+### Ceiling: what real images score (17 Dec 2026)
+The upper bound of a metric is what real images score when they are evaluated as if generated (the `Ceiling` section of every
+`metric_validation*.md`; `ceiling:` in `configs/metric_validation.yaml`). Rule, fixed before C0 was scored:
+- **C2 by default**: held-out real images, which no evaluator was trained on.
+- **C0 for G1 (FID, KID, recall) and CAS**: C2 holds only half of `test`, and FID, recall and CAS depend on the number of images. C1 is not
+  used: it draws with replacement, and the repeats lower recall, G5 and CAS.
+- **E1 and B1**: the fine evaluator's accuracy on real `test` images. **G7** is the rate of unseen real images, a reference and not a bound.
+
+These are practical bounds, not mathematical ones: noise, or copying (check G7), can put a method slightly above one.

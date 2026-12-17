@@ -1,0 +1,10 @@
+# Real-image ceiling (docs/EXPERIMENT_GENERATION.md), BREEDS Living-17 (17 superclasses, 68 ImageNet classes):
+# Inception features for G1 (FID / KID / recall). Copy of
+# configs/features_breeds_living17.yaml; val and test only, G1 never uses train.
+data_config: configs/data_breeds_living17.yaml
+crop: center                     # <derived_root>/center_224/{id}.png
+encoders: [inception]
+crop_sizes: [224]
+splits: [val, test]       # conflicting images (data/breeds_living17/splits/exclude.txt) are dropped
+batch_size: 128
+num_workers: 8                   # = --cpus-per-task in slurm/extract_features.sh

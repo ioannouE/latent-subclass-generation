@@ -1,4 +1,4 @@
-"""Build the control sets of docs/PLAN.md A5 (CPU, minutes): use case A: C1 copy-train, C2 oracle split, C3 coarse-only,
+"""Build the control sets of docs/PLAN.md A5 (CPU, minutes): use case A: C0 real train images (ceiling), C1 copy-train, C2 oracle split, C3 coarse-only,
 C4 prototype collapse, C5 majority-only, C6 degraded; use case B: C1b copy-support, C1b retrieve-NN, C2 real images of
 the subclass, C4 prototype collapse. Score them with slurm/eval_controls.sh, which also runs this script.
     python scripts/make_controls.py --config configs/controls.yaml
@@ -77,6 +77,8 @@ class Builder:
             ids = C.draw_set(requested, self.make_of_fine, C.fine_weights(train_fine, self.make_of_fine, mode), image_of, rng)
             self.write(name, "A", [({"make_id": m, "group": int(self.meta.fine_id[i])}, i, transform) for m, i in zip(requested, ids)],
                        uses=[self.cfg["features"]] if name == "c4_prototype_collapse" else [])
+        ids = np.random.default_rng([seed, len(specs)]).permutation(self.ids["train"])[:len(requested)]  # C0: distinct real images, the ceiling
+        self.write("c0_real_train", "A", [({"make_id": mk[i], "group": int(self.meta.fine_id[i])}, i, None) for i in ids])
         half = self.ids["test_A"]  # C2: scored against the other half of test
         self.write("c2_oracle_split", "A", [({"make_id": mk[i], "group": int(self.meta.fine_id[i])}, i, None) for i in half], reference_split="test_B")
 
@@ -108,7 +110,8 @@ def main():
     setup_logging()
     b = Builder(cfg, load_config(REPO_ROOT / cfg["data_config"]))
     b.use_case_a()
-    b.use_case_b()
+    if cfg["episode_sets"]:
+        b.use_case_b()
 
 
 if __name__ == "__main__":

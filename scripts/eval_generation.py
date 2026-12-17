@@ -81,7 +81,7 @@ def run_a(ctx, samples, paths, test="test"):
     test_ids, train_ids = (ctx.reference("clip_l", s)[0] for s in (test, "train"))
     test_fine, train_fine = ctx.labels(test_ids, "fine_id"), ctx.labels(train_ids, "fine_id")
     test_make = ctx.labels(test_ids, "make_id")
-    ref = {(s, sp): ctx.reference(s, sp)[1] for s in feats for sp in (test, "train")}
+    ref = {(s, sp): ctx.reference(s, sp)[1] for s in feats for sp in (test, "train") if (s, sp) != ("inception", "train")}
     groups = {c: np.flatnonzero(req == c) for c in np.unique(req)}
     for c in np.setdiff1d(np.unique(test_make), list(groups)):
         log.warning("no samples requested for make %d: skipped in G2-G6", c)

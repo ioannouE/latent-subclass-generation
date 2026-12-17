@@ -1,6 +1,6 @@
 {
- "git_hash": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
- "created_utc": "2026-11-20T16:40:25+00:00",
+ "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+ "created_utc": "2026-12-17T13:12:44+00:00",
  "config": {
   "data_config": "configs/data_cifar100.yaml",
   "labels": "cifar100",
@@ -13,6 +13,11 @@
   "min_samples": 5,
   "copy_threshold": 0.5,
   "prdc_k": 5,
+  "viz": {
+   "max_points": 5000,
+   "umap_neighbors": 15,
+   "tsne_perplexity": 30
+  },
   "coverage_k": 3,
   "n_episodes_images": 16,
   "subsample": 0.632,
@@ -36,15 +41,15 @@
   "by_set": 1092
  },
  "table_git_hash": {
-  "episodes": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
-  "by_set": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty"
+  "episodes": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
+  "by_set": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty"
  },
  "method": {
   "name": "c4_prototype_collapse",
   "uses": [
    "dinov3_base"
   ],
-  "git_hash": "1bfc31214bdc3f7253e40ff5b3fc71dde43f0dfc-dirty",
+  "git_hash": "1e369aa5855d6e0603208710450ca2f503e4ad47-dirty",
   "seed": 0
  },
  "same_family_warnings": []
