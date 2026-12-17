@@ -199,6 +199,64 @@ python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_soft.yaml    
 4. **No arm was soft** by the definition above: entropy / log K_c stayed below 0.02 at every refresh. M3 therefore shows that replacing k-means with
    this nearly hard mixture does not change the embedding; it does not show what real sharing between subclasses would do.
 
+## M3b: arms that are really soft, and the full R1-R5 picture (written 17 Dec 2026, before the runs)
+Approved by the user (17 Dec 2026). Two more arms, `soft16` and `soft32`: exactly M3 with kappa / 16 and / 32. 3 seeds, val.
+
+Label-free check on the frozen train features (seed 0): centres are distinct below cosine 0.999.
+
+| | `soft8` | `soft16` | `soft32` |
+|---|---|---|---|
+| entropy / log K_c | 0.016 | 0.084 | 0.426 |
+| images with max r < 0.9 | 5% | 22% | 98% |
+| distinct centres (of 196) | 196 | 193 | 162 |
+
+So `soft16` is the test of sharing; `soft32` is the upper limit, where subclasses start to merge, and is expected to be worse.
+
+**Rules, fixed now.**
+1. The M3 rules are unchanged (bar 2 x the larger seed std against `mass_refresh`; ACC oracle K decides, ACC own for the clusters). Five arms have now been
+   tried on the same 803 images, so a win is a candidate only and needs Cars make (val). An arm counts as soft if its mean entropy / log K_c is 0.02 or more.
+2. **Full picture:** every R1-R5 column of the summary for frozen DINOv3-L, ksub (`tau0025`), `mass_refresh` and all five arms, each compared with frozen
+   and with ksub by the same bar. Descriptive only: with about 14 metrics per arm some will pass by chance, so none of them can select an arm.
+
+```
+CONFIG=configs/ksub_maskcon_new_soft.yaml METHODS=soft16 sbatch slurm/train_ksub.sh           # and soft32
+CONFIG=configs/eval_repr_ksub_maskcon_new_soft_m3b_val.yaml sbatch slurm/eval_representation.sh   # after both
+python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_soft.yaml
+```
+
+### M3b result (17 Dec 2026, val, 3 seeds; 211 conflicting images excluded)
+Softness over all refreshes and seeds: `soft16` mean 0.035 (0.086 at the start, never below 0.024; 12% of images shared), `soft32` mean 0.255 (0.43 at the
+start; 78% shared). Both count as soft.
+
+Means over seeds (std in `reports/ksub_maskcon_new_soft_val/summary.md`). D / K: differs from DINOv3-L / from ksub by more than the bar.
+
+| metric | better | DINOv3-L | ksub (`tau0025`) | `mass_refresh` | `soft1` | `soft4` | `soft8` | `soft16` | `soft32` |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 kNN coarse | higher | 0.954 | 0.962 | 0.963 D | 0.963 D | 0.961 D | 0.963 | 0.967 D | 0.967 D |
+| R1 coarse probe | higher | 0.974 K | 0.958 D | 0.961 D | 0.958 D | 0.964 | 0.953 D | 0.960 | 0.970 |
+| R2 Recall@1 | higher | 0.846 | 0.830 | 0.833 D | 0.832 | 0.837 | 0.833 D | 0.827 D | 0.760 D K |
+| R2 fine probe | higher | 0.951 K | 0.944 D | 0.943 | 0.939 D | 0.941 D | 0.937 D | 0.940 D | 0.938 |
+| R2 ACC oracle K | higher | 0.810 | 0.834 | 0.825 | 0.834 D | 0.821 | 0.835 D | 0.825 D | 0.734 D K |
+| R2 NMI oracle K | higher | 0.910 | 0.914 | 0.912 | 0.917 D | 0.910 | 0.918 D | 0.911 | 0.876 D K |
+| R2 ACC K-hat | higher | 0.686 K | 0.741 D | 0.721 | 0.743 D | 0.728 D | 0.741 D | 0.731 D | 0.613 D K |
+| R2 NMI K-hat | higher | 0.868 K | 0.894 D | 0.888 D | 0.898 D | 0.890 D | 0.896 D | 0.891 D | 0.860 K |
+| R3 d0/d1 | lower | 0.409 K | 0.480 D | 0.480 D | 0.473 D K | 0.474 D K | 0.475 D | 0.477 D | 0.504 D K |
+| R3 d1/d2 | lower | 0.880 K | 0.940 D | 0.939 D | 0.941 D | 0.941 D | 0.940 D | 0.936 D K | 0.909 D K |
+| R4 var ratio | lower | 0.421 K | 0.491 D | 0.492 D | 0.485 D K | 0.486 D K | 0.487 D | 0.488 D | 0.514 D K |
+| R5 ARI boot | higher | 0.772 K | 0.792 D | 0.794 D | 0.801 D | 0.795 D | 0.795 D | 0.786 | 0.694 D K |
+| ACC own | higher | 0.818 | 0.824 | 0.829 | 0.847 D K | 0.840 D | 0.844 D | 0.831 D | 0.723 D K |
+
+1. **`soft16`, the test of sharing: no difference.** Against `mass_refresh`: ACC oracle K 0.000 (bar 0.025), ACC own +0.002 (bar 0.022), and no other R1-R5
+   metric passes either.
+2. **`soft32`, the upper limit: clearly worse.** ACC oracle K -0.090, ACC own -0.106, Recall@1 -0.073, ARI boot -0.100: merged subclasses damage the embedding.
+3. **Answer to M3's question:** with known K on Cars `maskcon_new`, prototypes updated from soft assignments, at the start and at every epoch, do not improve
+   the embedding. Little or moderate sharing changes nothing; strong sharing hurts. No candidate, so no run on make and no test run.
+4. **Full picture:** `soft1` to `soft16` keep ksub's trade against DINOv3-L: clusters easier to recover, especially with an estimated K, but lower Recall@1 and
+   fine probe, and subclasses less tight relative to their class (R3, R4). Against ksub only small or isolated differences pass; the one on clusters is ACC own of
+   `soft1`, which is practically hard.
+- Limits: one dataset, 803 val images, one way of softening (kappa / T, the batch assignment in the loss unchanged). The bar covers training seeds only, and
+  DINOv3-L has no seed spread on R1-R5, so small differences marked D are weaker evidence than they look.
+
 ## Risks, stated in advance
 - **Twins that overlap stay confused.** They get weights near 50/50, but the final label is still a guess.
 - EM can get stuck like k-means; only `movmf_anneal` tries to address this, and its centres may stay merged (hence "components in use").

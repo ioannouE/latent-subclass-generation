@@ -1,7 +1,7 @@
 # M3 of docs/EXPERIMENT_SOFT.md: prototypes from a soft mixture instead of k-means, at the start and at every epoch; Stanford Cars maskcon_new, known K,
 # val only. soft<T> = mass_refresh with only that changed; T = how much softer than the fitted mixture (kappa / T). The references are existing runs
 # (configs/ksub_maskcon_new_{mass,tau}.yaml; same tag and settings). Only the new arms are trained:
-#   CONFIG=configs/ksub_maskcon_new_soft.yaml METHODS=soft1 sbatch slurm/train_ksub.sh   (and soft4, soft8; never the references)
+#   CONFIG=configs/ksub_maskcon_new_soft.yaml METHODS=soft1 sbatch slurm/train_ksub.sh   (and soft4, soft8, soft16, soft32; never the references)
 data_config: configs/data.yaml
 labels: maskcon_new            # configs/labels.yaml: also picks the exclusion list
 tag: _bodytype_new_large_refresh  # = configs/ksub_maskcon_new_{refresh,tau}.yaml: run names ksub_<method>_bodytype_new_large_refresh_s<seed>
@@ -16,6 +16,8 @@ methods:
   soft1: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025, update: mass, soften: 1}
   soft4: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025, update: mass, soften: 4}
   soft8: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025, update: mass, soften: 8}
+  soft16: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025, update: mass, soften: 16}
+  soft32: {coarse: 0.1, sub: 1.0, var: 1.0, recluster_every: 1, tau_a: 0.025, update: mass, soften: 32}
 seeds: [0, 1, 2]
 classes_per_batch: 8           # P: every body type in every batch
 per_class: 32                  # m images per class: batch 256
