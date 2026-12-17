@@ -1,7 +1,7 @@
 import numpy as np
 
-from lsgen.eval.clustering import (anneal_mixture, diffusion_fit, fit_mixture, fitter, knn_graph, leiden_fit, mixture_e_step,
-                                   mixture_m_step)
+from lsgen.eval.clustering import (anneal_mixture, diffusion_fit, equal_spread, fit_mixture, fitter, knn_graph, leiden_fit, merged_groups,
+                                   mixture_e_step, mixture_m_step)
 from lsgen.eval.representation import cluster_space, hungarian_acc, l2norm, r2_metric, r5_make
 from tests.test_representation import blobs
 
@@ -86,3 +86,16 @@ def test_mixture_background_takes_the_outliers():
     r = np.column_stack([0.95 * np.eye(2)[np.r_[y, np.zeros(12, int)]], np.full(132, 0.05)])
     r = mixture_e_step(np.concatenate([x, out]), fit_mixture(np.concatenate([x, out]), r, 2))[0]
     assert r[:120, 2].max() < 0.5 < r[120:, 2].min()
+
+
+def test_equal_spread_gives_each_encoder_the_same_variance():
+    rng = np.random.default_rng(0)
+    a, b = rng.normal(size=(200, 5)), 10 * rng.normal(size=(200, 3))
+    train, other = equal_spread([a, b], [a[:7], b[:7]])
+    assert np.allclose([train[:, :5].var(0).sum(), train[:, 5:].var(0).sum()], 1) and np.allclose(other, train[:7])
+
+
+def test_merged_groups_marks_subclasses_that_share_a_home_cluster():
+    fine = np.repeat([0, 1, 2, 3], 10)
+    cluster = np.r_[np.zeros(10), np.zeros(8), np.ones(2), np.full(10, 2), np.ones(6), np.full(4, 2)].astype(int)
+    assert merged_groups(fine, cluster).tolist() == [0, 0, -1, -1]  # 0 and 1 share cluster 0; 3 has cluster 1 to itself

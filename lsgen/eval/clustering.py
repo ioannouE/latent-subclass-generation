@@ -170,3 +170,19 @@ def soft_clusters(z, k, seed=0, soften=1.0, n_pcs=50):
         p["kappa"] /= soften
         p = fit_mixture(x, mixture_e_step(x, p)[0], k, kappa=p["kappa"])
     return mixture_e_step(x, p)[0]
+
+
+def equal_spread(train, other):
+    """Embeddings of the same images from several encoders, joined so that each encoder contributes the same spread: every part is divided by the
+    RMS distance of its train rows to their mean (docs/EXPERIMENT_SECOND_ENCODER.md). train, other: lists of (n, d_e) arrays -> two (n, sum d_e) arrays."""
+    scale = [np.sqrt(((t - t.mean(0)) ** 2).sum(1).mean()) for t in train]
+    return tuple(np.hstack([p / s for p, s in zip(parts, scale)]) for parts in (train, other))
+
+
+def merged_groups(fine, cluster):
+    """Subclasses that a clustering merges. fine, cluster: (n,) of one coarse class, fine in 0..K-1. Returns (K,): the home cluster of each subclass
+    (the one holding most of its images) if another subclass has the same home, else -1. Reads fine labels: diagnostic only."""
+    m = np.zeros((fine.max() + 1, cluster.max() + 1), int)
+    np.add.at(m, (fine, cluster), 1)
+    home = m.argmax(1)
+    return np.where(np.bincount(home, minlength=m.shape[1])[home] > 1, home, -1)

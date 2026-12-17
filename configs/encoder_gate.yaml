@@ -1,0 +1,13 @@
+# Second-encoder gate (docs/EXPERIMENT_SECOND_ENCODER.md; scripts/encoder_gate.py): frozen CLIP-L next to frozen DINOv3-L, known K, val only.
+# The rules are fixed in the spec. Datasets run in this order; each writes its report when it is done.
+#   sbatch slurm/encoder_gate.sh
+datasets:
+  - {data_config: configs/data.yaml, labels: maskcon_new, crop_size: 256, report_dir: encoder_gate_maskcon_new_val}
+  - {data_config: configs/data.yaml, labels: make, crop_size: 256, report_dir: encoder_gate_make_val}
+  - {data_config: configs/data_cifar100.yaml, labels: cifar100, crop_size: 32, report_dir: encoder_gate_val}
+  - {data_config: configs/data_breeds_living17.yaml, labels: breeds_living17, crop_size: 224, report_dir: encoder_gate_val}
+  - {data_config: configs/data_breeds_entity30.yaml, labels: breeds_entity30, crop_size: 224, report_dir: encoder_gate_val}
+encoders: [dinov3_large, clip_l]   # the first is the reference
+seeds: [0, 1, 2]
+n_boot: 1000
+n_jobs: 12                         # = --cpus-per-task in slurm/encoder_gate.sh
