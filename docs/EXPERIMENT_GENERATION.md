@@ -256,6 +256,24 @@ only (C5). C2 / C4 / C5: Cars make .909 / .632 / .554, Cars `maskcon_new` .850 /
   subclass (.747 vs .873); far on FID (11.9 vs 2.8), recall (.41 vs .79) and G5 (1.03 vs .005, coverage ratio .27 vs 1.03). With perfect
   labels, what is missing is realism and variation within the subclass.
 
+**CIFAR-100 rungs rescored with CAS** (UNet, test, 3 seeds, mean (sd); same samples as 22 Nov 2026, the other metrics are unchanged):
+
+| rung | labels | CAS subclass | CAS coarse | G3 TV |
+|---|---|---|---|---|
+| coarse | 20 | .181 (.001) | .762 (.006) | .134 |
+| DINOv3-L K-hat | 143 | .559 (.005) | .795 (.009) | .077 |
+| DINOv3-B K-hat | 111 | .586 (.006) | .801 (.006) | .077 |
+| DINOv3-B true K | 100 | .628 (.004) | .786 (.005) | .079 |
+| DINOv3-L true K | 100 | .637 (.007) | .789 (.003) | .080 |
+| oracle | 100 | .655 (.010) | .785 (.004) | .076 |
+| ceiling (C0) | | .832 | .898 | .023 (C2) |
+
+- **The generator is the main limit on CIFAR-100.** Of the .195 gap between DINOv3-L true K and the ceiling, .177 remains with the fine labels and
+  only .018 (about 2 seed sds) comes from the cluster labels. The coarse rung cannot exceed about .20 (one group per coarse class, 5 subclasses).
+- **K-hat costs .04-.08 CAS subclass**, more for DINOv3-L, whose K-hat is further from 100. G3 TV does not show it (.076-.080 on all labelled rungs). Part of
+  the cost is the scoring rule: surplus clusters stay unmatched and their predictions count as errors. This qualifies the 22 Nov reading that
+  true K and K-hat generate alike.
+
 ## Generator backbones from the literature (official code)
 
 The ladder shows that the generator, not the subclass signal, is the bound (oracle E1 0.54 on Cars vs 0.85 real). Stronger published

@@ -1,6 +1,6 @@
 {
- "git_hash": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
- "created_utc": "2026-11-22T00:14:42+00:00",
+ "git_hash": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+ "created_utc": "2026-12-17T15:32:33+00:00",
  "config": {
   "data_config": "configs/data_cifar100.yaml",
   "labels": "cifar100",
@@ -45,18 +45,22 @@
   "g4_g5_per_class": 100,
   "g6": 105,
   "g7": 1,
-  "g7_samples": 10000
+  "g7_samples": 10000,
+  "cas": 42,
+  "cas_real_train": 42
  },
  "table_git_hash": {
-  "g1": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g2_make_acc": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g2_prevalence": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g3": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g4_g5": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g4_g5_per_class": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g6": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g7": "3349bdea58938af7465de8f1872e12690cd24a72-dirty",
-  "g7_samples": "3349bdea58938af7465de8f1872e12690cd24a72-dirty"
+  "g1": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g2_make_acc": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g2_prevalence": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g3": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g4_g5": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g4_g5_per_class": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g6": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g7": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "g7_samples": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "cas": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty",
+  "cas_real_train": "b59faeb5c8bb8e4291b85e7c78bc7ec5f1a02ac2-dirty"
  },
  "method": {
   "name": "cluster_dinov3_large_khat_s0_step150000_ddim25",
