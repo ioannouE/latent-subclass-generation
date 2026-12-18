@@ -86,13 +86,19 @@ def cluster(z, k, seed=0, n_init=10):
     return KMeans(k, n_init=n_init, random_state=seed).fit_predict(z)
 
 
-def hungarian_acc(y, c):
-    """Clustering accuracy under the best one-to-one matching of clusters to classes."""
+def hungarian_correct(y, c):
+    """Per image: is it in the cluster matched to its class, under the best one-to-one matching of clusters to classes? bool array."""
     y, c = np.unique(y, return_inverse=True)[1], np.unique(c, return_inverse=True)[1]
     m = np.zeros((y.max() + 1, c.max() + 1), int)
     np.add.at(m, (y, c), 1)
-    r, col = linear_sum_assignment(-m)
-    return m[r, col].sum() / len(y)
+    matched = np.zeros_like(m, bool)
+    matched[linear_sum_assignment(-m)] = True
+    return matched[y, c]
+
+
+def hungarian_acc(y, c):
+    """Clustering accuracy under the best one-to-one matching of clusters to classes."""
+    return hungarian_correct(y, c).mean()
 
 
 def error_shares(y, c):
@@ -230,16 +236,9 @@ def union_clusters(z, groups, k_of_make, seed=0, fit=kmeans_fit):
     return c
 
 
-def literature_metric(fine, hits, clusterings):
-    """Whole-split metrics of published protocols, for fixed neighbours and clusterings: MaskCon's Recall@K (hits: recall_hits) and, per
-    entry of clusterings ({name: labels of all images}), FALCON's clustering accuracy (one Hungarian matching over all subclasses) and ARI."""
-    def metric(idx):
-        y = fine[idx]
-        out = {f"recall@{k}": h[idx].mean() for k, h in hits.items()}
-        for name, c in clusterings.items():
-            out |= {f"acc_{name}": hungarian_acc(y, c[idx]), f"ari_{name}": ari(y, c[idx])}
-        return out
-    return metric
+def ari_metric(fine, clusterings):
+    """metric(idx) for stats.bootstrap: ARI between the fine labels and each fixed clustering ({name: labels of all images}) on the images idx."""
+    return lambda idx: {f"ari_{name}": ari(fine[idx], c[idx]) for name, c in clusterings.items()}
 
 
 def assignment_metric(fine, assign, assign_flip):

@@ -18,3 +18,4 @@ repr_headline:
   "R3 geometry: subclasses closer than makes (< 1 desired)": [d0/d1, d1/d2, eq2]
   "R4 share of a make's variance that lies inside its subclasses": [var_ratio]
   "R5 stability of the clustering": [ari_boot]
+  "Published protocols, whole test split (MaskCon's Recall@1; FALCON's one matching over all subclasses, K known)": [recall@1, acc_global, ari_global, acc_global_coarse]

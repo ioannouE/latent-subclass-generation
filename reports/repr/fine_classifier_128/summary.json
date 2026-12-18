@@ -1,6 +1,6 @@
 {
- "git_hash": "61545afb57817747c9fc9de3843b5ef252c2fa50-dirty",
- "created_utc": "2026-12-17T22:48:44+00:00",
+ "git_hash": "2d9957555eccb5480d1e3c0218646d7faa7b9072-dirty",
+ "created_utc": "2026-12-18T10:30:36+00:00",
  "config": {
   "data_config": "configs/data.yaml",
   "encoders": [
@@ -18,7 +18,7 @@
   "n_jobs": 16,
   "seed": 0
  },
- "config_path": "configs/eval_repr_oracle.yaml",
+ "config_path": "/tmp/tmp.dT6U88zd8O/eval_repr_oracle.yaml",
  "seed": 0,
  "dataset_manifest_hash": "053a42cff21ab0f03c69b2c250be3e71672b9ba87740686f3e78d7fd75912fea",
  "excluded_conflicting_images": {
@@ -45,7 +45,7 @@
   "r3": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
   "r4": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
   "r5": "f9f4e60b16d2e9a412c28856208e8f822bb431eb-dirty",
-  "literature": "61545afb57817747c9fc9de3843b5ef252c2fa50-dirty"
+  "literature": "2d9957555eccb5480d1e3c0218646d7faa7b9072-dirty"
  },
  "encoder": "fine_classifier_128",
  "split": "test",

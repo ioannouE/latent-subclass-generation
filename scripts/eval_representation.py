@@ -18,8 +18,8 @@ from lsgen.data.labels import load_labels
 from lsgen.data.splits import load_split
 from lsgen.eval.clustering import fitter
 from lsgen.eval.report import write_results
-from lsgen.eval.representation import (cluster, cluster_space, distance_matrix, khat_error, kmeans_fit, knn_correct, l2norm,
-                                       literature_metric, probe_correct, r2_metric, r3_metric, r4_metric, r5_make, recall1_correct,
+from lsgen.eval.representation import (ari_metric, cluster, cluster_space, distance_matrix, hungarian_correct, khat_error, kmeans_fit,
+                                       knn_correct, l2norm, probe_correct, r2_metric, r3_metric, r4_metric, r5_make, recall1_correct,
                                        recall_hits, union_clusters)
 from lsgen.eval.stats import bootstrap, bootstrap_table
 from lsgen.features.extract import read_csv
@@ -90,9 +90,12 @@ def repr_tables(xtr, mtr, xte, mte, cfg):
 
     def literature():
         """Both clusterings use K. "global": k-means with the total number of subclasses on all embeddings, no coarse label (FALCON's
-        protocol for an embedding); "global_coarse": R2's per-make oracle-K clusterings together. CIs resample the images, not the fits."""
+        protocol for an embedding); "global_coarse": R2's per-make oracle-K clusterings together. Neighbours, clusterings and the matching of
+        clusters to subclasses are those of the whole split; the CIs resample the images. ARI: subsamples, as duplicated images inflate it."""
         clusterings = {"global": cluster(l2norm(xte), len(np.unique(fine)), seed), "global_coarse": union_clusters(z, groups, k_of_make, seed, fit)}
-        return bootstrap(literature_metric(fine, recall_hits(xte, fine), clusterings), {"all": np.arange(len(fine))}, nb, seed, nj)
+        t = pd.DataFrame({f"recall@{k}": h for k, h in recall_hits(xte, fine).items()} | {f"acc_{n}": hungarian_correct(fine, c) for n, c in clusterings.items()})
+        return pd.concat([bootstrap_table(t.assign(group="all"), "group", list(t.columns), nb, seed, nj),
+                          bootstrap(ari_metric(fine, clusterings), {"all": np.arange(len(fine))}, nb, seed, nj, cfg["subsample"])], ignore_index=True)
 
     tables = {  # lazy: cfg["tables"] chooses what is computed
         "r1": r1, "r2_within_make": r2_within_make,

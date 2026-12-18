@@ -19,8 +19,9 @@ docs/EXPERIMENT_BREEDS.md.
   - `dataset_class_info.json` be90503d…
   - `class_hierarchy.txt` 039cfadd…
   - `node_names.txt` 322af457…
-- The superclass names and their order match the paper's tables (`tests/test_breeds.py`). The class lists have not been compared against a run
-  of the official code. The original reference is `pip install robustness`, then `make_living17(info_dir, split="rand")`; the union of the two
+- The superclass names and their order match the paper's tables (`tests/test_breeds.py`). The class lists, with their source / target tags, equal the paper's appendix tables (Living-17 68 / 68, Entity-30 240 / 240; checked 17 Dec 2026
+  against a text extraction of the tables). They have not been compared against a run of the official code; in its `breeds_helpers.py`, `split=None`
+  (FALCON, ANCOR, SCGM) and `split="rand"` make the same seeded draw, so they select the same subclasses. The original reference is `pip install robustness`, then `make_living17(info_dir, split="rand")`; the union of the two
   returned lists should equal `data/breeds_living17/hierarchy.csv`.
 - `data/breeds_<subset>/hierarchy.csv` has the Stanford Cars hierarchy columns (`make` = superclass name, `make_model` = class name), so
   `load_labels` and `coarse_classes` read it unchanged.

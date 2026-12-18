@@ -36,7 +36,8 @@ def fmt(row, name, digits=3):
 
 COLUMNS = {"knn_make": "kNN make", "recall1": "Recall@1 (in make)", "probe_fine": "fine probe (in make)", "acc_oracle": "ACC oracle K",
            "nmi_oracle": "NMI oracle K", "acc_khat": "ACC K-hat", "khat": "mean K-hat", "khat_error": "K-hat err (K_c=1)", "d0/d1": "d0/d1",
-           "d1/d2": "d1/d2", "eq2": "% Eq.(2)", "var_ratio": "var. ratio", "ari_boot": "ARI boot"}
+           "d1/d2": "d1/d2", "eq2": "% Eq.(2)", "var_ratio": "var. ratio", "ari_boot": "ARI boot", "recall@1": "Recall@1 (whole test)",
+           "acc_global": "ACC global", "ari_global": "ARI global", "acc_global_coarse": "ACC global, per-make clusters"}
 
 
 def frozen_table(rows, groups):
