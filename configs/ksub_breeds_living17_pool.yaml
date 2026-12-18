@@ -1,0 +1,33 @@
+# ksub a2f with the pooled K-hat, BREEDS Living-17 (docs/EXPERIMENT_KSUB.md, "a2f with the pooled K-hat"): configs/ksub_breeds_living17_khat.yaml unchanged
+# except the K estimator (sil_pool, chosen on val) and k_max. Coarse labels only. Arms fixed in advance, no val choice: scored once on test,
+# primary ACC own against that benchmark's existing a2f test row; a difference counts above 2 x the larger seed std.
+#   CONFIG=configs/ksub_breeds_living17_pool.yaml sbatch slurm/train_ksub.sh
+#   CONFIG=configs/eval_repr_ksub_breeds_living17_pool_test.yaml sbatch -p cpu --gres=none -c 16 --mem=48G slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_breeds_living17_pool.yaml
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17              # configs/labels.yaml: also picks the exclusion list
+tag: _large_pool              # run names ksub_<method>_large_pool_s<seed>
+backbone: dinov3_large         # frozen; clean features cached by slurm/extract_features.sh
+crop: center_224
+report_dir: ksub_pool_test  # under reports_root: R1-R5 on test and scripts/summarize_ksub.py
+eval_split: test               # arms fixed in advance, scored once on test
+methods:
+  frozen: {readout: frozen}                                      # reference: k-means with the pooled K-hat on train f (no training)
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # trains with 2 x the pooled K-hat, pooled K-hat readout
+seeds: [0, 1, 2]
+classes_per_batch: 17          # P: every superclass in every batch
+per_class: 12                  # as milestone 2 (m = 3 K_c): batch 204
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.025                   # soft-assignment temperature (ta0025, milestone 2 choice)
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100                    # optimiser and schedule as configs/ksub_cifar100.yaml
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only: no model selection, last epoch is used)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # K-hat search range on frozen f (as configs/kest_pool_*.yaml)
+readout_k_max: 60              # switches the readout on; both arms keep the frozen-feature K-hat (readout: frozen)
+k_estimator: {criterion: pooled}  # estimate_k arguments: sil_pool, one granularity for all classes (pooled_k; val, docs/EXPERIMENT_KSUB.md "Pooled K-hat")

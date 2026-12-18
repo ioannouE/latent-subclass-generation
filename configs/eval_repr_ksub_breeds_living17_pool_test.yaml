@@ -1,0 +1,14 @@
+# R1-R5 on test, scored once (fit on train) for configs/ksub_breeds_living17_pool.yaml; frozen = dinov3_large.
+#   CONFIG=configs/eval_repr_ksub_breeds_living17_pool_test.yaml sbatch -p cpu --gres=none -c 16 --mem=48G slurm/eval_representation.sh
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17
+report_dir: ksub_pool_test  # = report_dir in configs/ksub_breeds_living17_pool.yaml
+split: test
+encoders: [dinov3_large, ksub_a2f_large_pool_s0, ksub_a2f_large_pool_s1, ksub_a2f_large_pool_s2]
+crop_sizes: [224]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+n_jobs: 16            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0

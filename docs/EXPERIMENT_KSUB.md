@@ -1065,3 +1065,46 @@ benchmark with val fine labels, and on Living-17 it closes the unknown-K gap. It
 where a class has one subclass (make) and loses its advantage when coarse classes are subsampled. Not decided here, and each would be a new spec:
 whether `sil_pool` enters ksub per benchmark by the existing per-benchmark rule (lowest K err: it would be chosen on Cars `maskcon_new`,
 Living-17 and Entity-30), and whether single-subclass classes can be handled.
+
+## a2f with the pooled K-hat on test (spec, 18 Dec 2026, before any run)
+**Scope, and how it departs from step 0.** Rule 1 of "Pooled K-hat" failed, so its step 1 (one estimator on every benchmark) is not run. This is a
+narrower run, decided after step 0: `a2f` with `sil_pool` on the four benchmarks where `sil_pool` met rule 1's bar on val (mean val ACC own at
+least the reference's minus one seed std): Cars `maskcon_new`, CIFAR-100, Living-17, Entity-30. Cars make keeps its chained K-hat. Both choices
+(these benchmarks, and `sil_pool` rather than the primary `sil_pool_tol`) were made with val fine labels, as every K-hat choice so far; no pooled
+arm has been scored on test. The assumption of step 0 stands: subclasses of similar size, and the gain disappears under the imbalance control.
+
+**Runs** (`configs/ksub_{maskcon_new,cifar100,breeds_living17,breeds_entity30}_pool.yaml`): each benchmark's existing `a2f` config, unchanged
+except `k_estimator: {criterion: pooled}` and k_max 60 (Cars had 150 for `chain`). Seeds 0-2, coarse labels only.
+- `frozen`: k-means with the pooled K-hat on the frozen train features (`readout: frozen`, so it uses exactly the K-hat of `a2f`).
+- `a2f`: trained with 2 x the pooled K-hat, readout with the pooled K-hat (k-means on the trained train z).
+No val choice and no arm is changed afterwards: scored **once on test**. Conflicting images excluded on every benchmark (`load_split`).
+
+**References, test (the existing unknown-K rows; mean ± std of 3 seeds):**
+
+| | Cars `maskcon_new` | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|
+| K estimator (chosen per benchmark on val) | `chain` | `stability` | `sil_full` | `stability` |
+| `a2f` ACC own (K err) | 0.813 ± 0.007 (2.33) | 0.788 ± 0.017 (0.85) | 0.809 ± 0.012 (1.00) | 0.844 ± 0.020 (0.93) |
+| `a2f` R2 ACC K-hat | 0.701 ± 0.010 | 0.858 ± 0.008 | 0.848 ± 0.010 | 0.880 ± 0.012 |
+| `frozen` ACC own at its K-hat | 0.788 ± 0.009 | 0.791 ± 0.015 | 0.804 ± 0.011 | 0.848 ± 0.017 |
+
+From `reports/ksub_maskcon_new_chain_test/`, `reports/cifar100/ksub_a2f_test/`, `reports/{breeds_living17,breeds_entity30}/ksub_khat_test/`.
+
+**Primary: ACC own** (the run's own clusters with its own K). Secondary: R2 ACC K-hat, ACC oracle K, ARI boot, K err.
+**Rules, fixed now** (a difference counts above 2 x the larger seed std):
+1. Per benchmark, pooled `a2f` beats, is level with, or is below the existing `a2f` row on ACC own.
+2. **One rule for four benchmarks:** holds if pooled `a2f` is below the existing row on none of the four. It then replaces the per-benchmark
+   estimators in the unknown-K row of these four, reported with the equal-size assumption and the imbalance control of step 0.
+3. Training: pooled `a2f` against pooled `frozen` (same K) on ACC own, and on R2 ACC K-hat as secondary.
+
+**Expected, written now:** `a2f`'s ACC own has followed the frozen readout at the same K (0.813 / 0.788 / 0.809 / 0.844 against 0.788 / 0.791 /
+0.804 / 0.848), and the val frozen readout with `sil_pool` is 0.807 / 0.828 / 0.870 / 0.885. So: a gain on CIFAR-100 and Living-17, a gain or level
+on Entity-30, level on Cars.
+```
+CONFIG=configs/ksub_maskcon_new_pool.yaml sbatch slurm/train_ksub.sh          # likewise cifar100, breeds_living17
+CONFIG=configs/ksub_breeds_entity30_pool.yaml sbatch --mem=64G --time=12:00:00 slurm/train_ksub.sh
+CONFIG=configs/eval_repr_ksub_maskcon_new_pool_test.yaml sbatch -p cpu --gres=none -c 16 slurm/eval_representation.sh   # likewise cifar100
+CONFIG=configs/eval_repr_ksub_breeds_living17_pool_test.yaml sbatch -p cpu --gres=none -c 16 --mem=48G slurm/eval_representation.sh   # likewise breeds_entity30
+python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_pool.yaml   # likewise the other three
+```
+Output: `reports/ksub_maskcon_new_pool_test/`, `reports/{cifar100,breeds_living17,breeds_entity30}/ksub_pool_test/`.
