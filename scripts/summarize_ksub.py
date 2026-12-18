@@ -16,7 +16,7 @@ import torch
 
 from lsgen.data.labels import coarse_classes, load_labels
 from lsgen.eval.report import exclusion_note, macro_row, per_make_table
-from lsgen.eval.representation import hungarian_acc
+from lsgen.eval.representation import K_MAX, hungarian_acc
 from lsgen.methods.repr.ksub.losses import trains
 from lsgen.utils import REPO_ROOT, git_hash, load_config
 
@@ -92,7 +92,7 @@ seeds {cfg['seeds']}; dataset manifest `{manifest}`. **{sum(removed.values())} c
 (the `{cfg['labels']}` exclusion list, configs/labels.yaml). Per-run R1-R5 (with CIs): `<run>_{size}/`; per seed: `summary.csv`.
 
 Mean ± std over seeds of macro means over coarse classes. kNN coarse / probe coarse = R1 kNN@20 / linear probe; Recall@1 / fine probe = R2 within class; ACC / NMI oracle K = R2 k-means with K_c on z (per-class
-PCA-50); ACC / NMI K-hat (R2) = R2's own label-free k-means (silhouette K-hat, k_max 25; not the run's readout); d0/d1, d1/d2 = R3; var ratio = R4; ARI boot = R5; ACC own = Hungarian ACC of the model's own assignment argmax_g r_ig (frozen:
+PCA-50); ACC / NMI K-hat (R2) = R2's own label-free k-means (silhouette K-hat, k_max {K_MAX}; not the run's readout); d0/d1, d1/d2 = R3; var ratio = R4; ARI boot = R5; ACC own = Hungarian ACC of the model's own assignment argmax_g r_ig (frozen:
 nearest k-means centroid of the train features), with the run's own K; K err = mean |K - K_c| over classes; K (per class) = mean over seeds. Classes with K_c = 1 are left out of the clustering columns.
 
 {table.to_markdown()}

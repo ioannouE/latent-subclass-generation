@@ -104,7 +104,15 @@ def test_r2_metric_on_separated_subclasses():
     m = r2_metric(z, make, y, {0: 3})(np.arange(len(x)))
     assert m["acc"] == 1 and m["ari"] == 1 and "khat" not in m
     m = r2_metric(z, make, y, {0: 99}, label_free=True)(np.arange(len(x)))  # the oracle K is not used
-    assert m["nmi"] > 0.99 and m["khat"] == 3
+    assert m["nmi"] > 0.99 and m["khat"] == 3 and m["khat_err"] == 96  # khat_err = |K-hat - K_c|
+
+
+def test_r2_khat_can_exceed_25_subclasses():
+    """The K-hat search range covers the largest K_c of the benchmarks (Cars maskcon_new: 50); it was 25, so K-hat could never reach it."""
+    x, y = blobs(40, n=15, d=40, sep=12.0)
+    make = np.zeros(len(x), int)
+    m = r2_metric(cluster_space(x, make), make, y, {0: 40}, label_free=True)(np.arange(len(x)))
+    assert m["khat"] == 40 and m["khat_err"] == 0 and m["acc"] == 1
 
 
 def test_r4_variation_ratio_and_effective_rank():

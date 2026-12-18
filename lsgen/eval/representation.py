@@ -18,7 +18,7 @@ from sklearn.metrics import silhouette_score
 from sklearn.mixture import GaussianMixture
 from sklearn.neighbors import KNeighborsClassifier
 
-K_MAX = 25      # K-hat search range
+K_MAX = 60      # K-hat search range; above the largest K_c of every benchmark (50, Cars maskcon_new) so that K can also be over-estimated (25 until 18 Dec 2026)
 SIL_MIN = 0.10  # best silhouette below this -> K-hat falls back to the gap statistic (fixed, not tuned)
 AD_CRIT = 1.8692  # G-means' Anderson-Darling critical value for the corrected A*^2 at alpha = 1e-4 (Hamerly & Elkan 2003)
 
@@ -216,12 +216,13 @@ def kmeans_fit(z, k=None, seed=0):
 
 def r2_metric(z, make, fine, k_of_make, seed=0, label_free=False, fit=kmeans_fit):
     """Per make (K_c >= 2): ACC / NMI / ARI of fit(z, k, seed) (k-means, or lsgen/eval/clustering.py) with the oracle K = K_c ("uses K"),
-    or with its label-free K-hat (the number of clusters, also returned as "khat"). K-hat is unreliable on bootstrap resamples: bootstrap
+    or with its label-free K-hat (the number of clusters, also returned as "khat", and |K-hat - K_c| as "khat_err"). K-hat is unreliable on bootstrap resamples: bootstrap
     it with `subsample`."""
     def metric(idx):
-        zz, y = z[idx], fine[idx]
-        c = fit(zz, None if label_free else k_of_make[make[idx[0]]], seed)
-        return {"acc": hungarian_acc(y, c), "nmi": nmi(y, c), "ari": ari(y, c)} | ({"khat": len(np.unique(c))} if label_free else {})
+        zz, y, k_c = z[idx], fine[idx], k_of_make[make[idx[0]]]
+        c = fit(zz, None if label_free else k_c, seed)
+        k = len(np.unique(c))
+        return {"acc": hungarian_acc(y, c), "nmi": nmi(y, c), "ari": ari(y, c)} | ({"khat": k, "khat_err": abs(k - k_c)} if label_free else {})
     return metric
 
 

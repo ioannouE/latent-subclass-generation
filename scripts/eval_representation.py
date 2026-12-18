@@ -1,5 +1,6 @@
 """Representation metrics R1-R5 (docs/METRICS.md) for cached embeddings. CPU, hours at n_boot=1000:
     sbatch slurm/eval_representation.sh
+scripts/rescore_repr.py recomputes tables of existing results with the config each one recorded.
 Output: <reports_root>/<report_dir>/<encoder>_<crop>/*.csv (default repr/; `labels` picks the label scheme, configs/labels.yaml) + summary.json. Fit/reference = train, scored on test
 (or on val with `split: val`, for choices made on val).
 Only the tables listed in the config under `tables` are (re)computed; the others are left as they are.
@@ -26,6 +27,7 @@ from lsgen.features.extract import read_csv
 from lsgen.utils import REPO_ROOT, load_config, setup_logging
 
 log = logging.getLogger("eval_representation")
+KHAT_DRAWS = 200  # subsample draws for the CIs of r2_khat (each draw reruns the K-hat search); 1000 until 18 Dec 2026
 
 
 def load(derived, enc, split, meta, keep):
@@ -100,30 +102,35 @@ def repr_tables(xtr, mtr, xte, mte, cfg):
     tables = {  # lazy: cfg["tables"] chooses what is computed
         "r1": r1, "r2_within_make": r2_within_make,
         "r2_oracle": lambda: bootstrap(r2_metric(z, make, fine, k_of_make, seed, fit=fit), multi, nb, seed, nj),
-        "r2_khat": lambda: bootstrap(r2_metric(z, make, fine, k_of_make, seed, True, fit), multi, nb, seed, nj, cfg["subsample"]),
+        "r2_khat": lambda: bootstrap(r2_metric(z, make, fine, k_of_make, seed, True, fit), multi, min(nb, KHAT_DRAWS), seed, nj, cfg["subsample"]),
         "r3": lambda: bootstrap(r3_metric(distance_matrix(xte), make, fine), groups, nb, seed, nj),
         "r4": lambda: r4_table(r4_metric(l2norm(xte), fine), multi, nb, seed, nj, cfg["subsample"]),
         "r5": lambda: r5_tables(z, groups, k_of_make, fit), "literature": literature}
     return {name: tables[name]() for name in cfg["tables"]}
 
 
+def score(cfg, name, out_dir):
+    """Compute the tables cfg["tables"] for the cached embeddings `name` (<encoder>_<crop>) and write them to out_dir."""
+    dcfg = load_config(REPO_ROOT / cfg["data_config"])
+    derived, splits_dir = Path(dcfg["derived_root"]), Path(dcfg["data_root"]) / "splits"
+    dataset_hash = json.loads((splits_dir.parent / "manifests" / "raw_manifest.json").read_text())["manifest_hash"]
+    labels, split = cfg.get("labels", "make"), cfg.get("split", "test")
+    meta = load_labels(derived, dcfg["data_root"], labels)[["make_id", "fine_id"]]
+    (xtr, mtr), (xte, mte) = (load(derived, name, s, meta, load_split(splits_dir, s, labels=labels)) for s in ("train", split))
+    log.info("%s: train %d, %s %d", name, len(xtr), split, len(xte))
+    write_results(out_dir, repr_tables(xtr, mtr, xte, mte, cfg), cfg, cfg["seed"], dataset_hash, splits_dir, encoder=name, split=split,
+                  n_train=len(xtr), n_test=len(xte))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/eval_representation.yaml")
     cfg = load_config(ap.parse_args().config)
-    dcfg = load_config(REPO_ROOT / cfg["data_config"])
+    reports = Path(load_config(REPO_ROOT / cfg["data_config"])["reports_root"]) / cfg.get("report_dir", "repr")
     setup_logging()
-    derived, splits_dir = Path(dcfg["derived_root"]), Path(dcfg["data_root"]) / "splits"
-    dataset_hash = json.loads((splits_dir.parent / "manifests" / "raw_manifest.json").read_text())["manifest_hash"]
-    meta = load_labels(derived, dcfg["data_root"], cfg.get("labels", "make"))[["make_id", "fine_id"]]
     for enc in cfg["encoders"]:
         for size in cfg["crop_sizes"]:
-            name = f"{enc}_{size}"
-            split = cfg.get("split", "test")
-            (xtr, mtr), (xte, mte) = (load(derived, name, s, meta, load_split(splits_dir, s, labels=cfg.get("labels", "make"))) for s in ("train", split))
-            log.info("%s: train %d, %s %d", name, len(xtr), split, len(xte))
-            write_results(Path(dcfg["reports_root"]) / cfg.get("report_dir", "repr") / name, repr_tables(xtr, mtr, xte, mte, cfg), cfg, cfg["seed"],
-                          dataset_hash, splits_dir, encoder=name, split=split, n_train=len(xtr), n_test=len(xte))
+            score(cfg, f"{enc}_{size}", reports / f"{enc}_{size}")
 
 
 if __name__ == "__main__":
