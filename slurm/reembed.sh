@@ -2,6 +2,7 @@
 # Rebuild deleted embedding CSVs of ksub / exemplar / geosub runs from their checkpoints (CPU only). Submit from the repo root:
 #   FOLDERS="<derived_root>/features/<run>_<size> ..." sbatch slurm/reembed.sh
 # See scripts/reembed.py: keep the .json manifests when deleting the .csv files.
+# CPU only: `sbatch -p a100 ...` runs it on a GPU node's CPUs without a GPU (b200 / rtx accept only jobs that request a GPU).
 #SBATCH --job-name=lsgen-reembed
 #SBATCH --partition=cpu
 #SBATCH --nodes=1
