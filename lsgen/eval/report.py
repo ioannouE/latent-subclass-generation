@@ -68,6 +68,9 @@ def macro_row(run_dir):
         m = t[t.group == "macro"].set_index("metric")
         for src, dst in metrics.items():
             row |= {dst: m.at[src, "mean"], f"{dst}_lo": m.at[src, "lo"], f"{dst}_hi": m.at[src, "hi"]}
+    if (Path(run_dir) / "literature.csv").exists():  # whole-split metrics (added 17 Dec 2026; absent from older results)
+        for m in pd.read_csv(Path(run_dir) / "literature.csv").query("group == 'macro'").itertuples():
+            row |= {m.metric: m.mean, f"{m.metric}_lo": m.lo, f"{m.metric}_hi": m.hi}
     r5 = pd.read_csv(Path(run_dir) / "r5.csv").query("make_id == 'macro'").iloc[0]
     return row | {c: r5.get(c, float("nan")) for c in R5} | {"ari_boot_lo": r5.ari_boot_lo, "ari_boot_hi": r5.ari_boot_hi}
 

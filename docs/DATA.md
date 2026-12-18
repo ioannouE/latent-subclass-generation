@@ -69,6 +69,19 @@ A2b unchanged (whole car always inside, constant letterbox padding; median pad_f
 ends. The gate is kept in the report (`pad_gate_action: warn`); the hard check is that no image is padded where the
 window fits.
 
+**Box crop vs whole image (18 Dec 2026).** MaskCon feeds the whole photo, resized to a square, with no bounding box.
+`configs/eval_repr_maskcon_new_whole.yaml` scores the same frozen encoders on both inputs (`maskcon_new`, test, 211
+conflicting images excluded; results in `reports/repr_maskcon_new_whole/`). Rule fixed before the run: a metric differs
+if its two 95% CIs do not overlap; primary metrics ACC oracle K and whole-test Recall@1. Nothing is chosen from this.
+
+| Encoder | ACC oracle K, box | whole | Recall@1, box | whole |
+|---|---|---|---|---|
+| DINOv3-B | 0.727 [0.700, 0.741] | 0.711 [0.698, 0.737] | 0.922 [0.916, 0.927] | 0.915 [0.909, 0.921] |
+| DINOv3-L | 0.800 [0.772, 0.807] | 0.794 [0.772, 0.809] | 0.925 [0.920, 0.931] | 0.922 [0.916, 0.928] |
+| CLIP-L | 0.674 [0.642, 0.690] | 0.660 [0.611, 0.660] | 0.771 [0.761, 0.779] | 0.742 [0.733, 0.752] |
+
+No difference for DINOv3; for CLIP-L the whole image lowers Recall@1 only. The box crop stays the input.
+
 ## Near-duplicate audit
 Raw images, 64-bit pHash (Hamming <= 4) OR SSCD disc_mixup cosine >= 0.75 (small_288 transform, GPU):
 - official train vs test: `data/duplicates.csv` (marked in metadata as `near_duplicate`, never removed);

@@ -2,9 +2,9 @@ import numpy as np
 from sklearn.metrics import silhouette_score
 
 from lsgen.eval.representation import (cluster, cluster_space, deltas_per_make, distance_matrix, error_shares, hungarian_acc, khat_error,
-                                       knn_accuracy, knn_correct, l2norm, participation_ratio, probe_correct, r2_metric,
-                                       r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, select_k, split_k, stability_k,
-                                       trace_cov)
+                                       knn_accuracy, knn_correct, l2norm, literature_metric, participation_ratio, probe_correct,
+                                       r2_metric, r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, recall_hits, select_k, split_k,
+                                       stability_k, trace_cov, union_clusters)
 
 
 def hierarchy(seed=0, d=32, n=40):
@@ -146,6 +146,19 @@ def test_recall_at_k_known_values():
     x = np.array([[1, 0], [0.9, 0.1], [0.8, 0.3], [0, 1]], dtype=np.float32)
     r = recall_at_k(x, np.array([0, 0, 1, 1]), ks=(1, 2, 3), chunk=3)  # chunk < n: offsets must not leak self-matches
     assert r == {1: 0.75, 2: 0.75, 3: 1.0}
+
+
+def test_union_clusters_and_literature_metric():
+    x, make, fine = hierarchy()  # 3 makes with 2, 2, 1 well-separated subclasses, 40 images each
+    groups = {c: np.flatnonzero(make == c) for c in np.unique(make)}
+    c = union_clusters(cluster_space(x, make, 5), groups, {0: 2, 1: 2, 2: 1})
+    assert len(np.unique(c)) == 5 and len(np.unique(c[groups[2]])) == 1  # per-make labels do not collide; the K_c = 1 make is one cluster
+    merged = np.where(fine == 1, 0, fine)  # subclasses 0 and 1 in one cluster: 40 of 200 images cannot be matched
+    m = literature_metric(fine, recall_hits(x, fine, ks=(1,)), {"good": c, "merged": merged})(np.arange(len(x)))
+    assert m["recall@1"] == 1 and m["acc_good"] == 1 and m["ari_good"] == 1
+    assert np.isclose(m["acc_merged"], 0.8) and m["ari_merged"] < 1
+    half = literature_metric(fine, recall_hits(x, fine, ks=(1,)), {"merged": merged})(np.flatnonzero(fine != 1))
+    assert half["acc_merged"] == 1  # scored on the given images only
 
 
 def test_error_shares_split_the_wrong_images():

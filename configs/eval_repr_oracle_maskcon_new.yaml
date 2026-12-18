@@ -1,0 +1,15 @@
+# Supervised oracle reference row of the maskcon_new scheme (17 Dec 2026): R1-R5 and the literature table for the penultimate features of
+# its fine evaluator classifier (trained with the 196 fine labels: a reference, not a baseline; configs/features_oracle_maskcon_new.yaml).
+# Same protocol as configs/eval_repr_maskcon_new.yaml, next to whose rows it is written.
+# Run: CONFIG=configs/eval_repr_oracle_maskcon_new.yaml sbatch slurm/eval_representation.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: repr_maskcon_new
+encoders: [fine_classifier_maskcon_new]
+crop_sizes: [128]
+knn_k: 20
+n_boot: 1000
+subsample: 0.632
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5, literature]
+n_jobs: 16
+seed: 0

@@ -6,6 +6,7 @@ crop_sizes: [128]
 knn_k: 20
 n_boot: 1000
 subsample: 0.632
-tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5]
+tables: [literature]   # 17 Dec 2026: only the new whole-split table (docs/METRICS.md) is computed; R1-R5 of this row are kept from the
+                       # earlier run. All tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5, literature]
 n_jobs: 16
 seed: 0

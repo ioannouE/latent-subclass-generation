@@ -1,0 +1,10 @@
+# Supervised oracle features of the maskcon_new scheme (17 Dec 2026): penultimate layer of its fine evaluator classifier (196 official
+# classes, <derived_root>/evaluators_maskcon_new/fine, configs/classifier_maskcon_new.yaml), as fine_classifier_128 is for `make`.
+# Output: features/fine_classifier_maskcon_new_128. Run: CONFIG=configs/features_oracle_maskcon_new.yaml sbatch slurm/extract_features.sh
+data_config: configs/data.yaml
+labels: maskcon_new              # the fine classifier of this label scheme
+encoders: [fine_classifier]
+crop_sizes: [128]                # the classifier was trained on 128 px bbox15 crops
+splits: [train, val, test]       # conflicting images (data/splits/exclude.txt) are dropped; the evaluation drops the rest of the maskcon_new list
+batch_size: 128
+num_workers: 8                   # = --cpus-per-task in slurm/extract_features.sh

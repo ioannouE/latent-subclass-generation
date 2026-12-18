@@ -1,0 +1,10 @@
+# Whole-image test (17 Dec 2026): embeddings of the whole raw Stanford Cars images instead of the bbox15 crops. Every encoder's transform
+# resizes the image to a square without cropping, which is MaskCon's test-time input (Resize 224 x 224, no bounding box).
+# Run: CONFIG=configs/features_whole.yaml sbatch slurm/extract_features.sh, then configs/eval_repr_maskcon_new_whole.yaml.
+data_config: configs/data.yaml
+crop: raw
+encoders: [dinov3_base, dinov3_large, clip_l]
+crop_sizes: [whole]              # no stored size: the embeddings go to features/<encoder>_whole
+splits: [train, val, test]       # conflicting images (data/splits/exclude.txt) are dropped
+batch_size: 128
+num_workers: 8                   # = --cpus-per-task in slurm/extract_features.sh

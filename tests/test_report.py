@@ -45,6 +45,10 @@ def test_macro_row_per_make_table_and_worst_makes(tmp_path):
     _fake_run(tmp_path / "enc", acc=[.4, .9], d01=[.7, .2, .5])
     row = macro_row(tmp_path / "enc")
     assert np.isclose(row["acc_oracle"], .65) and row["acc_oracle_lo"] == 0 and row["khat_error"] == 1 and row["ari_boot_hi"] == .9
+    assert "acc_global" not in row  # results older than the literature table still load
+    pd.DataFrame([dict(group=g, metric="acc_global", mean=.7, lo=.6, hi=.8, n=30) for g in ("all", "macro")]).to_csv(tmp_path / "enc" / "literature.csv", index=False)
+    lit = macro_row(tmp_path / "enc")
+    assert lit["acc_global"] == .7 and lit["acc_global_lo"] == .6 and lit["acc_oracle"] == row["acc_oracle"]
     pm = per_make_table(tmp_path / "enc")
     assert pm.index.tolist() == [0, 1, 2] and pm.n_test.tolist() == [10, 10, 10]
     assert np.isnan(pm.loc[2, "acc_oracle"]) and pm.loc[0, "acc_oracle"] == .4 and pm.loc[2, "khat_error"] == 1  # K_c = 1 make: no ACC, has K-hat error

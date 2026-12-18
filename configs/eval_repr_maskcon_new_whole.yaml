@@ -1,0 +1,17 @@
+# Whole-image test (17 Dec 2026), maskcon_new labels (8 body types / 196 classes; exclusion list data/splits/exclude_maskcon_new.txt):
+# the frozen encoders on our bbox15 crops (256) next to the whole raw images (whole; configs/features_whole.yaml), the input of MaskCon and
+# of the fine-grained literature, which uses no bounding box. Same code and settings for both; fit / reference = train, scored on test.
+# Question: does the bounding-box crop change the subclass results? Rule, fixed before the run: a metric differs between the two inputs if
+# its two 95% CIs do not overlap; primary metrics ACC oracle K (r2_oracle) and whole-split Recall@1 (literature). Nothing is chosen here.
+# Run: CONFIG=configs/eval_repr_maskcon_new_whole.yaml sbatch slurm/eval_representation.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+report_dir: repr_maskcon_new_whole
+encoders: [dinov3_base, dinov3_large, clip_l]
+crop_sizes: [256, whole]
+knn_k: 20
+n_boot: 1000          # bootstrap resamples of images within each make
+subsample: 0.632      # K-hat (r2_khat) and R4 CIs: draws without replacement of this fraction of a make
+tables: [r1, r2_within_make, r2_oracle, r2_khat, r3, r4, r5, literature]
+n_jobs: 16            # = --cpus-per-task in slurm/eval_representation.sh
+seed: 0

@@ -49,18 +49,23 @@ def recall1_correct(x, fine):
     return fine[s.argmax(1)] == fine
 
 
-def recall_at_k(x, labels, ks=(1, 2, 5, 10), chunk=1000):
-    """Global Recall@K as in the MaskCon paper: fraction of images with at least one same-label image among their K nearest
-    other images (cosine). {k: recall}."""
-    x, labels, hits = l2norm(x), np.asarray(labels), {k: 0 for k in ks}
+def recall_hits(x, labels, ks=(1, 2, 5, 10), chunk=1000):
+    """Per image and K: is a same-label image among its K nearest other images (cosine)? {k: bool array}."""
+    x, labels, hits = l2norm(x), np.asarray(labels), {k: np.zeros(len(x), bool) for k in ks}
     for a in range(0, len(x), chunk):
         s = x[a:a + chunk] @ x.T
         s[np.arange(len(s)), np.arange(a, a + len(s))] = -np.inf
         top = np.argsort(-s, axis=1)[:, :max(ks)]
         same = labels[top] == labels[a:a + chunk, None]
         for k in ks:
-            hits[k] += same[:, :k].any(1).sum()
-    return {k: hits[k] / len(x) for k in ks}
+            hits[k][a:a + chunk] = same[:, :k].any(1)
+    return hits
+
+
+def recall_at_k(x, labels, ks=(1, 2, 5, 10), chunk=1000):
+    """Global Recall@K as in the MaskCon paper: fraction of images with at least one same-label image among their K nearest
+    other images (cosine). {k: recall}."""
+    return {k: h.mean() for k, h in recall_hits(x, labels, ks, chunk).items()}
 
 
 # ---- R2 / R5: clustering
@@ -191,6 +196,29 @@ def r2_metric(z, make, fine, k_of_make, seed=0, label_free=False, fit=kmeans_fit
         zz, y = z[idx], fine[idx]
         c = fit(zz, None if label_free else k_of_make[make[idx[0]]], seed)
         return {"acc": hungarian_acc(y, c), "nmi": nmi(y, c), "ari": ari(y, c)} | ({"khat": len(np.unique(c))} if label_free else {})
+    return metric
+
+
+def union_clusters(z, groups, k_of_make, seed=0, fit=kmeans_fit):
+    """One labelling of all images from R2's per-make oracle-K clusterings (a make with one subclass is one cluster)."""
+    c, offset = np.zeros(len(z), int), 0
+    for g, idx in groups.items():
+        if k_of_make[g] >= 2:
+            c[idx] = fit(z[idx], k_of_make[g], seed)
+        c[idx] += offset
+        offset = c[idx].max() + 1
+    return c
+
+
+def literature_metric(fine, hits, clusterings):
+    """Whole-split metrics of published protocols, for fixed neighbours and clusterings: MaskCon's Recall@K (hits: recall_hits) and, per
+    entry of clusterings ({name: labels of all images}), FALCON's clustering accuracy (one Hungarian matching over all subclasses) and ARI."""
+    def metric(idx):
+        y = fine[idx]
+        out = {f"recall@{k}": h[idx].mean() for k, h in hits.items()}
+        for name, c in clusterings.items():
+            out |= {f"acc_{name}": hungarian_acc(y, c[idx]), f"ari_{name}": ari(y, c[idx])}
+        return out
     return metric
 
 

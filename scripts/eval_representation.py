@@ -4,6 +4,7 @@ Output: <reports_root>/<report_dir>/<encoder>_<crop>/*.csv (default repr/; `labe
 (or on val with `split: val`, for choices made on val).
 Only the tables listed in the config under `tables` are (re)computed; the others are left as they are.
 R2 / R5 cluster with k-means unless the config has a `clustering` entry (Leiden or diffusion maps, lsgen/eval/clustering.py).
+Table `literature`: whole-split Recall@K (MaskCon) and global clustering accuracy / ARI (FALCON), docs/METRICS.md.
 """
 import argparse
 import json
@@ -17,8 +18,9 @@ from lsgen.data.labels import load_labels
 from lsgen.data.splits import load_split
 from lsgen.eval.clustering import fitter
 from lsgen.eval.report import write_results
-from lsgen.eval.representation import (cluster_space, distance_matrix, khat_error, kmeans_fit, knn_correct, l2norm, probe_correct,
-                                       r2_metric, r3_metric, r4_metric, r5_make, recall1_correct)
+from lsgen.eval.representation import (cluster, cluster_space, distance_matrix, khat_error, kmeans_fit, knn_correct, l2norm,
+                                       literature_metric, probe_correct, r2_metric, r3_metric, r4_metric, r5_make, recall1_correct,
+                                       recall_hits, union_clusters)
 from lsgen.eval.stats import bootstrap, bootstrap_table
 from lsgen.features.extract import read_csv
 from lsgen.utils import REPO_ROOT, load_config, setup_logging
@@ -85,13 +87,20 @@ def repr_tables(xtr, mtr, xte, mte, cfg):
 
     z = cluster_space(xte, make, cfg.get("cluster_pcs", 50), seed)  # cluster_pcs: null clusters the full embedding
     fit = fitter(**cfg["clustering"]) if "clustering" in cfg else kmeans_fit
+
+    def literature():
+        """Both clusterings use K. "global": k-means with the total number of subclasses on all embeddings, no coarse label (FALCON's
+        protocol for an embedding); "global_coarse": R2's per-make oracle-K clusterings together. CIs resample the images, not the fits."""
+        clusterings = {"global": cluster(l2norm(xte), len(np.unique(fine)), seed), "global_coarse": union_clusters(z, groups, k_of_make, seed, fit)}
+        return bootstrap(literature_metric(fine, recall_hits(xte, fine), clusterings), {"all": np.arange(len(fine))}, nb, seed, nj)
+
     tables = {  # lazy: cfg["tables"] chooses what is computed
         "r1": r1, "r2_within_make": r2_within_make,
         "r2_oracle": lambda: bootstrap(r2_metric(z, make, fine, k_of_make, seed, fit=fit), multi, nb, seed, nj),
         "r2_khat": lambda: bootstrap(r2_metric(z, make, fine, k_of_make, seed, True, fit), multi, nb, seed, nj, cfg["subsample"]),
         "r3": lambda: bootstrap(r3_metric(distance_matrix(xte), make, fine), groups, nb, seed, nj),
         "r4": lambda: r4_table(r4_metric(l2norm(xte), fine), multi, nb, seed, nj, cfg["subsample"]),
-        "r5": lambda: r5_tables(z, groups, k_of_make, fit)}
+        "r5": lambda: r5_tables(z, groups, k_of_make, fit), "literature": literature}
     return {name: tables[name]() for name in cfg["tables"]}
 
 
