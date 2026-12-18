@@ -9,7 +9,7 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from lsgen.eval.clustering import eigengap_k, soft_clusters
 from lsgen.methods.exemplar import chain_k
-from lsgen.eval.representation import SIL_MIN, cluster_space, select_k, split_k, stability_k
+from lsgen.eval.representation import SIL_MIN, cluster_space, pooled_k, select_k, split_k, stability_k
 from lsgen.methods.geosub.model import GeoSub
 from lsgen.methods.sustain import sustain_k
 
@@ -51,9 +51,11 @@ CRITERIA = {"silhouette": select_k, "stability": stability_k, "eigengap": eigeng
 def estimate_k(f, coarse, n_coarse, k_max, seed, criterion="silhouette", pcs=50, **params):
     """(n_coarse,) label-free K-hat per class on the features f (N, d). Default: R2's estimator (select_k: silhouette sweep over 2..k_max,
     gap-statistic fallback) on the class's own PCA-50, as R2's "ACC K-hat" (lsgen/eval/representation.py); pcs None = the full L2-normalised
-    features. Uses coarse labels only."""
+    features. criterion "pooled": one granularity for all classes (pooled_k) instead of one rule per class. Uses coarse labels only."""
     c = coarse.numpy()
     z = cluster_space(f.numpy(), c, pcs, seed)
+    if criterion == "pooled":
+        return torch.tensor(pooled_k([z[c == k] for k in range(n_coarse)], k_max, seed, **params))
     return torch.tensor([CRITERIA[criterion](z[c == k], k_max, seed, **params) for k in range(n_coarse)])
 
 

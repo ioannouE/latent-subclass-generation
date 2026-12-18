@@ -2,7 +2,7 @@ import numpy as np
 from sklearn.metrics import silhouette_score
 
 from lsgen.eval.representation import (cluster, cluster_space, deltas_per_make, distance_matrix, error_shares, hungarian_acc, khat_error,
-                                       knn_accuracy, knn_correct, l2norm, literature_metric, participation_ratio, probe_correct,
+                                       knn_accuracy, knn_correct, l2norm, literature_metric, participation_ratio, pooled_k, probe_correct,
                                        r2_metric, r3_metric, r4_metric, r5_make, recall1_correct, recall_at_k, recall_hits, select_k, split_k,
                                        stability_k, trace_cov, union_clusters)
 
@@ -168,3 +168,13 @@ def test_error_shares_split_the_wrong_images():
     # rows of the contingency table (6, 4, 0), (1, 0, 9), (5, 1, 4): matching 0-1, 1-2, 2-0 (18 right); clusters 0 and 1 are mostly class 0
     assert np.isclose(hungarian_acc(y, c), 18 / 30) and np.isclose(sum(s.values()), 12 / 30)
     assert np.allclose([s["surplus"], s["other"], s["no_cluster"]], [6 / 30, 1 / 30, 5 / 30])
+
+
+def test_pooled_k_overrules_the_class_that_disagrees_on_granularity():
+    """Four classes of 2-5 separated blobs and one of 3 pairs of close blobs, 60 images per blob: silhouette sees the 3 pairs; images per
+    cluster, pooled over the classes, say 6. With a tolerance a class only moves to a K its own silhouette nearly supports."""
+    pairs = np.concatenate([blobs(3, sep=14.0)[0] + s * np.eye(20)[10] for s in (-1.8, 1.8)])
+    zs = [blobs(k, seed=k)[0] for k in (2, 3, 4, 5)] + [pairs]
+    assert [select_k(z, 12) for z in zs] == [2, 3, 4, 5, 3]
+    assert pooled_k(zs, 12).tolist() == [2, 3, 4, 5, 6]
+    assert pooled_k(zs, 12, tol=0.0).tolist() == [2, 3, 4, 5, 3] and pooled_k(zs, 12, tol=0.9).tolist() == [2, 3, 4, 5, 6]

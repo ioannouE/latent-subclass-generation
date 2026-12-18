@@ -1,0 +1,17 @@
+# Pooled K-hat on frozen DINOv3-L, Stanford Cars maskcon_new (8 / 196) (docs/EXPERIMENT_KSUB.md, "Pooled K-hat"; scripts/compare_k_estimators.py): one granularity for all
+# coarse classes (pooled_k, lsgen/eval/representation.py) against the per-class silhouette K-hat it starts from. Imbalance control: every coarse class keeps a random 30-100% of its train images. Val only; rules fixed in the doc.
+#   CONFIG=configs/kest_pool_tail_maskcon_new.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+backbone: dinov3_large
+crop: bbox15_256
+report_dir: kest_pool_tail_maskcon_new_val
+seeds: [0, 1, 2]
+k_max: 60                       # search range, as every K estimator so far
+class_keep: [0.3, 1.0]          # share of its train images each coarse class keeps (drawn per class and seed; coarse labels only)
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  sil_pca50: {}                                 # per class: the K-hat that pooling starts from
+  sil_pool: {criterion: pooled}                 # K_c = round(n_c / m), m = median over classes of images per cluster
+  sil_pool_tol: {criterion: pooled, tol: 0.1}   # primary: the K closest to n_c / m with silhouette within 10% of the class's best
+  chain: {criterion: chain, pcs: null, k_max: 150, t: 8}   # the benchmark's current estimator, on the same subsample
+n_jobs: 12                      # one worker per (estimator, seed)

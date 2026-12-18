@@ -960,3 +960,108 @@ FALCON per seed (0, 1, 2): ACC oracle K 0.795, 0.818, 0.800; ACC own 0.655, 0.61
   given neither, also reaches 0.813.
 - Teacher vs no teacher: ACC oracle K +0.013 (< 2 x 0.012) and ACC K-hat +0.011 (< 2 x 0.007): no measurable change.
 - One dataset only: fine-tuned FALCON is not run on CIFAR-100, so the two-dataset rule stays undecided.
+
+## Pooled K-hat (spec, 18 Dec 2026, before any run)
+**Why.** Every K estimator so far decides each coarse class alone and fails in a few classes: it takes the strongest split (silhouette and
+stability: K-hat 2 for trees, aquatic_mammals, wolf, vegetable) or the finest one it can detect (split tests, eigengap, SUSTAIN). The
+per-class silhouette K-hat is about right in the typical class and wrong in outliers: its median images per cluster is 37.7 on Cars `maskcon_new`
+(true 36.9) and 1,154 on Living-17 (true 1,155). No estimator works on every benchmark (rule 2 of the split test above), and the choice per
+benchmark was made with val fine labels.
+
+**Idea.** Estimate one granularity for the dataset and derive every K_c from it (`pooled_k`, `lsgen/eval/representation.py`; criterion
+`pooled` of `estimate_k`). Label-free: the frozen train features, the coarse labels and the class sizes n_c.
+1. Per class, the silhouette K-hat on its PCA-50 (`select_k`, k_max 60: `sil_pca50`).
+2. m = the median over **all** coarse classes of the images per cluster n_c / K-hat_c.
+3. `sil_pool`: K_c = round(n_c / m), at least 1. `sil_pool_tol` (**primary**): the K closest to n_c / m among those whose silhouette is
+   >= 0.9 x the class's best; a class whose best silhouette is below SIL_MIN keeps its own K-hat. A class is only moved to a K that its own
+   silhouette nearly supports.
+
+**Assumption, stated now:** the subclasses of a dataset have similar numbers of images. Every benchmark here is built that way (about 38 train
+images per subclass on Cars, 450 on CIFAR-100, 1,160 on BREEDS), so a pass says the rule works on balanced benchmarks, not that it finds the
+granularity from the features. The control below measures what happens when coarse classes are not balanced.
+
+**Known before the run (17 Dec 2026).**
+- K err of `sil_pool` computed from the existing per-class K-hats (`reports/**/kest_*_val/per_class.csv`, 3 seeds; no new clustering):
+  Cars `maskcon_new` 0.75 (per class 5.50), make 0.34 (2.08), CIFAR-100 1.00 (3.05; every class gets 6), Living-17 0.00 (1.96), Entity-30 0.61
+  (1.56). That median used only the classes with K_c >= 2; the implementation uses all coarse classes, which matters on make (single-model makes).
+- A quick check on train (seed 0, Cars `maskcon_new` and CIFAR-100): with every coarse class subsampled to 30-100%, K err of `sil_pool` is
+  6.5 / 1.85 (per class 6.1 / 2.25) and of `sil_pool_tol` 4.5 / 1.65. Pooling a geometric quantity instead of the size (within-cluster spread,
+  centroid separation, explained variance) gave K err 4-12 on Cars and is not run here.
+- **The silhouette base and the tolerance 0.1 (the value of `sil_up`) were chosen after seeing these K errors, which use the true K.** Val ACC own
+  of the pooled arms has not been seen. Test is not used.
+
+**Step 0** (`configs/kest_pool_<benchmark>.yaml`, `scripts/compare_k_estimators.py`; val, frozen DINOv3-L, seeds 0-2): `sil_pca50`, `sil_pool`,
+`sil_pool_tol` on all five benchmarks; K err, under, bias, val ACC own of ksub's frozen readout. References, the best val ACC own so far with the
+same script, features and seeds: Cars `maskcon_new` `chain` 0.812 ± 0.014 (K err 2.33), Cars make `chain` 0.794 ± 0.004 (0.84), CIFAR-100
+`stability` 0.792 ± 0.014 (0.85), Living-17 `sil_full` 0.799 ± 0.013 (1.00), Entity-30 `sil_pca50` 0.855 ± 0.008 (1.56).
+**Rules, fixed now:**
+1. **One estimator for all** (rule 2 of the split test): `sil_pool_tol` qualifies if on every benchmark its mean val ACC own is at least the
+   reference's minus one seed std of that reference. If it does not and `sil_pool` does, `sil_pool` is carried forward instead, reported as the
+   weaker choice (it is wrong by construction when coarse classes are not balanced).
+2. **Gain:** on a benchmark an arm beats the reference if its val ACC own is higher by more than 2 x the larger seed std.
+3. **Imbalance control** (`configs/kest_pool_tail_{maskcon_new,cifar100}.yaml`: every coarse class keeps a random 30-100% of its train images,
+   drawn per class and seed with coarse labels only, `class_keep`; val unchanged; the benchmark's current estimator is rerun on the same
+   subsample). Not a gate. An arm is robust to class imbalance on a benchmark if its val ACC own is not below `sil_pca50`'s by more than
+   2 x the larger seed std. The result is reported next to step 0 and scopes any claim.
+
+**Step 1, only if rule 1 holds (a separate milestone):** `a2f` unchanged except `k_estimator` = the qualifying arm (training with 2 x the pooled
+K, frozen readout with the pooled K), on every benchmark, scored once on test against that benchmark's existing `a2f` test row; primary ACC own,
+a difference counts above 2 x the larger seed std. Its configs are written then. Conflicting images are excluded on every benchmark (`load_split`).
+```
+python -m pytest -q tests/test_representation.py tests/test_ksub.py
+for d in maskcon_new make cifar100 breeds_living17; do CONFIG=configs/kest_pool_$d.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh; done
+CONFIG=configs/kest_pool_breeds_entity30.yaml sbatch -p cpu --gres=none --mem=128G slurm/compare_k_estimators.sh
+for d in maskcon_new cifar100; do CONFIG=configs/kest_pool_tail_$d.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh; done
+```
+Output: `reports/kest_pool_{maskcon_new,make}_val/`, `reports/{cifar100,breeds_living17,breeds_entity30}/kest_pool_val/`,
+`reports/kest_pool_tail_maskcon_new_val/`, `reports/cifar100/kest_pool_tail_val/` (`summary.md`, `summary.csv`, `per_class.csv`).
+
+### Step 0 result (18 Dec 2026; jobs 519672-519676, control 519677 / 519678; git `61545af`-dirty): rule 1 fails on Cars make, no step 1
+`reports/kest_pool_{maskcon_new,make}_val/`, `reports/{cifar100,breeds_living17,breeds_entity30}/kest_pool_val/`; control
+`reports/kest_pool_tail_maskcon_new_val/`, `reports/cifar100/kest_pool_tail_val/`. Val, frozen DINOv3-L, mean ± std of 3 seeds, macro over coarse
+classes with K_c >= 2; K err in brackets. Conflicting images excluded on every benchmark (counts in each summary). Known K = k-means with K_c
+on the same features and split (`acc` of `reports/**/encoder_gate*_val/`).
+
+| val ACC own (K err) | Cars `maskcon_new` | Cars make | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|---|
+| reference (best so far) | `chain` 0.812 ± 0.014 (2.33) | `chain` 0.794 ± 0.004 (0.84) | `stability` 0.792 ± 0.014 (0.85) | `sil_full` 0.799 ± 0.013 (1.00) | `sil_pca50` 0.855 ± 0.008 (1.56) |
+| `sil_pca50` (per class) | 0.748 ± 0.034 (5.50) | 0.727 ± 0.003 (2.08) | 0.721 ± 0.007 (3.05) | 0.778 ± 0.009 (1.96) | 0.855 ± 0.008 (1.56) |
+| `sil_pool` | 0.807 ± 0.008 (0.75) | 0.752 ± 0.010 (2.74) | **0.828 ± 0.003** (1.00) | **0.870 ± 0.000** (0.00) | 0.885 ± 0.019 (0.61) |
+| `sil_pool_tol` (primary) | 0.810 ± 0.007 (1.00) | 0.733 ± 0.011 (2.39) | 0.779 ± 0.003 (1.95) | **0.828 ± 0.003** (0.55) | 0.884 ± 0.020 (0.63) |
+| known K (uses K) | 0.818 | 0.801 | 0.907 | 0.870 | 0.906 |
+
+- **Rule 1 (one estimator for all): fails for both arms, on Cars make only.** `sil_pool_tol` is within one seed std of the reference on four
+  benchmarks (bars 0.798 / 0.778 / 0.786 / 0.847) and 0.061 below it on make (bar 0.790); `sil_pool` likewise, 0.042 below on make. By the
+  rule there is no single estimator, and step 1 is not run.
+- **Why make fails:** 19 of its 49 coarse classes have one subclass, and silhouette cannot return 1 unless it falls back to the gap statistic. Their
+  images per cluster are too low and pull the median down (m 23.6-28.2 per seed, true 38.5), so `sil_pool` over-estimates K in 93% of the scored
+  makes. This is the risk stated under "Known before the run".
+- **Rule 2 (gain, bold):** `sil_pool` beats the reference on CIFAR-100 (+0.036, bar 0.028) and Living-17 (+0.071, bar 0.026), where it equals the
+  known-K value; on Entity-30 it is +0.030 (bar 0.038: not resolved, seed std 0.019) and on Cars `maskcon_new` level. `sil_pool_tol` only on Living-17 (+0.029).
+- **The primary arm was the wrong choice of the two.** The classes that matter most are those whose own silhouette clearly prefers another K:
+  CIFAR-100 people (K-hat 20), trees and aquatic_mammals (2), Living-17 wolf (2), fox (3). No K near n_c / m is within 10% of their best
+  silhouette, so `sil_pool_tol` leaves them unchanged (people 0.29, trees 0.40, wolf 0.44), and `sil_pool` moves them (0.64, 0.69, 0.90).
+- **CIFAR-100:** every class gets K = 6 for 5 (as computed in advance), which still costs 0.08 against known K.
+- **`sil_pca50` reproduces the earlier runs** on all five (0.748, 0.727, 0.721, 0.778, 0.855), so the `select_k` refactor changed nothing.
+
+**Imbalance control** (rule 3; each coarse class keeps a random 30-100% of its train images; val unchanged):
+
+| val ACC own (K err) | Cars `maskcon_new` | CIFAR-100 |
+|---|---|---|
+| `sil_pca50` (per class) | 0.725 ± 0.031 (6.13) | 0.752 ± 0.011 (2.18) |
+| `sil_pool` | 0.753 ± 0.020 (5.71) | 0.754 ± 0.021 (1.60) |
+| `sil_pool_tol` | 0.781 ± 0.010 (4.04) | 0.785 ± 0.011 (1.57) |
+| the benchmark's estimator | `chain` 0.722 ± 0.043 (5.54) | `stability` 0.787 ± 0.022 (0.88) |
+
+- **Both arms are robust by the rule:** neither is below `sil_pca50` (Cars +0.028 / +0.056, CIFAR-100 +0.002 / +0.033; bars 0.062 and 0.042, so
+  none of these is a resolved gain either). Here the order of the two arms is reversed: the tolerance protects when n_c / m is wrong.
+- **The gain of `sil_pool` is gone:** from +0.059 / +0.107 over `sil_pca50` on the balanced benchmarks to +0.028 / +0.002. Its advantage depends on
+  balanced coarse classes, as stated in the assumption.
+- **`chain` also depends on the balance:** on Cars it falls from 0.812 to 0.722 and under-estimates K in 79% of the classes (bias -5.4), since a fixed
+  walk length reaches a fixed number of images. `stability` on CIFAR-100 is unaffected (0.787; 0.792 balanced).
+
+**Reading.** On the four benchmarks without single-subclass classes, one fixed rule (`sil_pool`) matches or beats estimators that were chosen per
+benchmark with val fine labels, and on Living-17 it closes the unknown-K gap. It does so through the benchmarks' equal subclass sizes: it fails
+where a class has one subclass (make) and loses its advantage when coarse classes are subsampled. Not decided here, and each would be a new spec:
+whether `sil_pool` enters ksub per benchmark by the existing per-benchmark rule (lowest K err: it would be chosen on Cars `maskcon_new`,
+Living-17 and Entity-30), and whether single-subclass classes can be handled.

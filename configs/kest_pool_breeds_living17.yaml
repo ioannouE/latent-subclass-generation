@@ -1,0 +1,15 @@
+# Pooled K-hat on frozen DINOv3-L, BREEDS Living-17 (17 / 68) (docs/EXPERIMENT_KSUB.md, "Pooled K-hat"; scripts/compare_k_estimators.py): one granularity for all
+# coarse classes (pooled_k, lsgen/eval/representation.py) against the per-class silhouette K-hat it starts from. Val only; rules fixed in the doc.
+#   CONFIG=configs/kest_pool_breeds_living17.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17
+backbone: dinov3_large
+crop: center_224
+report_dir: kest_pool_val
+seeds: [0, 1, 2]
+k_max: 60                       # search range, as every K estimator so far
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  sil_pca50: {}                                 # per class: the K-hat that pooling starts from
+  sil_pool: {criterion: pooled}                 # K_c = round(n_c / m), m = median over classes of images per cluster
+  sil_pool_tol: {criterion: pooled, tol: 0.1}   # primary: the K closest to n_c / m with silhouette within 10% of the class's best
+n_jobs: 9                       # one worker per (estimator, seed)

@@ -120,15 +120,35 @@ def gap_k(z, k_max=K_MAX, seed=0, n_ref=10):
     return next((i + 1 for i in range(len(gap) - 1) if gap[i] >= gap[i + 1] - s[i + 1]), len(gap))
 
 
+def silhouette_curve(z, k_max=K_MAX, seed=0):
+    """(K, silhouette of k-means with K clusters) for K = 2..k_max (silhouette is undefined at K = 1)."""
+    ks = np.arange(2, min(k_max, len(z) - 1) + 1)
+    return ks, np.array([silhouette_score(z, cluster(z, k, seed, n_init=3)) for k in ks])
+
+
 def select_k(z, k_max=K_MAX, seed=0, tol=0.0):
-    """Label-free K-hat: silhouette sweep over K = 2..k_max (silhouette is undefined at K = 1); the gap statistic, which can
-    return 1, decides if the best silhouette < SIL_MIN, i.e. when there is no evidence of more than one cluster. tol > 0 biases K-hat
-    upwards: the largest K whose silhouette is >= (1 - tol) x the best (under-estimating K is the costlier error for ksub)."""
-    ks = list(range(2, min(k_max, len(z) - 1) + 1))
-    sil = np.array([silhouette_score(z, cluster(z, k, seed, n_init=3)) for k in ks])
+    """Label-free K-hat: silhouette sweep over K = 2..k_max; the gap statistic, which can return 1, decides if the best silhouette < SIL_MIN,
+    i.e. when there is no evidence of more than one cluster. tol > 0 biases K-hat upwards: the largest K whose silhouette is
+    >= (1 - tol) x the best (under-estimating K is the costlier error for ksub)."""
+    ks, sil = silhouette_curve(z, k_max, seed)
     if sil.max() < SIL_MIN:
         return gap_k(z, k_max, seed)
-    return ks[int(np.flatnonzero(sil >= (1 - tol) * sil.max())[-1])] if tol else ks[int(np.argmax(sil))]
+    return int(ks[np.flatnonzero(sil >= (1 - tol) * sil.max())[-1]] if tol else ks[sil.argmax()])
+
+
+def pooled_k(zs, k_max=K_MAX, seed=0, tol=None):
+    """Label-free K-hat of all coarse classes at once, with one granularity for the dataset (docs/EXPERIMENT_KSUB.md, "Pooled K-hat"). zs: the
+    classes' cluster spaces. m = the median over classes of the images per cluster n_c / K-hat_c at select_k's K-hat. tol None: K_c =
+    round(n_c / m). tol: per class, the K closest to n_c / m among those whose silhouette is >= (1 - tol) x the class's best; a class
+    without evidence of more than one cluster (best silhouette < SIL_MIN) keeps its own K-hat. Assumes subclasses of similar size."""
+    curves = [silhouette_curve(z, k_max, seed) for z in zs]
+    own = np.array([ks[sil.argmax()] if sil.max() >= SIL_MIN else gap_k(z, k_max, seed) for z, (ks, sil) in zip(zs, curves)])
+    n = np.array([len(z) for z in zs])
+    target = n / np.median(n / own)
+    if tol is None:
+        return np.maximum(1, np.rint(target)).astype(int)
+    ok = [ks[sil >= (1 - tol) * sil.max()] for ks, sil in curves]
+    return np.array([a[np.abs(a - t).argmin()] if sil.max() >= SIL_MIN else k for a, t, k, (_, sil) in zip(ok, target, own, curves)])
 
 
 def stability_k(z, k_max=K_MAX, seed=0, n_splits=10):

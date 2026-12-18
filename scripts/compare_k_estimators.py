@@ -9,6 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 from joblib import Parallel, delayed
@@ -23,9 +24,14 @@ from lsgen.utils import REPO_ROOT, git_hash, load_config
 from train_geosub import load_features
 
 
-def run(name, params, seed, f, coarse, val_f, val_coarse, val_fine, classes, k_max):
+def run(name, params, seed, f, coarse, val_f, val_coarse, val_fine, classes, k_max, class_keep=None):
     """Per-class table of one estimator and seed: K-hat on train f, and the val ACC of k-means with it on train f (own_clusters: of SUSTAIN's
-    own clusters instead; same K-hat, PCA and seed, so the same partition)."""
+    own clusters instead; same K-hat, PCA and seed, so the same partition). class_keep (low, high): imbalance control, each coarse class keeps
+    a random share of its train images drawn from that range (by seed, so the same images for every estimator; coarse labels only)."""
+    if class_keep:
+        rng = np.random.default_rng(seed)
+        keep = torch.from_numpy(rng.uniform(size=len(f)) < rng.uniform(*class_keep, len(classes))[coarse.numpy()])
+        f, coarse = f[keep], coarse[keep]
     p = dict(params)
     own, k_max = p.pop("own_clusters", False), p.pop("k_max", k_max)
     k = estimate_k(f, coarse, len(classes), k_max, seed, **p)
@@ -51,7 +57,8 @@ def main():
     coarse = {s: torch.from_numpy(labels.make_id.loc[ids[s]].to_numpy()) for s in ids}
     val_fine = labels.fine_id.loc[ids["val"]].to_numpy()  # evaluation only
 
-    jobs = [delayed(run)(name, params, seed, feats["train"], coarse["train"], feats["val"], coarse["val"], val_fine, classes, cfg["k_max"])
+    jobs = [delayed(run)(name, params, seed, feats["train"], coarse["train"], feats["val"], coarse["val"], val_fine, classes, cfg["k_max"],
+                         cfg.get("class_keep"))
             for name, params in cfg["estimators"].items() for seed in cfg["seeds"]]
     per = pd.concat(Parallel(n_jobs=cfg["n_jobs"])(jobs)).assign(err=lambda d: (d.k - d.K_c).abs(), under=lambda d: d.k < d.K_c,
                                                                   bias=lambda d: d.k - d.K_c)
@@ -68,9 +75,10 @@ def main():
     seeds.to_csv(out / "summary.csv")
     per.to_csv(out / "per_class.csv", index=False)
     excl = exclusion_note(splits_dir, labels=cfg["labels"])
+    control = f"**Imbalance control:** each coarse class keeps a random share in {cfg['class_keep']} of its train images. " if cfg.get("class_keep") else ""
     (out / "summary.md").write_text(
         f"# Label-free K estimators on frozen {cfg['backbone']} ({cfg['labels']}, K-hat on train, ACC own on val)\n\n"
-        f"Provenance: git `{git_hash()}`, config `{args.config}`, seeds {cfg['seeds']}, k_max {cfg['k_max']} unless set per estimator. "
+        f"Provenance: git `{git_hash()}`, config `{args.config}`, seeds {cfg['seeds']}, k_max {cfg['k_max']} unless set per estimator. {control}"
         f"**Conflicting images excluded from every split:** {excl['excluded_conflicting_images']} ({excl['note']}).\n\n"
         "Mean ± std over seeds of means over classes with K_c >= 2. K err = mean |K-hat - K_c|; under = share of classes with K-hat < K_c; "
         "bias = mean K-hat - K_c; ACC own = Hungarian ACC of the val images' nearest k-means centroid (k-means with K-hat on train f), as ksub's "
