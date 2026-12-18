@@ -1,0 +1,15 @@
+# SUSTAIN (Love et al. 2004) on frozen DINOv3-L, Stanford Cars make (49 makes / 189) (docs/EXPERIMENT_CLUSTERING.md, "SUSTAIN";
+# scripts/compare_k_estimators.py). Seeds also set the image order. Val only; rule fixed before any result: see the doc.
+#   CONFIG=configs/kest_sustain_make.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh
+data_config: configs/data.yaml
+labels: make
+backbone: dinov3_large
+crop: bbox15_256
+report_dir: kest_sustain_make_val
+seeds: [0, 1, 2]
+k_max: 60                       # most clusters SUSTAIN may recruit (as the other estimators)
+estimators:                     # estimate_k arguments (lsgen/methods/repr/ksub/model.py); all fixed in advance
+  sustain: {criterion: sustain, own_clusters: true}                        # primary: fixed scale, its own clusters
+  sustain_kmeans: {criterion: sustain}                                     # its K-hat only, k-means readout
+  sustain_attention: {criterion: sustain, attention: true, own_clusters: true}  # learned scale (Eq. 13), as published
+n_jobs: 9                       # one worker per (estimator, seed)

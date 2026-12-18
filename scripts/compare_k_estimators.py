@@ -18,15 +18,19 @@ from lsgen.data.splits import load_split
 from lsgen.eval.report import exclusion_note
 from lsgen.eval.representation import hungarian_acc
 from lsgen.methods.repr.ksub.model import estimate_k, init_prototypes, soft_assign
+from lsgen.methods.sustain import sustain_fit
 from lsgen.utils import REPO_ROOT, git_hash, load_config
 from train_geosub import load_features
 
 
 def run(name, params, seed, f, coarse, val_f, val_coarse, val_fine, classes, k_max):
-    """Per-class table of one estimator and seed: K-hat on train f, and the val ACC of k-means with it on train f."""
+    """Per-class table of one estimator and seed: K-hat on train f, and the val ACC of k-means with it on train f (own_clusters: of SUSTAIN's
+    own clusters instead; same K-hat, PCA and seed, so the same partition)."""
     p = dict(params)
-    k = estimate_k(f, coarse, len(classes), p.pop("k_max", k_max), seed, **p)
-    mu = init_prototypes(f, coarse, k.tolist(), seed)
+    own, k_max = p.pop("own_clusters", False), p.pop("k_max", k_max)
+    k = estimate_k(f, coarse, len(classes), k_max, seed, **p)
+    fit = (lambda z, _, s: sustain_fit(z, k_max, s, p.get("attention", False))) if own else None
+    mu = init_prototypes(f, coarse, k.tolist(), seed, fit)
     assign = soft_assign(val_f, val_coarse, mu, k).argmax(1).numpy()
     c = val_coarse.numpy()
     acc = [hungarian_acc(val_fine[c == i], assign[c == i]) for i in range(len(classes))]
@@ -70,7 +74,7 @@ def main():
         f"**Conflicting images excluded from every split:** {excl['excluded_conflicting_images']} ({excl['note']}).\n\n"
         "Mean ± std over seeds of means over classes with K_c >= 2. K err = mean |K-hat - K_c|; under = share of classes with K-hat < K_c; "
         "bias = mean K-hat - K_c; ACC own = Hungarian ACC of the val images' nearest k-means centroid (k-means with K-hat on train f), as ksub's "
-        "frozen readout. Fine labels are used for scoring only.\n\n"
+        "frozen readout (own_clusters: the estimator's own clusters instead of k-means). Fine labels are used for scoring only.\n\n"
         f"Estimators: {json.dumps(cfg['estimators'])}\n\n{table.to_markdown()}\n\n"
         f"## Per class (mean over seeds): K-hat and ACC own\n\n{wide.round(3).to_markdown()}\n")
     print(table.to_markdown())

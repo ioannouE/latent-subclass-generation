@@ -81,3 +81,31 @@ are the frozen encoder's (`reports/repr_maskcon_new_diffusion/`). oK = oracle K 
   Per-class breakdown still to check (for geosub-L the gain came mostly from Cab).
 - Diffusion partitions are nearly seed-independent (ARI seeds 0.98 / 1.00 vs 0.87 / 0.92); ARI boot is level with k-means.
 - One seed: differences of about 0.02 are within noise.
+
+## SUSTAIN on frozen DINOv3-L (spec, 15 Dec 2026, before any result on data)
+Question: does a cognitive model that adds a cluster only when an image is surprising (SUSTAIN, Love, Medin & Gureckis, Psych. Review 2004) find the
+subclasses and their number? It is a baseline for unknown K, not a component of ksub. Training-free, coarse labels only.
+
+**Method** (`lsgen/methods/sustain.py`). The unsupervised form, within each coarse class on its PCA-50 (as every K estimator): the supervised form
+recruits only on a wrong label, and within one coarse class the label is never wrong. One pass over the images in random order: activation =
+exp(-lambda * city-block distance) to each cluster; if the best is < tau the image starts a new cluster, otherwise the winner moves towards it
+(published learning rate 0.0936). At most 60 clusters. Adaptations, all decided on synthetic blobs only:
+- The embedding is **one** stimulus dimension. With one dimension and one attention weight per PC (range-scaled), noisy PCs count as much as
+  informative ones, and K jumps from 1 to the cap on separated blobs.
+- Distances are in units of the class's mean pairwise distance, so one tau grid (0.2-0.8, step 0.025) serves every dataset. tau per class: best
+  silhouette (label-free, as `sil_pca50`).
+- lambda is **fixed** at 1 in the primary arm. Learned (Eq. 13), it runs away on blobs: tighter clusters raise lambda, which recruits more.
+
+Arms: `sustain` (primary, its own clusters), `sustain_kmeans` (only its K-hat, then k-means), `sustain_attention` (learned lambda, as published).
+Scored by `scripts/compare_k_estimators.py` on **val** (K err, under, bias, ACC own: val images to the nearest cluster mean of train f, cosine), seeds
+0-2 = image orders. Conflicting images excluded on every dataset (counts in each summary). Test is not used.
+
+References (same script, features and seeds; best val ACC own so far): Cars maskcon_new `chain` 0.812 +- 0.014, Cars make `chain` 0.794 +- 0.004,
+CIFAR-100 `stability` 0.792 +- 0.014, Living-17 `sil_full` 0.799 +- 0.013, Entity-30 `sil_pca50` 0.855 +- 0.008.
+**Rule, fixed now:** `sustain` is competitive on a dataset if its mean val ACC own is within one seed std (of the reference) of the reference; it goes to
+test, once, only where it beats the reference by more than 2 x the larger seed std.
+```
+python -m pytest -q tests/test_sustain.py tests/test_ksub.py
+for d in maskcon_new make cifar100 breeds_living17; do CONFIG=configs/kest_sustain_$d.yaml sbatch -p cpu --gres=none slurm/compare_k_estimators.sh; done
+CONFIG=configs/kest_sustain_breeds_entity30.yaml sbatch -p cpu --gres=none --mem=128G --time=24:00:00 slurm/compare_k_estimators.sh
+```

@@ -11,6 +11,7 @@ from lsgen.eval.clustering import eigengap_k, soft_clusters
 from lsgen.methods.exemplar import chain_k
 from lsgen.eval.representation import SIL_MIN, cluster_space, select_k, split_k, stability_k
 from lsgen.methods.geosub.model import GeoSub
+from lsgen.methods.sustain import sustain_k
 
 
 def head(dim, hidden):
@@ -43,7 +44,8 @@ def soft_prototypes(z, coarse, k_c, seed, soften=1.0):
     return F.normalize((group_weights(r, coarse, len(k_c)).T @ z).view(len(k_c), max(k_c), -1), dim=2), r
 
 
-CRITERIA = {"silhouette": select_k, "stability": stability_k, "eigengap": eigengap_k, "split": split_k, "chain": chain_k}  # label-free K-hat rules, (z, k_max, seed, **params)
+CRITERIA = {"silhouette": select_k, "stability": stability_k, "eigengap": eigengap_k, "split": split_k, "chain": chain_k,
+            "sustain": sustain_k}  # label-free K-hat rules, (z, k_max, seed, **params)
 
 
 def estimate_k(f, coarse, n_coarse, k_max, seed, criterion="silhouette", pcs=50, **params):
