@@ -2,7 +2,7 @@
 # except the K estimator (sil_pool, chosen on val) and k_max. Coarse labels only. Arms fixed in advance, no val choice: scored once on test,
 # primary ACC own against that benchmark's existing a2f test row; a difference counts above 2 x the larger seed std.
 #   CONFIG=configs/ksub_maskcon_new_pool.yaml sbatch slurm/train_ksub.sh
-#   CONFIG=configs/eval_repr_ksub_maskcon_new_pool_test.yaml sbatch -p cpu --gres=none -c 16 slurm/eval_representation.sh
+#   CONFIG=configs/eval_repr_ksub_maskcon_new_pool_test.yaml sbatch -p cpu --gres=none -c 16 --time=08:00:00 slurm/eval_representation.sh
 #   python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_pool.yaml
 data_config: configs/data.yaml
 labels: maskcon_new            # configs/labels.yaml: also picks the exclusion list

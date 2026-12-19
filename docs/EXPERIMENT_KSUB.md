@@ -1101,10 +1101,54 @@ From `reports/ksub_maskcon_new_chain_test/`, `reports/cifar100/ksub_a2f_test/`, 
 0.804 / 0.848), and the val frozen readout with `sil_pool` is 0.807 / 0.828 / 0.870 / 0.885. So: a gain on CIFAR-100 and Living-17, a gain or level
 on Entity-30, level on Cars.
 ```
-CONFIG=configs/ksub_maskcon_new_pool.yaml sbatch slurm/train_ksub.sh          # likewise cifar100, breeds_living17
+CONFIG=configs/ksub_maskcon_new_pool.yaml sbatch slurm/train_ksub.sh          # likewise breeds_living17
+CONFIG=configs/ksub_cifar100_pool.yaml sbatch --time=12:00:00 slurm/train_ksub.sh   # about 1 h 45 min per a2f seed
 CONFIG=configs/ksub_breeds_entity30_pool.yaml sbatch --mem=64G --time=12:00:00 slurm/train_ksub.sh
-CONFIG=configs/eval_repr_ksub_maskcon_new_pool_test.yaml sbatch -p cpu --gres=none -c 16 slurm/eval_representation.sh   # likewise cifar100
-CONFIG=configs/eval_repr_ksub_breeds_living17_pool_test.yaml sbatch -p cpu --gres=none -c 16 --mem=48G slurm/eval_representation.sh   # likewise breeds_entity30
+CONFIG=configs/eval_repr_ksub_maskcon_new_pool_test.yaml sbatch -p cpu --gres=none -c 16 --time=08:00:00 slurm/eval_representation.sh   # likewise cifar100
+CONFIG=configs/eval_repr_ksub_breeds_living17_pool_test.yaml sbatch -p cpu --gres=none -c 16 --time=08:00:00 --mem=48G slurm/eval_representation.sh   # likewise breeds_entity30
 python scripts/summarize_ksub.py --config configs/ksub_maskcon_new_pool.yaml   # likewise the other three
 ```
 Output: `reports/ksub_maskcon_new_pool_test/`, `reports/{cifar100,breeds_living17,breeds_entity30}/ksub_pool_test/`.
+
+### Result (19 Dec 2026; test, scored once): no benchmark below its existing row, rule 2 holds
+`reports/ksub_maskcon_new_pool_test/`, `reports/{cifar100,breeds_living17,breeds_entity30}/ksub_pool_test/`. Test, DINOv3-L, mean ± std of 3 seeds,
+macro over coarse classes. Conflicting images excluded on every benchmark (Cars 211, CIFAR-100 90, Living-17 1215, Entity-30 1312; per split in
+each summary). Training at git `2d99575`-dirty (CIFAR-100 `f3288e1`-dirty), R1-R5 at `f3288e1`-dirty.
+Jobs: training 519921 / 521739 / 519923 / 519924, R1-R5 519925 / 521740 / 522026 / 519928 (Cars / CIFAR-100 / Living-17 / Entity-30). Two reruns,
+no partial output used: CIFAR-100 training 519922 stopped on a full disk quota while writing seed 1 (all three seeds retrained in 521739), and the
+Living-17 R1-R5 job 519927 was lost to a node failure after 10 min.
+
+| | Cars `maskcon_new` | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|
+| existing `a2f` ACC own (K err) | 0.813 ± 0.007 (2.33) | 0.788 ± 0.017 (0.85) | 0.809 ± 0.012 (1.00) | 0.844 ± 0.020 (0.93) |
+| pooled `a2f` ACC own (K err) | 0.816 ± 0.014 (0.75) | **0.838 ± 0.002** (1.00) | **0.876 ± 0.008** (0.00) | **0.884 ± 0.020** (0.61) |
+| difference (bar = 2 x larger std) | +0.003 (0.028) | +0.049 (0.034) | +0.067 (0.024) | +0.040 (0.039) |
+| rule 1 | level | gain | gain | gain, at the bar |
+| pooled `frozen` ACC own (same K) | 0.790 ± 0.006 | 0.826 ± 0.003 | 0.862 ± 0.001 | 0.884 ± 0.016 |
+| `a2f` - `frozen`, pooled (bar) | +0.026 (0.028) | +0.012 (0.007) | +0.014 (0.016) | -0.000 (0.039) |
+| R2 ACC K-hat: existing / pooled `a2f` / `frozen` | 0.773 ± 0.023 / 0.754 ± 0.018 / 0.711 | 0.858 ± 0.008 / 0.875 ± 0.012 / 0.774 | 0.848 ± 0.010 / 0.856 ± 0.008 / 0.763 | 0.880 ± 0.012 / 0.896 ± 0.003 / 0.812 |
+| ACC oracle K: existing / pooled `a2f` | 0.830 ± 0.007 / 0.834 ± 0.019 | 0.886 ± 0.012 / 0.909 ± 0.007 | 0.877 ± 0.007 / 0.878 ± 0.008 | 0.891 ± 0.010 / 0.905 ± 0.004 |
+| ARI boot: existing / pooled `a2f` | 0.916 / 0.926 | 0.978 / 0.985 | 0.986 / 0.982 | 0.968 / 0.988 |
+
+**R2 ACC K-hat changed definition between the spec and this scoring** (`605d4ea`: the evaluator's K-hat search range went from 25 to 60). Every
+value above is on the new range; the existing rows are read from their tables as rescored by `scripts/rescore_repr.py` on 18-19 Dec. This moves
+one reference of the spec: Cars 0.701 -> 0.773 (the other three agree to three decimals). ACC own, the primary, does not depend on it.
+
+- **Rule 1.** Level on Cars, a gain on CIFAR-100 and Living-17, a gain on Entity-30 that clears the bar by 0.0005 (seed 1 has K err 0.00 and
+  0.906; the other two seeds 0.876 and 0.869), so on Entity-30 it should be read as "level to a gain". As expected in the spec on all four.
+- **Rule 2 holds:** pooled `a2f` is below the existing row on none of the four. One label-free rule (per-class silhouette K-hat, then one
+  median subclass size for the dataset) replaces `chain` / `stability` / `sil_full` / `stability` in the unknown-K row of these four benchmarks.
+  Cars make keeps `chain` (step 0).
+- **Rule 3, training.** At the same pooled K, `a2f` is above `frozen` on ACC own only on CIFAR-100 (+0.012, a small std); on Cars and Living-17
+  the difference is just under the bar, on Entity-30 it is zero. On the secondary R2 ACC K-hat, `a2f` is above `frozen` on all four
+  (+0.043 / +0.101 / +0.093 / +0.084), as in the existing rows.
+- **Where the gain comes from.** From the K of the readout, not from training: the pooled `frozen` row alone is 0.790 / 0.826 / 0.862 / 0.884
+  against 0.788 / 0.791 / 0.804 / 0.848 for `frozen` at the existing K-hat. The secondary columns of pooled against existing `a2f` are all within
+  the bar (the two differ in training only through K train = 2 x K-hat).
+- **K err is not what improves on CIFAR-100:** the pooled K is 6 for every class and seed (true 5; K err 1.00 against 0.85), yet ACC own is
+  higher: the existing K-hat under-splits four classes (aquatic mammals, food containers, small mammals, trees: K 2 to 2.7, ACC own 0.39 to
+  0.52), the pooled K over-splits every class by one. Living-17 gets K exactly right for every class and seed.
+
+**What can be claimed, and what not.** The row holds for benchmarks with subclasses of similar size: the rule assumes it, the imbalance control of
+step 0 removes the gain of plain pooling, and Cars make (19 of 49 makes with one subclass) fails it. The pooled arm (`sil_pool`, not the primary
+`sil_pool_tol`) and the four benchmarks were chosen with val fine labels after step 0; test was scored once, with nothing changed afterwards.

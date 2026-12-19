@@ -1,5 +1,5 @@
 # R1-R5 on test, scored once (fit on train) for configs/ksub_cifar100_pool.yaml; frozen = dinov3_large.
-#   CONFIG=configs/eval_repr_ksub_cifar100_pool_test.yaml sbatch -p cpu --gres=none -c 16 slurm/eval_representation.sh
+#   CONFIG=configs/eval_repr_ksub_cifar100_pool_test.yaml sbatch -p cpu --gres=none -c 16 --time=08:00:00 slurm/eval_representation.sh
 data_config: configs/data_cifar100.yaml
 labels: cifar100
 report_dir: ksub_pool_test  # = report_dir in configs/ksub_cifar100_pool.yaml
