@@ -1,0 +1,25 @@
+# Where frozen DINOv3-L, ksub with known K and ksub with unknown K fail on BREEDS Entity-30 test (scripts/ksub_failures.py;
+# docs/EXPERIMENT_BREEDS.md, milestone 5). Run (CPU):
+#   CONFIG=configs/ksub_failures_breeds_entity30.yaml sbatch slurm/ksub_failures.sh
+data_config: configs/data_breeds_entity30.yaml
+labels: breeds_entity30
+crop: center_224                  # test images <derived_root>/center_224/<id>.png; feature dirs <stem>_224
+out_dir: ksub_failures            # under reports_root (reports/breeds_entity30)
+selection: >-
+  Known K: cifar_best (the val choice). Unknown K (estimator stability, the val choice): a2f (2 x K-hat training, frozen K-hat readout) and
+  a1 (K-hat training, K-hat re-estimated on trained z). References: frozen DINOv3-L k-means with K_c and with the same K-hat. All runs were
+  fixed before this analysis; nothing is chosen here.
+seeds: [0, 1, 2]
+references: [DINOv3-L known K, DINOv3-L unknown K]   # the first is the reference of every change and category
+runs:   # name: {clusters: <derived_root>/ksub_clusters/<clusters>_s<seed>.csv, features: <derived_root>/features/<features>_<size>/}
+  DINOv3-L known K: {clusters: ksub_frozen_large, features: dinov3_large}
+  DINOv3-L unknown K: {clusters: ksub_frozen_large_khat, features: dinov3_large}
+  ksub known K: {clusters: ksub_cifar_best_large, features: "ksub_cifar_best_large_s{seed}"}
+  ksub a2f: {clusters: ksub_a2f_large_khat, features: "ksub_a2f_large_khat_s{seed}"}
+  ksub a1: {clusters: ksub_a1_large_khat, features: "ksub_a1_large_khat_s{seed}"}
+k: 20
+max_panels: 30
+n_contingency: 4
+n_pairs: 4
+n_cards: 12
+n_images: 6

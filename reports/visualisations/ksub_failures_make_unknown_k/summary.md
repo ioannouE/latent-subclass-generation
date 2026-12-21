@@ -1,6 +1,6 @@
 # ksub failures on test: make
 
-Written at git `ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty` from `configs/ksub_failures_make_unknown_k.yaml`; seeds [0, 1, 2]. **154 conflicting images ({'train': 59, 'val': 8, 'test': 87})
+Written at git `22a53a7e7d86880f5b694eecfad7db4f59aa8742-dirty` from `configs/ksub_failures_make_unknown_k.yaml`; seeds [0, 1, 2]. **154 conflicting images ({'train': 59, 'val': 8, 'test': 87})
 are excluded from every split.** Runs (cluster file stem / feature stem): `DINOv3-L k-means K-hat (a2f)` = ksub_frozen_make_large_a2f / dinov3_large; `DINOv3-L k-means K-hat (a1)` = ksub_frozen_make_large_oversplit / dinov3_large; `ksub a2f` = ksub_a2f_make_large_a2f / ksub_a2f_make_large_a2f_s{seed}; `ksub a1` = ksub_a1_make_large_oversplit / ksub_a1_make_large_oversplit_s{seed}. Unknown K (K_c never read): a1 (configs/ksub_make_oversplit.yaml: silhouette K-hat, readout k_max 25) and a2f (configs/ksub_make_a2f.yaml: sil_pca50, k_max 60, frozen K-hat readout). The two use different K estimators, so each has its own frozen DINOv3-L reference (k-means with that K-hat); changes and categories are against a2f's (the first). Nothing is chosen here.
 
 Matched share = share of a subclass's test images in its Hungarian-matched own cluster; failed = < 0.5. Category against

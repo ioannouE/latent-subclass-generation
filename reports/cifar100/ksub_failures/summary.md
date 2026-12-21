@@ -1,6 +1,6 @@
 # ksub failures on test: cifar100
 
-Written at git `ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty` from `configs/ksub_failures_cifar100.yaml`; seeds [0, 1, 2]. **90 conflicting images ({'train': 68, 'val': 5, 'test': 17})
+Written at git `24861c45cccda90232ab00d21dbe1f744a502a77-dirty` from `configs/ksub_failures_cifar100.yaml`; seeds [0, 1, 2]. **90 conflicting images ({'train': 68, 'val': 5, 'test': 17})
 are excluded from every split.** Runs (cluster file stem / feature stem): `DINOv3-L k-means` = ksub_frozen_large / dinov3_large; `ksub sub_var_coarse01` = ksub_sub_var_coarse01_large / ksub_sub_var_coarse01_large_s{seed}; `ksub sub_var` = ksub_sub_var_large / ksub_sub_var_large_s{seed}; `ksub sub_var b1280` = ksub_sub_var_large_b1280 / ksub_sub_var_large_b1280_s{seed}; `ksub sub_var_coarse01 re-cluster` = ksub_sub_var_coarse01_large_recluster / ksub_sub_var_coarse01_large_recluster_s{seed}. ksub runs: the four ksub runs with the highest test ACC own. All were scored on test with settings fixed in advance and are not ranked; they are picked here for diagnosis only, not model selection. Reference: frozen DINOv3-L clustered with K_c by k-means (diffusion maps were not run on CIFAR-100).
 
 Matched share = share of a subclass's test images in its Hungarian-matched own cluster; failed = < 0.5. Category against

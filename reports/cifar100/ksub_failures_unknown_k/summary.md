@@ -1,6 +1,6 @@
 # ksub failures on test: cifar100
 
-Written at git `ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty` from `configs/ksub_failures_cifar100_unknown_k.yaml`; seeds [0, 1, 2]. **90 conflicting images ({'train': 68, 'val': 5, 'test': 17})
+Written at git `24861c45cccda90232ab00d21dbe1f744a502a77-dirty` from `configs/ksub_failures_cifar100_unknown_k.yaml`; seeds [0, 1, 2]. **90 conflicting images ({'train': 68, 'val': 5, 'test': 17})
 are excluded from every split.** Runs (cluster file stem / feature stem): `DINOv3-L k-means K-hat` = ksub_frozen_large_kest / dinov3_large; `ksub a1` = ksub_a1_large_kest / ksub_a1_large_kest_s{seed}; `ksub a2f` = ksub_a2f_large_merge / ksub_a2f_large_merge_s{seed}. Unknown K (K_c never read): a1 (the val choice, plug-in K-hat for training, re-estimated readout; configs/ksub_cifar100_kest_test.yaml) and a2f (2 x K-hat training, frozen K-hat readout; configs/ksub_cifar100_a2f_test.yaml). K estimator stability, k_max 60. Reference: frozen DINOv3-L, k-means with the same K-hat on train features, nearest centroid (identical in both configs). Nothing is chosen here.
 
 Matched share = share of a subclass's test images in its Hungarian-matched own cluster; failed = < 0.5. Category against

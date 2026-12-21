@@ -1,0 +1,341 @@
+run,make_id,fine_id,n,matched,merged,top_share,partner,partner_n,ref,ref2,category,seeds,coarse_name,K_c,fine_name,partner_name
+DINOv3-L known K,0,0,45,0.8444444444444444,0.0,0.8444444444444444,1,12,0.8444444444444444,0.8444444444444444,ok,0.84 0.84 0.84,salamander,4,"common newt, Triturus vulgaris",eft
+DINOv3-L known K,0,1,50,0.7600000000000001,0.0,0.7600000000000001,0,3,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,salamander,4,eft,"common newt, Triturus vulgaris"
+DINOv3-L known K,0,2,50,0.94,0.0,0.94,0,1,0.94,0.94,ok,0.94 0.94 0.94,salamander,4,"spotted salamander, Ambystoma maculatum","common newt, Triturus vulgaris"
+DINOv3-L known K,0,3,50,0.98,0.0,0.98,0,3,0.98,0.98,ok,0.98 0.98 0.98,salamander,4,"axolotl, mud puppy, Ambystoma mexicanum","common newt, Triturus vulgaris"
+DINOv3-L known K,1,4,50,0.98,0.0,0.98,5,7,0.98,0.98,ok,0.98 0.98 0.98,turtle,4,"loggerhead, loggerhead turtle, Caretta caretta","leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea"
+DINOv3-L known K,1,5,50,0.7799999999999999,0.0,0.7799999999999999,4,1,0.7799999999999999,0.7799999999999999,ok,0.78 0.78 0.78,turtle,4,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea","loggerhead, loggerhead turtle, Caretta caretta"
+DINOv3-L known K,1,6,47,0.9148936170212766,0.0,0.9148936170212766,7,14,0.9148936170212766,0.9148936170212766,ok,0.91 0.91 0.91,turtle,4,mud turtle,"box turtle, box tortoise"
+DINOv3-L known K,1,7,50,0.7200000000000001,0.0,0.7200000000000001,6,3,0.7200000000000001,0.7200000000000001,ok,0.72 0.72 0.72,turtle,4,"box turtle, box tortoise",mud turtle
+DINOv3-L known K,2,8,50,0.96,0.0,0.96,-1,0,0.96,0.88,ok,0.96 0.96 0.96,lizard,4,banded gecko,
+DINOv3-L known K,2,9,50,1.0,0.0,1.0,10,11,1.0,0.88,ok,1.00 1.00 1.00,lizard,4,"whiptail, whiptail lizard",alligator lizard
+DINOv3-L known K,2,10,50,0.7799999999999999,0.0,0.7799999999999999,-1,0,0.7799999999999999,0.7600000000000001,ok,0.78 0.78 0.78,lizard,4,alligator lizard,
+DINOv3-L known K,2,11,50,0.96,0.0,0.96,-1,0,0.96,0.94,ok,0.96 0.96 0.96,lizard,4,"African chameleon, Chamaeleo chamaeleon",
+DINOv3-L known K,3,12,49,1.0,0.0,1.0,15,1,1.0,1.0,ok,1.00 1.00 1.00,"snake, serpent, ophidian",4,"garter snake, grass snake",sea snake
+DINOv3-L known K,3,13,49,0.8367346938775512,0.0,0.8367346938775512,15,16,0.8367346938775512,0.7551020408163266,ok,0.84 0.84 0.84,"snake, serpent, ophidian",4,"night snake, Hypsiglena torquata",sea snake
+DINOv3-L known K,3,14,50,0.96,0.0,0.96,13,8,0.96,0.96,ok,0.96 0.96 0.96,"snake, serpent, ophidian",4,"boa constrictor, Constrictor constrictor","night snake, Hypsiglena torquata"
+DINOv3-L known K,3,15,49,0.6326530612244898,0.0,0.6326530612244898,-1,0,0.6326530612244898,0.5306122448979592,ok,0.63 0.63 0.63,"snake, serpent, ophidian",4,sea snake,
+DINOv3-L known K,4,16,41,0.9024390243902439,0.0,0.9024390243902439,17,6,0.9024390243902439,0.9024390243902439,ok,0.90 0.90 0.90,spider,4,"black and gold garden spider, Argiope aurantia","garden spider, Aranea diademata"
+DINOv3-L known K,4,17,43,0.8372093023255814,0.0,0.8372093023255814,16,3,0.8372093023255814,0.8604651162790699,ok,0.84 0.84 0.84,spider,4,"garden spider, Aranea diademata","black and gold garden spider, Argiope aurantia"
+DINOv3-L known K,4,18,48,0.9791666666666666,0.0,0.9791666666666666,19,1,0.9791666666666666,1.0,ok,0.98 0.98 0.98,spider,4,tarantula,"wolf spider, hunting spider"
+DINOv3-L known K,4,19,49,0.8979591836734694,0.0,0.8979591836734694,16,1,0.8979591836734694,0.0,ok,0.90 0.90 0.90,spider,4,"wolf spider, hunting spider","black and gold garden spider, Argiope aurantia"
+DINOv3-L known K,5,20,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,grouse,4,black grouse,
+DINOv3-L known K,5,21,50,0.88,0.0,0.88,20,1,0.88,0.58,ok,0.88 0.88 0.88,grouse,4,ptarmigan,black grouse
+DINOv3-L known K,5,22,50,1.0,0.0,1.0,21,6,1.0,0.88,ok,1.00 1.00 1.00,grouse,4,"ruffed grouse, partridge, Bonasa umbellus",ptarmigan
+DINOv3-L known K,5,23,50,0.98,0.0,0.98,20,1,0.98,0.94,ok,0.98 0.98 0.98,grouse,4,"prairie chicken, prairie grouse, prairie fowl",black grouse
+DINOv3-L known K,6,24,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"African grey, African gray, Psittacus erithacus",
+DINOv3-L known K,6,25,50,1.0,0.0,1.0,27,2,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,macaw,lorikeet
+DINOv3-L known K,6,26,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",
+DINOv3-L known K,6,27,50,0.96,0.0,0.96,-1,0,0.96,0.96,ok,0.96 0.96 0.96,parrot,4,lorikeet,
+DINOv3-L known K,7,28,49,0.9183673469387755,0.0,0.9183673469387755,29,1,0.9183673469387755,0.9183673469387755,ok,0.92 0.92 0.92,crab,4,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+DINOv3-L known K,7,29,49,0.9591836734693877,0.0,0.9591836734693877,30,18,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,crab,4,"rock crab, Cancer irroratus",fiddler crab
+DINOv3-L known K,7,30,49,0.6122448979591837,0.0,0.6122448979591837,-1,0,0.6122448979591837,0.6122448979591837,ok,0.61 0.61 0.61,crab,4,fiddler crab,
+DINOv3-L known K,7,31,49,0.9183673469387755,0.0,0.9183673469387755,28,2,0.9183673469387755,0.9183673469387755,ok,0.92 0.92 0.92,crab,4,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+DINOv3-L known K,8,32,50,0.98,0.0,0.98,33,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,"Pekinese, Pekingese, Peke",papillon
+DINOv3-L known K,8,33,50,0.98,0.0,0.98,32,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,papillon,"Pekinese, Pekingese, Peke"
+DINOv3-L known K,8,34,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,"dog, domestic dog, Canis familiaris",4,"bloodhound, sleuthhound",
+DINOv3-L known K,8,35,50,1.0,0.0,1.0,34,3,1.0,1.0,ok,1.00 1.00 1.00,"dog, domestic dog, Canis familiaris",4,Great Pyrenees,"bloodhound, sleuthhound"
+DINOv3-L known K,9,36,48,0.9166666666666666,0.0,0.9166666666666666,38,11,0.9166666666666666,0.0,ok,0.92 0.92 0.92,wolf,4,"timber wolf, grey wolf, gray wolf, Canis lupus","red wolf, maned wolf, Canis rufus, Canis niger"
+DINOv3-L known K,9,37,50,0.94,0.0,0.94,36,2,0.94,0.9866666666666667,ok,0.94 0.94 0.94,wolf,4,"white wolf, Arctic wolf, Canis lupus tundrarum","timber wolf, grey wolf, gray wolf, Canis lupus"
+DINOv3-L known K,9,38,47,0.48936170212765956,0.0,0.48936170212765956,39,3,0.48936170212765956,0.5460992907801419,shared,0.49 0.49 0.49,wolf,4,"red wolf, maned wolf, Canis rufus, Canis niger","coyote, prairie wolf, brush wolf, Canis latrans"
+DINOv3-L known K,9,39,45,0.8888888888888888,0.0,0.8888888888888888,38,13,0.8888888888888888,0.3037037037037037,ok,0.89 0.89 0.89,wolf,4,"coyote, prairie wolf, brush wolf, Canis latrans","red wolf, maned wolf, Canis rufus, Canis niger"
+DINOv3-L known K,10,40,41,0.7317073170731708,0.0,0.7317073170731708,41,14,0.7317073170731708,0.8780487804878049,ok,0.73 0.73 0.73,fox,4,"red fox, Vulpes vulpes","kit fox, Vulpes macrotis"
+DINOv3-L known K,10,41,40,0.55,0.0,0.55,40,6,0.55,0.0,ok,0.55 0.55 0.55,fox,4,"kit fox, Vulpes macrotis","red fox, Vulpes vulpes"
+DINOv3-L known K,10,42,50,0.98,0.0,0.98,41,1,0.98,0.98,ok,0.98 0.98 0.98,fox,4,"Arctic fox, white fox, Alopex lagopus","kit fox, Vulpes macrotis"
+DINOv3-L known K,10,43,46,0.8695652173913043,0.0,0.8695652173913043,40,5,0.8695652173913043,0.8695652173913043,ok,0.87 0.87 0.87,fox,4,"grey fox, gray fox, Urocyon cinereoargenteus","red fox, Vulpes vulpes"
+DINOv3-L known K,11,44,50,0.26,1.0,0.6999999999999998,47,40,0.26,0.3133333333333333,shared,0.26 0.26 0.26,"domestic cat, house cat, Felis domesticus, Felis catus",4,tiger cat,Egyptian cat
+DINOv3-L known K,11,45,50,0.98,0.0,0.98,47,3,0.98,0.9666666666666667,ok,0.98 0.98 0.98,"domestic cat, house cat, Felis domesticus, Felis catus",4,Persian cat,Egyptian cat
+DINOv3-L known K,11,46,50,0.98,0.0,0.98,47,7,0.98,0.98,ok,0.98 0.98 0.98,"domestic cat, house cat, Felis domesticus, Felis catus",4,"Siamese cat, Siamese",Egyptian cat
+DINOv3-L known K,11,47,50,0.8000000000000002,1.0,0.8000000000000002,44,35,0.8000000000000002,0.6533333333333333,ok,0.80 0.80 0.80,"domestic cat, house cat, Felis domesticus, Felis catus",4,Egyptian cat,tiger cat
+DINOv3-L known K,12,48,49,0.9591836734693877,0.0,0.9591836734693877,51,3,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,bear,4,"brown bear, bruin, Ursus arctos","sloth bear, Melursus ursinus, Ursus ursinus"
+DINOv3-L known K,12,49,50,0.96,0.0,0.96,51,6,0.96,0.96,ok,0.96 0.96 0.96,bear,4,"American black bear, black bear, Ursus americanus, Euarctos americanus","sloth bear, Melursus ursinus, Ursus ursinus"
+DINOv3-L known K,12,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,bear,4,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",
+DINOv3-L known K,12,51,50,0.82,0.0,0.82,49,1,0.82,0.82,ok,0.82 0.82 0.82,bear,4,"sloth bear, Melursus ursinus, Ursus ursinus","American black bear, black bear, Ursus americanus, Euarctos americanus"
+DINOv3-L known K,13,52,50,0.88,0.0,0.88,54,10,0.88,0.88,ok,0.88 0.88 0.88,beetle,4,"ground beetle, carabid beetle",dung beetle
+DINOv3-L known K,13,53,50,0.98,0.0,0.98,52,3,0.98,0.98,ok,0.98 0.98 0.98,beetle,4,"long-horned beetle, longicorn, longicorn beetle","ground beetle, carabid beetle"
+DINOv3-L known K,13,54,50,0.7600000000000001,0.0,0.7600000000000001,-1,0,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,beetle,4,dung beetle,
+DINOv3-L known K,13,55,50,0.94,0.0,0.94,52,3,0.94,0.94,ok,0.94 0.94 0.94,beetle,4,rhinoceros beetle,"ground beetle, carabid beetle"
+DINOv3-L known K,14,56,50,0.5933333333333334,0.0,0.5933333333333334,-1,0,0.5933333333333334,0.5466666666666667,ok,0.64 0.50 0.64,butterfly,4,admiral,
+DINOv3-L known K,14,57,50,0.98,0.0,0.98,-1,0,0.98,0.9066666666666666,ok,0.98 0.98 0.98,butterfly,4,"ringlet, ringlet butterfly",
+DINOv3-L known K,14,58,50,1.0,1.0,1.0,59,49,1.0,0.9866666666666667,ok,1.00 1.00 1.00,butterfly,4,cabbage butterfly,"sulphur butterfly, sulfur butterfly"
+DINOv3-L known K,14,59,49,0.0,1.0,1.0,58,50,0.0,0.6666666666666666,shared,0.00 0.00 0.00,butterfly,4,"sulphur butterfly, sulfur butterfly",cabbage butterfly
+DINOv3-L known K,15,60,50,0.94,0.0,0.94,63,1,0.94,0.94,ok,0.94 0.94 0.94,ape,4,"orangutan, orang, orangutang, Pongo pygmaeus","gibbon, Hylobates lar"
+DINOv3-L known K,15,61,50,0.92,0.0,0.92,60,1,0.92,0.92,ok,0.92 0.92 0.92,ape,4,"gorilla, Gorilla gorilla","orangutan, orang, orangutang, Pongo pygmaeus"
+DINOv3-L known K,15,62,50,0.96,0.0,0.96,61,4,0.96,0.96,ok,0.96 0.96 0.96,ape,4,"chimpanzee, chimp, Pan troglodytes","gorilla, Gorilla gorilla"
+DINOv3-L known K,15,63,50,0.96,0.0,0.96,60,1,0.96,0.96,ok,0.96 0.96 0.96,ape,4,"gibbon, Hylobates lar","orangutan, orang, orangutang, Pongo pygmaeus"
+DINOv3-L known K,16,64,49,0.8979591836734694,0.0,0.8979591836734694,66,3,0.8979591836734694,0.41496598639455784,ok,0.90 0.90 0.90,monkey,4,marmoset,"titi, titi monkey"
+DINOv3-L known K,16,65,49,0.9795918367346937,1.0,0.9795918367346937,66,29,0.9795918367346937,0.7755102040816326,ok,0.98 0.98 0.98,monkey,4,"howler monkey, howler","titi, titi monkey"
+DINOv3-L known K,16,66,50,0.32,1.0,0.58,65,48,0.32,0.54,shared,0.32 0.32 0.32,monkey,4,"titi, titi monkey","howler monkey, howler"
+DINOv3-L known K,16,67,44,0.7045454545454546,0.0,0.7045454545454546,66,2,0.7045454545454546,0.3106060606060606,ok,0.70 0.70 0.70,monkey,4,"spider monkey, Ateles geoffroyi","titi, titi monkey"
+DINOv3-L unknown K,0,0,45,0.8444444444444444,0.0,0.8444444444444444,1,12,0.8444444444444444,0.8444444444444444,ok,0.84 0.84 0.84,salamander,4,"common newt, Triturus vulgaris",eft
+DINOv3-L unknown K,0,1,50,0.7600000000000001,0.0,0.7600000000000001,0,3,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,salamander,4,eft,"common newt, Triturus vulgaris"
+DINOv3-L unknown K,0,2,50,0.94,0.0,0.94,0,1,0.94,0.94,ok,0.94 0.94 0.94,salamander,4,"spotted salamander, Ambystoma maculatum","common newt, Triturus vulgaris"
+DINOv3-L unknown K,0,3,50,0.98,0.0,0.98,0,3,0.98,0.98,ok,0.98 0.98 0.98,salamander,4,"axolotl, mud puppy, Ambystoma mexicanum","common newt, Triturus vulgaris"
+DINOv3-L unknown K,1,4,50,0.98,0.0,0.98,5,7,0.98,0.98,ok,0.98 0.98 0.98,turtle,4,"loggerhead, loggerhead turtle, Caretta caretta","leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea"
+DINOv3-L unknown K,1,5,50,0.7799999999999999,0.0,0.7799999999999999,4,1,0.7799999999999999,0.7799999999999999,ok,0.78 0.78 0.78,turtle,4,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea","loggerhead, loggerhead turtle, Caretta caretta"
+DINOv3-L unknown K,1,6,47,0.9148936170212766,0.0,0.9148936170212766,7,14,0.9148936170212766,0.9148936170212766,ok,0.91 0.91 0.91,turtle,4,mud turtle,"box turtle, box tortoise"
+DINOv3-L unknown K,1,7,50,0.7200000000000001,0.0,0.7200000000000001,6,3,0.7200000000000001,0.7200000000000001,ok,0.72 0.72 0.72,turtle,4,"box turtle, box tortoise",mud turtle
+DINOv3-L unknown K,2,8,50,0.88,0.0,0.88,-1,0,0.96,0.88,ok,0.88 0.88 0.88,lizard,4,banded gecko,
+DINOv3-L unknown K,2,9,50,0.88,0.0,0.88,10,3,1.0,0.88,ok,0.88 0.88 0.88,lizard,4,"whiptail, whiptail lizard",alligator lizard
+DINOv3-L unknown K,2,10,50,0.7600000000000001,0.0,0.7600000000000001,-1,0,0.7799999999999999,0.7600000000000001,ok,0.76 0.76 0.76,lizard,4,alligator lizard,
+DINOv3-L unknown K,2,11,50,0.94,0.0,0.94,-1,0,0.96,0.94,ok,0.94 0.94 0.94,lizard,4,"African chameleon, Chamaeleo chamaeleon",
+DINOv3-L unknown K,3,12,49,1.0,0.0,1.0,13,1,1.0,1.0,ok,1.00 1.00 1.00,"snake, serpent, ophidian",4,"garter snake, grass snake","night snake, Hypsiglena torquata"
+DINOv3-L unknown K,3,13,49,0.7551020408163266,0.0,0.7551020408163266,14,2,0.8367346938775512,0.7551020408163266,ok,0.76 0.76 0.76,"snake, serpent, ophidian",4,"night snake, Hypsiglena torquata","boa constrictor, Constrictor constrictor"
+DINOv3-L unknown K,3,14,50,0.96,0.0,0.96,13,7,0.96,0.96,ok,0.96 0.96 0.96,"snake, serpent, ophidian",4,"boa constrictor, Constrictor constrictor","night snake, Hypsiglena torquata"
+DINOv3-L unknown K,3,15,49,0.5306122448979592,0.0,0.5306122448979592,13,4,0.6326530612244898,0.5306122448979592,ok,0.53 0.53 0.53,"snake, serpent, ophidian",4,sea snake,"night snake, Hypsiglena torquata"
+DINOv3-L unknown K,4,16,41,0.9024390243902439,0.0,0.9024390243902439,17,6,0.9024390243902439,0.9024390243902439,ok,0.90 0.90 0.90,spider,4,"black and gold garden spider, Argiope aurantia","garden spider, Aranea diademata"
+DINOv3-L unknown K,4,17,43,0.8604651162790699,0.0,0.8604651162790699,16,3,0.8372093023255814,0.8604651162790699,ok,0.86 0.86 0.86,spider,4,"garden spider, Aranea diademata","black and gold garden spider, Argiope aurantia"
+DINOv3-L unknown K,4,18,48,1.0,1.0,1.0,19,45,0.9791666666666666,1.0,ok,1.00 1.00 1.00,spider,4,tarantula,"wolf spider, hunting spider"
+DINOv3-L unknown K,4,19,49,0.0,1.0,0.9183673469387755,18,48,0.8979591836734694,0.0,run only,0.00 0.00 0.00,spider,4,"wolf spider, hunting spider",tarantula
+DINOv3-L unknown K,5,20,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,grouse,4,black grouse,
+DINOv3-L unknown K,5,21,50,0.58,0.0,0.58,20,1,0.88,0.58,ok,0.86 0.44 0.44,grouse,4,ptarmigan,black grouse
+DINOv3-L unknown K,5,22,50,0.88,0.0,0.88,20,2,1.0,0.88,ok,0.88 0.88 0.88,grouse,4,"ruffed grouse, partridge, Bonasa umbellus",black grouse
+DINOv3-L unknown K,5,23,50,0.94,0.0,0.94,-1,0,0.98,0.94,ok,0.94 0.94 0.94,grouse,4,"prairie chicken, prairie grouse, prairie fowl",
+DINOv3-L unknown K,6,24,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"African grey, African gray, Psittacus erithacus",
+DINOv3-L unknown K,6,25,50,1.0,0.0,1.0,27,2,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,macaw,lorikeet
+DINOv3-L unknown K,6,26,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",
+DINOv3-L unknown K,6,27,50,0.96,0.0,0.96,-1,0,0.96,0.96,ok,0.96 0.96 0.96,parrot,4,lorikeet,
+DINOv3-L unknown K,7,28,49,0.9183673469387755,0.0,0.9183673469387755,29,1,0.9183673469387755,0.9183673469387755,ok,0.92 0.92 0.92,crab,4,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+DINOv3-L unknown K,7,29,49,0.9591836734693877,0.0,0.9591836734693877,30,18,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,crab,4,"rock crab, Cancer irroratus",fiddler crab
+DINOv3-L unknown K,7,30,49,0.6122448979591837,0.0,0.6122448979591837,-1,0,0.6122448979591837,0.6122448979591837,ok,0.61 0.61 0.61,crab,4,fiddler crab,
+DINOv3-L unknown K,7,31,49,0.9183673469387755,0.0,0.9183673469387755,28,2,0.9183673469387755,0.9183673469387755,ok,0.92 0.92 0.92,crab,4,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+DINOv3-L unknown K,8,32,50,0.98,0.0,0.98,33,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,"Pekinese, Pekingese, Peke",papillon
+DINOv3-L unknown K,8,33,50,0.98,0.0,0.98,32,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,papillon,"Pekinese, Pekingese, Peke"
+DINOv3-L unknown K,8,34,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,"dog, domestic dog, Canis familiaris",4,"bloodhound, sleuthhound",
+DINOv3-L unknown K,8,35,50,1.0,0.0,1.0,34,3,1.0,1.0,ok,1.00 1.00 1.00,"dog, domestic dog, Canis familiaris",4,Great Pyrenees,"bloodhound, sleuthhound"
+DINOv3-L unknown K,9,36,48,0.0,1.0,0.9097222222222223,37,50,0.9166666666666666,0.0,run only,0.00 0.00 0.00,wolf,4,"timber wolf, grey wolf, gray wolf, Canis lupus","white wolf, Arctic wolf, Canis lupus tundrarum"
+DINOv3-L unknown K,9,37,50,0.9866666666666667,0.6666666666666666,0.9866666666666667,36,46,0.94,0.9866666666666667,ok,1.00 0.96 1.00,wolf,4,"white wolf, Arctic wolf, Canis lupus tundrarum","timber wolf, grey wolf, gray wolf, Canis lupus"
+DINOv3-L unknown K,9,38,47,0.5460992907801419,0.0,0.5460992907801419,39,3,0.48936170212765956,0.5460992907801419,fixed,0.55 0.53 0.55,wolf,4,"red wolf, maned wolf, Canis rufus, Canis niger","coyote, prairie wolf, brush wolf, Canis latrans"
+DINOv3-L unknown K,9,39,45,0.3037037037037037,1.0,0.9259259259259259,37,50,0.8888888888888888,0.3037037037037037,run only,0.00 0.91 0.00,wolf,4,"coyote, prairie wolf, brush wolf, Canis latrans","white wolf, Arctic wolf, Canis lupus tundrarum"
+DINOv3-L unknown K,10,40,41,0.8780487804878049,1.0,0.8780487804878049,41,36,0.7317073170731708,0.8780487804878049,ok,0.88 0.88 0.88,fox,4,"red fox, Vulpes vulpes","kit fox, Vulpes macrotis"
+DINOv3-L unknown K,10,41,40,0.0,1.0,0.9,40,36,0.55,0.0,run only,0.00 0.00 0.00,fox,4,"kit fox, Vulpes macrotis","red fox, Vulpes vulpes"
+DINOv3-L unknown K,10,42,50,0.98,0.0,0.98,41,1,0.98,0.98,ok,0.98 0.98 0.98,fox,4,"Arctic fox, white fox, Alopex lagopus","kit fox, Vulpes macrotis"
+DINOv3-L unknown K,10,43,46,0.8695652173913043,0.0,0.8695652173913043,40,5,0.8695652173913043,0.8695652173913043,ok,0.87 0.87 0.87,fox,4,"grey fox, gray fox, Urocyon cinereoargenteus","red fox, Vulpes vulpes"
+DINOv3-L unknown K,11,44,50,0.3133333333333333,0.6666666666666666,0.6066666666666666,47,40,0.26,0.3133333333333333,shared,0.26 0.26 0.42,"domestic cat, house cat, Felis domesticus, Felis catus",4,tiger cat,Egyptian cat
+DINOv3-L unknown K,11,45,50,0.9666666666666667,0.0,0.9666666666666667,47,3,0.98,0.9666666666666667,ok,0.98 0.98 0.94,"domestic cat, house cat, Felis domesticus, Felis catus",4,Persian cat,Egyptian cat
+DINOv3-L unknown K,11,46,50,0.98,0.0,0.98,47,7,0.98,0.98,ok,0.98 0.98 0.98,"domestic cat, house cat, Felis domesticus, Felis catus",4,"Siamese cat, Siamese",Egyptian cat
+DINOv3-L unknown K,11,47,50,0.6533333333333333,0.6666666666666666,0.6533333333333333,44,35,0.8000000000000002,0.6533333333333333,ok,0.80 0.80 0.36,"domestic cat, house cat, Felis domesticus, Felis catus",4,Egyptian cat,tiger cat
+DINOv3-L unknown K,12,48,49,0.9591836734693877,0.0,0.9591836734693877,51,3,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,bear,4,"brown bear, bruin, Ursus arctos","sloth bear, Melursus ursinus, Ursus ursinus"
+DINOv3-L unknown K,12,49,50,0.96,0.0,0.96,51,6,0.96,0.96,ok,0.96 0.96 0.96,bear,4,"American black bear, black bear, Ursus americanus, Euarctos americanus","sloth bear, Melursus ursinus, Ursus ursinus"
+DINOv3-L unknown K,12,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,bear,4,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",
+DINOv3-L unknown K,12,51,50,0.82,0.0,0.82,49,1,0.82,0.82,ok,0.82 0.82 0.82,bear,4,"sloth bear, Melursus ursinus, Ursus ursinus","American black bear, black bear, Ursus americanus, Euarctos americanus"
+DINOv3-L unknown K,13,52,50,0.88,0.0,0.88,54,10,0.88,0.88,ok,0.88 0.88 0.88,beetle,4,"ground beetle, carabid beetle",dung beetle
+DINOv3-L unknown K,13,53,50,0.98,0.0,0.98,52,3,0.98,0.98,ok,0.98 0.98 0.98,beetle,4,"long-horned beetle, longicorn, longicorn beetle","ground beetle, carabid beetle"
+DINOv3-L unknown K,13,54,50,0.7600000000000001,0.0,0.7600000000000001,-1,0,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,beetle,4,dung beetle,
+DINOv3-L unknown K,13,55,50,0.94,0.0,0.94,52,3,0.94,0.94,ok,0.94 0.94 0.94,beetle,4,rhinoceros beetle,"ground beetle, carabid beetle"
+DINOv3-L unknown K,14,56,50,0.5466666666666667,0.0,0.5466666666666667,-1,0,0.5933333333333334,0.5466666666666667,ok,0.64 0.50 0.50,butterfly,4,admiral,
+DINOv3-L unknown K,14,57,50,0.9066666666666666,0.0,0.9066666666666666,-1,0,0.98,0.9066666666666666,ok,0.98 0.98 0.76,butterfly,4,"ringlet, ringlet butterfly",
+DINOv3-L unknown K,14,58,50,0.9866666666666667,0.3333333333333333,0.9866666666666667,59,49,1.0,0.9866666666666667,ok,1.00 0.98 0.98,butterfly,4,cabbage butterfly,"sulphur butterfly, sulfur butterfly"
+DINOv3-L unknown K,14,59,49,0.6666666666666666,0.3333333333333333,1.0,58,50,0.0,0.6666666666666666,fixed,0.00 1.00 1.00,butterfly,4,"sulphur butterfly, sulfur butterfly",cabbage butterfly
+DINOv3-L unknown K,15,60,50,0.94,0.0,0.94,63,1,0.94,0.94,ok,0.94 0.94 0.94,ape,4,"orangutan, orang, orangutang, Pongo pygmaeus","gibbon, Hylobates lar"
+DINOv3-L unknown K,15,61,50,0.92,0.0,0.92,60,1,0.92,0.92,ok,0.92 0.92 0.92,ape,4,"gorilla, Gorilla gorilla","orangutan, orang, orangutang, Pongo pygmaeus"
+DINOv3-L unknown K,15,62,50,0.96,0.0,0.96,61,4,0.96,0.96,ok,0.96 0.96 0.96,ape,4,"chimpanzee, chimp, Pan troglodytes","gorilla, Gorilla gorilla"
+DINOv3-L unknown K,15,63,50,0.96,0.0,0.96,60,1,0.96,0.96,ok,0.96 0.96 0.96,ape,4,"gibbon, Hylobates lar","orangutan, orang, orangutang, Pongo pygmaeus"
+DINOv3-L unknown K,16,64,49,0.41496598639455784,0.0,0.41496598639455784,-1,0,0.8979591836734694,0.41496598639455784,run only,0.41 0.43 0.41,monkey,4,marmoset,
+DINOv3-L unknown K,16,65,49,0.7755102040816326,0.0,0.7755102040816326,67,1,0.9795918367346937,0.7755102040816326,ok,0.78 0.78 0.78,monkey,4,"howler monkey, howler","spider monkey, Ateles geoffroyi"
+DINOv3-L unknown K,16,66,50,0.54,0.0,0.54,-1,0,0.32,0.54,fixed,0.54 0.54 0.54,monkey,4,"titi, titi monkey",
+DINOv3-L unknown K,16,67,44,0.3106060606060606,0.0,0.3106060606060606,-1,0,0.7045454545454546,0.3106060606060606,run only,0.30 0.32 0.32,monkey,4,"spider monkey, Ateles geoffroyi",
+ksub a1,0,0,45,0.762962962962963,0.0,0.762962962962963,1,11,0.8444444444444444,0.8444444444444444,ok,0.76 0.78 0.76,salamander,4,"common newt, Triturus vulgaris",eft
+ksub a1,0,1,50,0.7666666666666666,0.0,0.7666666666666666,0,3,0.7600000000000001,0.7600000000000001,ok,0.76 0.78 0.76,salamander,4,eft,"common newt, Triturus vulgaris"
+ksub a1,0,2,50,0.94,0.0,0.94,0,3,0.94,0.94,ok,0.94 0.94 0.94,salamander,4,"spotted salamander, Ambystoma maculatum","common newt, Triturus vulgaris"
+ksub a1,0,3,50,1.0,0.0,1.0,0,5,0.98,0.98,ok,1.00 1.00 1.00,salamander,4,"axolotl, mud puppy, Ambystoma mexicanum","common newt, Triturus vulgaris"
+ksub a1,1,4,50,0.92,0.0,0.92,5,6,0.98,0.98,ok,0.92 0.92 0.92,turtle,4,"loggerhead, loggerhead turtle, Caretta caretta","leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea"
+ksub a1,1,5,50,0.8333333333333334,0.0,0.8333333333333334,4,4,0.7799999999999999,0.7799999999999999,ok,0.82 0.82 0.86,turtle,4,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea","loggerhead, loggerhead turtle, Caretta caretta"
+ksub a1,1,6,47,0.8652482269503546,0.0,0.8652482269503546,7,4,0.9148936170212766,0.9148936170212766,ok,0.83 0.89 0.87,turtle,4,mud turtle,"box turtle, box tortoise"
+ksub a1,1,7,50,0.9066666666666667,0.0,0.9066666666666667,6,7,0.7200000000000001,0.7200000000000001,ok,0.92 0.90 0.90,turtle,4,"box turtle, box tortoise",mud turtle
+ksub a1,2,8,50,0.9,0.0,0.9,-1,0,0.96,0.88,ok,0.86 1.00 0.84,lizard,4,banded gecko,
+ksub a1,2,9,50,0.9,0.0,0.9,10,2,1.0,0.88,ok,0.90 0.92 0.88,lizard,4,"whiptail, whiptail lizard",alligator lizard
+ksub a1,2,10,50,0.7666666666666666,0.0,0.7666666666666666,-1,0,0.7799999999999999,0.7600000000000001,ok,0.74 0.78 0.78,lizard,4,alligator lizard,
+ksub a1,2,11,50,0.94,0.0,0.94,-1,0,0.96,0.94,ok,0.96 0.92 0.94,lizard,4,"African chameleon, Chamaeleo chamaeleon",
+ksub a1,3,12,49,1.0,0.0,1.0,15,1,1.0,1.0,ok,1.00 1.00 1.00,"snake, serpent, ophidian",4,"garter snake, grass snake",sea snake
+ksub a1,3,13,49,0.7619047619047619,0.0,0.7619047619047619,15,20,0.8367346938775512,0.7551020408163266,ok,0.90 0.67 0.71,"snake, serpent, ophidian",4,"night snake, Hypsiglena torquata",sea snake
+ksub a1,3,14,50,0.92,0.0,0.92,13,4,0.96,0.96,ok,0.92 0.92 0.92,"snake, serpent, ophidian",4,"boa constrictor, Constrictor constrictor","night snake, Hypsiglena torquata"
+ksub a1,3,15,49,0.673469387755102,0.0,0.673469387755102,13,1,0.6326530612244898,0.5306122448979592,ok,0.57 0.51 0.94,"snake, serpent, ophidian",4,sea snake,"night snake, Hypsiglena torquata"
+ksub a1,4,16,41,0.926829268292683,0.0,0.926829268292683,17,6,0.9024390243902439,0.9024390243902439,ok,0.93 0.93 0.93,spider,4,"black and gold garden spider, Argiope aurantia","garden spider, Aranea diademata"
+ksub a1,4,17,43,0.8759689922480621,0.0,0.8759689922480621,19,5,0.8372093023255814,0.8604651162790699,ok,0.86 0.88 0.88,spider,4,"garden spider, Aranea diademata","wolf spider, hunting spider"
+ksub a1,4,18,48,1.0,1.0,1.0,19,44,0.9791666666666666,1.0,ok,1.00 1.00 1.00,spider,4,tarantula,"wolf spider, hunting spider"
+ksub a1,4,19,49,0.0,1.0,0.8979591836734694,18,48,0.8979591836734694,0.0,run only,0.00 0.00 0.00,spider,4,"wolf spider, hunting spider",tarantula
+ksub a1,5,20,50,0.8533333333333334,0.0,0.8533333333333334,-1,0,0.86,0.86,ok,0.86 0.84 0.86,grouse,4,black grouse,
+ksub a1,5,21,50,0.86,0.0,0.86,20,1,0.88,0.58,ok,0.78 0.90 0.90,grouse,4,ptarmigan,black grouse
+ksub a1,5,22,50,0.8666666666666667,0.0,0.8666666666666667,20,2,1.0,0.88,ok,0.88 0.86 0.86,grouse,4,"ruffed grouse, partridge, Bonasa umbellus",black grouse
+ksub a1,5,23,50,0.94,0.0,0.94,-1,0,0.98,0.94,ok,0.94 0.94 0.94,grouse,4,"prairie chicken, prairie grouse, prairie fowl",
+ksub a1,6,24,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"African grey, African gray, Psittacus erithacus",
+ksub a1,6,25,50,1.0,0.0,1.0,27,2,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,macaw,lorikeet
+ksub a1,6,26,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",
+ksub a1,6,27,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.96,0.96,ok,0.96 0.96 1.00,parrot,4,lorikeet,
+ksub a1,7,28,49,0.8775510204081632,0.0,0.8775510204081632,29,3,0.9183673469387755,0.9183673469387755,ok,0.88 0.88 0.88,crab,4,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+ksub a1,7,29,49,0.870748299319728,0.0,0.870748299319728,30,18,0.9591836734693877,0.9591836734693877,ok,0.90 0.84 0.88,crab,4,"rock crab, Cancer irroratus",fiddler crab
+ksub a1,7,30,49,0.6462585034013606,0.0,0.6462585034013606,-1,0,0.6122448979591837,0.6122448979591837,ok,0.63 0.63 0.67,crab,4,fiddler crab,
+ksub a1,7,31,49,0.9251700680272109,0.0,0.9251700680272109,28,2,0.9183673469387755,0.9183673469387755,ok,0.94 0.92 0.92,crab,4,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+ksub a1,8,32,50,0.98,0.0,0.98,33,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,"Pekinese, Pekingese, Peke",papillon
+ksub a1,8,33,50,0.98,0.0,0.98,32,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,papillon,"Pekinese, Pekingese, Peke"
+ksub a1,8,34,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.92,0.92,ok,0.98 0.96 0.98,"dog, domestic dog, Canis familiaris",4,"bloodhound, sleuthhound",
+ksub a1,8,35,50,0.9933333333333333,0.0,0.9933333333333333,34,1,1.0,1.0,ok,1.00 1.00 0.98,"dog, domestic dog, Canis familiaris",4,Great Pyrenees,"bloodhound, sleuthhound"
+ksub a1,9,36,48,0.5972222222222222,1.0,0.9166666666666666,37,50,0.9166666666666666,0.0,ok,0.00 0.83 0.96,wolf,4,"timber wolf, grey wolf, gray wolf, Canis lupus","white wolf, Arctic wolf, Canis lupus tundrarum"
+ksub a1,9,37,50,0.66,0.6666666666666666,0.9199999999999999,36,46,0.94,0.9866666666666667,ok,1.00 0.98 0.00,wolf,4,"white wolf, Arctic wolf, Canis lupus tundrarum","timber wolf, grey wolf, gray wolf, Canis lupus"
+ksub a1,9,38,47,0.5319148936170213,0.0,0.5319148936170213,39,6,0.48936170212765956,0.5460992907801419,fixed,0.57 0.49 0.53,wolf,4,"red wolf, maned wolf, Canis rufus, Canis niger","coyote, prairie wolf, brush wolf, Canis latrans"
+ksub a1,9,39,45,0.0,1.0,0.8962962962962964,37,50,0.8888888888888888,0.3037037037037037,run only,0.00 0.00 0.00,wolf,4,"coyote, prairie wolf, brush wolf, Canis latrans","white wolf, Arctic wolf, Canis lupus tundrarum"
+ksub a1,10,40,41,0.0,1.0,0.8536585365853658,41,36,0.7317073170731708,0.8780487804878049,run only,0.00 0.00 0.00,fox,4,"red fox, Vulpes vulpes","kit fox, Vulpes macrotis"
+ksub a1,10,41,40,0.9,1.0,0.9,40,35,0.55,0.0,ok,0.90 0.90 0.90,fox,4,"kit fox, Vulpes macrotis","red fox, Vulpes vulpes"
+ksub a1,10,42,50,1.0,0.0,1.0,43,2,0.98,0.98,ok,1.00 1.00 1.00,fox,4,"Arctic fox, white fox, Alopex lagopus","grey fox, gray fox, Urocyon cinereoargenteus"
+ksub a1,10,43,46,0.8550724637681159,0.0,0.8550724637681159,40,6,0.8695652173913043,0.8695652173913043,ok,0.85 0.87 0.85,fox,4,"grey fox, gray fox, Urocyon cinereoargenteus","red fox, Vulpes vulpes"
+ksub a1,11,44,50,0.5066666666666667,0.3333333333333333,0.52,47,14,0.26,0.3133333333333333,fixed,0.52 0.44 0.56,"domestic cat, house cat, Felis domesticus, Felis catus",4,tiger cat,Egyptian cat
+ksub a1,11,45,50,0.9066666666666667,0.0,0.9066666666666667,44,4,0.98,0.9666666666666667,ok,0.90 0.90 0.92,"domestic cat, house cat, Felis domesticus, Felis catus",4,Persian cat,tiger cat
+ksub a1,11,46,50,1.0,0.0,1.0,45,5,0.98,0.98,ok,1.00 1.00 1.00,"domestic cat, house cat, Felis domesticus, Felis catus",4,"Siamese cat, Siamese",Persian cat
+ksub a1,11,47,50,0.6266666666666666,0.3333333333333333,0.6266666666666666,44,20,0.8000000000000002,0.6533333333333333,ok,0.64 0.66 0.58,"domestic cat, house cat, Felis domesticus, Felis catus",4,Egyptian cat,tiger cat
+ksub a1,12,48,49,0.9591836734693877,0.0,0.9591836734693877,51,3,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,bear,4,"brown bear, bruin, Ursus arctos","sloth bear, Melursus ursinus, Ursus ursinus"
+ksub a1,12,49,50,0.9666666666666667,0.0,0.9666666666666667,51,8,0.96,0.96,ok,0.98 0.96 0.96,bear,4,"American black bear, black bear, Ursus americanus, Euarctos americanus","sloth bear, Melursus ursinus, Ursus ursinus"
+ksub a1,12,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,bear,4,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",
+ksub a1,12,51,50,0.7733333333333334,0.0,0.7733333333333334,-1,0,0.82,0.82,ok,0.78 0.76 0.78,bear,4,"sloth bear, Melursus ursinus, Ursus ursinus",
+ksub a1,13,52,50,0.9133333333333334,0.0,0.9133333333333334,54,6,0.88,0.88,ok,0.92 0.92 0.90,beetle,4,"ground beetle, carabid beetle",dung beetle
+ksub a1,13,53,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.98,0.98,ok,0.98 0.98 0.96,beetle,4,"long-horned beetle, longicorn, longicorn beetle",
+ksub a1,13,54,50,0.84,0.0,0.84,52,1,0.7600000000000001,0.7600000000000001,ok,0.82 0.86 0.84,beetle,4,dung beetle,"ground beetle, carabid beetle"
+ksub a1,13,55,50,0.9733333333333333,0.0,0.9733333333333333,52,3,0.94,0.94,ok,0.98 0.98 0.96,beetle,4,rhinoceros beetle,"ground beetle, carabid beetle"
+ksub a1,14,56,50,0.7866666666666666,0.0,0.7866666666666666,57,1,0.5933333333333334,0.5466666666666667,ok,0.64 0.86 0.86,butterfly,4,admiral,"ringlet, ringlet butterfly"
+ksub a1,14,57,50,0.98,0.0,0.98,-1,0,0.98,0.9066666666666666,ok,0.98 0.98 0.98,butterfly,4,"ringlet, ringlet butterfly",
+ksub a1,14,58,50,0.96,0.3333333333333333,0.96,59,27,1.0,0.9866666666666667,ok,0.96 0.94 0.98,butterfly,4,cabbage butterfly,"sulphur butterfly, sulfur butterfly"
+ksub a1,14,59,49,0.7959183673469387,0.3333333333333333,0.8299319727891156,58,48,0.0,0.6666666666666666,fixed,0.45 0.96 0.98,butterfly,4,"sulphur butterfly, sulfur butterfly",cabbage butterfly
+ksub a1,15,60,50,0.94,0.0,0.94,63,1,0.94,0.94,ok,0.94 0.94 0.94,ape,4,"orangutan, orang, orangutang, Pongo pygmaeus","gibbon, Hylobates lar"
+ksub a1,15,61,50,0.92,0.0,0.92,60,1,0.92,0.92,ok,0.92 0.92 0.92,ape,4,"gorilla, Gorilla gorilla","orangutan, orang, orangutang, Pongo pygmaeus"
+ksub a1,15,62,50,0.9666666666666667,0.0,0.9666666666666667,61,4,0.96,0.96,ok,0.96 0.98 0.96,ape,4,"chimpanzee, chimp, Pan troglodytes","gorilla, Gorilla gorilla"
+ksub a1,15,63,50,0.9666666666666667,0.0,0.9666666666666667,60,1,0.96,0.96,ok,0.98 0.96 0.96,ape,4,"gibbon, Hylobates lar","orangutan, orang, orangutang, Pongo pygmaeus"
+ksub a1,16,64,49,0.4421768707482993,0.3333333333333333,0.46258503401360546,67,7,0.8979591836734694,0.41496598639455784,run only,0.53 0.39 0.41,monkey,4,marmoset,"spider monkey, Ateles geoffroyi"
+ksub a1,16,65,49,0.945578231292517,0.0,0.945578231292517,67,2,0.9795918367346937,0.7755102040816326,ok,1.00 0.96 0.88,monkey,4,"howler monkey, howler","spider monkey, Ateles geoffroyi"
+ksub a1,16,66,50,0.92,0.3333333333333333,0.92,67,9,0.32,0.54,fixed,0.92 0.92 0.92,monkey,4,"titi, titi monkey","spider monkey, Ateles geoffroyi"
+ksub a1,16,67,44,0.5606060606060607,0.0,0.5606060606060607,64,19,0.7045454545454546,0.3106060606060606,ok,0.59 0.61 0.48,monkey,4,"spider monkey, Ateles geoffroyi",marmoset
+ksub a2f,0,0,45,0.7999999999999999,0.0,0.7999999999999999,1,13,0.8444444444444444,0.8444444444444444,ok,0.80 0.82 0.78,salamander,4,"common newt, Triturus vulgaris",eft
+ksub a2f,0,1,50,0.7333333333333334,0.0,0.7333333333333334,0,3,0.7600000000000001,0.7600000000000001,ok,0.72 0.72 0.76,salamander,4,eft,"common newt, Triturus vulgaris"
+ksub a2f,0,2,50,0.94,0.0,0.94,0,2,0.94,0.94,ok,0.94 0.94 0.94,salamander,4,"spotted salamander, Ambystoma maculatum","common newt, Triturus vulgaris"
+ksub a2f,0,3,50,0.98,0.0,0.98,0,4,0.98,0.98,ok,0.98 1.00 0.96,salamander,4,"axolotl, mud puppy, Ambystoma mexicanum","common newt, Triturus vulgaris"
+ksub a2f,1,4,50,0.94,0.0,0.94,5,6,0.98,0.98,ok,0.94 0.94 0.94,turtle,4,"loggerhead, loggerhead turtle, Caretta caretta","leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea"
+ksub a2f,1,5,50,0.8266666666666667,0.0,0.8266666666666667,4,3,0.7799999999999999,0.7799999999999999,ok,0.82 0.84 0.82,turtle,4,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea","loggerhead, loggerhead turtle, Caretta caretta"
+ksub a2f,1,6,47,0.9361702127659575,0.0,0.9361702127659575,7,8,0.9148936170212766,0.9148936170212766,ok,0.94 0.94 0.94,turtle,4,mud turtle,"box turtle, box tortoise"
+ksub a2f,1,7,50,0.7266666666666667,0.0,0.7266666666666667,6,2,0.7200000000000001,0.7200000000000001,ok,0.84 0.56 0.78,turtle,4,"box turtle, box tortoise",mud turtle
+ksub a2f,2,8,50,0.8466666666666667,0.0,0.8466666666666667,-1,0,0.96,0.88,ok,0.88 0.82 0.84,lizard,4,banded gecko,
+ksub a2f,2,9,50,0.8933333333333334,0.0,0.8933333333333334,10,2,1.0,0.88,ok,0.88 0.90 0.90,lizard,4,"whiptail, whiptail lizard",alligator lizard
+ksub a2f,2,10,50,0.7466666666666667,0.0,0.7466666666666667,-1,0,0.7799999999999999,0.7600000000000001,ok,0.72 0.76 0.76,lizard,4,alligator lizard,
+ksub a2f,2,11,50,0.92,0.0,0.92,-1,0,0.96,0.94,ok,0.92 0.92 0.92,lizard,4,"African chameleon, Chamaeleo chamaeleon",
+ksub a2f,3,12,49,0.9659863945578232,0.0,0.9659863945578232,15,1,1.0,1.0,ok,0.94 0.98 0.98,"snake, serpent, ophidian",4,"garter snake, grass snake",sea snake
+ksub a2f,3,13,49,0.7687074829931974,0.0,0.7687074829931974,14,5,0.8367346938775512,0.7551020408163266,ok,0.88 0.71 0.71,"snake, serpent, ophidian",4,"night snake, Hypsiglena torquata","boa constrictor, Constrictor constrictor"
+ksub a2f,3,14,50,0.9066666666666667,0.0,0.9066666666666667,13,1,0.96,0.96,ok,0.90 0.90 0.92,"snake, serpent, ophidian",4,"boa constrictor, Constrictor constrictor","night snake, Hypsiglena torquata"
+ksub a2f,3,15,49,0.564625850340136,0.0,0.564625850340136,13,5,0.6326530612244898,0.5306122448979592,ok,0.55 0.57 0.57,"snake, serpent, ophidian",4,sea snake,"night snake, Hypsiglena torquata"
+ksub a2f,4,16,41,0.9512195121951219,0.0,0.9512195121951219,17,9,0.9024390243902439,0.9024390243902439,ok,0.95 0.95 0.95,spider,4,"black and gold garden spider, Argiope aurantia","garden spider, Aranea diademata"
+ksub a2f,4,17,43,0.0,1.0,0.8062015503875969,19,48,0.8372093023255814,0.8604651162790699,run only,0.00 0.00 0.00,spider,4,"garden spider, Aranea diademata","wolf spider, hunting spider"
+ksub a2f,4,18,48,0.9791666666666666,0.0,0.9791666666666666,-1,0,0.9791666666666666,1.0,ok,0.98 0.98 0.98,spider,4,tarantula,
+ksub a2f,4,19,49,0.9727891156462585,1.0,0.9727891156462585,17,34,0.8979591836734694,0.0,ok,0.98 0.98 0.96,spider,4,"wolf spider, hunting spider","garden spider, Aranea diademata"
+ksub a2f,5,20,50,0.7733333333333334,0.0,0.7733333333333334,22,4,0.86,0.86,ok,0.90 0.56 0.86,grouse,4,black grouse,"ruffed grouse, partridge, Bonasa umbellus"
+ksub a2f,5,21,50,0.5933333333333334,0.0,0.5933333333333334,20,1,0.88,0.58,ok,0.86 0.52 0.40,grouse,4,ptarmigan,black grouse
+ksub a2f,5,22,50,0.7733333333333333,0.0,0.7733333333333333,20,2,1.0,0.88,ok,0.62 0.86 0.84,grouse,4,"ruffed grouse, partridge, Bonasa umbellus",black grouse
+ksub a2f,5,23,50,0.9333333333333332,0.0,0.9333333333333332,21,1,0.98,0.94,ok,0.92 0.94 0.94,grouse,4,"prairie chicken, prairie grouse, prairie fowl",ptarmigan
+ksub a2f,6,24,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"African grey, African gray, Psittacus erithacus",
+ksub a2f,6,25,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,macaw,
+ksub a2f,6,26,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",
+ksub a2f,6,27,50,0.98,0.0,0.98,-1,0,0.96,0.96,ok,1.00 0.96 0.98,parrot,4,lorikeet,
+ksub a2f,7,28,49,0.8775510204081632,0.0,0.8775510204081632,31,2,0.9183673469387755,0.9183673469387755,ok,0.88 0.88 0.88,crab,4,"Dungeness crab, Cancer magister","king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica"
+ksub a2f,7,29,49,0.945578231292517,0.0,0.945578231292517,30,19,0.9591836734693877,0.9591836734693877,ok,0.96 0.92 0.96,crab,4,"rock crab, Cancer irroratus",fiddler crab
+ksub a2f,7,30,49,0.6122448979591837,0.0,0.6122448979591837,-1,0,0.6122448979591837,0.6122448979591837,ok,0.61 0.61 0.61,crab,4,fiddler crab,
+ksub a2f,7,31,49,0.891156462585034,0.0,0.891156462585034,28,2,0.9183673469387755,0.9183673469387755,ok,0.90 0.88 0.90,crab,4,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+ksub a2f,8,32,50,0.98,0.0,0.98,33,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,"Pekinese, Pekingese, Peke",papillon
+ksub a2f,8,33,50,0.9666666666666667,0.0,0.9666666666666667,32,1,0.98,0.98,ok,0.98 0.98 0.94,"dog, domestic dog, Canis familiaris",4,papillon,"Pekinese, Pekingese, Peke"
+ksub a2f,8,34,50,0.9733333333333333,0.0,0.9733333333333333,35,1,0.92,0.92,ok,0.98 0.96 0.98,"dog, domestic dog, Canis familiaris",4,"bloodhound, sleuthhound",Great Pyrenees
+ksub a2f,8,35,50,0.98,0.0,0.98,34,1,1.0,1.0,ok,0.98 1.00 0.96,"dog, domestic dog, Canis familiaris",4,Great Pyrenees,"bloodhound, sleuthhound"
+ksub a2f,9,36,48,0.888888888888889,1.0,0.888888888888889,38,31,0.9166666666666666,0.0,ok,0.96 0.77 0.94,wolf,4,"timber wolf, grey wolf, gray wolf, Canis lupus","red wolf, maned wolf, Canis rufus, Canis niger"
+ksub a2f,9,37,50,0.9466666666666667,0.6666666666666666,0.9466666666666667,39,39,0.94,0.9866666666666667,ok,0.92 0.96 0.96,wolf,4,"white wolf, Arctic wolf, Canis lupus tundrarum","coyote, prairie wolf, brush wolf, Canis latrans"
+ksub a2f,9,38,47,0.0,1.0,0.6595744680851063,36,46,0.48936170212765956,0.5460992907801419,shared,0.00 0.00 0.00,wolf,4,"red wolf, maned wolf, Canis rufus, Canis niger","timber wolf, grey wolf, gray wolf, Canis lupus"
+ksub a2f,9,39,45,0.2740740740740741,0.6666666666666666,0.8518518518518517,37,46,0.8888888888888888,0.3037037037037037,run only,0.00 0.82 0.00,wolf,4,"coyote, prairie wolf, brush wolf, Canis latrans","white wolf, Arctic wolf, Canis lupus tundrarum"
+ksub a2f,10,40,41,0.0,1.0,0.8536585365853658,41,36,0.7317073170731708,0.8780487804878049,run only,0.00 0.00 0.00,fox,4,"red fox, Vulpes vulpes","kit fox, Vulpes macrotis"
+ksub a2f,10,41,40,0.9,1.0,0.9,40,35,0.55,0.0,ok,0.90 0.90 0.90,fox,4,"kit fox, Vulpes macrotis","red fox, Vulpes vulpes"
+ksub a2f,10,42,50,1.0,0.0,1.0,43,2,0.98,0.98,ok,1.00 1.00 1.00,fox,4,"Arctic fox, white fox, Alopex lagopus","grey fox, gray fox, Urocyon cinereoargenteus"
+ksub a2f,10,43,46,0.8550724637681159,0.0,0.8550724637681159,40,6,0.8695652173913043,0.8695652173913043,ok,0.85 0.87 0.85,fox,4,"grey fox, gray fox, Urocyon cinereoargenteus","red fox, Vulpes vulpes"
+ksub a2f,11,44,50,0.5266666666666667,0.3333333333333333,0.5266666666666667,47,21,0.26,0.3133333333333333,fixed,0.54 0.50 0.54,"domestic cat, house cat, Felis domesticus, Felis catus",4,tiger cat,Egyptian cat
+ksub a2f,11,45,50,0.8066666666666666,0.0,0.8066666666666666,44,2,0.98,0.9666666666666667,ok,0.96 0.90 0.56,"domestic cat, house cat, Felis domesticus, Felis catus",4,Persian cat,tiger cat
+ksub a2f,11,46,50,0.9866666666666667,0.0,0.9866666666666667,47,3,0.98,0.98,ok,0.98 1.00 0.98,"domestic cat, house cat, Felis domesticus, Felis catus",4,"Siamese cat, Siamese",Egyptian cat
+ksub a2f,11,47,50,0.46,0.3333333333333333,0.5066666666666667,44,21,0.8000000000000002,0.6533333333333333,run only,0.52 0.54 0.32,"domestic cat, house cat, Felis domesticus, Felis catus",4,Egyptian cat,tiger cat
+ksub a2f,12,48,49,0.9591836734693877,0.0,0.9591836734693877,51,2,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,bear,4,"brown bear, bruin, Ursus arctos","sloth bear, Melursus ursinus, Ursus ursinus"
+ksub a2f,12,49,50,0.9199999999999999,0.0,0.9199999999999999,51,6,0.96,0.96,ok,0.94 0.92 0.90,bear,4,"American black bear, black bear, Ursus americanus, Euarctos americanus","sloth bear, Melursus ursinus, Ursus ursinus"
+ksub a2f,12,50,50,0.98,0.0,0.98,51,1,0.98,0.98,ok,0.98 0.98 0.98,bear,4,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus","sloth bear, Melursus ursinus, Ursus ursinus"
+ksub a2f,12,51,50,0.82,0.0,0.82,49,2,0.82,0.82,ok,0.82 0.84 0.80,bear,4,"sloth bear, Melursus ursinus, Ursus ursinus","American black bear, black bear, Ursus americanus, Euarctos americanus"
+ksub a2f,13,52,50,0.7533333333333333,0.0,0.7533333333333333,-1,0,0.88,0.88,ok,0.76 0.76 0.74,beetle,4,"ground beetle, carabid beetle",
+ksub a2f,13,53,50,0.9133333333333334,0.0,0.9133333333333334,-1,0,0.98,0.98,ok,0.94 0.88 0.92,beetle,4,"long-horned beetle, longicorn, longicorn beetle",
+ksub a2f,13,54,50,0.9866666666666667,0.0,0.9866666666666667,52,11,0.7600000000000001,0.7600000000000001,ok,1.00 0.98 0.98,beetle,4,dung beetle,"ground beetle, carabid beetle"
+ksub a2f,13,55,50,0.8933333333333332,0.0,0.8933333333333332,52,1,0.94,0.94,ok,0.84 0.90 0.94,beetle,4,rhinoceros beetle,"ground beetle, carabid beetle"
+ksub a2f,14,56,50,0.7666666666666666,0.0,0.7666666666666666,-1,0,0.5933333333333334,0.5466666666666667,ok,0.86 0.74 0.70,butterfly,4,admiral,
+ksub a2f,14,57,50,0.86,0.0,0.86,-1,0,0.98,0.9066666666666666,ok,0.98 0.98 0.62,butterfly,4,"ringlet, ringlet butterfly",
+ksub a2f,14,58,50,0.6266666666666666,0.0,0.6266666666666666,56,7,1.0,0.9866666666666667,ok,0.78 0.50 0.60,butterfly,4,cabbage butterfly,admiral
+ksub a2f,14,59,49,0.9319727891156463,0.0,0.9319727891156463,58,11,0.0,0.6666666666666666,fixed,1.00 0.82 0.98,butterfly,4,"sulphur butterfly, sulfur butterfly",cabbage butterfly
+ksub a2f,15,60,50,0.94,0.0,0.94,63,1,0.94,0.94,ok,0.94 0.94 0.94,ape,4,"orangutan, orang, orangutang, Pongo pygmaeus","gibbon, Hylobates lar"
+ksub a2f,15,61,50,0.92,0.0,0.92,60,1,0.92,0.92,ok,0.92 0.92 0.92,ape,4,"gorilla, Gorilla gorilla","orangutan, orang, orangutang, Pongo pygmaeus"
+ksub a2f,15,62,50,0.9666666666666667,0.0,0.9666666666666667,61,4,0.96,0.96,ok,0.98 0.96 0.96,ape,4,"chimpanzee, chimp, Pan troglodytes","gorilla, Gorilla gorilla"
+ksub a2f,15,63,50,0.98,0.0,0.98,60,1,0.96,0.96,ok,0.98 0.98 0.98,ape,4,"gibbon, Hylobates lar","orangutan, orang, orangutang, Pongo pygmaeus"
+ksub a2f,16,64,49,0.4285714285714286,0.0,0.4285714285714286,-1,0,0.8979591836734694,0.41496598639455784,run only,0.51 0.31 0.47,monkey,4,marmoset,
+ksub a2f,16,65,49,0.6938775510204082,0.0,0.6938775510204082,67,1,0.9795918367346937,0.7755102040816326,ok,0.78 0.53 0.78,monkey,4,"howler monkey, howler","spider monkey, Ateles geoffroyi"
+ksub a2f,16,66,50,0.82,0.0,0.82,67,1,0.32,0.54,fixed,0.62 0.92 0.92,monkey,4,"titi, titi monkey","spider monkey, Ateles geoffroyi"
+ksub a2f,16,67,44,0.3409090909090909,0.0,0.3409090909090909,-1,0,0.7045454545454546,0.3106060606060606,run only,0.34 0.39 0.30,monkey,4,"spider monkey, Ateles geoffroyi",
+ksub known K,0,0,45,0.762962962962963,0.0,0.762962962962963,1,10,0.8444444444444444,0.8444444444444444,ok,0.76 0.78 0.76,salamander,4,"common newt, Triturus vulgaris",eft
+ksub known K,0,1,50,0.7600000000000001,0.0,0.7600000000000001,0,4,0.7600000000000001,0.7600000000000001,ok,0.78 0.74 0.76,salamander,4,eft,"common newt, Triturus vulgaris"
+ksub known K,0,2,50,0.9466666666666667,0.0,0.9466666666666667,0,2,0.94,0.94,ok,0.94 0.96 0.94,salamander,4,"spotted salamander, Ambystoma maculatum","common newt, Triturus vulgaris"
+ksub known K,0,3,50,1.0,0.0,1.0,0,5,0.98,0.98,ok,1.00 1.00 1.00,salamander,4,"axolotl, mud puppy, Ambystoma mexicanum","common newt, Triturus vulgaris"
+ksub known K,1,4,50,0.9333333333333332,0.0,0.9333333333333332,5,6,0.98,0.98,ok,0.94 0.94 0.92,turtle,4,"loggerhead, loggerhead turtle, Caretta caretta","leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea"
+ksub known K,1,5,50,0.8333333333333334,0.0,0.8333333333333334,4,3,0.7799999999999999,0.7799999999999999,ok,0.84 0.82 0.84,turtle,4,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea","loggerhead, loggerhead turtle, Caretta caretta"
+ksub known K,1,6,47,0.8439716312056738,0.0,0.8439716312056738,7,4,0.9148936170212766,0.9148936170212766,ok,0.83 0.83 0.87,turtle,4,mud turtle,"box turtle, box tortoise"
+ksub known K,1,7,50,0.9066666666666667,0.0,0.9066666666666667,6,7,0.7200000000000001,0.7200000000000001,ok,0.92 0.90 0.90,turtle,4,"box turtle, box tortoise",mud turtle
+ksub known K,2,8,50,0.98,0.0,0.98,-1,0,0.96,0.88,ok,0.98 0.98 0.98,lizard,4,banded gecko,
+ksub known K,2,9,50,1.0,0.0,1.0,10,10,1.0,0.88,ok,1.00 1.00 1.00,lizard,4,"whiptail, whiptail lizard",alligator lizard
+ksub known K,2,10,50,0.7866666666666667,0.0,0.7866666666666667,-1,0,0.7799999999999999,0.7600000000000001,ok,0.80 0.80 0.76,lizard,4,alligator lizard,
+ksub known K,2,11,50,0.96,0.0,0.96,-1,0,0.96,0.94,ok,0.96 0.96 0.96,lizard,4,"African chameleon, Chamaeleo chamaeleon",
+ksub known K,3,12,49,1.0,0.0,1.0,15,1,1.0,1.0,ok,1.00 1.00 1.00,"snake, serpent, ophidian",4,"garter snake, grass snake",sea snake
+ksub known K,3,13,49,0.8639455782312925,0.0,0.8639455782312925,15,14,0.8367346938775512,0.7551020408163266,ok,0.84 0.90 0.86,"snake, serpent, ophidian",4,"night snake, Hypsiglena torquata",sea snake
+ksub known K,3,14,50,0.92,0.0,0.92,13,4,0.96,0.96,ok,0.92 0.92 0.92,"snake, serpent, ophidian",4,"boa constrictor, Constrictor constrictor","night snake, Hypsiglena torquata"
+ksub known K,3,15,49,0.7142857142857143,0.0,0.7142857142857143,13,4,0.6326530612244898,0.5306122448979592,ok,0.69 0.69 0.76,"snake, serpent, ophidian",4,sea snake,"night snake, Hypsiglena torquata"
+ksub known K,4,16,41,0.910569105691057,0.0,0.910569105691057,17,5,0.9024390243902439,0.9024390243902439,ok,0.93 0.90 0.90,spider,4,"black and gold garden spider, Argiope aurantia","garden spider, Aranea diademata"
+ksub known K,4,17,43,0.8837209302325583,0.0,0.8837209302325583,19,3,0.8372093023255814,0.8604651162790699,ok,0.88 0.88 0.88,spider,4,"garden spider, Aranea diademata","wolf spider, hunting spider"
+ksub known K,4,18,48,0.9791666666666666,0.0,0.9791666666666666,19,1,0.9791666666666666,1.0,ok,0.98 0.98 0.98,spider,4,tarantula,"wolf spider, hunting spider"
+ksub known K,4,19,49,0.9183673469387755,0.0,0.9183673469387755,16,1,0.8979591836734694,0.0,ok,0.92 0.92 0.92,spider,4,"wolf spider, hunting spider","black and gold garden spider, Argiope aurantia"
+ksub known K,5,20,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,grouse,4,black grouse,
+ksub known K,5,21,50,0.8933333333333334,0.0,0.8933333333333334,20,1,0.88,0.58,ok,0.88 0.88 0.92,grouse,4,ptarmigan,black grouse
+ksub known K,5,22,50,1.0,0.0,1.0,20,5,1.0,0.88,ok,1.00 1.00 1.00,grouse,4,"ruffed grouse, partridge, Bonasa umbellus",black grouse
+ksub known K,5,23,50,0.98,0.0,0.98,20,1,0.98,0.94,ok,0.98 0.98 0.98,grouse,4,"prairie chicken, prairie grouse, prairie fowl",black grouse
+ksub known K,6,24,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"African grey, African gray, Psittacus erithacus",
+ksub known K,6,25,50,1.0,0.0,1.0,27,2,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,macaw,lorikeet
+ksub known K,6,26,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,parrot,4,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",
+ksub known K,6,27,50,0.9866666666666667,0.0,0.9866666666666667,-1,0,0.96,0.96,ok,0.96 1.00 1.00,parrot,4,lorikeet,
+ksub known K,7,28,49,0.8775510204081632,0.0,0.8775510204081632,29,3,0.9183673469387755,0.9183673469387755,ok,0.88 0.88 0.88,crab,4,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+ksub known K,7,29,49,0.9047619047619048,0.0,0.9047619047619048,30,18,0.9591836734693877,0.9591836734693877,ok,0.92 0.90 0.90,crab,4,"rock crab, Cancer irroratus",fiddler crab
+ksub known K,7,30,49,0.6326530612244898,0.0,0.6326530612244898,-1,0,0.6122448979591837,0.6122448979591837,ok,0.63 0.63 0.63,crab,4,fiddler crab,
+ksub known K,7,31,49,0.9251700680272109,0.0,0.9251700680272109,28,2,0.9183673469387755,0.9183673469387755,ok,0.92 0.94 0.92,crab,4,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+ksub known K,8,32,50,0.98,0.0,0.98,33,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,"Pekinese, Pekingese, Peke",papillon
+ksub known K,8,33,50,0.98,0.0,0.98,32,1,0.98,0.98,ok,0.98 0.98 0.98,"dog, domestic dog, Canis familiaris",4,papillon,"Pekinese, Pekingese, Peke"
+ksub known K,8,34,50,0.9733333333333333,0.0,0.9733333333333333,35,1,0.92,0.92,ok,0.98 0.96 0.98,"dog, domestic dog, Canis familiaris",4,"bloodhound, sleuthhound",Great Pyrenees
+ksub known K,8,35,50,0.9866666666666667,0.0,0.9866666666666667,34,1,1.0,1.0,ok,0.98 1.00 0.98,"dog, domestic dog, Canis familiaris",4,Great Pyrenees,"bloodhound, sleuthhound"
+ksub known K,9,36,48,0.9375,0.0,0.9375,38,8,0.9166666666666666,0.0,ok,0.96 0.92 0.94,wolf,4,"timber wolf, grey wolf, gray wolf, Canis lupus","red wolf, maned wolf, Canis rufus, Canis niger"
+ksub known K,9,37,50,0.94,0.0,0.94,36,1,0.94,0.9866666666666667,ok,0.94 0.94 0.94,wolf,4,"white wolf, Arctic wolf, Canis lupus tundrarum","timber wolf, grey wolf, gray wolf, Canis lupus"
+ksub known K,9,38,47,0.48936170212765956,0.0,0.48936170212765956,39,3,0.48936170212765956,0.5460992907801419,shared,0.49 0.49 0.49,wolf,4,"red wolf, maned wolf, Canis rufus, Canis niger","coyote, prairie wolf, brush wolf, Canis latrans"
+ksub known K,9,39,45,0.837037037037037,0.0,0.837037037037037,38,16,0.8888888888888888,0.3037037037037037,ok,0.82 0.87 0.82,wolf,4,"coyote, prairie wolf, brush wolf, Canis latrans","red wolf, maned wolf, Canis rufus, Canis niger"
+ksub known K,10,40,41,0.6504065040650406,0.0,0.6504065040650406,41,7,0.7317073170731708,0.8780487804878049,ok,0.66 0.66 0.63,fox,4,"red fox, Vulpes vulpes","kit fox, Vulpes macrotis"
+ksub known K,10,41,40,0.725,0.0,0.725,40,8,0.55,0.0,ok,0.72 0.72 0.72,fox,4,"kit fox, Vulpes macrotis","red fox, Vulpes vulpes"
+ksub known K,10,42,50,1.0,0.0,1.0,43,2,0.98,0.98,ok,1.00 1.00 1.00,fox,4,"Arctic fox, white fox, Alopex lagopus","grey fox, gray fox, Urocyon cinereoargenteus"
+ksub known K,10,43,46,0.8623188405797101,0.0,0.8623188405797101,40,6,0.8695652173913043,0.8695652173913043,ok,0.85 0.87 0.87,fox,4,"grey fox, gray fox, Urocyon cinereoargenteus","red fox, Vulpes vulpes"
+ksub known K,11,44,50,0.5533333333333333,0.6666666666666666,0.5533333333333333,47,17,0.26,0.3133333333333333,fixed,0.56 0.54 0.56,"domestic cat, house cat, Felis domesticus, Felis catus",4,tiger cat,Egyptian cat
+ksub known K,11,45,50,0.9066666666666667,0.0,0.9066666666666667,44,4,0.98,0.9666666666666667,ok,0.90 0.90 0.92,"domestic cat, house cat, Felis domesticus, Felis catus",4,Persian cat,tiger cat
+ksub known K,11,46,50,0.9933333333333333,0.0,0.9933333333333333,45,5,0.98,0.98,ok,0.98 1.00 1.00,"domestic cat, house cat, Felis domesticus, Felis catus",4,"Siamese cat, Siamese",Persian cat
+ksub known K,11,47,50,0.4266666666666667,0.6666666666666666,0.5333333333333333,44,18,0.8000000000000002,0.6533333333333333,run only,0.54 0.38 0.36,"domestic cat, house cat, Felis domesticus, Felis catus",4,Egyptian cat,tiger cat
+ksub known K,12,48,49,0.9591836734693877,0.0,0.9591836734693877,51,2,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,bear,4,"brown bear, bruin, Ursus arctos","sloth bear, Melursus ursinus, Ursus ursinus"
+ksub known K,12,49,50,0.9733333333333333,0.0,0.9733333333333333,51,8,0.96,0.96,ok,0.98 0.98 0.96,bear,4,"American black bear, black bear, Ursus americanus, Euarctos americanus","sloth bear, Melursus ursinus, Ursus ursinus"
+ksub known K,12,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,bear,4,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",
+ksub known K,12,51,50,0.7866666666666667,0.0,0.7866666666666667,-1,0,0.82,0.82,ok,0.80 0.78 0.78,bear,4,"sloth bear, Melursus ursinus, Ursus ursinus",
+ksub known K,13,52,50,0.88,0.0,0.88,54,2,0.88,0.88,ok,0.90 0.88 0.86,beetle,4,"ground beetle, carabid beetle",dung beetle
+ksub known K,13,53,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.96 1.00,beetle,4,"long-horned beetle, longicorn, longicorn beetle",
+ksub known K,13,54,50,0.8733333333333334,0.0,0.8733333333333334,52,2,0.7600000000000001,0.7600000000000001,ok,0.88 0.86 0.88,beetle,4,dung beetle,"ground beetle, carabid beetle"
+ksub known K,13,55,50,0.9733333333333333,0.0,0.9733333333333333,54,4,0.94,0.94,ok,0.98 0.98 0.96,beetle,4,rhinoceros beetle,dung beetle
+ksub known K,14,56,50,0.56,0.0,0.6266666666666666,58,16,0.5933333333333334,0.5466666666666667,ok,0.40 0.64 0.64,butterfly,4,admiral,cabbage butterfly
+ksub known K,14,57,50,0.98,0.0,0.98,-1,0,0.98,0.9066666666666666,ok,0.98 0.98 0.98,butterfly,4,"ringlet, ringlet butterfly",
+ksub known K,14,58,50,0.49333333333333335,1.0,0.64,59,46,1.0,0.9866666666666667,run only,0.32 0.34 0.82,butterfly,4,cabbage butterfly,"sulphur butterfly, sulfur butterfly"
+ksub known K,14,59,49,0.6394557823129252,1.0,0.8639455782312925,58,33,0.0,0.6666666666666666,fixed,0.94 0.92 0.06,butterfly,4,"sulphur butterfly, sulfur butterfly",cabbage butterfly
+ksub known K,15,60,50,0.9466666666666667,0.0,0.9466666666666667,63,2,0.94,0.94,ok,0.94 0.94 0.96,ape,4,"orangutan, orang, orangutang, Pongo pygmaeus","gibbon, Hylobates lar"
+ksub known K,15,61,50,0.9133333333333334,0.0,0.9133333333333334,60,1,0.92,0.92,ok,0.90 0.92 0.92,ape,4,"gorilla, Gorilla gorilla","orangutan, orang, orangutang, Pongo pygmaeus"
+ksub known K,15,62,50,0.96,0.0,0.96,61,5,0.96,0.96,ok,0.96 0.96 0.96,ape,4,"chimpanzee, chimp, Pan troglodytes","gorilla, Gorilla gorilla"
+ksub known K,15,63,50,0.9666666666666667,0.0,0.9666666666666667,60,1,0.96,0.96,ok,0.96 0.98 0.96,ape,4,"gibbon, Hylobates lar","orangutan, orang, orangutang, Pongo pygmaeus"
+ksub known K,16,64,49,0.8027210884353742,0.0,0.8027210884353742,67,1,0.8979591836734694,0.41496598639455784,ok,0.76 0.76 0.90,monkey,4,marmoset,"spider monkey, Ateles geoffroyi"
+ksub known K,16,65,49,1.0,1.0,1.0,66,28,0.9795918367346937,0.7755102040816326,ok,1.00 1.00 1.00,monkey,4,"howler monkey, howler","titi, titi monkey"
+ksub known K,16,66,50,0.36000000000000004,1.0,0.56,65,49,0.32,0.54,shared,0.40 0.32 0.36,monkey,4,"titi, titi monkey","howler monkey, howler"
+ksub known K,16,67,44,0.6742424242424243,0.0,0.6742424242424243,66,2,0.7045454545454546,0.3106060606060606,ok,0.70 0.73 0.59,monkey,4,"spider monkey, Ateles geoffroyi","titi, titi monkey"

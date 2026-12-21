@@ -165,6 +165,13 @@ Entity-30 123). ACC K-hat (R2) = the evaluator's own silhouette K-hat on z; ACC 
 
 ## Failure analysis (milestone 5)
 `scripts/ksub_failures.py` with known and unknown K on both subsets; a BREEDS tab on the results artifact. Diagnostic only.
+- One config per subset (`configs/ksub_failures_breeds_<subset>.yaml`): DINOv3-L k-means with K_c and with K-hat as references; ksub with known K
+  (Living-17 `ta0025`, Entity-30 `cifar_best`), a2f and a1. Seeds 0-2, test, conflicting images excluded (Living-17 77, Entity-30 123).
+- Report: `reports/breeds_failures.md`, figures and tables in `reports/breeds_<subset>/ksub_failures/` (jobs 513977, 513260). Also on the results artifact (ksub failures tab; charts only, no ImageNet photos):
+```
+CONFIG=configs/ksub_failures_breeds_living17.yaml sbatch slurm/ksub_failures.sh
+CONFIG=configs/ksub_failures_breeds_entity30.yaml sbatch --mem=128G --time=06:00:00 slurm/ksub_failures.sh   # 276k train embeddings per run
+```
 
 ## Out of scope for now
 Generation (DiT at 256 px), Nonliving-26 / Entity-13, patch pooling (docs/EXPERIMENT_CSPEC.md).

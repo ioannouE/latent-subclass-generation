@@ -105,7 +105,7 @@ def figure_overview(classes, names, runs, refs, path):
     panels = [("acc_own", "ACC own (own clusters, Hungarian)"), ("knn_coarse", "kNN@20 coarse accuracy")]
     unknown_k = (classes.k != classes.K_c).any()
     panels += [("k", "own clusters K vs K_c (red fewer, blue more)")] if unknown_k else []
-    fig, axes = plt.subplots(1, len(panels), figsize=(2.2 + 1.05 * len(runs) * len(panels), 1.2 + 0.24 * len(order)), constrained_layout=True)
+    fig, axes = plt.subplots(1, len(panels), figsize=(2.2 + 1.2 * len(runs) * len(panels), 1.2 + 0.24 * len(order)), constrained_layout=True)
     if unknown_k:
         figure_k(axes[-1], classes, names, runs, order)
     for ax, (col, title) in zip(axes, panels[:2]):
@@ -125,7 +125,7 @@ def figure_overview(classes, names, runs, refs, path):
                     sure = (lo.iloc[i, j] > ref.iloc[i]) or (hi.iloc[i, j] < ref.iloc[i])  # every seed on the same side of the reference
                     text += f"\n{d:+.3f}{'*' if sure else ''}"
                 ax.text(j, i, text, ha="center", va="center", fontsize=6.5, color=INK)
-        ax.set_xticks(range(len(runs)), [textwrap.fill(r, 14) for r in runs], fontsize=7)
+        ax.set_xticks(range(len(runs)), [textwrap.fill(r, 9) for r in runs], fontsize=7)
         ax.set_yticks(range(len(order)), [f"{names.coarse_name[c]} (K {names.K_c[c]})" for c in order])
         ax.xaxis.tick_top()
         ax.set_title(title, pad=24)
@@ -145,7 +145,7 @@ def figure_k(ax, classes, names, runs, order):
     for i in range(len(order)):
         for j in range(len(runs)):
             ax.text(j, i, f"{k.iloc[i, j]:.1f}", ha="center", va="center", fontsize=6.5, color=INK)
-    ax.set_xticks(range(len(runs)), [textwrap.fill(r, 14) for r in runs], fontsize=7)
+    ax.set_xticks(range(len(runs)), [textwrap.fill(r, 9) for r in runs], fontsize=7)
     ax.set_yticks(range(len(order)), [f"{names.coarse_name[c]} (K {names.K_c[c]})" for c in order])
     ax.xaxis.tick_top()
     ax.tick_params(length=0)
@@ -363,7 +363,7 @@ def figure_contingency(classes_shown, results, refs, main, ctx, names, path):
             ax.set_yticks(range(len(y)), short_names(y, 26) if j == 0 else [""] * len(y), fontsize=5 if len(y) > 25 else 6)
             ax.set_xticks([])
             ax.set_xlabel("own clusters (Hungarian order, seed 0)")
-            ax.set_title(f"{names.coarse_name[c]}: {r}, ACC own {ctx['acc'][(r, c)]:.3f}", loc="left")
+            ax.set_title(f"{names.coarse_name[c].split(',')[0]}: {r}, ACC own {ctx['acc'][(r, c)]:.3f}", loc="left")
             ax.tick_params(length=0)
     fig.suptitle("Subclass x own cluster, share of the subclass's test images (diagonal = recovered; off-diagonal mass = merges / splits)",
                  fontsize=9, color=INK2)

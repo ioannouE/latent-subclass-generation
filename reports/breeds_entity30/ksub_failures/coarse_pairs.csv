@@ -1,0 +1,1024 @@
+run,true,pred,rate,rate_ref,true_name,pred_name
+DINOv3-L known K,24,27,0.04,0.04,tableware,dish
+DINOv3-L known K,24,18,0.0375,0.0375,tableware,kitchen utensil
+DINOv3-L known K,18,24,0.0327455919395466,0.0327455919395466,kitchen utensil,tableware
+DINOv3-L known K,18,17,0.02518891687657431,0.02518891687657431,kitchen utensil,"home appliance, household appliance"
+DINOv3-L known K,18,27,0.022670025188916875,0.022670025188916875,kitchen utensil,dish
+DINOv3-L known K,12,11,0.022556390977443608,0.022556390977443608,"building, edifice",barrier
+DINOv3-L known K,15,16,0.022556390977443608,0.022556390977443608,garment,"headdress, headgear"
+DINOv3-L known K,17,18,0.020202020202020204,0.020202020202020204,"home appliance, household appliance",kitchen utensil
+DINOv3-L known K,14,15,0.020050125313283207,0.020050125313283207,"footwear, legwear",garment
+DINOv3-L known K,17,19,0.017676767676767676,0.017676767676767676,"home appliance, household appliance","measuring instrument, measuring system, measuring device"
+DINOv3-L known K,16,14,0.017587939698492462,0.017587939698492462,"headdress, headgear","footwear, legwear"
+DINOv3-L known K,18,28,0.015113350125944584,0.015113350125944584,kitchen utensil,"vegetable, veggie, veg"
+DINOv3-L known K,11,12,0.015075376884422112,0.015075376884422112,barrier,"building, edifice"
+DINOv3-L known K,16,22,0.015075376884422112,0.015075376884422112,"headdress, headgear",neckwear
+DINOv3-L known K,22,16,0.015,0.015,neckwear,"headdress, headgear"
+DINOv3-L known K,29,27,0.013192612137203167,0.013192612137203167,fruit,dish
+DINOv3-L known K,25,22,0.01256281407035176,0.01256281407035176,tool,neckwear
+DINOv3-L known K,13,21,0.012531328320802004,0.012531328320802004,electronic equipment,"musical instrument, instrument"
+DINOv3-L known K,14,16,0.012531328320802004,0.012531328320802004,"footwear, legwear","headdress, headgear"
+DINOv3-L known K,15,22,0.012531328320802004,0.012531328320802004,garment,neckwear
+DINOv3-L known K,18,12,0.010075566750629723,0.010075566750629723,kitchen utensil,"building, edifice"
+DINOv3-L known K,16,15,0.010050251256281407,0.010050251256281407,"headdress, headgear",garment
+DINOv3-L known K,12,28,0.010025062656641603,0.010025062656641603,"building, edifice","vegetable, veggie, veg"
+DINOv3-L known K,14,23,0.010025062656641603,0.010025062656641603,"footwear, legwear",sports equipment
+DINOv3-L known K,15,12,0.010025062656641603,0.010025062656641603,garment,"building, edifice"
+DINOv3-L known K,15,14,0.010025062656641603,0.010025062656641603,garment,"footwear, legwear"
+DINOv3-L known K,24,17,0.01,0.01,tableware,"home appliance, household appliance"
+DINOv3-L known K,29,28,0.0079155672823219,0.0079155672823219,fruit,"vegetable, veggie, veg"
+DINOv3-L known K,2,0,0.007874015748031496,0.007874015748031496,saurian,serpentes
+DINOv3-L known K,17,24,0.007575757575757576,0.007575757575757576,"home appliance, household appliance",tableware
+DINOv3-L known K,19,12,0.007575757575757576,0.007575757575757576,"measuring instrument, measuring system, measuring device","building, edifice"
+DINOv3-L known K,19,13,0.007575757575757576,0.007575757575757576,"measuring instrument, measuring system, measuring device",electronic equipment
+DINOv3-L known K,18,15,0.007556675062972292,0.007556675062972292,kitchen utensil,garment
+DINOv3-L known K,16,20,0.007537688442211056,0.007537688442211056,"headdress, headgear","motor vehicle, automotive vehicle"
+DINOv3-L known K,16,25,0.007537688442211056,0.007537688442211056,"headdress, headgear",tool
+DINOv3-L known K,23,11,0.007537688442211056,0.007537688442211056,sports equipment,barrier
+DINOv3-L known K,23,15,0.007537688442211056,0.007537688442211056,sports equipment,garment
+DINOv3-L known K,25,18,0.007537688442211056,0.007537688442211056,tool,kitchen utensil
+DINOv3-L known K,25,20,0.007537688442211056,0.007537688442211056,tool,"motor vehicle, automotive vehicle"
+DINOv3-L known K,27,24,0.007537688442211056,0.007537688442211056,dish,tableware
+DINOv3-L known K,27,29,0.007537688442211056,0.007537688442211056,dish,fruit
+DINOv3-L known K,28,12,0.007537688442211056,0.007537688442211056,"vegetable, veggie, veg","building, edifice"
+DINOv3-L known K,28,24,0.007537688442211056,0.007537688442211056,"vegetable, veggie, veg",tableware
+DINOv3-L known K,7,3,0.007518796992481203,0.007518796992481203,insect,"arachnid, arachnoid"
+DINOv3-L known K,12,8,0.007518796992481203,0.007518796992481203,"building, edifice","ungulate, hoofed mammal"
+DINOv3-L known K,15,11,0.007518796992481203,0.007518796992481203,garment,barrier
+DINOv3-L known K,15,17,0.007518796992481203,0.007518796992481203,garment,"home appliance, household appliance"
+DINOv3-L known K,15,26,0.007518796992481203,0.007518796992481203,garment,"vessel, watercraft"
+DINOv3-L known K,22,15,0.0075,0.0075,neckwear,garment
+DINOv3-L known K,24,15,0.0075,0.0075,tableware,garment
+DINOv3-L known K,29,12,0.005277044854881267,0.005277044854881267,fruit,"building, edifice"
+DINOv3-L known K,29,17,0.005277044854881267,0.005277044854881267,fruit,"home appliance, household appliance"
+DINOv3-L known K,29,18,0.005277044854881267,0.005277044854881267,fruit,kitchen utensil
+DINOv3-L known K,21,13,0.00510204081632653,0.00510204081632653,"musical instrument, instrument",electronic equipment
+DINOv3-L known K,17,13,0.005050505050505051,0.005050505050505051,"home appliance, household appliance",electronic equipment
+DINOv3-L known K,17,27,0.005050505050505051,0.005050505050505051,"home appliance, household appliance",dish
+DINOv3-L known K,19,15,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",garment
+DINOv3-L known K,19,20,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device","motor vehicle, automotive vehicle"
+DINOv3-L known K,19,24,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",tableware
+DINOv3-L known K,19,25,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",tool
+DINOv3-L known K,18,5,0.005037783375314861,0.005037783375314861,kitchen utensil,crustacean
+DINOv3-L known K,18,25,0.005037783375314861,0.005037783375314861,kitchen utensil,tool
+DINOv3-L known K,18,29,0.005037783375314861,0.005037783375314861,kitchen utensil,fruit
+DINOv3-L known K,11,25,0.005025125628140704,0.005025125628140704,barrier,tool
+DINOv3-L known K,16,12,0.005025125628140704,0.005025125628140704,"headdress, headgear","building, edifice"
+DINOv3-L known K,16,13,0.005025125628140704,0.005025125628140704,"headdress, headgear",electronic equipment
+DINOv3-L known K,16,18,0.005025125628140704,0.005025125628140704,"headdress, headgear",kitchen utensil
+DINOv3-L known K,23,6,0.005025125628140704,0.005025125628140704,sports equipment,carnivore
+DINOv3-L known K,27,12,0.005025125628140704,0.005025125628140704,dish,"building, edifice"
+DINOv3-L known K,27,18,0.005025125628140704,0.005025125628140704,dish,kitchen utensil
+DINOv3-L known K,28,14,0.005025125628140704,0.005025125628140704,"vegetable, veggie, veg","footwear, legwear"
+DINOv3-L known K,28,27,0.005025125628140704,0.005025125628140704,"vegetable, veggie, veg",dish
+DINOv3-L known K,28,29,0.005025125628140704,0.005025125628140704,"vegetable, veggie, veg",fruit
+DINOv3-L known K,12,10,0.005012531328320802,0.005012531328320802,"building, edifice",bony fish
+DINOv3-L known K,12,29,0.005012531328320802,0.005012531328320802,"building, edifice",fruit
+DINOv3-L known K,13,17,0.005012531328320802,0.005012531328320802,electronic equipment,"home appliance, household appliance"
+DINOv3-L known K,13,22,0.005012531328320802,0.005012531328320802,electronic equipment,neckwear
+DINOv3-L known K,14,11,0.005012531328320802,0.005012531328320802,"footwear, legwear",barrier
+DINOv3-L known K,15,21,0.005012531328320802,0.005012531328320802,garment,"musical instrument, instrument"
+DINOv3-L known K,22,11,0.005,0.005,neckwear,barrier
+DINOv3-L known K,22,12,0.005,0.005,neckwear,"building, edifice"
+DINOv3-L known K,22,13,0.005,0.005,neckwear,electronic equipment
+DINOv3-L known K,22,18,0.005,0.005,neckwear,kitchen utensil
+DINOv3-L known K,24,5,0.005,0.005,tableware,crustacean
+DINOv3-L known K,24,6,0.005,0.005,tableware,carnivore
+DINOv3-L known K,24,8,0.005,0.005,tableware,"ungulate, hoofed mammal"
+DINOv3-L known K,24,13,0.005,0.005,tableware,electronic equipment
+DINOv3-L known K,24,14,0.005,0.005,tableware,"footwear, legwear"
+DINOv3-L known K,24,22,0.005,0.005,tableware,neckwear
+DINOv3-L known K,24,23,0.005,0.005,tableware,sports equipment
+DINOv3-L known K,24,29,0.005,0.005,tableware,fruit
+DINOv3-L known K,29,24,0.0026385224274406336,0.0026385224274406336,fruit,tableware
+DINOv3-L known K,5,2,0.0025906735751295338,0.0025906735751295338,crustacean,saurian
+DINOv3-L known K,5,12,0.0025906735751295338,0.0025906735751295338,crustacean,"building, edifice"
+DINOv3-L known K,0,2,0.002570694087403599,0.002570694087403599,serpentes,saurian
+DINOv3-L known K,0,21,0.002570694087403599,0.002570694087403599,serpentes,"musical instrument, instrument"
+DINOv3-L known K,3,7,0.002570694087403599,0.002570694087403599,"arachnid, arachnoid",insect
+DINOv3-L known K,21,11,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",barrier
+DINOv3-L known K,21,16,0.002551020408163265,0.002551020408163265,"musical instrument, instrument","headdress, headgear"
+DINOv3-L known K,21,23,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",sports equipment
+DINOv3-L known K,9,6,0.002544529262086514,0.002544529262086514,primate,carnivore
+DINOv3-L known K,9,8,0.002544529262086514,0.002544529262086514,primate,"ungulate, hoofed mammal"
+DINOv3-L known K,17,11,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance",barrier
+DINOv3-L known K,17,12,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance","building, edifice"
+DINOv3-L known K,17,15,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance",garment
+DINOv3-L known K,17,20,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance","motor vehicle, automotive vehicle"
+DINOv3-L known K,19,16,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device","headdress, headgear"
+DINOv3-L known K,19,18,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device",kitchen utensil
+DINOv3-L known K,19,22,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device",neckwear
+DINOv3-L known K,19,28,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device","vegetable, veggie, veg"
+DINOv3-L known K,18,10,0.0025188916876574307,0.0025188916876574307,kitchen utensil,bony fish
+DINOv3-L known K,18,11,0.0025188916876574307,0.0025188916876574307,kitchen utensil,barrier
+DINOv3-L known K,18,21,0.0025188916876574307,0.0025188916876574307,kitchen utensil,"musical instrument, instrument"
+DINOv3-L known K,11,1,0.002512562814070352,0.002512562814070352,barrier,"passerine, passeriform bird"
+DINOv3-L known K,11,4,0.002512562814070352,0.002512562814070352,barrier,aquatic bird
+DINOv3-L known K,11,6,0.002512562814070352,0.002512562814070352,barrier,carnivore
+DINOv3-L known K,11,13,0.002512562814070352,0.002512562814070352,barrier,electronic equipment
+DINOv3-L known K,11,14,0.002512562814070352,0.002512562814070352,barrier,"footwear, legwear"
+DINOv3-L known K,11,16,0.002512562814070352,0.002512562814070352,barrier,"headdress, headgear"
+DINOv3-L known K,11,17,0.002512562814070352,0.002512562814070352,barrier,"home appliance, household appliance"
+DINOv3-L known K,11,19,0.002512562814070352,0.002512562814070352,barrier,"measuring instrument, measuring system, measuring device"
+DINOv3-L known K,11,26,0.002512562814070352,0.002512562814070352,barrier,"vessel, watercraft"
+DINOv3-L known K,16,2,0.002512562814070352,0.002512562814070352,"headdress, headgear",saurian
+DINOv3-L known K,16,6,0.002512562814070352,0.002512562814070352,"headdress, headgear",carnivore
+DINOv3-L known K,16,21,0.002512562814070352,0.002512562814070352,"headdress, headgear","musical instrument, instrument"
+DINOv3-L known K,23,17,0.002512562814070352,0.002512562814070352,sports equipment,"home appliance, household appliance"
+DINOv3-L known K,23,18,0.002512562814070352,0.002512562814070352,sports equipment,kitchen utensil
+DINOv3-L known K,23,20,0.002512562814070352,0.002512562814070352,sports equipment,"motor vehicle, automotive vehicle"
+DINOv3-L known K,23,21,0.002512562814070352,0.002512562814070352,sports equipment,"musical instrument, instrument"
+DINOv3-L known K,23,26,0.002512562814070352,0.002512562814070352,sports equipment,"vessel, watercraft"
+DINOv3-L known K,25,8,0.002512562814070352,0.002512562814070352,tool,"ungulate, hoofed mammal"
+DINOv3-L known K,25,11,0.002512562814070352,0.002512562814070352,tool,barrier
+DINOv3-L known K,25,13,0.002512562814070352,0.002512562814070352,tool,electronic equipment
+DINOv3-L known K,25,16,0.002512562814070352,0.002512562814070352,tool,"headdress, headgear"
+DINOv3-L known K,25,17,0.002512562814070352,0.002512562814070352,tool,"home appliance, household appliance"
+DINOv3-L known K,25,19,0.002512562814070352,0.002512562814070352,tool,"measuring instrument, measuring system, measuring device"
+DINOv3-L known K,25,23,0.002512562814070352,0.002512562814070352,tool,sports equipment
+DINOv3-L known K,25,28,0.002512562814070352,0.002512562814070352,tool,"vegetable, veggie, veg"
+DINOv3-L known K,28,7,0.002512562814070352,0.002512562814070352,"vegetable, veggie, veg",insect
+DINOv3-L known K,28,22,0.002512562814070352,0.002512562814070352,"vegetable, veggie, veg",neckwear
+DINOv3-L known K,7,11,0.002506265664160401,0.002506265664160401,insect,barrier
+DINOv3-L known K,7,29,0.002506265664160401,0.002506265664160401,insect,fruit
+DINOv3-L known K,10,4,0.002506265664160401,0.002506265664160401,bony fish,aquatic bird
+DINOv3-L known K,12,5,0.002506265664160401,0.002506265664160401,"building, edifice",crustacean
+DINOv3-L known K,12,16,0.002506265664160401,0.002506265664160401,"building, edifice","headdress, headgear"
+DINOv3-L known K,12,18,0.002506265664160401,0.002506265664160401,"building, edifice",kitchen utensil
+DINOv3-L known K,12,24,0.002506265664160401,0.002506265664160401,"building, edifice",tableware
+DINOv3-L known K,12,26,0.002506265664160401,0.002506265664160401,"building, edifice","vessel, watercraft"
+DINOv3-L known K,13,11,0.002506265664160401,0.002506265664160401,electronic equipment,barrier
+DINOv3-L known K,13,12,0.002506265664160401,0.002506265664160401,electronic equipment,"building, edifice"
+DINOv3-L known K,13,18,0.002506265664160401,0.002506265664160401,electronic equipment,kitchen utensil
+DINOv3-L known K,13,19,0.002506265664160401,0.002506265664160401,electronic equipment,"measuring instrument, measuring system, measuring device"
+DINOv3-L known K,13,20,0.002506265664160401,0.002506265664160401,electronic equipment,"motor vehicle, automotive vehicle"
+DINOv3-L known K,13,24,0.002506265664160401,0.002506265664160401,electronic equipment,tableware
+DINOv3-L known K,13,25,0.002506265664160401,0.002506265664160401,electronic equipment,tool
+DINOv3-L known K,13,26,0.002506265664160401,0.002506265664160401,electronic equipment,"vessel, watercraft"
+DINOv3-L known K,14,25,0.002506265664160401,0.002506265664160401,"footwear, legwear",tool
+DINOv3-L known K,14,26,0.002506265664160401,0.002506265664160401,"footwear, legwear","vessel, watercraft"
+DINOv3-L known K,15,8,0.002506265664160401,0.002506265664160401,garment,"ungulate, hoofed mammal"
+DINOv3-L known K,15,20,0.002506265664160401,0.002506265664160401,garment,"motor vehicle, automotive vehicle"
+DINOv3-L known K,15,25,0.002506265664160401,0.002506265664160401,garment,tool
+DINOv3-L known K,20,12,0.002506265664160401,0.002506265664160401,"motor vehicle, automotive vehicle","building, edifice"
+DINOv3-L known K,20,13,0.002506265664160401,0.002506265664160401,"motor vehicle, automotive vehicle",electronic equipment
+DINOv3-L known K,1,4,0.0025,0.0025,"passerine, passeriform bird",aquatic bird
+DINOv3-L known K,1,10,0.0025,0.0025,"passerine, passeriform bird",bony fish
+DINOv3-L known K,6,8,0.0025,0.0025,carnivore,"ungulate, hoofed mammal"
+DINOv3-L known K,8,12,0.0025,0.0025,"ungulate, hoofed mammal","building, edifice"
+DINOv3-L known K,22,2,0.0025,0.0025,neckwear,saurian
+DINOv3-L known K,22,6,0.0025,0.0025,neckwear,carnivore
+DINOv3-L known K,22,14,0.0025,0.0025,neckwear,"footwear, legwear"
+DINOv3-L known K,22,17,0.0025,0.0025,neckwear,"home appliance, household appliance"
+DINOv3-L known K,22,20,0.0025,0.0025,neckwear,"motor vehicle, automotive vehicle"
+DINOv3-L known K,22,23,0.0025,0.0025,neckwear,sports equipment
+DINOv3-L known K,22,25,0.0025,0.0025,neckwear,tool
+DINOv3-L known K,24,7,0.0025,0.0025,tableware,insect
+DINOv3-L known K,24,12,0.0025,0.0025,tableware,"building, edifice"
+DINOv3-L known K,24,16,0.0025,0.0025,tableware,"headdress, headgear"
+DINOv3-L known K,24,19,0.0025,0.0025,tableware,"measuring instrument, measuring system, measuring device"
+DINOv3-L known K,24,20,0.0025,0.0025,tableware,"motor vehicle, automotive vehicle"
+DINOv3-L known K,24,21,0.0025,0.0025,tableware,"musical instrument, instrument"
+DINOv3-L known K,24,26,0.0025,0.0025,tableware,"vessel, watercraft"
+DINOv3-L unknown K,24,27,0.04,0.04,tableware,dish
+DINOv3-L unknown K,24,18,0.0375,0.0375,tableware,kitchen utensil
+DINOv3-L unknown K,18,24,0.0327455919395466,0.0327455919395466,kitchen utensil,tableware
+DINOv3-L unknown K,18,17,0.02518891687657431,0.02518891687657431,kitchen utensil,"home appliance, household appliance"
+DINOv3-L unknown K,18,27,0.022670025188916875,0.022670025188916875,kitchen utensil,dish
+DINOv3-L unknown K,12,11,0.022556390977443608,0.022556390977443608,"building, edifice",barrier
+DINOv3-L unknown K,15,16,0.022556390977443608,0.022556390977443608,garment,"headdress, headgear"
+DINOv3-L unknown K,17,18,0.020202020202020204,0.020202020202020204,"home appliance, household appliance",kitchen utensil
+DINOv3-L unknown K,14,15,0.020050125313283207,0.020050125313283207,"footwear, legwear",garment
+DINOv3-L unknown K,17,19,0.017676767676767676,0.017676767676767676,"home appliance, household appliance","measuring instrument, measuring system, measuring device"
+DINOv3-L unknown K,16,14,0.017587939698492462,0.017587939698492462,"headdress, headgear","footwear, legwear"
+DINOv3-L unknown K,18,28,0.015113350125944584,0.015113350125944584,kitchen utensil,"vegetable, veggie, veg"
+DINOv3-L unknown K,11,12,0.015075376884422112,0.015075376884422112,barrier,"building, edifice"
+DINOv3-L unknown K,16,22,0.015075376884422112,0.015075376884422112,"headdress, headgear",neckwear
+DINOv3-L unknown K,22,16,0.015,0.015,neckwear,"headdress, headgear"
+DINOv3-L unknown K,29,27,0.013192612137203167,0.013192612137203167,fruit,dish
+DINOv3-L unknown K,25,22,0.01256281407035176,0.01256281407035176,tool,neckwear
+DINOv3-L unknown K,13,21,0.012531328320802004,0.012531328320802004,electronic equipment,"musical instrument, instrument"
+DINOv3-L unknown K,14,16,0.012531328320802004,0.012531328320802004,"footwear, legwear","headdress, headgear"
+DINOv3-L unknown K,15,22,0.012531328320802004,0.012531328320802004,garment,neckwear
+DINOv3-L unknown K,18,12,0.010075566750629723,0.010075566750629723,kitchen utensil,"building, edifice"
+DINOv3-L unknown K,16,15,0.010050251256281407,0.010050251256281407,"headdress, headgear",garment
+DINOv3-L unknown K,12,28,0.010025062656641603,0.010025062656641603,"building, edifice","vegetable, veggie, veg"
+DINOv3-L unknown K,14,23,0.010025062656641603,0.010025062656641603,"footwear, legwear",sports equipment
+DINOv3-L unknown K,15,12,0.010025062656641603,0.010025062656641603,garment,"building, edifice"
+DINOv3-L unknown K,15,14,0.010025062656641603,0.010025062656641603,garment,"footwear, legwear"
+DINOv3-L unknown K,24,17,0.01,0.01,tableware,"home appliance, household appliance"
+DINOv3-L unknown K,29,28,0.0079155672823219,0.0079155672823219,fruit,"vegetable, veggie, veg"
+DINOv3-L unknown K,2,0,0.007874015748031496,0.007874015748031496,saurian,serpentes
+DINOv3-L unknown K,17,24,0.007575757575757576,0.007575757575757576,"home appliance, household appliance",tableware
+DINOv3-L unknown K,19,12,0.007575757575757576,0.007575757575757576,"measuring instrument, measuring system, measuring device","building, edifice"
+DINOv3-L unknown K,19,13,0.007575757575757576,0.007575757575757576,"measuring instrument, measuring system, measuring device",electronic equipment
+DINOv3-L unknown K,18,15,0.007556675062972292,0.007556675062972292,kitchen utensil,garment
+DINOv3-L unknown K,16,20,0.007537688442211056,0.007537688442211056,"headdress, headgear","motor vehicle, automotive vehicle"
+DINOv3-L unknown K,16,25,0.007537688442211056,0.007537688442211056,"headdress, headgear",tool
+DINOv3-L unknown K,23,11,0.007537688442211056,0.007537688442211056,sports equipment,barrier
+DINOv3-L unknown K,23,15,0.007537688442211056,0.007537688442211056,sports equipment,garment
+DINOv3-L unknown K,25,18,0.007537688442211056,0.007537688442211056,tool,kitchen utensil
+DINOv3-L unknown K,25,20,0.007537688442211056,0.007537688442211056,tool,"motor vehicle, automotive vehicle"
+DINOv3-L unknown K,27,24,0.007537688442211056,0.007537688442211056,dish,tableware
+DINOv3-L unknown K,27,29,0.007537688442211056,0.007537688442211056,dish,fruit
+DINOv3-L unknown K,28,12,0.007537688442211056,0.007537688442211056,"vegetable, veggie, veg","building, edifice"
+DINOv3-L unknown K,28,24,0.007537688442211056,0.007537688442211056,"vegetable, veggie, veg",tableware
+DINOv3-L unknown K,7,3,0.007518796992481203,0.007518796992481203,insect,"arachnid, arachnoid"
+DINOv3-L unknown K,12,8,0.007518796992481203,0.007518796992481203,"building, edifice","ungulate, hoofed mammal"
+DINOv3-L unknown K,15,11,0.007518796992481203,0.007518796992481203,garment,barrier
+DINOv3-L unknown K,15,17,0.007518796992481203,0.007518796992481203,garment,"home appliance, household appliance"
+DINOv3-L unknown K,15,26,0.007518796992481203,0.007518796992481203,garment,"vessel, watercraft"
+DINOv3-L unknown K,22,15,0.0075,0.0075,neckwear,garment
+DINOv3-L unknown K,24,15,0.0075,0.0075,tableware,garment
+DINOv3-L unknown K,29,12,0.005277044854881267,0.005277044854881267,fruit,"building, edifice"
+DINOv3-L unknown K,29,17,0.005277044854881267,0.005277044854881267,fruit,"home appliance, household appliance"
+DINOv3-L unknown K,29,18,0.005277044854881267,0.005277044854881267,fruit,kitchen utensil
+DINOv3-L unknown K,21,13,0.00510204081632653,0.00510204081632653,"musical instrument, instrument",electronic equipment
+DINOv3-L unknown K,17,13,0.005050505050505051,0.005050505050505051,"home appliance, household appliance",electronic equipment
+DINOv3-L unknown K,17,27,0.005050505050505051,0.005050505050505051,"home appliance, household appliance",dish
+DINOv3-L unknown K,19,15,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",garment
+DINOv3-L unknown K,19,20,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device","motor vehicle, automotive vehicle"
+DINOv3-L unknown K,19,24,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",tableware
+DINOv3-L unknown K,19,25,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",tool
+DINOv3-L unknown K,18,5,0.005037783375314861,0.005037783375314861,kitchen utensil,crustacean
+DINOv3-L unknown K,18,25,0.005037783375314861,0.005037783375314861,kitchen utensil,tool
+DINOv3-L unknown K,18,29,0.005037783375314861,0.005037783375314861,kitchen utensil,fruit
+DINOv3-L unknown K,11,25,0.005025125628140704,0.005025125628140704,barrier,tool
+DINOv3-L unknown K,16,12,0.005025125628140704,0.005025125628140704,"headdress, headgear","building, edifice"
+DINOv3-L unknown K,16,13,0.005025125628140704,0.005025125628140704,"headdress, headgear",electronic equipment
+DINOv3-L unknown K,16,18,0.005025125628140704,0.005025125628140704,"headdress, headgear",kitchen utensil
+DINOv3-L unknown K,23,6,0.005025125628140704,0.005025125628140704,sports equipment,carnivore
+DINOv3-L unknown K,27,12,0.005025125628140704,0.005025125628140704,dish,"building, edifice"
+DINOv3-L unknown K,27,18,0.005025125628140704,0.005025125628140704,dish,kitchen utensil
+DINOv3-L unknown K,28,14,0.005025125628140704,0.005025125628140704,"vegetable, veggie, veg","footwear, legwear"
+DINOv3-L unknown K,28,27,0.005025125628140704,0.005025125628140704,"vegetable, veggie, veg",dish
+DINOv3-L unknown K,28,29,0.005025125628140704,0.005025125628140704,"vegetable, veggie, veg",fruit
+DINOv3-L unknown K,12,10,0.005012531328320802,0.005012531328320802,"building, edifice",bony fish
+DINOv3-L unknown K,12,29,0.005012531328320802,0.005012531328320802,"building, edifice",fruit
+DINOv3-L unknown K,13,17,0.005012531328320802,0.005012531328320802,electronic equipment,"home appliance, household appliance"
+DINOv3-L unknown K,13,22,0.005012531328320802,0.005012531328320802,electronic equipment,neckwear
+DINOv3-L unknown K,14,11,0.005012531328320802,0.005012531328320802,"footwear, legwear",barrier
+DINOv3-L unknown K,15,21,0.005012531328320802,0.005012531328320802,garment,"musical instrument, instrument"
+DINOv3-L unknown K,22,11,0.005,0.005,neckwear,barrier
+DINOv3-L unknown K,22,12,0.005,0.005,neckwear,"building, edifice"
+DINOv3-L unknown K,22,13,0.005,0.005,neckwear,electronic equipment
+DINOv3-L unknown K,22,18,0.005,0.005,neckwear,kitchen utensil
+DINOv3-L unknown K,24,5,0.005,0.005,tableware,crustacean
+DINOv3-L unknown K,24,6,0.005,0.005,tableware,carnivore
+DINOv3-L unknown K,24,8,0.005,0.005,tableware,"ungulate, hoofed mammal"
+DINOv3-L unknown K,24,13,0.005,0.005,tableware,electronic equipment
+DINOv3-L unknown K,24,14,0.005,0.005,tableware,"footwear, legwear"
+DINOv3-L unknown K,24,22,0.005,0.005,tableware,neckwear
+DINOv3-L unknown K,24,23,0.005,0.005,tableware,sports equipment
+DINOv3-L unknown K,24,29,0.005,0.005,tableware,fruit
+DINOv3-L unknown K,29,24,0.0026385224274406336,0.0026385224274406336,fruit,tableware
+DINOv3-L unknown K,5,2,0.0025906735751295338,0.0025906735751295338,crustacean,saurian
+DINOv3-L unknown K,5,12,0.0025906735751295338,0.0025906735751295338,crustacean,"building, edifice"
+DINOv3-L unknown K,0,2,0.002570694087403599,0.002570694087403599,serpentes,saurian
+DINOv3-L unknown K,0,21,0.002570694087403599,0.002570694087403599,serpentes,"musical instrument, instrument"
+DINOv3-L unknown K,3,7,0.002570694087403599,0.002570694087403599,"arachnid, arachnoid",insect
+DINOv3-L unknown K,21,11,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",barrier
+DINOv3-L unknown K,21,16,0.002551020408163265,0.002551020408163265,"musical instrument, instrument","headdress, headgear"
+DINOv3-L unknown K,21,23,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",sports equipment
+DINOv3-L unknown K,9,6,0.002544529262086514,0.002544529262086514,primate,carnivore
+DINOv3-L unknown K,9,8,0.002544529262086514,0.002544529262086514,primate,"ungulate, hoofed mammal"
+DINOv3-L unknown K,17,11,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance",barrier
+DINOv3-L unknown K,17,12,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance","building, edifice"
+DINOv3-L unknown K,17,15,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance",garment
+DINOv3-L unknown K,17,20,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance","motor vehicle, automotive vehicle"
+DINOv3-L unknown K,19,16,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device","headdress, headgear"
+DINOv3-L unknown K,19,18,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device",kitchen utensil
+DINOv3-L unknown K,19,22,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device",neckwear
+DINOv3-L unknown K,19,28,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device","vegetable, veggie, veg"
+DINOv3-L unknown K,18,10,0.0025188916876574307,0.0025188916876574307,kitchen utensil,bony fish
+DINOv3-L unknown K,18,11,0.0025188916876574307,0.0025188916876574307,kitchen utensil,barrier
+DINOv3-L unknown K,18,21,0.0025188916876574307,0.0025188916876574307,kitchen utensil,"musical instrument, instrument"
+DINOv3-L unknown K,11,1,0.002512562814070352,0.002512562814070352,barrier,"passerine, passeriform bird"
+DINOv3-L unknown K,11,4,0.002512562814070352,0.002512562814070352,barrier,aquatic bird
+DINOv3-L unknown K,11,6,0.002512562814070352,0.002512562814070352,barrier,carnivore
+DINOv3-L unknown K,11,13,0.002512562814070352,0.002512562814070352,barrier,electronic equipment
+DINOv3-L unknown K,11,14,0.002512562814070352,0.002512562814070352,barrier,"footwear, legwear"
+DINOv3-L unknown K,11,16,0.002512562814070352,0.002512562814070352,barrier,"headdress, headgear"
+DINOv3-L unknown K,11,17,0.002512562814070352,0.002512562814070352,barrier,"home appliance, household appliance"
+DINOv3-L unknown K,11,19,0.002512562814070352,0.002512562814070352,barrier,"measuring instrument, measuring system, measuring device"
+DINOv3-L unknown K,11,26,0.002512562814070352,0.002512562814070352,barrier,"vessel, watercraft"
+DINOv3-L unknown K,16,2,0.002512562814070352,0.002512562814070352,"headdress, headgear",saurian
+DINOv3-L unknown K,16,6,0.002512562814070352,0.002512562814070352,"headdress, headgear",carnivore
+DINOv3-L unknown K,16,21,0.002512562814070352,0.002512562814070352,"headdress, headgear","musical instrument, instrument"
+DINOv3-L unknown K,23,17,0.002512562814070352,0.002512562814070352,sports equipment,"home appliance, household appliance"
+DINOv3-L unknown K,23,18,0.002512562814070352,0.002512562814070352,sports equipment,kitchen utensil
+DINOv3-L unknown K,23,20,0.002512562814070352,0.002512562814070352,sports equipment,"motor vehicle, automotive vehicle"
+DINOv3-L unknown K,23,21,0.002512562814070352,0.002512562814070352,sports equipment,"musical instrument, instrument"
+DINOv3-L unknown K,23,26,0.002512562814070352,0.002512562814070352,sports equipment,"vessel, watercraft"
+DINOv3-L unknown K,25,8,0.002512562814070352,0.002512562814070352,tool,"ungulate, hoofed mammal"
+DINOv3-L unknown K,25,11,0.002512562814070352,0.002512562814070352,tool,barrier
+DINOv3-L unknown K,25,13,0.002512562814070352,0.002512562814070352,tool,electronic equipment
+DINOv3-L unknown K,25,16,0.002512562814070352,0.002512562814070352,tool,"headdress, headgear"
+DINOv3-L unknown K,25,17,0.002512562814070352,0.002512562814070352,tool,"home appliance, household appliance"
+DINOv3-L unknown K,25,19,0.002512562814070352,0.002512562814070352,tool,"measuring instrument, measuring system, measuring device"
+DINOv3-L unknown K,25,23,0.002512562814070352,0.002512562814070352,tool,sports equipment
+DINOv3-L unknown K,25,28,0.002512562814070352,0.002512562814070352,tool,"vegetable, veggie, veg"
+DINOv3-L unknown K,28,7,0.002512562814070352,0.002512562814070352,"vegetable, veggie, veg",insect
+DINOv3-L unknown K,28,22,0.002512562814070352,0.002512562814070352,"vegetable, veggie, veg",neckwear
+DINOv3-L unknown K,7,11,0.002506265664160401,0.002506265664160401,insect,barrier
+DINOv3-L unknown K,7,29,0.002506265664160401,0.002506265664160401,insect,fruit
+DINOv3-L unknown K,10,4,0.002506265664160401,0.002506265664160401,bony fish,aquatic bird
+DINOv3-L unknown K,12,5,0.002506265664160401,0.002506265664160401,"building, edifice",crustacean
+DINOv3-L unknown K,12,16,0.002506265664160401,0.002506265664160401,"building, edifice","headdress, headgear"
+DINOv3-L unknown K,12,18,0.002506265664160401,0.002506265664160401,"building, edifice",kitchen utensil
+DINOv3-L unknown K,12,24,0.002506265664160401,0.002506265664160401,"building, edifice",tableware
+DINOv3-L unknown K,12,26,0.002506265664160401,0.002506265664160401,"building, edifice","vessel, watercraft"
+DINOv3-L unknown K,13,11,0.002506265664160401,0.002506265664160401,electronic equipment,barrier
+DINOv3-L unknown K,13,12,0.002506265664160401,0.002506265664160401,electronic equipment,"building, edifice"
+DINOv3-L unknown K,13,18,0.002506265664160401,0.002506265664160401,electronic equipment,kitchen utensil
+DINOv3-L unknown K,13,19,0.002506265664160401,0.002506265664160401,electronic equipment,"measuring instrument, measuring system, measuring device"
+DINOv3-L unknown K,13,20,0.002506265664160401,0.002506265664160401,electronic equipment,"motor vehicle, automotive vehicle"
+DINOv3-L unknown K,13,24,0.002506265664160401,0.002506265664160401,electronic equipment,tableware
+DINOv3-L unknown K,13,25,0.002506265664160401,0.002506265664160401,electronic equipment,tool
+DINOv3-L unknown K,13,26,0.002506265664160401,0.002506265664160401,electronic equipment,"vessel, watercraft"
+DINOv3-L unknown K,14,25,0.002506265664160401,0.002506265664160401,"footwear, legwear",tool
+DINOv3-L unknown K,14,26,0.002506265664160401,0.002506265664160401,"footwear, legwear","vessel, watercraft"
+DINOv3-L unknown K,15,8,0.002506265664160401,0.002506265664160401,garment,"ungulate, hoofed mammal"
+DINOv3-L unknown K,15,20,0.002506265664160401,0.002506265664160401,garment,"motor vehicle, automotive vehicle"
+DINOv3-L unknown K,15,25,0.002506265664160401,0.002506265664160401,garment,tool
+DINOv3-L unknown K,20,12,0.002506265664160401,0.002506265664160401,"motor vehicle, automotive vehicle","building, edifice"
+DINOv3-L unknown K,20,13,0.002506265664160401,0.002506265664160401,"motor vehicle, automotive vehicle",electronic equipment
+DINOv3-L unknown K,1,4,0.0025,0.0025,"passerine, passeriform bird",aquatic bird
+DINOv3-L unknown K,1,10,0.0025,0.0025,"passerine, passeriform bird",bony fish
+DINOv3-L unknown K,6,8,0.0025,0.0025,carnivore,"ungulate, hoofed mammal"
+DINOv3-L unknown K,8,12,0.0025,0.0025,"ungulate, hoofed mammal","building, edifice"
+DINOv3-L unknown K,22,2,0.0025,0.0025,neckwear,saurian
+DINOv3-L unknown K,22,6,0.0025,0.0025,neckwear,carnivore
+DINOv3-L unknown K,22,14,0.0025,0.0025,neckwear,"footwear, legwear"
+DINOv3-L unknown K,22,17,0.0025,0.0025,neckwear,"home appliance, household appliance"
+DINOv3-L unknown K,22,20,0.0025,0.0025,neckwear,"motor vehicle, automotive vehicle"
+DINOv3-L unknown K,22,23,0.0025,0.0025,neckwear,sports equipment
+DINOv3-L unknown K,22,25,0.0025,0.0025,neckwear,tool
+DINOv3-L unknown K,24,7,0.0025,0.0025,tableware,insect
+DINOv3-L unknown K,24,12,0.0025,0.0025,tableware,"building, edifice"
+DINOv3-L unknown K,24,16,0.0025,0.0025,tableware,"headdress, headgear"
+DINOv3-L unknown K,24,19,0.0025,0.0025,tableware,"measuring instrument, measuring system, measuring device"
+DINOv3-L unknown K,24,20,0.0025,0.0025,tableware,"motor vehicle, automotive vehicle"
+DINOv3-L unknown K,24,21,0.0025,0.0025,tableware,"musical instrument, instrument"
+DINOv3-L unknown K,24,26,0.0025,0.0025,tableware,"vessel, watercraft"
+ksub a1,24,18,0.04416666666666667,0.0375,tableware,kitchen utensil
+ksub a1,18,24,0.03190596137699412,0.0327455919395466,kitchen utensil,tableware
+ksub a1,18,17,0.02518891687657431,0.02518891687657431,kitchen utensil,"home appliance, household appliance"
+ksub a1,12,11,0.022556390977443608,0.022556390977443608,"building, edifice",barrier
+ksub a1,17,18,0.02104377104377104,0.020202020202020204,"home appliance, household appliance",kitchen utensil
+ksub a1,18,27,0.01847187237615449,0.022670025188916875,kitchen utensil,dish
+ksub a1,14,15,0.018379281537176273,0.020050125313283207,"footwear, legwear",garment
+ksub a1,22,16,0.018333333333333333,0.015,neckwear,"headdress, headgear"
+ksub a1,16,14,0.01758793969849246,0.017587939698492462,"headdress, headgear","footwear, legwear"
+ksub a1,15,16,0.017543859649122806,0.022556390977443608,garment,"headdress, headgear"
+ksub a1,17,19,0.016835016835016835,0.017676767676767676,"home appliance, household appliance","measuring instrument, measuring system, measuring device"
+ksub a1,18,28,0.015113350125944586,0.015113350125944584,kitchen utensil,"vegetable, veggie, veg"
+ksub a1,15,14,0.015037593984962405,0.010025062656641603,garment,"footwear, legwear"
+ksub a1,16,22,0.011725293132328308,0.015075376884422112,"headdress, headgear",neckwear
+ksub a1,15,22,0.011695906432748537,0.012531328320802004,garment,neckwear
+ksub a1,24,27,0.011666666666666667,0.04,tableware,dish
+ksub a1,29,27,0.011433597185576077,0.013192612137203167,fruit,dish
+ksub a1,19,13,0.010942760942760942,0.007575757575757576,"measuring instrument, measuring system, measuring device",electronic equipment
+ksub a1,27,24,0.010887772194304856,0.007537688442211056,dish,tableware
+ksub a1,12,28,0.01086048454469507,0.010025062656641603,"building, edifice","vegetable, veggie, veg"
+ksub a1,11,12,0.010050251256281407,0.015075376884422112,barrier,"building, edifice"
+ksub a1,7,3,0.010025062656641603,0.007518796992481203,insect,"arachnid, arachnoid"
+ksub a1,24,17,0.01,0.01,tableware,"home appliance, household appliance"
+ksub a1,24,28,0.01,0.0,tableware,"vegetable, veggie, veg"
+ksub a1,29,28,0.009674582233948988,0.0079155672823219,fruit,"vegetable, veggie, veg"
+ksub a1,27,18,0.009212730318257957,0.005025125628140704,dish,kitchen utensil
+ksub a1,13,21,0.009189640768588136,0.012531328320802004,electronic equipment,"musical instrument, instrument"
+ksub a1,16,15,0.008375209380234507,0.010050251256281407,"headdress, headgear",garment
+ksub a1,15,26,0.007518796992481203,0.007518796992481203,garment,"vessel, watercraft"
+ksub a1,21,13,0.006802721088435375,0.00510204081632653,"musical instrument, instrument",electronic equipment
+ksub a1,19,12,0.006734006734006735,0.007575757575757576,"measuring instrument, measuring system, measuring device","building, edifice"
+ksub a1,23,15,0.006700167504187605,0.007537688442211056,sports equipment,garment
+ksub a1,27,29,0.006700167504187605,0.007537688442211056,dish,fruit
+ksub a1,11,25,0.006700167504187604,0.005025125628140704,barrier,tool
+ksub a1,22,15,0.006666666666666667,0.0075,neckwear,garment
+ksub a1,24,13,0.006666666666666667,0.005,tableware,electronic equipment
+ksub a1,17,27,0.005892255892255893,0.005050505050505051,"home appliance, household appliance",dish
+ksub a1,18,25,0.005877413937867337,0.005037783375314861,kitchen utensil,tool
+ksub a1,25,22,0.005862646566164154,0.01256281407035176,tool,neckwear
+ksub a1,27,28,0.005862646566164154,0.0,dish,"vegetable, veggie, veg"
+ksub a1,12,8,0.005847953216374269,0.007518796992481203,"building, edifice","ungulate, hoofed mammal"
+ksub a1,13,17,0.005847953216374269,0.005012531328320802,electronic equipment,"home appliance, household appliance"
+ksub a1,22,13,0.005833333333333334,0.005,neckwear,electronic equipment
+ksub a1,24,15,0.005833333333333334,0.0075,tableware,garment
+ksub a1,2,0,0.005249343832020997,0.007874015748031496,saurian,serpentes
+ksub a1,19,25,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",tool
+ksub a1,18,12,0.005037783375314861,0.010075566750629723,kitchen utensil,"building, edifice"
+ksub a1,16,12,0.005025125628140704,0.005025125628140704,"headdress, headgear","building, edifice"
+ksub a1,25,13,0.005025125628140704,0.002512562814070352,tool,electronic equipment
+ksub a1,14,16,0.005012531328320802,0.012531328320802004,"footwear, legwear","headdress, headgear"
+ksub a1,15,17,0.005012531328320802,0.007518796992481203,garment,"home appliance, household appliance"
+ksub a1,1,4,0.005,0.0025,"passerine, passeriform bird",aquatic bird
+ksub a1,22,23,0.005,0.0025,neckwear,sports equipment
+ksub a1,24,6,0.005,0.005,tableware,carnivore
+ksub a1,24,14,0.005,0.005,tableware,"footwear, legwear"
+ksub a1,17,24,0.0042087542087542095,0.007575757575757576,"home appliance, household appliance",tableware
+ksub a1,18,5,0.0041981528127623844,0.005037783375314861,kitchen utensil,crustacean
+ksub a1,18,21,0.0041981528127623844,0.0025188916876574307,kitchen utensil,"musical instrument, instrument"
+ksub a1,28,24,0.004187604690117253,0.007537688442211056,"vegetable, veggie, veg",tableware
+ksub a1,12,29,0.004177109440267335,0.005012531328320802,"building, edifice",fruit
+ksub a1,13,22,0.004177109440267335,0.005012531328320802,electronic equipment,neckwear
+ksub a1,15,11,0.004177109440267335,0.007518796992481203,garment,barrier
+ksub a1,24,22,0.004166666666666667,0.005,tableware,neckwear
+ksub a1,29,12,0.0035180299032541774,0.005277044854881267,fruit,"building, edifice"
+ksub a1,29,18,0.0035180299032541774,0.005277044854881267,fruit,kitchen utensil
+ksub a1,29,24,0.0035180299032541774,0.0026385224274406336,fruit,tableware
+ksub a1,17,6,0.0033670033670033673,0.0,"home appliance, household appliance",carnivore
+ksub a1,17,11,0.0033670033670033673,0.0025252525252525255,"home appliance, household appliance",barrier
+ksub a1,19,16,0.0033670033670033673,0.0025252525252525255,"measuring instrument, measuring system, measuring device","headdress, headgear"
+ksub a1,19,18,0.0033670033670033673,0.0025252525252525255,"measuring instrument, measuring system, measuring device",kitchen utensil
+ksub a1,19,22,0.0033670033670033673,0.0025252525252525255,"measuring instrument, measuring system, measuring device",neckwear
+ksub a1,11,1,0.0033500837520938024,0.002512562814070352,barrier,"passerine, passeriform bird"
+ksub a1,16,11,0.0033500837520938024,0.0,"headdress, headgear",barrier
+ksub a1,16,13,0.0033500837520938024,0.005025125628140704,"headdress, headgear",electronic equipment
+ksub a1,27,12,0.0033500837520938024,0.005025125628140704,dish,"building, edifice"
+ksub a1,13,14,0.003341687552213868,0.0,electronic equipment,"footwear, legwear"
+ksub a1,15,12,0.003341687552213868,0.010025062656641603,garment,"building, edifice"
+ksub a1,1,8,0.0033333333333333335,0.0,"passerine, passeriform bird","ungulate, hoofed mammal"
+ksub a1,0,21,0.002570694087403599,0.002570694087403599,serpentes,"musical instrument, instrument"
+ksub a1,21,11,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",barrier
+ksub a1,21,23,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",sports equipment
+ksub a1,21,28,0.002551020408163265,0.0,"musical instrument, instrument","vegetable, veggie, veg"
+ksub a1,9,8,0.002544529262086514,0.002544529262086514,primate,"ungulate, hoofed mammal"
+ksub a1,17,13,0.0025252525252525255,0.005050505050505051,"home appliance, household appliance",electronic equipment
+ksub a1,17,15,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance",garment
+ksub a1,17,20,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance","motor vehicle, automotive vehicle"
+ksub a1,19,15,0.0025252525252525255,0.005050505050505051,"measuring instrument, measuring system, measuring device",garment
+ksub a1,19,20,0.0025252525252525255,0.005050505050505051,"measuring instrument, measuring system, measuring device","motor vehicle, automotive vehicle"
+ksub a1,19,24,0.0025252525252525255,0.005050505050505051,"measuring instrument, measuring system, measuring device",tableware
+ksub a1,18,10,0.0025188916876574307,0.0025188916876574307,kitchen utensil,bony fish
+ksub a1,18,15,0.0025188916876574307,0.007556675062972292,kitchen utensil,garment
+ksub a1,11,4,0.002512562814070352,0.002512562814070352,barrier,aquatic bird
+ksub a1,11,6,0.002512562814070352,0.002512562814070352,barrier,carnivore
+ksub a1,11,15,0.002512562814070352,0.0,barrier,garment
+ksub a1,11,17,0.002512562814070352,0.002512562814070352,barrier,"home appliance, household appliance"
+ksub a1,11,21,0.002512562814070352,0.0,barrier,"musical instrument, instrument"
+ksub a1,16,2,0.002512562814070352,0.002512562814070352,"headdress, headgear",saurian
+ksub a1,23,11,0.002512562814070352,0.007537688442211056,sports equipment,barrier
+ksub a1,25,14,0.002512562814070352,0.0,tool,"footwear, legwear"
+ksub a1,25,16,0.002512562814070352,0.002512562814070352,tool,"headdress, headgear"
+ksub a1,25,17,0.002512562814070352,0.002512562814070352,tool,"home appliance, household appliance"
+ksub a1,25,20,0.002512562814070352,0.007537688442211056,tool,"motor vehicle, automotive vehicle"
+ksub a1,25,24,0.002512562814070352,0.0,tool,tableware
+ksub a1,28,7,0.002512562814070352,0.002512562814070352,"vegetable, veggie, veg",insect
+ksub a1,28,27,0.002512562814070352,0.005025125628140704,"vegetable, veggie, veg",dish
+ksub a1,12,5,0.002506265664160401,0.002506265664160401,"building, edifice",crustacean
+ksub a1,12,10,0.002506265664160401,0.005012531328320802,"building, edifice",bony fish
+ksub a1,13,19,0.002506265664160401,0.002506265664160401,electronic equipment,"measuring instrument, measuring system, measuring device"
+ksub a1,13,24,0.002506265664160401,0.002506265664160401,electronic equipment,tableware
+ksub a1,14,11,0.002506265664160401,0.005012531328320802,"footwear, legwear",barrier
+ksub a1,14,22,0.002506265664160401,0.0,"footwear, legwear",neckwear
+ksub a1,14,23,0.002506265664160401,0.010025062656641603,"footwear, legwear",sports equipment
+ksub a1,6,23,0.0025,0.0,carnivore,sports equipment
+ksub a1,8,11,0.0025,0.0,"ungulate, hoofed mammal",barrier
+ksub a1,8,12,0.0025,0.0025,"ungulate, hoofed mammal","building, edifice"
+ksub a1,22,6,0.0025,0.0025,neckwear,carnivore
+ksub a1,22,18,0.0025,0.005,neckwear,kitchen utensil
+ksub a1,22,27,0.0025,0.0,neckwear,dish
+ksub a1,24,5,0.0025,0.005,tableware,crustacean
+ksub a1,24,12,0.0025,0.0025,tableware,"building, edifice"
+ksub a1,24,16,0.0025,0.0025,tableware,"headdress, headgear"
+ksub a1,29,2,0.0017590149516270887,0.0,fruit,saurian
+ksub a1,3,5,0.0017137960582690659,0.0,"arachnid, arachnoid",crustacean
+ksub a1,3,7,0.0017137960582690659,0.002570694087403599,"arachnid, arachnoid",insect
+ksub a1,19,3,0.0016835016835016836,0.0,"measuring instrument, measuring system, measuring device","arachnid, arachnoid"
+ksub a1,11,7,0.0016750418760469012,0.0,barrier,insect
+ksub a1,11,19,0.0016750418760469012,0.002512562814070352,barrier,"measuring instrument, measuring system, measuring device"
+ksub a1,11,26,0.0016750418760469012,0.002512562814070352,barrier,"vessel, watercraft"
+ksub a1,16,6,0.0016750418760469012,0.002512562814070352,"headdress, headgear",carnivore
+ksub a1,16,18,0.0016750418760469012,0.005025125628140704,"headdress, headgear",kitchen utensil
+ksub a1,16,21,0.0016750418760469012,0.002512562814070352,"headdress, headgear","musical instrument, instrument"
+ksub a1,16,25,0.0016750418760469012,0.007537688442211056,"headdress, headgear",tool
+ksub a1,23,14,0.0016750418760469012,0.0,sports equipment,"footwear, legwear"
+ksub a1,23,24,0.0016750418760469012,0.0,sports equipment,tableware
+ksub a1,25,15,0.0016750418760469012,0.0,tool,garment
+ksub a1,25,19,0.0016750418760469012,0.002512562814070352,tool,"measuring instrument, measuring system, measuring device"
+ksub a1,25,23,0.0016750418760469012,0.002512562814070352,tool,sports equipment
+ksub a1,28,12,0.0016750418760469012,0.007537688442211056,"vegetable, veggie, veg","building, edifice"
+ksub a1,28,18,0.0016750418760469012,0.0,"vegetable, veggie, veg",kitchen utensil
+ksub a1,7,0,0.001670843776106934,0.0,insect,serpentes
+ksub a1,13,25,0.001670843776106934,0.002506265664160401,electronic equipment,tool
+ksub a1,13,26,0.001670843776106934,0.002506265664160401,electronic equipment,"vessel, watercraft"
+ksub a1,14,26,0.001670843776106934,0.002506265664160401,"footwear, legwear","vessel, watercraft"
+ksub a1,15,25,0.001670843776106934,0.002506265664160401,garment,tool
+ksub a1,20,13,0.001670843776106934,0.002506265664160401,"motor vehicle, automotive vehicle",electronic equipment
+ksub a1,6,8,0.0016666666666666668,0.0025,carnivore,"ungulate, hoofed mammal"
+ksub a1,22,14,0.0016666666666666668,0.0025,neckwear,"footwear, legwear"
+ksub a1,22,24,0.0016666666666666668,0.0,neckwear,tableware
+ksub a1,24,20,0.0016666666666666668,0.0025,tableware,"motor vehicle, automotive vehicle"
+ksub a1,5,2,0.0008635578583765113,0.0025906735751295338,crustacean,saurian
+ksub a1,5,3,0.0008635578583765113,0.0,crustacean,"arachnid, arachnoid"
+ksub a1,0,1,0.0008568980291345329,0.0,serpentes,"passerine, passeriform bird"
+ksub a1,0,2,0.0008568980291345329,0.002570694087403599,serpentes,saurian
+ksub a1,0,7,0.0008568980291345329,0.0,serpentes,insect
+ksub a1,0,9,0.0008568980291345329,0.0,serpentes,primate
+ksub a1,21,15,0.0008503401360544217,0.0,"musical instrument, instrument",garment
+ksub a1,9,12,0.0008481764206955048,0.0,primate,"building, edifice"
+ksub a1,9,16,0.0008481764206955048,0.0,primate,"headdress, headgear"
+ksub a1,9,25,0.0008481764206955048,0.0,primate,tool
+ksub a1,17,3,0.0008417508417508418,0.0,"home appliance, household appliance","arachnid, arachnoid"
+ksub a1,17,14,0.0008417508417508418,0.0,"home appliance, household appliance","footwear, legwear"
+ksub a1,17,22,0.0008417508417508418,0.0,"home appliance, household appliance",neckwear
+ksub a1,17,23,0.0008417508417508418,0.0,"home appliance, household appliance",sports equipment
+ksub a1,17,25,0.0008417508417508418,0.0,"home appliance, household appliance",tool
+ksub a1,19,11,0.0008417508417508418,0.0,"measuring instrument, measuring system, measuring device",barrier
+ksub a1,19,23,0.0008417508417508418,0.0,"measuring instrument, measuring system, measuring device",sports equipment
+ksub a1,18,9,0.0008396305625524769,0.0,kitchen utensil,primate
+ksub a1,18,13,0.0008396305625524769,0.0,kitchen utensil,electronic equipment
+ksub a1,18,16,0.0008396305625524769,0.0,kitchen utensil,"headdress, headgear"
+ksub a1,11,14,0.0008375209380234506,0.002512562814070352,barrier,"footwear, legwear"
+ksub a1,11,16,0.0008375209380234506,0.002512562814070352,barrier,"headdress, headgear"
+ksub a1,11,28,0.0008375209380234506,0.0,barrier,"vegetable, veggie, veg"
+ksub a1,16,5,0.0008375209380234506,0.0,"headdress, headgear",crustacean
+ksub a1,16,7,0.0008375209380234506,0.0,"headdress, headgear",insect
+ksub a1,16,17,0.0008375209380234506,0.0,"headdress, headgear","home appliance, household appliance"
+ksub a1,16,23,0.0008375209380234506,0.0,"headdress, headgear",sports equipment
+ksub a1,23,6,0.0008375209380234506,0.005025125628140704,sports equipment,carnivore
+ksub a1,23,7,0.0008375209380234506,0.0,sports equipment,insect
+ksub a1,23,12,0.0008375209380234506,0.0,sports equipment,"building, edifice"
+ksub a1,23,21,0.0008375209380234506,0.002512562814070352,sports equipment,"musical instrument, instrument"
+ksub a1,23,25,0.0008375209380234506,0.0,sports equipment,tool
+ksub a1,23,28,0.0008375209380234506,0.0,sports equipment,"vegetable, veggie, veg"
+ksub a1,25,18,0.0008375209380234506,0.007537688442211056,tool,kitchen utensil
+ksub a1,26,20,0.0008375209380234506,0.0,"vessel, watercraft","motor vehicle, automotive vehicle"
+ksub a1,28,29,0.0008375209380234506,0.005025125628140704,"vegetable, veggie, veg",fruit
+ksub a1,7,11,0.000835421888053467,0.002506265664160401,insect,barrier
+ksub a1,10,5,0.000835421888053467,0.0,bony fish,crustacean
+ksub a1,12,13,0.000835421888053467,0.0,"building, edifice",electronic equipment
+ksub a1,12,15,0.000835421888053467,0.0,"building, edifice",garment
+ksub a1,12,16,0.000835421888053467,0.002506265664160401,"building, edifice","headdress, headgear"
+ksub a1,12,19,0.000835421888053467,0.0,"building, edifice","measuring instrument, measuring system, measuring device"
+ksub a1,12,24,0.000835421888053467,0.002506265664160401,"building, edifice",tableware
+ksub a1,12,25,0.000835421888053467,0.0,"building, edifice",tool
+ksub a1,13,11,0.000835421888053467,0.002506265664160401,electronic equipment,barrier
+ksub a1,13,12,0.000835421888053467,0.002506265664160401,electronic equipment,"building, edifice"
+ksub a1,13,18,0.000835421888053467,0.002506265664160401,electronic equipment,kitchen utensil
+ksub a1,15,6,0.000835421888053467,0.0,garment,carnivore
+ksub a1,15,13,0.000835421888053467,0.0,garment,electronic equipment
+ksub a1,15,19,0.000835421888053467,0.0,garment,"measuring instrument, measuring system, measuring device"
+ksub a1,15,24,0.000835421888053467,0.0,garment,tableware
+ksub a1,20,11,0.000835421888053467,0.0,"motor vehicle, automotive vehicle",barrier
+ksub a1,20,15,0.000835421888053467,0.0,"motor vehicle, automotive vehicle",garment
+ksub a1,20,16,0.000835421888053467,0.0,"motor vehicle, automotive vehicle","headdress, headgear"
+ksub a1,20,24,0.000835421888053467,0.0,"motor vehicle, automotive vehicle",tableware
+ksub a1,1,5,0.0008333333333333334,0.0,"passerine, passeriform bird",crustacean
+ksub a1,1,10,0.0008333333333333334,0.0025,"passerine, passeriform bird",bony fish
+ksub a1,4,1,0.0008333333333333334,0.0,aquatic bird,"passerine, passeriform bird"
+ksub a1,4,12,0.0008333333333333334,0.0,aquatic bird,"building, edifice"
+ksub a1,22,2,0.0008333333333333334,0.0025,neckwear,saurian
+ksub a1,22,17,0.0008333333333333334,0.0025,neckwear,"home appliance, household appliance"
+ksub a1,22,21,0.0008333333333333334,0.0,neckwear,"musical instrument, instrument"
+ksub a1,22,26,0.0008333333333333334,0.0,neckwear,"vessel, watercraft"
+ksub a1,24,11,0.0008333333333333334,0.0,tableware,barrier
+ksub a1,24,19,0.0008333333333333334,0.0025,tableware,"measuring instrument, measuring system, measuring device"
+ksub a1,24,21,0.0008333333333333334,0.0025,tableware,"musical instrument, instrument"
+ksub a2f,24,18,0.06916666666666667,0.0375,tableware,kitchen utensil
+ksub a2f,15,14,0.059314954051796154,0.010025062656641603,garment,"footwear, legwear"
+ksub a2f,24,27,0.035833333333333335,0.04,tableware,dish
+ksub a2f,17,18,0.03198653198653199,0.020202020202020204,"home appliance, household appliance",kitchen utensil
+ksub a2f,18,27,0.02518891687657431,0.022670025188916875,kitchen utensil,dish
+ksub a2f,12,11,0.02506265664160401,0.022556390977443608,"building, edifice",barrier
+ksub a2f,15,16,0.02422723475355054,0.022556390977443608,garment,"headdress, headgear"
+ksub a2f,22,16,0.020833333333333332,0.015,neckwear,"headdress, headgear"
+ksub a2f,16,14,0.018425460636515914,0.017587939698492462,"headdress, headgear","footwear, legwear"
+ksub a2f,17,19,0.01767676767676768,0.017676767676767676,"home appliance, household appliance","measuring instrument, measuring system, measuring device"
+ksub a2f,18,24,0.017632241813602016,0.0327455919395466,kitchen utensil,tableware
+ksub a2f,29,27,0.01759014951627089,0.013192612137203167,fruit,dish
+ksub a2f,14,15,0.01670843776106934,0.020050125313283207,"footwear, legwear",garment
+ksub a2f,27,18,0.01340033500837521,0.005025125628140704,dish,kitchen utensil
+ksub a2f,18,17,0.012594458438287154,0.02518891687657431,kitchen utensil,"home appliance, household appliance"
+ksub a2f,19,13,0.011784511784511785,0.007575757575757576,"measuring instrument, measuring system, measuring device",electronic equipment
+ksub a2f,15,22,0.01086048454469507,0.012531328320802004,garment,neckwear
+ksub a2f,22,14,0.010833333333333334,0.0025,neckwear,"footwear, legwear"
+ksub a2f,18,28,0.010075566750629723,0.015113350125944584,kitchen utensil,"vegetable, veggie, veg"
+ksub a2f,11,12,0.010050251256281407,0.015075376884422112,barrier,"building, edifice"
+ksub a2f,27,24,0.010050251256281407,0.007537688442211056,dish,tableware
+ksub a2f,13,17,0.010025062656641603,0.005012531328320802,electronic equipment,"home appliance, household appliance"
+ksub a2f,18,25,0.009235936188077247,0.005037783375314861,kitchen utensil,tool
+ksub a2f,11,25,0.009212730318257957,0.005025125628140704,barrier,tool
+ksub a2f,7,3,0.009189640768588136,0.007518796992481203,insect,"arachnid, arachnoid"
+ksub a2f,17,27,0.008417508417508417,0.005050505050505051,"home appliance, household appliance",dish
+ksub a2f,13,21,0.00835421888053467,0.012531328320802004,electronic equipment,"musical instrument, instrument"
+ksub a2f,14,16,0.00835421888053467,0.012531328320802004,"footwear, legwear","headdress, headgear"
+ksub a2f,28,24,0.007537688442211056,0.007537688442211056,"vegetable, veggie, veg",tableware
+ksub a2f,12,8,0.007518796992481203,0.007518796992481203,"building, edifice","ungulate, hoofed mammal"
+ksub a2f,12,28,0.007518796992481203,0.010025062656641603,"building, edifice","vegetable, veggie, veg"
+ksub a2f,24,14,0.007500000000000001,0.005,tableware,"footwear, legwear"
+ksub a2f,22,13,0.0075,0.005,neckwear,electronic equipment
+ksub a2f,24,17,0.0075,0.01,tableware,"home appliance, household appliance"
+ksub a2f,29,12,0.007036059806508355,0.005277044854881267,fruit,"building, edifice"
+ksub a2f,29,28,0.007036059806508355,0.0079155672823219,fruit,"vegetable, veggie, veg"
+ksub a2f,21,13,0.006802721088435374,0.00510204081632653,"musical instrument, instrument",electronic equipment
+ksub a2f,27,29,0.006700167504187604,0.007537688442211056,dish,fruit
+ksub a2f,15,17,0.006683375104427736,0.007518796992481203,garment,"home appliance, household appliance"
+ksub a2f,18,12,0.005877413937867338,0.010075566750629723,kitchen utensil,"building, edifice"
+ksub a2f,16,22,0.005862646566164154,0.015075376884422112,"headdress, headgear",neckwear
+ksub a2f,15,26,0.005847953216374269,0.007518796992481203,garment,"vessel, watercraft"
+ksub a2f,22,23,0.005833333333333334,0.0025,neckwear,sports equipment
+ksub a2f,22,15,0.005833333333333333,0.0075,neckwear,garment
+ksub a2f,2,0,0.005249343832020997,0.007874015748031496,saurian,serpentes
+ksub a2f,19,12,0.005050505050505051,0.007575757575757576,"measuring instrument, measuring system, measuring device","building, edifice"
+ksub a2f,18,21,0.005037783375314861,0.0025188916876574307,kitchen utensil,"musical instrument, instrument"
+ksub a2f,11,26,0.005025125628140704,0.002512562814070352,barrier,"vessel, watercraft"
+ksub a2f,16,18,0.005025125628140704,0.005025125628140704,"headdress, headgear",kitchen utensil
+ksub a2f,25,16,0.005025125628140704,0.002512562814070352,tool,"headdress, headgear"
+ksub a2f,25,22,0.005025125628140704,0.01256281407035176,tool,neckwear
+ksub a2f,28,12,0.005025125628140704,0.007537688442211056,"vegetable, veggie, veg","building, edifice"
+ksub a2f,28,29,0.005025125628140704,0.005025125628140704,"vegetable, veggie, veg",fruit
+ksub a2f,12,16,0.005012531328320802,0.002506265664160401,"building, edifice","headdress, headgear"
+ksub a2f,20,16,0.005012531328320802,0.0,"motor vehicle, automotive vehicle","headdress, headgear"
+ksub a2f,24,6,0.005,0.005,tableware,carnivore
+ksub a2f,24,16,0.005,0.0025,tableware,"headdress, headgear"
+ksub a2f,24,28,0.005,0.0,tableware,"vegetable, veggie, veg"
+ksub a2f,19,15,0.0042087542087542095,0.005050505050505051,"measuring instrument, measuring system, measuring device",garment
+ksub a2f,19,16,0.0042087542087542095,0.0025252525252525255,"measuring instrument, measuring system, measuring device","headdress, headgear"
+ksub a2f,19,18,0.0042087542087542095,0.0025252525252525255,"measuring instrument, measuring system, measuring device",kitchen utensil
+ksub a2f,18,15,0.0041981528127623844,0.007556675062972292,kitchen utensil,garment
+ksub a2f,12,29,0.004177109440267335,0.005012531328320802,"building, edifice",fruit
+ksub a2f,13,25,0.004177109440267335,0.002506265664160401,electronic equipment,tool
+ksub a2f,1,4,0.004166666666666667,0.0025,"passerine, passeriform bird",aquatic bird
+ksub a2f,24,5,0.004166666666666667,0.005,tableware,crustacean
+ksub a2f,29,18,0.0035180299032541774,0.005277044854881267,fruit,kitchen utensil
+ksub a2f,9,8,0.003392705682782019,0.002544529262086514,primate,"ungulate, hoofed mammal"
+ksub a2f,17,24,0.0033670033670033673,0.007575757575757576,"home appliance, household appliance",tableware
+ksub a2f,19,20,0.0033670033670033673,0.005050505050505051,"measuring instrument, measuring system, measuring device","motor vehicle, automotive vehicle"
+ksub a2f,19,24,0.0033670033670033673,0.005050505050505051,"measuring instrument, measuring system, measuring device",tableware
+ksub a2f,18,5,0.0033585222502099076,0.005037783375314861,kitchen utensil,crustacean
+ksub a2f,11,17,0.0033500837520938024,0.002512562814070352,barrier,"home appliance, household appliance"
+ksub a2f,16,15,0.0033500837520938024,0.010050251256281407,"headdress, headgear",garment
+ksub a2f,23,11,0.0033500837520938024,0.007537688442211056,sports equipment,barrier
+ksub a2f,23,14,0.0033500837520938024,0.0,sports equipment,"footwear, legwear"
+ksub a2f,28,27,0.0033500837520938024,0.005025125628140704,"vegetable, veggie, veg",dish
+ksub a2f,13,19,0.003341687552213868,0.002506265664160401,electronic equipment,"measuring instrument, measuring system, measuring device"
+ksub a2f,13,22,0.003341687552213868,0.005012531328320802,electronic equipment,neckwear
+ksub a2f,15,12,0.003341687552213868,0.010025062656641603,garment,"building, edifice"
+ksub a2f,1,8,0.0033333333333333335,0.0,"passerine, passeriform bird","ungulate, hoofed mammal"
+ksub a2f,22,6,0.0033333333333333335,0.0025,neckwear,carnivore
+ksub a2f,24,13,0.0033333333333333335,0.005,tableware,electronic equipment
+ksub a2f,24,22,0.0033333333333333335,0.005,tableware,neckwear
+ksub a2f,24,23,0.0033333333333333335,0.005,tableware,sports equipment
+ksub a2f,29,24,0.0026385224274406336,0.0026385224274406336,fruit,tableware
+ksub a2f,5,2,0.0025906735751295338,0.0025906735751295338,crustacean,saurian
+ksub a2f,5,12,0.0025906735751295338,0.0025906735751295338,crustacean,"building, edifice"
+ksub a2f,21,11,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",barrier
+ksub a2f,21,16,0.002551020408163265,0.002551020408163265,"musical instrument, instrument","headdress, headgear"
+ksub a2f,21,23,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",sports equipment
+ksub a2f,17,13,0.0025252525252525255,0.005050505050505051,"home appliance, household appliance",electronic equipment
+ksub a2f,17,15,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance",garment
+ksub a2f,17,20,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance","motor vehicle, automotive vehicle"
+ksub a2f,19,17,0.0025252525252525255,0.0,"measuring instrument, measuring system, measuring device","home appliance, household appliance"
+ksub a2f,19,25,0.0025252525252525255,0.005050505050505051,"measuring instrument, measuring system, measuring device",tool
+ksub a2f,18,10,0.0025188916876574307,0.0025188916876574307,kitchen utensil,bony fish
+ksub a2f,18,29,0.0025188916876574307,0.005037783375314861,kitchen utensil,fruit
+ksub a2f,11,1,0.002512562814070352,0.002512562814070352,barrier,"passerine, passeriform bird"
+ksub a2f,11,4,0.002512562814070352,0.002512562814070352,barrier,aquatic bird
+ksub a2f,11,6,0.002512562814070352,0.002512562814070352,barrier,carnivore
+ksub a2f,11,14,0.002512562814070352,0.002512562814070352,barrier,"footwear, legwear"
+ksub a2f,11,19,0.002512562814070352,0.002512562814070352,barrier,"measuring instrument, measuring system, measuring device"
+ksub a2f,11,21,0.002512562814070352,0.0,barrier,"musical instrument, instrument"
+ksub a2f,16,2,0.002512562814070352,0.002512562814070352,"headdress, headgear",saurian
+ksub a2f,16,13,0.002512562814070352,0.005025125628140704,"headdress, headgear",electronic equipment
+ksub a2f,16,24,0.002512562814070352,0.0,"headdress, headgear",tableware
+ksub a2f,16,25,0.002512562814070352,0.007537688442211056,"headdress, headgear",tool
+ksub a2f,23,6,0.002512562814070352,0.005025125628140704,sports equipment,carnivore
+ksub a2f,25,13,0.002512562814070352,0.002512562814070352,tool,electronic equipment
+ksub a2f,25,14,0.002512562814070352,0.0,tool,"footwear, legwear"
+ksub a2f,25,17,0.002512562814070352,0.002512562814070352,tool,"home appliance, household appliance"
+ksub a2f,25,18,0.002512562814070352,0.007537688442211056,tool,kitchen utensil
+ksub a2f,25,23,0.002512562814070352,0.002512562814070352,tool,sports equipment
+ksub a2f,25,24,0.002512562814070352,0.0,tool,tableware
+ksub a2f,26,11,0.002512562814070352,0.0,"vessel, watercraft",barrier
+ksub a2f,26,20,0.002512562814070352,0.0,"vessel, watercraft","motor vehicle, automotive vehicle"
+ksub a2f,27,12,0.002512562814070352,0.005025125628140704,dish,"building, edifice"
+ksub a2f,27,28,0.002512562814070352,0.0,dish,"vegetable, veggie, veg"
+ksub a2f,28,7,0.002512562814070352,0.002512562814070352,"vegetable, veggie, veg",insect
+ksub a2f,28,14,0.002512562814070352,0.005025125628140704,"vegetable, veggie, veg","footwear, legwear"
+ksub a2f,28,18,0.002512562814070352,0.0,"vegetable, veggie, veg",kitchen utensil
+ksub a2f,12,5,0.002506265664160401,0.002506265664160401,"building, edifice",crustacean
+ksub a2f,12,10,0.002506265664160401,0.005012531328320802,"building, edifice",bony fish
+ksub a2f,14,11,0.002506265664160401,0.005012531328320802,"footwear, legwear",barrier
+ksub a2f,15,11,0.002506265664160401,0.007518796992481203,garment,barrier
+ksub a2f,20,13,0.002506265664160401,0.002506265664160401,"motor vehicle, automotive vehicle",electronic equipment
+ksub a2f,8,12,0.0025,0.0025,"ungulate, hoofed mammal","building, edifice"
+ksub a2f,24,12,0.0025,0.0025,tableware,"building, edifice"
+ksub a2f,24,15,0.0025,0.0075,tableware,garment
+ksub a2f,24,20,0.0025,0.0025,tableware,"motor vehicle, automotive vehicle"
+ksub a2f,5,3,0.0017271157167530226,0.0,crustacean,"arachnid, arachnoid"
+ksub a2f,0,1,0.0017137960582690659,0.0,serpentes,"passerine, passeriform bird"
+ksub a2f,0,10,0.0017137960582690659,0.0,serpentes,bony fish
+ksub a2f,3,5,0.0017137960582690659,0.0,"arachnid, arachnoid",crustacean
+ksub a2f,3,7,0.0017137960582690659,0.002570694087403599,"arachnid, arachnoid",insect
+ksub a2f,21,12,0.0017006802721088435,0.0,"musical instrument, instrument","building, edifice"
+ksub a2f,21,28,0.0017006802721088435,0.0,"musical instrument, instrument","vegetable, veggie, veg"
+ksub a2f,9,12,0.0016963528413910095,0.0,primate,"building, edifice"
+ksub a2f,17,29,0.0016835016835016836,0.0,"home appliance, household appliance",fruit
+ksub a2f,11,7,0.0016750418760469012,0.0,barrier,insect
+ksub a2f,11,15,0.0016750418760469012,0.0,barrier,garment
+ksub a2f,16,6,0.0016750418760469012,0.002512562814070352,"headdress, headgear",carnivore
+ksub a2f,16,12,0.0016750418760469012,0.005025125628140704,"headdress, headgear","building, edifice"
+ksub a2f,16,17,0.0016750418760469012,0.0,"headdress, headgear","home appliance, household appliance"
+ksub a2f,23,15,0.0016750418760469012,0.007537688442211056,sports equipment,garment
+ksub a2f,23,18,0.0016750418760469012,0.002512562814070352,sports equipment,kitchen utensil
+ksub a2f,25,19,0.0016750418760469012,0.002512562814070352,tool,"measuring instrument, measuring system, measuring device"
+ksub a2f,25,20,0.0016750418760469012,0.007537688442211056,tool,"motor vehicle, automotive vehicle"
+ksub a2f,12,18,0.001670843776106934,0.002506265664160401,"building, edifice",kitchen utensil
+ksub a2f,12,27,0.001670843776106934,0.0,"building, edifice",dish
+ksub a2f,13,20,0.001670843776106934,0.002506265664160401,electronic equipment,"motor vehicle, automotive vehicle"
+ksub a2f,13,24,0.001670843776106934,0.002506265664160401,electronic equipment,tableware
+ksub a2f,13,26,0.001670843776106934,0.002506265664160401,electronic equipment,"vessel, watercraft"
+ksub a2f,14,23,0.001670843776106934,0.010025062656641603,"footwear, legwear",sports equipment
+ksub a2f,20,11,0.001670843776106934,0.0,"motor vehicle, automotive vehicle",barrier
+ksub a2f,6,8,0.0016666666666666668,0.0025,carnivore,"ungulate, hoofed mammal"
+ksub a2f,6,23,0.0016666666666666668,0.0,carnivore,sports equipment
+ksub a2f,6,25,0.0016666666666666668,0.0,carnivore,tool
+ksub a2f,8,11,0.0016666666666666668,0.0,"ungulate, hoofed mammal",barrier
+ksub a2f,22,18,0.0016666666666666668,0.005,neckwear,kitchen utensil
+ksub a2f,22,25,0.0016666666666666668,0.0025,neckwear,tool
+ksub a2f,24,8,0.0016666666666666668,0.005,tableware,"ungulate, hoofed mammal"
+ksub a2f,24,19,0.0016666666666666668,0.0025,tableware,"measuring instrument, measuring system, measuring device"
+ksub a2f,24,29,0.0016666666666666668,0.005,tableware,fruit
+ksub a2f,29,10,0.0008795074758135443,0.0,fruit,bony fish
+ksub a2f,5,10,0.0008635578583765113,0.0,crustacean,bony fish
+ksub a2f,5,28,0.0008635578583765113,0.0,crustacean,"vegetable, veggie, veg"
+ksub a2f,0,8,0.0008568980291345329,0.0,serpentes,"ungulate, hoofed mammal"
+ksub a2f,0,21,0.0008568980291345329,0.002570694087403599,serpentes,"musical instrument, instrument"
+ksub a2f,0,22,0.0008568980291345329,0.0,serpentes,neckwear
+ksub a2f,9,10,0.0008481764206955048,0.0,primate,bony fish
+ksub a2f,9,11,0.0008481764206955048,0.0,primate,barrier
+ksub a2f,9,16,0.0008481764206955048,0.0,primate,"headdress, headgear"
+ksub a2f,17,6,0.0008417508417508418,0.0,"home appliance, household appliance",carnivore
+ksub a2f,17,7,0.0008417508417508418,0.0,"home appliance, household appliance",insect
+ksub a2f,17,11,0.0008417508417508418,0.0025252525252525255,"home appliance, household appliance",barrier
+ksub a2f,17,22,0.0008417508417508418,0.0,"home appliance, household appliance",neckwear
+ksub a2f,17,25,0.0008417508417508418,0.0,"home appliance, household appliance",tool
+ksub a2f,19,3,0.0008417508417508418,0.0,"measuring instrument, measuring system, measuring device","arachnid, arachnoid"
+ksub a2f,19,5,0.0008417508417508418,0.0,"measuring instrument, measuring system, measuring device",crustacean
+ksub a2f,19,11,0.0008417508417508418,0.0,"measuring instrument, measuring system, measuring device",barrier
+ksub a2f,19,22,0.0008417508417508418,0.0025252525252525255,"measuring instrument, measuring system, measuring device",neckwear
+ksub a2f,19,23,0.0008417508417508418,0.0,"measuring instrument, measuring system, measuring device",sports equipment
+ksub a2f,18,16,0.0008396305625524769,0.0,kitchen utensil,"headdress, headgear"
+ksub a2f,11,16,0.0008375209380234506,0.002512562814070352,barrier,"headdress, headgear"
+ksub a2f,16,11,0.0008375209380234506,0.0,"headdress, headgear",barrier
+ksub a2f,16,26,0.0008375209380234506,0.0,"headdress, headgear","vessel, watercraft"
+ksub a2f,16,28,0.0008375209380234506,0.0,"headdress, headgear","vegetable, veggie, veg"
+ksub a2f,23,7,0.0008375209380234506,0.0,sports equipment,insect
+ksub a2f,23,16,0.0008375209380234506,0.0,sports equipment,"headdress, headgear"
+ksub a2f,23,21,0.0008375209380234506,0.002512562814070352,sports equipment,"musical instrument, instrument"
+ksub a2f,23,24,0.0008375209380234506,0.0,sports equipment,tableware
+ksub a2f,28,0,0.0008375209380234506,0.0,"vegetable, veggie, veg",serpentes
+ksub a2f,7,2,0.000835421888053467,0.0,insect,saurian
+ksub a2f,7,6,0.000835421888053467,0.0,insect,carnivore
+ksub a2f,7,10,0.000835421888053467,0.0,insect,bony fish
+ksub a2f,7,11,0.000835421888053467,0.002506265664160401,insect,barrier
+ksub a2f,10,4,0.000835421888053467,0.002506265664160401,bony fish,aquatic bird
+ksub a2f,10,5,0.000835421888053467,0.0,bony fish,crustacean
+ksub a2f,10,24,0.000835421888053467,0.0,bony fish,tableware
+ksub a2f,12,14,0.000835421888053467,0.0,"building, edifice","footwear, legwear"
+ksub a2f,12,15,0.000835421888053467,0.0,"building, edifice",garment
+ksub a2f,12,19,0.000835421888053467,0.0,"building, edifice","measuring instrument, measuring system, measuring device"
+ksub a2f,12,22,0.000835421888053467,0.0,"building, edifice",neckwear
+ksub a2f,12,24,0.000835421888053467,0.002506265664160401,"building, edifice",tableware
+ksub a2f,12,25,0.000835421888053467,0.0,"building, edifice",tool
+ksub a2f,13,14,0.000835421888053467,0.0,electronic equipment,"footwear, legwear"
+ksub a2f,13,28,0.000835421888053467,0.0,electronic equipment,"vegetable, veggie, veg"
+ksub a2f,14,22,0.000835421888053467,0.0,"footwear, legwear",neckwear
+ksub a2f,14,24,0.000835421888053467,0.0,"footwear, legwear",tableware
+ksub a2f,14,26,0.000835421888053467,0.002506265664160401,"footwear, legwear","vessel, watercraft"
+ksub a2f,15,6,0.000835421888053467,0.0,garment,carnivore
+ksub a2f,15,18,0.000835421888053467,0.0,garment,kitchen utensil
+ksub a2f,15,20,0.000835421888053467,0.002506265664160401,garment,"motor vehicle, automotive vehicle"
+ksub a2f,15,24,0.000835421888053467,0.0,garment,tableware
+ksub a2f,15,27,0.000835421888053467,0.0,garment,dish
+ksub a2f,1,7,0.0008333333333333334,0.0,"passerine, passeriform bird",insect
+ksub a2f,1,10,0.0008333333333333334,0.0025,"passerine, passeriform bird",bony fish
+ksub a2f,4,16,0.0008333333333333334,0.0,aquatic bird,"headdress, headgear"
+ksub a2f,8,16,0.0008333333333333334,0.0,"ungulate, hoofed mammal","headdress, headgear"
+ksub a2f,22,2,0.0008333333333333334,0.0025,neckwear,saurian
+ksub a2f,22,3,0.0008333333333333334,0.0,neckwear,"arachnid, arachnoid"
+ksub a2f,22,17,0.0008333333333333334,0.0025,neckwear,"home appliance, household appliance"
+ksub a2f,22,19,0.0008333333333333334,0.0,neckwear,"measuring instrument, measuring system, measuring device"
+ksub a2f,22,21,0.0008333333333333334,0.0,neckwear,"musical instrument, instrument"
+ksub a2f,22,27,0.0008333333333333334,0.0,neckwear,dish
+ksub a2f,24,25,0.0008333333333333334,0.0,tableware,tool
+ksub known K,18,24,0.03778337531486146,0.0327455919395466,kitchen utensil,tableware
+ksub known K,18,17,0.031066330814441646,0.02518891687657431,kitchen utensil,"home appliance, household appliance"
+ksub known K,24,18,0.0275,0.0375,tableware,kitchen utensil
+ksub known K,18,27,0.02518891687657431,0.022670025188916875,kitchen utensil,dish
+ksub known K,12,11,0.023391812865497075,0.022556390977443608,"building, edifice",barrier
+ksub known K,14,15,0.022556390977443608,0.020050125313283207,"footwear, legwear",garment
+ksub known K,17,18,0.021043771043771045,0.020202020202020204,"home appliance, household appliance",kitchen utensil
+ksub known K,17,19,0.01936026936026936,0.017676767676767676,"home appliance, household appliance","measuring instrument, measuring system, measuring device"
+ksub known K,15,14,0.01921470342522974,0.010025062656641603,garment,"footwear, legwear"
+ksub known K,15,16,0.01921470342522974,0.022556390977443608,garment,"headdress, headgear"
+ksub known K,27,24,0.017587939698492466,0.007537688442211056,dish,tableware
+ksub known K,16,14,0.01675041876046901,0.017587939698492462,"headdress, headgear","footwear, legwear"
+ksub known K,24,27,0.016666666666666666,0.04,tableware,dish
+ksub known K,11,12,0.011725293132328308,0.015075376884422112,barrier,"building, edifice"
+ksub known K,22,16,0.011666666666666667,0.015,neckwear,"headdress, headgear"
+ksub known K,19,13,0.010942760942760942,0.007575757575757576,"measuring instrument, measuring system, measuring device",electronic equipment
+ksub known K,16,22,0.010887772194304859,0.015075376884422112,"headdress, headgear",neckwear
+ksub known K,7,3,0.010025062656641603,0.007518796992481203,insect,"arachnid, arachnoid"
+ksub known K,29,27,0.009674582233948988,0.013192612137203167,fruit,dish
+ksub known K,17,27,0.00925925925925926,0.005050505050505051,"home appliance, household appliance",dish
+ksub known K,18,28,0.009235936188077247,0.015113350125944584,kitchen utensil,"vegetable, veggie, veg"
+ksub known K,16,15,0.009212730318257957,0.010050251256281407,"headdress, headgear",garment
+ksub known K,27,18,0.009212730318257957,0.005025125628140704,dish,kitchen utensil
+ksub known K,13,21,0.00835421888053467,0.012531328320802004,electronic equipment,"musical instrument, instrument"
+ksub known K,24,17,0.008333333333333333,0.01,tableware,"home appliance, household appliance"
+ksub known K,29,28,0.0079155672823219,0.0079155672823219,fruit,"vegetable, veggie, veg"
+ksub known K,19,12,0.007575757575757577,0.007575757575757576,"measuring instrument, measuring system, measuring device","building, edifice"
+ksub known K,27,29,0.007537688442211056,0.007537688442211056,dish,fruit
+ksub known K,12,28,0.007518796992481203,0.010025062656641603,"building, edifice","vegetable, veggie, veg"
+ksub known K,13,17,0.007518796992481203,0.005012531328320802,electronic equipment,"home appliance, household appliance"
+ksub known K,22,13,0.007500000000000001,0.005,neckwear,electronic equipment
+ksub known K,18,12,0.006717044500419815,0.010075566750629723,kitchen utensil,"building, edifice"
+ksub known K,18,25,0.006717044500419815,0.005037783375314861,kitchen utensil,tool
+ksub known K,25,22,0.006700167504187604,0.01256281407035176,tool,neckwear
+ksub known K,14,16,0.006683375104427736,0.012531328320802004,"footwear, legwear","headdress, headgear"
+ksub known K,24,22,0.006666666666666667,0.005,tableware,neckwear
+ksub known K,11,25,0.005862646566164154,0.005025125628140704,barrier,tool
+ksub known K,12,29,0.005847953216374269,0.005012531328320802,"building, edifice",fruit
+ksub known K,15,17,0.005847953216374269,0.007518796992481203,garment,"home appliance, household appliance"
+ksub known K,29,12,0.005277044854881267,0.005277044854881267,fruit,"building, edifice"
+ksub known K,29,24,0.005277044854881267,0.0026385224274406336,fruit,tableware
+ksub known K,2,0,0.005249343832020997,0.007874015748031496,saurian,serpentes
+ksub known K,17,6,0.005050505050505051,0.0,"home appliance, household appliance",carnivore
+ksub known K,17,24,0.005050505050505051,0.007575757575757576,"home appliance, household appliance",tableware
+ksub known K,19,25,0.005050505050505051,0.005050505050505051,"measuring instrument, measuring system, measuring device",tool
+ksub known K,18,5,0.005037783375314861,0.005037783375314861,kitchen utensil,crustacean
+ksub known K,18,21,0.005037783375314861,0.0025188916876574307,kitchen utensil,"musical instrument, instrument"
+ksub known K,16,12,0.005025125628140704,0.005025125628140704,"headdress, headgear","building, edifice"
+ksub known K,12,8,0.005012531328320802,0.007518796992481203,"building, edifice","ungulate, hoofed mammal"
+ksub known K,15,12,0.005012531328320802,0.010025062656641603,garment,"building, edifice"
+ksub known K,15,22,0.005012531328320802,0.012531328320802004,garment,neckwear
+ksub known K,15,26,0.005012531328320802,0.007518796992481203,garment,"vessel, watercraft"
+ksub known K,24,6,0.005,0.005,tableware,carnivore
+ksub known K,24,12,0.005,0.0025,tableware,"building, edifice"
+ksub known K,24,13,0.005,0.005,tableware,electronic equipment
+ksub known K,19,3,0.0042087542087542095,0.0,"measuring instrument, measuring system, measuring device","arachnid, arachnoid"
+ksub known K,23,15,0.004187604690117253,0.007537688442211056,sports equipment,garment
+ksub known K,25,13,0.004187604690117253,0.002512562814070352,tool,electronic equipment
+ksub known K,23,11,0.0041876046901172526,0.007537688442211056,sports equipment,barrier
+ksub known K,27,12,0.0041876046901172526,0.005025125628140704,dish,"building, edifice"
+ksub known K,28,24,0.0041876046901172526,0.007537688442211056,"vegetable, veggie, veg",tableware
+ksub known K,13,22,0.004177109440267335,0.005012531328320802,electronic equipment,neckwear
+ksub known K,15,11,0.004177109440267335,0.007518796992481203,garment,barrier
+ksub known K,1,4,0.004166666666666667,0.0025,"passerine, passeriform bird",aquatic bird
+ksub known K,1,8,0.004166666666666667,0.0,"passerine, passeriform bird","ungulate, hoofed mammal"
+ksub known K,24,5,0.004166666666666667,0.005,tableware,crustacean
+ksub known K,24,15,0.004166666666666667,0.0075,tableware,garment
+ksub known K,24,16,0.004166666666666667,0.0025,tableware,"headdress, headgear"
+ksub known K,29,18,0.0035180299032541774,0.005277044854881267,fruit,kitchen utensil
+ksub known K,21,13,0.003401360544217687,0.00510204081632653,"musical instrument, instrument",electronic equipment
+ksub known K,9,8,0.003392705682782019,0.002544529262086514,primate,"ungulate, hoofed mammal"
+ksub known K,17,15,0.0033670033670033673,0.0025252525252525255,"home appliance, household appliance",garment
+ksub known K,19,22,0.0033670033670033673,0.0025252525252525255,"measuring instrument, measuring system, measuring device",neckwear
+ksub known K,19,24,0.0033670033670033673,0.005050505050505051,"measuring instrument, measuring system, measuring device",tableware
+ksub known K,18,15,0.0033585222502099076,0.007556675062972292,kitchen utensil,garment
+ksub known K,18,29,0.0033585222502099076,0.005037783375314861,kitchen utensil,fruit
+ksub known K,11,17,0.0033500837520938024,0.002512562814070352,barrier,"home appliance, household appliance"
+ksub known K,16,18,0.0033500837520938024,0.005025125628140704,"headdress, headgear",kitchen utensil
+ksub known K,28,12,0.0033500837520938024,0.007537688442211056,"vegetable, veggie, veg","building, edifice"
+ksub known K,28,27,0.0033500837520938024,0.005025125628140704,"vegetable, veggie, veg",dish
+ksub known K,28,29,0.0033500837520938024,0.005025125628140704,"vegetable, veggie, veg",fruit
+ksub known K,14,23,0.003341687552213868,0.010025062656641603,"footwear, legwear",sports equipment
+ksub known K,8,11,0.0033333333333333335,0.0,"ungulate, hoofed mammal",barrier
+ksub known K,22,14,0.0033333333333333335,0.0025,neckwear,"footwear, legwear"
+ksub known K,29,2,0.0026385224274406336,0.0,fruit,saurian
+ksub known K,5,2,0.0025906735751295338,0.0025906735751295338,crustacean,saurian
+ksub known K,0,1,0.002570694087403599,0.0,serpentes,"passerine, passeriform bird"
+ksub known K,21,11,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",barrier
+ksub known K,21,23,0.002551020408163265,0.002551020408163265,"musical instrument, instrument",sports equipment
+ksub known K,17,11,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance",barrier
+ksub known K,17,20,0.0025252525252525255,0.0025252525252525255,"home appliance, household appliance","motor vehicle, automotive vehicle"
+ksub known K,19,18,0.0025252525252525255,0.0025252525252525255,"measuring instrument, measuring system, measuring device",kitchen utensil
+ksub known K,18,10,0.0025188916876574307,0.0025188916876574307,kitchen utensil,bony fish
+ksub known K,11,1,0.002512562814070352,0.002512562814070352,barrier,"passerine, passeriform bird"
+ksub known K,11,4,0.002512562814070352,0.002512562814070352,barrier,aquatic bird
+ksub known K,11,6,0.002512562814070352,0.002512562814070352,barrier,carnivore
+ksub known K,11,16,0.002512562814070352,0.002512562814070352,barrier,"headdress, headgear"
+ksub known K,11,21,0.002512562814070352,0.0,barrier,"musical instrument, instrument"
+ksub known K,11,26,0.002512562814070352,0.002512562814070352,barrier,"vessel, watercraft"
+ksub known K,16,2,0.002512562814070352,0.002512562814070352,"headdress, headgear",saurian
+ksub known K,16,17,0.002512562814070352,0.0,"headdress, headgear","home appliance, household appliance"
+ksub known K,16,25,0.002512562814070352,0.007537688442211056,"headdress, headgear",tool
+ksub known K,23,6,0.002512562814070352,0.005025125628140704,sports equipment,carnivore
+ksub known K,25,17,0.002512562814070352,0.002512562814070352,tool,"home appliance, household appliance"
+ksub known K,25,20,0.002512562814070352,0.007537688442211056,tool,"motor vehicle, automotive vehicle"
+ksub known K,25,23,0.002512562814070352,0.002512562814070352,tool,sports equipment
+ksub known K,25,24,0.002512562814070352,0.0,tool,tableware
+ksub known K,28,7,0.002512562814070352,0.002512562814070352,"vegetable, veggie, veg",insect
+ksub known K,28,14,0.002512562814070352,0.005025125628140704,"vegetable, veggie, veg","footwear, legwear"
+ksub known K,10,5,0.002506265664160401,0.0,bony fish,crustacean
+ksub known K,12,5,0.002506265664160401,0.002506265664160401,"building, edifice",crustacean
+ksub known K,12,10,0.002506265664160401,0.005012531328320802,"building, edifice",bony fish
+ksub known K,13,14,0.002506265664160401,0.0,electronic equipment,"footwear, legwear"
+ksub known K,13,24,0.002506265664160401,0.002506265664160401,electronic equipment,tableware
+ksub known K,13,26,0.002506265664160401,0.002506265664160401,electronic equipment,"vessel, watercraft"
+ksub known K,14,22,0.002506265664160401,0.0,"footwear, legwear",neckwear
+ksub known K,20,16,0.002506265664160401,0.0,"motor vehicle, automotive vehicle","headdress, headgear"
+ksub known K,6,8,0.0025,0.0025,carnivore,"ungulate, hoofed mammal"
+ksub known K,8,12,0.0025,0.0025,"ungulate, hoofed mammal","building, edifice"
+ksub known K,22,6,0.0025,0.0025,neckwear,carnivore
+ksub known K,22,15,0.0025,0.0075,neckwear,garment
+ksub known K,22,23,0.0025,0.0025,neckwear,sports equipment
+ksub known K,22,24,0.0025,0.0,neckwear,tableware
+ksub known K,22,27,0.0025,0.0,neckwear,dish
+ksub known K,24,28,0.0025,0.0,tableware,"vegetable, veggie, veg"
+ksub known K,5,3,0.0017271157167530226,0.0,crustacean,"arachnid, arachnoid"
+ksub known K,5,10,0.0017271157167530226,0.0,crustacean,bony fish
+ksub known K,0,8,0.0017137960582690659,0.0,serpentes,"ungulate, hoofed mammal"
+ksub known K,0,21,0.0017137960582690659,0.002570694087403599,serpentes,"musical instrument, instrument"
+ksub known K,21,28,0.0017006802721088435,0.0,"musical instrument, instrument","vegetable, veggie, veg"
+ksub known K,9,11,0.0016963528413910095,0.0,primate,barrier
+ksub known K,17,13,0.0016835016835016836,0.005050505050505051,"home appliance, household appliance",electronic equipment
+ksub known K,19,5,0.0016835016835016836,0.0,"measuring instrument, measuring system, measuring device",crustacean
+ksub known K,19,15,0.0016835016835016836,0.005050505050505051,"measuring instrument, measuring system, measuring device",garment
+ksub known K,19,16,0.0016835016835016836,0.0025252525252525255,"measuring instrument, measuring system, measuring device","headdress, headgear"
+ksub known K,19,20,0.0016835016835016836,0.005050505050505051,"measuring instrument, measuring system, measuring device","motor vehicle, automotive vehicle"
+ksub known K,11,14,0.0016750418760469012,0.002512562814070352,barrier,"footwear, legwear"
+ksub known K,16,11,0.0016750418760469012,0.0,"headdress, headgear",barrier
+ksub known K,16,13,0.0016750418760469012,0.005025125628140704,"headdress, headgear",electronic equipment
+ksub known K,16,20,0.0016750418760469012,0.007537688442211056,"headdress, headgear","motor vehicle, automotive vehicle"
+ksub known K,16,21,0.0016750418760469012,0.002512562814070352,"headdress, headgear","musical instrument, instrument"
+ksub known K,16,24,0.0016750418760469012,0.0,"headdress, headgear",tableware
+ksub known K,23,7,0.0016750418760469012,0.0,sports equipment,insect
+ksub known K,23,24,0.0016750418760469012,0.0,sports equipment,tableware
+ksub known K,25,15,0.0016750418760469012,0.0,tool,garment
+ksub known K,25,16,0.0016750418760469012,0.002512562814070352,tool,"headdress, headgear"
+ksub known K,26,11,0.0016750418760469012,0.0,"vessel, watercraft",barrier
+ksub known K,27,28,0.0016750418760469012,0.0,dish,"vegetable, veggie, veg"
+ksub known K,28,22,0.0016750418760469012,0.002512562814070352,"vegetable, veggie, veg",neckwear
+ksub known K,10,24,0.001670843776106934,0.0,bony fish,tableware
+ksub known K,12,16,0.001670843776106934,0.002506265664160401,"building, edifice","headdress, headgear"
+ksub known K,12,19,0.001670843776106934,0.0,"building, edifice","measuring instrument, measuring system, measuring device"
+ksub known K,13,11,0.001670843776106934,0.002506265664160401,electronic equipment,barrier
+ksub known K,13,19,0.001670843776106934,0.002506265664160401,electronic equipment,"measuring instrument, measuring system, measuring device"
+ksub known K,13,25,0.001670843776106934,0.002506265664160401,electronic equipment,tool
+ksub known K,14,11,0.001670843776106934,0.005012531328320802,"footwear, legwear",barrier
+ksub known K,14,26,0.001670843776106934,0.002506265664160401,"footwear, legwear","vessel, watercraft"
+ksub known K,15,23,0.001670843776106934,0.0,garment,sports equipment
+ksub known K,20,13,0.001670843776106934,0.002506265664160401,"motor vehicle, automotive vehicle",electronic equipment
+ksub known K,4,12,0.0016666666666666668,0.0,aquatic bird,"building, edifice"
+ksub known K,22,2,0.0016666666666666668,0.0025,neckwear,saurian
+ksub known K,22,17,0.0016666666666666668,0.0025,neckwear,"home appliance, household appliance"
+ksub known K,22,18,0.0016666666666666668,0.005,neckwear,kitchen utensil
+ksub known K,22,21,0.0016666666666666668,0.0,neckwear,"musical instrument, instrument"
+ksub known K,22,25,0.0016666666666666668,0.0025,neckwear,tool
+ksub known K,24,19,0.0016666666666666668,0.0025,tableware,"measuring instrument, measuring system, measuring device"
+ksub known K,24,23,0.0016666666666666668,0.005,tableware,sports equipment
+ksub known K,24,25,0.0016666666666666668,0.0,tableware,tool
+ksub known K,29,15,0.0008795074758135443,0.0,fruit,garment
+ksub known K,5,27,0.0008635578583765113,0.0,crustacean,dish
+ksub known K,0,2,0.0008568980291345329,0.002570694087403599,serpentes,saurian
+ksub known K,0,7,0.0008568980291345329,0.0,serpentes,insect
+ksub known K,3,5,0.0008568980291345329,0.0,"arachnid, arachnoid",crustacean
+ksub known K,3,7,0.0008568980291345329,0.002570694087403599,"arachnid, arachnoid",insect
+ksub known K,21,12,0.0008503401360544217,0.0,"musical instrument, instrument","building, edifice"
+ksub known K,21,15,0.0008503401360544217,0.0,"musical instrument, instrument",garment
+ksub known K,21,16,0.0008503401360544217,0.002551020408163265,"musical instrument, instrument","headdress, headgear"
+ksub known K,17,14,0.0008417508417508418,0.0,"home appliance, household appliance","footwear, legwear"
+ksub known K,17,22,0.0008417508417508418,0.0,"home appliance, household appliance",neckwear
+ksub known K,17,25,0.0008417508417508418,0.0,"home appliance, household appliance",tool
+ksub known K,17,29,0.0008417508417508418,0.0,"home appliance, household appliance",fruit
+ksub known K,18,11,0.0008396305625524769,0.0025188916876574307,kitchen utensil,barrier
+ksub known K,18,16,0.0008396305625524769,0.0,kitchen utensil,"headdress, headgear"
+ksub known K,11,7,0.0008375209380234506,0.0,barrier,insect
+ksub known K,11,19,0.0008375209380234506,0.002512562814070352,barrier,"measuring instrument, measuring system, measuring device"
+ksub known K,16,6,0.0008375209380234506,0.002512562814070352,"headdress, headgear",carnivore
+ksub known K,23,18,0.0008375209380234506,0.002512562814070352,sports equipment,kitchen utensil
+ksub known K,25,3,0.0008375209380234506,0.0,tool,"arachnid, arachnoid"
+ksub known K,25,14,0.0008375209380234506,0.0,tool,"footwear, legwear"
+ksub known K,25,18,0.0008375209380234506,0.007537688442211056,tool,kitchen utensil
+ksub known K,26,20,0.0008375209380234506,0.0,"vessel, watercraft","motor vehicle, automotive vehicle"
+ksub known K,28,18,0.0008375209380234506,0.0,"vegetable, veggie, veg",kitchen utensil
+ksub known K,7,5,0.000835421888053467,0.0,insect,crustacean
+ksub known K,7,10,0.000835421888053467,0.0,insect,bony fish
+ksub known K,7,17,0.000835421888053467,0.0,insect,"home appliance, household appliance"
+ksub known K,10,12,0.000835421888053467,0.0,bony fish,"building, edifice"
+ksub known K,12,1,0.000835421888053467,0.0,"building, edifice","passerine, passeriform bird"
+ksub known K,12,18,0.000835421888053467,0.002506265664160401,"building, edifice",kitchen utensil
+ksub known K,12,24,0.000835421888053467,0.002506265664160401,"building, edifice",tableware
+ksub known K,13,12,0.000835421888053467,0.002506265664160401,electronic equipment,"building, edifice"
+ksub known K,13,18,0.000835421888053467,0.002506265664160401,electronic equipment,kitchen utensil
+ksub known K,14,17,0.000835421888053467,0.0,"footwear, legwear","home appliance, household appliance"
+ksub known K,15,8,0.000835421888053467,0.002506265664160401,garment,"ungulate, hoofed mammal"
+ksub known K,15,25,0.000835421888053467,0.002506265664160401,garment,tool
+ksub known K,20,11,0.000835421888053467,0.0,"motor vehicle, automotive vehicle",barrier
+ksub known K,20,12,0.000835421888053467,0.002506265664160401,"motor vehicle, automotive vehicle","building, edifice"
+ksub known K,20,15,0.000835421888053467,0.0,"motor vehicle, automotive vehicle",garment
+ksub known K,1,10,0.0008333333333333334,0.0025,"passerine, passeriform bird",bony fish
+ksub known K,4,29,0.0008333333333333334,0.0,aquatic bird,fruit
+ksub known K,6,23,0.0008333333333333334,0.0,carnivore,sports equipment
+ksub known K,22,7,0.0008333333333333334,0.0,neckwear,insect
+ksub known K,22,20,0.0008333333333333334,0.0025,neckwear,"motor vehicle, automotive vehicle"
+ksub known K,22,26,0.0008333333333333334,0.0,neckwear,"vessel, watercraft"
+ksub known K,24,9,0.0008333333333333334,0.0,tableware,primate
+ksub known K,24,14,0.0008333333333333334,0.005,tableware,"footwear, legwear"
+ksub known K,24,20,0.0008333333333333334,0.0025,tableware,"motor vehicle, automotive vehicle"
+ksub known K,24,21,0.0008333333333333334,0.0025,tableware,"musical instrument, instrument"
+ksub known K,24,29,0.0008333333333333334,0.005,tableware,fruit

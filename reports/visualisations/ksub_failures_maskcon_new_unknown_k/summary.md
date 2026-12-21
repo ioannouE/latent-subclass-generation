@@ -1,6 +1,6 @@
 # ksub failures on test: maskcon_new
 
-Written at git `ba1a68ae3c6a2b5f3864cbbee3a9ff46207d4421-dirty` from `configs/ksub_failures_maskcon_new_unknown_k.yaml`; seeds [0, 1, 2]. **211 conflicting images ({'train': 98, 'val': 12, 'test': 101})
+Written at git `24861c45cccda90232ab00d21dbe1f744a502a77-dirty` from `configs/ksub_failures_maskcon_new_unknown_k.yaml`; seeds [0, 1, 2]. **211 conflicting images ({'train': 98, 'val': 12, 'test': 101})
 are excluded from every split.** Runs (cluster file stem / feature stem): `DINOv3-L k-means K-hat` = ksub_frozen_bodytype_new_large_kest / dinov3_large; `ksub a1` = ksub_a1_bodytype_new_large_kest / ksub_a1_bodytype_new_large_kest_s{seed}; `ksub a2f` = ksub_a2f_bodytype_new_large_merge / ksub_a2f_bodytype_new_large_merge_s{seed}. Unknown K (K_c never read): a1 (the val choice, plug-in K-hat for training, re-estimated readout; configs/ksub_maskcon_new_kest_test.yaml) and a2f (2 x K-hat training, frozen K-hat readout; configs/ksub_maskcon_new_a2f_test.yaml). K estimator sil_pca50, k_max 60. Reference: frozen DINOv3-L, k-means with the same K-hat on train features, nearest centroid (identical in both configs). Nothing is chosen here.
 
 Matched share = share of a subclass's test images in its Hungarian-matched own cluster; failed = < 0.5. Category against

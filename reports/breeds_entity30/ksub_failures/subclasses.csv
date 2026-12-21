@@ -1,0 +1,1201 @@
+run,make_id,fine_id,n,matched,merged,top_share,partner,partner_n,ref,ref2,category,seeds,coarse_name,K_c,fine_name,partner_name
+DINOv3-L known K,0,17,50,0.92,0.0,0.92,18,2,0.92,0.9466666666666667,ok,0.92 0.92 0.92,serpentes,8,"thunder snake, worm snake, Carphophis amoenus","ringneck snake, ring-necked snake, ring snake"
+DINOv3-L known K,0,18,50,0.96,0.0,0.96,17,1,0.96,0.64,ok,0.96 0.96 0.96,serpentes,8,"ringneck snake, ring-necked snake, ring snake","thunder snake, worm snake, Carphophis amoenus"
+DINOv3-L known K,0,19,39,0.3333333333333333,1.0,0.6410256410256411,24,49,0.3333333333333333,0.2222222222222222,shared,0.33 0.33 0.33,serpentes,8,"green snake, grass snake",green mamba
+DINOv3-L known K,0,20,50,0.96,0.0,0.96,23,4,0.96,0.64,ok,0.96 0.96 0.96,serpentes,8,"king snake, kingsnake","rock python, rock snake, Python sebae"
+DINOv3-L known K,0,21,50,1.0,0.0,1.0,17,1,1.0,0.6666666666666666,ok,1.00 1.00 1.00,serpentes,8,"garter snake, grass snake","thunder snake, worm snake, Carphophis amoenus"
+DINOv3-L known K,0,22,50,0.7799999999999999,0.0,0.7799999999999999,23,2,0.7799999999999999,0.8466666666666667,ok,0.78 0.78 0.78,serpentes,8,"boa constrictor, Constrictor constrictor","rock python, rock snake, Python sebae"
+DINOv3-L known K,0,23,50,0.86,0.0,0.86,22,8,0.86,0.5733333333333334,ok,0.86 0.86 0.86,serpentes,8,"rock python, rock snake, Python sebae","boa constrictor, Constrictor constrictor"
+DINOv3-L known K,0,24,50,0.98,1.0,0.98,19,25,0.98,0.6533333333333333,ok,0.98 0.98 0.98,serpentes,8,green mamba,"green snake, grass snake"
+DINOv3-L known K,1,1,50,1.0,0.0,1.0,2,3,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,"brambling, Fringilla montifringilla","goldfinch, Carduelis carduelis"
+DINOv3-L known K,1,2,50,0.9,0.0,0.9,4,1,0.9,0.9,ok,0.90 0.90 0.90,"passerine, passeriform bird",8,"goldfinch, Carduelis carduelis","indigo bunting, indigo finch, indigo bird, Passerina cyanea"
+DINOv3-L known K,1,3,50,1.0,0.0,1.0,4,2,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,"house finch, linnet, Carpodacus mexicanus","indigo bunting, indigo finch, indigo bird, Passerina cyanea"
+DINOv3-L known K,1,4,50,0.94,0.0,0.94,8,1,0.94,0.94,ok,0.94 0.94 0.94,"passerine, passeriform bird",8,"indigo bunting, indigo finch, indigo bird, Passerina cyanea","water ouzel, dipper"
+DINOv3-L known K,1,5,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.94 0.94 0.94,"passerine, passeriform bird",8,bulbul,
+DINOv3-L known K,1,6,50,1.0,0.0,1.0,2,2,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,magpie,"goldfinch, Carduelis carduelis"
+DINOv3-L known K,1,7,50,1.0,0.0,1.0,8,1,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,chickadee,"water ouzel, dipper"
+DINOv3-L known K,1,8,50,0.92,0.0,0.92,5,1,0.92,0.92,ok,0.92 0.92 0.92,"passerine, passeriform bird",8,"water ouzel, dipper",bulbul
+DINOv3-L known K,2,9,50,0.9,0.0,0.9,-1,0,0.9,0.9,ok,0.90 0.90 0.90,saurian,8,banded gecko,
+DINOv3-L known K,2,10,33,0.8484848484848485,0.0,0.8484848484848485,14,20,0.8484848484848485,0.8484848484848485,ok,0.85 0.85 0.85,saurian,8,"American chameleon, anole, Anolis carolinensis","green lizard, Lacerta viridis"
+DINOv3-L known K,2,11,50,0.6,0.0,0.6,15,2,0.6,0.6,ok,0.60 0.60 0.60,saurian,8,agama,"African chameleon, Chamaeleo chamaeleon"
+DINOv3-L known K,2,12,50,0.82,0.0,0.82,11,1,0.82,0.82,ok,0.82 0.82 0.82,saurian,8,alligator lizard,agama
+DINOv3-L known K,2,13,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,saurian,8,"Gila monster, Heloderma suspectum",
+DINOv3-L known K,2,14,48,0.5,0.0,0.5,11,19,0.5,0.5,ok,0.50 0.50 0.50,saurian,8,"green lizard, Lacerta viridis",agama
+DINOv3-L known K,2,15,50,0.94,0.0,0.94,14,3,0.94,0.94,ok,0.94 0.94 0.94,saurian,8,"African chameleon, Chamaeleo chamaeleon","green lizard, Lacerta viridis"
+DINOv3-L known K,2,16,50,1.0,0.0,1.0,13,5,1.0,1.0,ok,1.00 1.00 1.00,saurian,8,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis","Gila monster, Heloderma suspectum"
+DINOv3-L known K,3,25,50,1.0,0.0,1.0,32,3,1.0,0.98,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,"harvestman, daddy longlegs, Phalangium opilio",tick
+DINOv3-L known K,3,26,50,1.0,0.0,1.0,29,1,1.0,1.0,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,scorpion,"black widow, Latrodectus mactans"
+DINOv3-L known K,3,27,45,0.8888888888888888,0.0,0.8888888888888888,32,3,0.8888888888888888,0.8888888888888888,ok,0.89 0.89 0.89,"arachnid, arachnoid",8,"black and gold garden spider, Argiope aurantia",tick
+DINOv3-L known K,3,28,50,0.82,0.0,0.82,29,16,0.82,0.7999999999999999,ok,0.82 0.82 0.82,"arachnid, arachnoid",8,"barn spider, Araneus cavaticus","black widow, Latrodectus mactans"
+DINOv3-L known K,3,29,49,0.6326530612244898,0.0,0.6326530612244898,27,4,0.6326530612244898,0.5850340136054423,ok,0.63 0.63 0.63,"arachnid, arachnoid",8,"black widow, Latrodectus mactans","black and gold garden spider, Argiope aurantia"
+DINOv3-L known K,3,30,48,0.9791666666666666,0.0,0.9791666666666666,28,1,0.9791666666666666,0.9791666666666666,ok,0.98 0.98 0.98,"arachnid, arachnoid",8,tarantula,"barn spider, Araneus cavaticus"
+DINOv3-L known K,3,31,47,0.8723404255319149,0.0,0.8723404255319149,28,5,0.8723404255319149,0.8723404255319149,ok,0.87 0.87 0.87,"arachnid, arachnoid",8,"wolf spider, hunting spider","barn spider, Araneus cavaticus"
+DINOv3-L known K,3,32,50,0.82,0.0,0.82,-1,0,0.82,0.8133333333333334,ok,0.82 0.82 0.82,"arachnid, arachnoid",8,tick,
+DINOv3-L known K,4,33,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,aquatic bird,8,drake,
+DINOv3-L known K,4,34,50,0.98,0.0,0.98,33,4,0.98,0.98,ok,0.98 0.98 0.98,aquatic bird,8,goose,drake
+DINOv3-L known K,4,43,50,1.0,0.0,1.0,45,1,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"white stork, Ciconia ciconia","limpkin, Aramus pictus"
+DINOv3-L known K,4,44,50,1.0,0.0,1.0,34,1,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,crane,goose
+DINOv3-L known K,4,45,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,aquatic bird,8,"limpkin, Aramus pictus",
+DINOv3-L known K,4,46,50,1.0,0.0,1.0,47,7,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"red-backed sandpiper, dunlin, Erolia alpina",dowitcher
+DINOv3-L known K,4,47,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,aquatic bird,8,dowitcher,
+DINOv3-L known K,4,48,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"albatross, mollymawk",
+DINOv3-L known K,5,35,49,0.9047619047619048,0.0,0.9047619047619048,36,1,0.9047619047619048,0.9591836734693877,ok,0.90 0.92 0.90,crustacean,8,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+DINOv3-L known K,5,36,48,0.8958333333333334,0.0,0.8958333333333334,37,18,0.8958333333333334,0.0,ok,0.90 0.90 0.90,crustacean,8,"rock crab, Cancer irroratus",fiddler crab
+DINOv3-L known K,5,37,49,0.6122448979591837,0.0,0.6122448979591837,-1,0,0.6122448979591837,0.6326530612244898,ok,0.61 0.61 0.61,crustacean,8,fiddler crab,
+DINOv3-L known K,5,38,49,0.9183673469387755,0.0,0.9183673469387755,35,2,0.9183673469387755,0.9183673469387755,ok,0.92 0.92 0.92,crustacean,8,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+DINOv3-L known K,5,39,49,0.9183673469387755,0.0,0.9183673469387755,-1,0,0.9183673469387755,0.9591836734693877,ok,0.92 0.92 0.92,crustacean,8,"American lobster, Northern lobster, Maine lobster, Homarus americanus",
+DINOv3-L known K,5,40,48,0.9583333333333334,0.0,0.9583333333333334,39,2,0.9583333333333334,0.9583333333333334,ok,0.96 0.96 0.96,crustacean,8,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+DINOv3-L known K,5,41,46,0.9565217391304349,0.0,0.9565217391304349,39,2,0.9565217391304349,0.0,ok,0.96 0.96 0.96,crustacean,8,"crayfish, crawfish, crawdad, crawdaddy","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+DINOv3-L known K,5,42,48,1.0,0.0,1.0,36,3,1.0,1.0,ok,1.00 1.00 1.00,crustacean,8,hermit crab,"rock crab, Cancer irroratus"
+DINOv3-L known K,6,49,50,0.94,0.0,0.94,51,1,0.94,0.94,ok,0.94 0.94 0.94,carnivore,8,Shih-Tzu,"otterhound, otter hound"
+DINOv3-L known K,6,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,Italian greyhound,
+DINOv3-L known K,6,51,50,0.98,0.0,0.98,52,1,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,"otterhound, otter hound",Bedlington terrier
+DINOv3-L known K,6,52,50,0.98,0.0,0.98,49,1,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,Bedlington terrier,Shih-Tzu
+DINOv3-L known K,6,53,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"Boston bull, Boston terrier",
+DINOv3-L known K,6,54,50,0.98,0.0,0.98,49,1,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,flat-coated retriever,Shih-Tzu
+DINOv3-L known K,6,55,50,1.0,0.0,1.0,49,1,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,basenji,Shih-Tzu
+DINOv3-L known K,6,72,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"black-footed ferret, ferret, Mustela nigripes",
+DINOv3-L known K,7,56,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,insect,8,"long-horned beetle, longicorn, longicorn beetle",
+DINOv3-L known K,7,57,50,1.0,0.0,1.0,59,1,1.0,1.0,ok,1.00 1.00 1.00,insect,8,dung beetle,"grasshopper, hopper"
+DINOv3-L known K,7,58,50,0.96,0.0,0.96,61,3,0.96,0.96,ok,0.96 0.96 0.96,insect,8,fly,"lacewing, lacewing fly"
+DINOv3-L known K,7,59,50,0.96,0.0,0.96,60,1,0.96,0.96,ok,0.96 0.96 0.96,insect,8,"grasshopper, hopper",leafhopper
+DINOv3-L known K,7,60,49,0.9795918367346937,0.0,0.9795918367346937,61,2,0.9795918367346937,0.9795918367346937,ok,0.98 0.98 0.98,insect,8,leafhopper,"lacewing, lacewing fly"
+DINOv3-L known K,7,61,50,0.88,0.0,0.88,58,2,0.88,0.88,ok,0.88 0.88 0.88,insect,8,"lacewing, lacewing fly",fly
+DINOv3-L known K,7,62,50,0.86,0.0,0.86,59,1,0.86,0.86,ok,0.86 0.86 0.86,insect,8,admiral,"grasshopper, hopper"
+DINOv3-L known K,7,63,50,1.0,0.0,1.0,62,7,1.0,1.0,ok,1.00 1.00 1.00,insect,8,"sulphur butterfly, sulfur butterfly",admiral
+DINOv3-L known K,8,64,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,zebra,
+DINOv3-L known K,8,65,50,0.96,0.0,0.96,66,1,0.96,0.96,ok,0.96 0.96 0.96,"ungulate, hoofed mammal",8,"hog, pig, grunter, squealer, Sus scrofa",warthog
+DINOv3-L known K,8,66,50,0.98,0.0,0.98,65,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,warthog,"hog, pig, grunter, squealer, Sus scrofa"
+DINOv3-L known K,8,67,50,1.0,0.0,1.0,65,1,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,"hippopotamus, hippo, river horse, Hippopotamus amphibius","hog, pig, grunter, squealer, Sus scrofa"
+DINOv3-L known K,8,68,50,1.0,0.0,1.0,64,1,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,ox,zebra
+DINOv3-L known K,8,69,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,hartebeest,
+DINOv3-L known K,8,70,50,0.98,0.0,0.98,69,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,gazelle,hartebeest
+DINOv3-L known K,8,71,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,llama,
+DINOv3-L known K,9,73,50,0.98,0.0,0.98,75,3,0.98,0.98,ok,0.98 0.98 0.98,primate,8,"chimpanzee, chimp, Pan troglodytes","patas, hussar monkey, Erythrocebus patas"
+DINOv3-L known K,9,74,49,0.9591836734693877,0.0,0.9591836734693877,77,2,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,primate,8,"siamang, Hylobates syndactylus, Symphalangus syndactylus","capuchin, ringtail, Cebus capucinus"
+DINOv3-L known K,9,75,49,0.7142857142857143,0.0,0.7142857142857143,-1,0,0.7142857142857143,0.7142857142857143,ok,0.71 0.71 0.71,primate,8,"patas, hussar monkey, Erythrocebus patas",
+DINOv3-L known K,9,76,49,1.0,0.0,1.0,75,9,1.0,1.0,ok,1.00 1.00 1.00,primate,8,baboon,"patas, hussar monkey, Erythrocebus patas"
+DINOv3-L known K,9,77,50,0.88,0.0,0.88,-1,0,0.88,0.88,ok,0.88 0.88 0.88,primate,8,"capuchin, ringtail, Cebus capucinus",
+DINOv3-L known K,9,78,49,1.0,0.0,1.0,77,4,1.0,1.0,ok,1.00 1.00 1.00,primate,8,"howler monkey, howler","capuchin, ringtail, Cebus capucinus"
+DINOv3-L known K,9,79,47,0.9787234042553191,0.0,0.9787234042553191,80,2,0.9787234042553191,0.9787234042553191,ok,0.98 0.98 0.98,primate,8,"Madagascar cat, ring-tailed lemur, Lemur catta","indri, indris, Indri indri, Indri brevicaudatus"
+DINOv3-L known K,9,80,50,0.94,0.0,0.94,79,1,0.94,0.94,ok,0.94 0.94 0.94,primate,8,"indri, indris, Indri indri, Indri brevicaudatus","Madagascar cat, ring-tailed lemur, Lemur catta"
+DINOv3-L known K,10,0,50,0.98,0.0,0.98,-1,0,0.98,0.9866666666666667,ok,0.98 0.98 0.98,bony fish,8,"tench, Tinca tinca",
+DINOv3-L known K,10,81,50,0.8000000000000002,0.0,0.8000000000000002,-1,0,0.8000000000000002,0.49333333333333335,ok,0.80 0.80 0.80,bony fish,8,eel,
+DINOv3-L known K,10,82,50,0.98,0.0,0.98,-1,0,0.98,0.64,ok,0.98 0.98 0.98,bony fish,8,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch",
+DINOv3-L known K,10,83,49,1.0,0.0,1.0,-1,0,1.0,0.6666666666666666,ok,1.00 1.00 1.00,bony fish,8,"rock beauty, Holocanthus tricolor",
+DINOv3-L known K,10,84,50,0.98,0.0,0.98,82,1,0.98,0.6266666666666666,ok,0.98 0.98 0.98,bony fish,8,sturgeon,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch"
+DINOv3-L known K,10,85,50,1.0,0.0,1.0,81,9,1.0,0.6,ok,1.00 1.00 1.00,bony fish,8,"gar, garfish, garpike, billfish, Lepisosteus osseus",eel
+DINOv3-L known K,10,86,50,1.0,0.0,1.0,81,1,1.0,1.0,ok,1.00 1.00 1.00,bony fish,8,lionfish,eel
+DINOv3-L known K,10,87,50,0.98,0.0,0.98,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.98,bony fish,8,"puffer, pufferfish, blowfish, globefish",
+DINOv3-L known K,11,94,50,1.0,0.0,1.0,128,1,1.0,1.0,ok,1.00 1.00 1.00,barrier,8,"bannister, banister, balustrade, balusters, handrail","dam, dike, dyke"
+DINOv3-L known K,11,106,49,0.9795918367346937,0.0,0.9795918367346937,128,2,0.9795918367346937,0.9795918367346937,ok,0.98 0.98 0.98,barrier,8,"breakwater, groin, groyne, mole, bulwark, seawall, jetty","dam, dike, dyke"
+DINOv3-L known K,11,112,50,1.0,0.0,1.0,212,4,1.0,0.9866666666666667,ok,1.00 1.00 1.00,barrier,8,chainlink fence,"worm fence, snake fence, snake-rail fence, Virginia fence"
+DINOv3-L known K,11,128,50,0.94,0.0,0.94,106,1,0.94,0.94,ok,0.94 0.94 0.94,barrier,8,"dam, dike, dyke","breakwater, groin, groyne, mole, bulwark, seawall, jetty"
+DINOv3-L known K,11,174,49,1.0,0.0,1.0,212,5,1.0,0.9931972789115647,ok,1.00 1.00 1.00,barrier,8,"picket fence, paling","worm fence, snake fence, snake-rail fence, Virginia fence"
+DINOv3-L known K,11,192,50,0.94,0.0,0.94,212,1,0.94,0.9266666666666666,ok,0.94 0.94 0.94,barrier,8,stone wall,"worm fence, snake fence, snake-rail fence, Virginia fence"
+DINOv3-L known K,11,201,50,1.0,0.0,1.0,-1,0,1.0,0.8533333333333334,ok,1.00 1.00 1.00,barrier,8,turnstile,
+DINOv3-L known K,11,212,50,0.8000000000000002,0.0,0.8000000000000002,-1,0,0.8000000000000002,0.7200000000000001,ok,0.80 0.80 0.80,barrier,8,"worm fence, snake fence, snake-rail fence, Virginia fence",
+DINOv3-L known K,12,98,50,0.98,0.0,0.98,-1,0,0.98,0.9733333333333333,ok,0.98 0.98 0.98,"building, edifice",8,"beacon, lighthouse, beacon light, pharos",
+DINOv3-L known K,12,104,50,0.96,0.0,0.96,98,1,0.96,0.8266666666666667,ok,0.96 0.96 0.96,"building, edifice",8,"bookshop, bookstore, bookstall","beacon, lighthouse, beacon light, pharos"
+DINOv3-L known K,12,107,50,0.98,0.0,0.98,144,4,0.98,0.98,ok,0.98 0.98 0.98,"building, edifice",8,"butcher shop, meat market","grocery store, grocery, food market, market"
+DINOv3-L known K,12,110,50,0.94,1.0,0.94,170,41,0.94,0.9333333333333332,ok,0.94 0.94 0.94,"building, edifice",8,castle,palace
+DINOv3-L known K,12,144,50,0.9,0.0,0.9,-1,0,0.9,0.2866666666666667,ok,0.90 0.90 0.90,"building, edifice",8,"grocery store, grocery, food market, market",
+DINOv3-L known K,12,165,50,0.6,0.0,0.6,170,8,0.6,0.8666666666666667,ok,0.60 0.60 0.60,"building, edifice",8,mosque,palace
+DINOv3-L known K,12,170,49,0.0,1.0,0.8367346938775512,110,47,0.0,0.2585034013605442,shared,0.00 0.00 0.00,"building, edifice",8,palace,castle
+DINOv3-L known K,12,197,50,1.0,0.0,1.0,104,2,1.0,0.98,ok,1.00 1.00 1.00,"building, edifice",8,toyshop,"bookshop, bookstore, bookstall"
+DINOv3-L known K,13,109,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,electronic equipment,8,cassette player,
+DINOv3-L known K,13,120,50,0.82,0.0,0.82,-1,0,0.82,0.82,ok,0.82 0.82 0.82,electronic equipment,8,"computer keyboard, keypad",
+DINOv3-L known K,13,129,49,1.0,0.0,1.0,120,1,1.0,1.0,ok,1.00 1.00 1.00,electronic equipment,8,"dial telephone, dial phone","computer keyboard, keypad"
+DINOv3-L known K,13,158,50,1.0,0.0,1.0,163,2,1.0,1.0,ok,1.00 1.00 1.00,electronic equipment,8,"microphone, mike",monitor
+DINOv3-L known K,13,162,50,0.94,0.0,0.94,109,3,0.94,0.94,ok,0.94 0.94 0.94,electronic equipment,8,modem,cassette player
+DINOv3-L known K,13,163,50,0.94,0.0,0.94,120,8,0.94,0.94,ok,0.94 0.94 0.94,electronic equipment,8,monitor,"computer keyboard, keypad"
+DINOv3-L known K,13,172,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,electronic equipment,8,"pay-phone, pay-station",
+DINOv3-L known K,13,176,50,0.96,0.0,0.96,163,1,0.96,0.96,ok,0.96 0.96 0.96,electronic equipment,8,printer,monitor
+DINOv3-L known K,14,113,50,1.0,0.0,1.0,123,1,1.0,1.0,ok,1.00 1.00 1.00,"footwear, legwear",8,Christmas stocking,cowboy boot
+DINOv3-L known K,14,115,50,0.6,0.0,0.6,153,1,0.6,0.6,ok,0.60 0.60 0.60,"footwear, legwear",8,"clog, geta, patten, sabot",Loafer
+DINOv3-L known K,14,123,50,0.88,0.0,0.88,115,1,0.88,0.88,ok,0.88 0.88 0.88,"footwear, legwear",8,cowboy boot,"clog, geta, patten, sabot"
+DINOv3-L known K,14,149,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"footwear, legwear",8,knee pad,
+DINOv3-L known K,14,153,50,0.98,0.0,0.98,115,1,0.98,0.98,ok,0.98 0.98 0.98,"footwear, legwear",8,Loafer,"clog, geta, patten, sabot"
+DINOv3-L known K,14,155,50,1.0,0.0,1.0,123,5,1.0,1.0,ok,1.00 1.00 1.00,"footwear, legwear",8,maillot,cowboy boot
+DINOv3-L known K,14,180,49,0.9387755102040817,0.0,0.9387755102040817,115,1,0.9387755102040817,0.9387755102040817,ok,0.94 0.94 0.94,"footwear, legwear",8,running shoe,"clog, geta, patten, sabot"
+DINOv3-L known K,14,181,50,0.92,0.0,0.92,115,16,0.92,0.92,ok,0.92 0.92 0.92,"footwear, legwear",8,sandal,"clog, geta, patten, sabot"
+DINOv3-L known K,15,88,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,garment,8,"academic gown, academic robe, judge's robe",
+DINOv3-L known K,15,92,50,1.0,0.0,1.0,160,1,1.0,1.0,ok,1.00 1.00 1.00,garment,8,apron,"miniskirt, mini"
+DINOv3-L known K,15,140,50,1.0,0.0,1.0,148,2,1.0,1.0,ok,1.00 1.00 1.00,garment,8,fur coat,"jean, blue jean, denim"
+DINOv3-L known K,15,148,49,0.7755102040816326,0.0,0.7755102040816326,193,1,0.7755102040816326,0.7755102040816326,ok,0.78 0.78 0.78,garment,8,"jean, blue jean, denim","swimming trunks, bathing trunks"
+DINOv3-L known K,15,160,50,0.92,0.0,0.92,148,7,0.92,0.92,ok,0.92 0.92 0.92,garment,8,"miniskirt, mini","jean, blue jean, denim"
+DINOv3-L known K,15,182,50,0.96,0.0,0.96,-1,0,0.96,0.96,ok,0.96 0.96 0.96,garment,8,sarong,
+DINOv3-L known K,15,193,50,0.98,0.0,0.98,148,1,0.98,0.98,ok,0.98 0.98 0.98,garment,8,"swimming trunks, bathing trunks","jean, blue jean, denim"
+DINOv3-L known K,15,204,50,1.0,0.0,1.0,148,1,1.0,1.0,ok,1.00 1.00 1.00,garment,8,vestment,"jean, blue jean, denim"
+DINOv3-L known K,16,96,50,1.0,0.0,1.0,187,1,1.0,1.0,ok,1.00 1.00 1.00,"headdress, headgear",8,"bathing cap, swimming cap",shower cap
+DINOv3-L known K,16,99,50,1.0,1.0,1.0,173,46,1.0,1.0,ok,1.00 1.00 1.00,"headdress, headgear",8,"bearskin, busby, shako",pickelhaube
+DINOv3-L known K,16,103,50,0.96,0.0,0.96,145,2,0.96,0.96,ok,0.96 0.96 0.96,"headdress, headgear",8,"bonnet, poke bonnet",hair slide
+DINOv3-L known K,16,124,50,0.98,0.0,0.98,103,2,0.98,0.9533333333333333,ok,0.98 0.98 0.98,"headdress, headgear",8,"cowboy hat, ten-gallon hat","bonnet, poke bonnet"
+DINOv3-L known K,16,125,50,0.96,0.0,0.96,145,1,0.96,0.9466666666666667,ok,0.96 0.96 0.96,"headdress, headgear",8,crash helmet,hair slide
+DINOv3-L known K,16,145,50,0.92,0.0,0.92,125,1,0.92,0.8933333333333334,ok,0.92 0.92 0.92,"headdress, headgear",8,hair slide,crash helmet
+DINOv3-L known K,16,173,49,0.06122448979591836,1.0,0.9387755102040817,99,50,0.06122448979591836,0.06122448979591836,shared,0.06 0.06 0.06,"headdress, headgear",8,pickelhaube,"bearskin, busby, shako"
+DINOv3-L known K,16,187,49,0.9387755102040817,0.0,0.9387755102040817,-1,0,0.9387755102040817,0.9387755102040817,ok,0.94 0.94 0.94,"headdress, headgear",8,shower cap,
+DINOv3-L known K,17,126,50,0.98,0.0,0.98,132,1,0.98,0.98,ok,0.98 0.98 0.98,"home appliance, household appliance",8,Crock Pot,"dishwasher, dish washer, dishwashing machine"
+DINOv3-L known K,17,132,50,0.58,0.0,0.58,-1,0,0.58,0.58,ok,0.58 0.58 0.58,"home appliance, household appliance",8,"dishwasher, dish washer, dishwashing machine",
+DINOv3-L known K,17,135,47,1.0,0.0,1.0,126,1,1.0,0.8723404255319149,ok,1.00 1.00 1.00,"home appliance, household appliance",8,espresso maker,Crock Pot
+DINOv3-L known K,17,159,49,0.9183673469387755,0.0,0.9183673469387755,132,14,0.9183673469387755,0.7278911564625851,ok,0.92 0.92 0.92,"home appliance, household appliance",8,"microwave, microwave oven","dishwasher, dish washer, dishwashing machine"
+DINOv3-L known K,17,189,50,0.94,0.0,0.94,132,3,0.94,0.94,ok,0.94 0.94 0.94,"home appliance, household appliance",8,space heater,"dishwasher, dish washer, dishwashing machine"
+DINOv3-L known K,17,195,50,0.94,0.0,0.94,159,1,0.94,0.94,ok,0.94 0.94 0.94,"home appliance, household appliance",8,toaster,"microwave, microwave oven"
+DINOv3-L known K,17,203,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"home appliance, household appliance",8,"vacuum, vacuum cleaner",
+DINOv3-L known K,17,207,50,0.98,0.0,0.98,132,2,0.98,0.9666666666666667,ok,0.98 0.98 0.98,"home appliance, household appliance",8,"washer, automatic washer, washing machine","dishwasher, dish washer, dishwashing machine"
+DINOv3-L known K,18,108,50,0.66,0.0,0.66,-1,0,0.66,0.66,ok,0.66 0.66 0.66,kitchen utensil,8,"caldron, cauldron",
+DINOv3-L known K,18,114,50,0.92,0.0,0.92,-1,0,0.92,0.8533333333333334,ok,0.92 0.92 0.92,kitchen utensil,8,"cleaver, meat cleaver, chopper",
+DINOv3-L known K,18,116,50,0.86,0.0,0.86,-1,0,0.86,0.8466666666666667,ok,0.86 0.86 0.86,kitchen utensil,8,cocktail shaker,
+DINOv3-L known K,18,118,48,1.0,0.0,1.0,116,6,1.0,0.6805555555555557,ok,1.00 1.00 1.00,kitchen utensil,8,coffeepot,cocktail shaker
+DINOv3-L known K,18,139,49,0.9387755102040817,0.0,0.9387755102040817,108,17,0.9387755102040817,0.6802721088435374,ok,0.94 0.94 0.94,kitchen utensil,8,"frying pan, frypan, skillet","caldron, cauldron"
+DINOv3-L known K,18,157,50,0.94,0.0,0.94,116,1,0.94,0.94,ok,0.94 0.94 0.94,kitchen utensil,8,measuring cup,cocktail shaker
+DINOv3-L known K,18,190,50,0.7600000000000001,0.0,0.7600000000000001,139,2,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,kitchen utensil,8,spatula,"frying pan, frypan, skillet"
+DINOv3-L known K,18,199,50,0.92,0.0,0.92,139,1,0.92,0.9066666666666667,ok,0.92 0.92 0.92,kitchen utensil,8,tray,"frying pan, frypan, skillet"
+DINOv3-L known K,19,91,49,0.8775510204081632,1.0,0.8775510204081632,206,36,0.8775510204081632,0.8775510204081632,ok,0.88 0.88 0.88,"measuring instrument, measuring system, measuring device",8,analog clock,wall clock
+DINOv3-L known K,19,95,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.94 0.94 0.94,"measuring instrument, measuring system, measuring device",8,barometer,
+DINOv3-L known K,19,130,49,0.8979591836734694,0.0,0.8979591836734694,91,1,0.8979591836734694,0.8979591836734694,ok,0.90 0.90 0.90,"measuring instrument, measuring system, measuring device",8,digital clock,analog clock
+DINOv3-L known K,19,131,48,0.9375,0.0,0.9375,130,3,0.9375,0.9375,ok,0.94 0.94 0.94,"measuring instrument, measuring system, measuring device",8,digital watch,digital clock
+DINOv3-L known K,19,147,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"measuring instrument, measuring system, measuring device",8,hourglass,
+DINOv3-L known K,19,154,50,0.96,0.0,0.96,131,2,0.96,0.96,ok,0.96 0.96 0.96,"measuring instrument, measuring system, measuring device",8,magnetic compass,digital watch
+DINOv3-L known K,19,171,50,0.9,0.0,0.9,131,1,0.9,0.9,ok,0.90 0.90 0.90,"measuring instrument, measuring system, measuring device",8,parking meter,digital watch
+DINOv3-L known K,19,206,50,0.28,1.0,0.7200000000000001,91,43,0.28,0.28,shared,0.28 0.28 0.28,"measuring instrument, measuring system, measuring device",8,wall clock,analog clock
+DINOv3-L known K,20,97,50,0.7399999999999999,0.0,0.7399999999999999,122,19,0.7399999999999999,0.7399999999999999,ok,0.74 0.74 0.74,"motor vehicle, automotive vehicle",8,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",convertible
+DINOv3-L known K,20,122,50,0.62,0.0,0.62,175,16,0.62,0.41333333333333333,ok,0.62 0.62 0.62,"motor vehicle, automotive vehicle",8,convertible,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+DINOv3-L known K,20,141,50,0.98,0.0,0.98,198,4,0.98,0.98,ok,0.98 0.98 0.98,"motor vehicle, automotive vehicle",8,"garbage truck, dustcart","trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi"
+DINOv3-L known K,20,151,50,0.96,0.0,0.96,97,3,0.96,0.9533333333333333,ok,0.96 0.96 0.96,"motor vehicle, automotive vehicle",8,"limousine, limo","beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon"
+DINOv3-L known K,20,164,50,0.9266666666666666,0.0,0.9266666666666666,-1,0,0.9266666666666666,0.9666666666666667,ok,0.96 0.86 0.96,"motor vehicle, automotive vehicle",8,moped,
+DINOv3-L known K,20,175,49,0.6122448979591837,0.0,0.6122448979591837,141,1,0.6122448979591837,0.6258503401360543,ok,0.61 0.61 0.61,"motor vehicle, automotive vehicle",8,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria","garbage truck, dustcart"
+DINOv3-L known K,20,183,50,1.0,0.0,1.0,175,1,1.0,1.0,ok,1.00 1.00 1.00,"motor vehicle, automotive vehicle",8,school bus,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+DINOv3-L known K,20,198,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,"motor vehicle, automotive vehicle",8,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi",
+DINOv3-L known K,21,89,47,0.8085106382978723,0.0,0.8085106382978723,134,3,0.8085106382978723,0.8085106382978723,ok,0.81 0.81 0.81,"musical instrument, instrument",8,acoustic guitar,electric guitar
+DINOv3-L known K,21,134,49,0.9387755102040817,0.0,0.9387755102040817,89,7,0.9387755102040817,0.9387755102040817,ok,0.94 0.94 0.94,"musical instrument, instrument",8,electric guitar,acoustic guitar
+DINOv3-L known K,21,138,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"French horn, horn",
+DINOv3-L known K,21,143,47,0.8723404255319149,0.0,0.8723404255319149,202,3,0.8723404255319149,0.8723404255319149,ok,0.87 0.87 0.87,"musical instrument, instrument",8,"grand piano, grand","upright, upright piano"
+DINOv3-L known K,21,156,49,1.0,0.0,1.0,89,1,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,maraca,acoustic guitar
+DINOv3-L known K,21,168,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"organ, pipe organ",
+DINOv3-L known K,21,202,50,0.9,0.0,0.9,143,6,0.9,0.9,ok,0.90 0.90 0.90,"musical instrument, instrument",8,"upright, upright piano","grand piano, grand"
+DINOv3-L known K,21,205,50,0.96,0.0,0.96,89,1,0.96,0.96,ok,0.96 0.96 0.96,"musical instrument, instrument",8,"violin, fiddle",acoustic guitar
+DINOv3-L known K,22,101,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,bib,
+DINOv3-L known K,22,102,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.94 0.94 0.94,neckwear,8,"bolo tie, bolo, bola tie, bola",
+DINOv3-L known K,22,105,50,0.96,0.0,0.96,210,15,0.96,0.9199999999999999,ok,0.96 0.96 0.96,neckwear,8,"bow tie, bow-tie, bowtie",Windsor tie
+DINOv3-L known K,22,136,50,0.98,0.0,0.98,191,1,0.98,0.98,ok,0.98 0.98 0.98,neckwear,8,"feather boa, boa",stole
+DINOv3-L known K,22,166,50,0.96,0.0,0.96,-1,0,0.96,0.9466666666666667,ok,0.96 0.96 0.96,neckwear,8,neck brace,
+DINOv3-L known K,22,167,50,1.0,0.0,1.0,102,2,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,necklace,"bolo tie, bolo, bola tie, bola"
+DINOv3-L known K,22,191,50,0.98,0.0,0.98,136,1,0.98,0.98,ok,0.98 0.98 0.98,neckwear,8,stole,"feather boa, boa"
+DINOv3-L known K,22,210,50,0.6999999999999998,0.0,0.6999999999999998,105,2,0.6999999999999998,0.6933333333333334,ok,0.70 0.70 0.70,neckwear,8,Windsor tie,"bow tie, bow-tie, bowtie"
+DINOv3-L known K,23,93,48,0.9375,0.0,0.9375,146,22,0.9375,0.9166666666666666,ok,0.94 0.94 0.94,sports equipment,8,"balance beam, beam","horizontal bar, high bar"
+DINOv3-L known K,23,127,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,croquet ball,
+DINOv3-L known K,23,133,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,dumbbell,
+DINOv3-L known K,23,146,50,0.56,0.0,0.56,179,12,0.56,0.56,ok,0.56 0.56 0.56,sports equipment,8,"horizontal bar, high bar",rugby ball
+DINOv3-L known K,23,178,50,1.0,0.0,1.0,194,8,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,"racket, racquet",tennis ball
+DINOv3-L known K,23,179,50,0.7600000000000001,0.0,0.7600000000000001,194,1,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,sports equipment,8,rugby ball,tennis ball
+DINOv3-L known K,23,188,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,ski,
+DINOv3-L known K,23,194,50,0.8000000000000002,0.0,0.8000000000000002,-1,0,0.8000000000000002,0.8000000000000002,ok,0.80 0.80 0.80,sports equipment,8,tennis ball,
+DINOv3-L known K,24,100,50,0.94,0.0,0.94,142,6,0.94,0.94,ok,0.94 0.94 0.94,tableware,8,beer glass,goblet
+DINOv3-L known K,24,117,50,0.9133333333333334,0.0,0.9133333333333334,209,7,0.9133333333333334,0.94,ok,0.90 0.92 0.92,tableware,8,coffee mug,water jug
+DINOv3-L known K,24,142,50,0.82,0.0,0.82,100,3,0.82,0.82,ok,0.82 0.82 0.82,tableware,8,goblet,beer glass
+DINOv3-L known K,24,161,50,0.9,0.0,0.9,-1,0,0.9,0.88,ok,0.90 0.90 0.90,tableware,8,mixing bowl,
+DINOv3-L known K,24,208,50,0.62,0.0,0.62,209,4,0.62,0.94,ok,0.62 0.62 0.62,tableware,8,water bottle,water jug
+DINOv3-L known K,24,209,50,0.7733333333333334,0.0,0.7733333333333334,208,17,0.7733333333333334,0.0,ok,0.76 0.78 0.78,tableware,8,water jug,water bottle
+DINOv3-L known K,24,211,50,0.96,0.0,0.96,142,2,0.96,0.98,ok,0.96 0.96 0.96,tableware,8,wine bottle,goblet
+DINOv3-L known K,24,215,50,0.96,0.0,0.96,117,1,0.96,1.0,ok,1.00 0.94 0.94,tableware,8,plate,coffee mug
+DINOv3-L known K,25,119,49,0.42857142857142855,1.0,0.5510204081632653,169,49,0.42857142857142855,0.32653061224489793,shared,0.43 0.43 0.43,tool,8,combination lock,padlock
+DINOv3-L known K,25,137,50,1.0,0.0,1.0,177,2,1.0,1.0,ok,1.00 1.00 1.00,tool,8,fountain pen,"quill, quill pen"
+DINOv3-L known K,25,169,50,0.98,1.0,0.98,119,27,0.98,0.9733333333333333,ok,0.98 0.98 0.98,tool,8,padlock,combination lock
+DINOv3-L known K,25,177,50,0.96,0.0,0.96,-1,0,0.96,0.96,ok,0.96 0.96 0.96,tool,8,"quill, quill pen",
+DINOv3-L known K,25,184,50,1.0,0.0,1.0,185,3,1.0,0.9,ok,1.00 1.00 1.00,tool,8,screw,screwdriver
+DINOv3-L known K,25,185,49,0.8979591836734694,0.0,0.8979591836734694,119,1,0.8979591836734694,0.8503401360544217,ok,0.90 0.90 0.90,tool,8,screwdriver,combination lock
+DINOv3-L known K,25,186,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,tool,8,shovel,
+DINOv3-L known K,25,196,50,1.0,0.0,1.0,-1,0,1.0,0.88,ok,1.00 1.00 1.00,tool,8,torch,
+DINOv3-L known K,26,90,50,0.98,0.0,0.98,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.98,"vessel, watercraft",8,"aircraft carrier, carrier, flattop, attack aircraft carrier",
+DINOv3-L known K,26,111,50,0.22,1.0,0.6999999999999998,200,38,0.22,0.14,shared,0.22 0.22 0.22,"vessel, watercraft",8,catamaran,trimaran
+DINOv3-L known K,26,121,50,1.0,0.0,1.0,152,1,1.0,1.0,ok,1.00 1.00 1.00,"vessel, watercraft",8,"container ship, containership, container vessel","liner, ocean liner"
+DINOv3-L known K,26,150,50,0.98,0.0,0.98,111,4,0.98,0.5933333333333334,ok,0.98 0.98 0.98,"vessel, watercraft",8,lifeboat,catamaran
+DINOv3-L known K,26,152,49,0.9795918367346937,0.0,0.9795918367346937,90,1,0.9795918367346937,0.6530612244897959,ok,0.98 0.98 0.98,"vessel, watercraft",8,"liner, ocean liner","aircraft carrier, carrier, flattop, attack aircraft carrier"
+DINOv3-L known K,26,200,49,0.7755102040816326,1.0,0.7755102040816326,111,35,0.7755102040816326,0.8503401360544217,ok,0.78 0.78 0.78,"vessel, watercraft",8,trimaran,catamaran
+DINOv3-L known K,26,213,50,0.98,0.0,0.98,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.98,"vessel, watercraft",8,wreck,
+DINOv3-L known K,26,214,50,0.6999999999999998,0.0,0.6999999999999998,-1,0,0.6999999999999998,0.4666666666666666,ok,0.70 0.70 0.70,"vessel, watercraft",8,yawl,
+DINOv3-L known K,27,216,50,1.0,0.0,1.0,219,1,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hot pot, hotpot",mashed potato
+DINOv3-L known K,27,217,50,0.98,0.0,0.98,232,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,cheeseburger,"meat loaf, meatloaf"
+DINOv3-L known K,27,218,50,1.0,0.0,1.0,217,1,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hotdog, hot dog, red hot",cheeseburger
+DINOv3-L known K,27,219,48,0.9166666666666666,0.0,0.9166666666666666,232,7,0.9166666666666666,0.9166666666666666,ok,0.92 0.92 0.92,dish,8,mashed potato,"meat loaf, meatloaf"
+DINOv3-L known K,27,232,50,0.8000000000000002,0.0,0.8000000000000002,219,1,0.8000000000000002,0.8000000000000002,ok,0.80 0.80 0.80,dish,8,"meat loaf, meatloaf",mashed potato
+DINOv3-L known K,27,233,50,0.98,0.0,0.98,232,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,"pizza, pizza pie","meat loaf, meatloaf"
+DINOv3-L known K,27,234,50,1.0,0.0,1.0,219,2,1.0,1.0,ok,1.00 1.00 1.00,dish,8,potpie,mashed potato
+DINOv3-L known K,27,235,50,0.98,0.0,0.98,233,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,burrito,"pizza, pizza pie"
+DINOv3-L known K,28,220,50,0.9866666666666667,0.0,0.9866666666666667,221,1,0.9866666666666667,0.2333333333333333,ok,0.98 0.98 1.00,"vegetable, veggie, veg",8,cauliflower,"zucchini, courgette"
+DINOv3-L known K,28,221,50,0.58,0.3333333333333333,0.7399999999999999,225,8,0.58,0.82,ok,0.74 0.74 0.26,"vegetable, veggie, veg",8,"zucchini, courgette","cucumber, cuke"
+DINOv3-L known K,28,222,50,0.84,0.0,0.84,223,1,0.84,0.18000000000000002,ok,0.84 0.84 0.84,"vegetable, veggie, veg",8,spaghetti squash,acorn squash
+DINOv3-L known K,28,223,50,0.8933333333333334,0.0,0.8933333333333334,222,1,0.8933333333333334,0.12666666666666668,ok,0.90 0.90 0.88,"vegetable, veggie, veg",8,acorn squash,spaghetti squash
+DINOv3-L known K,28,224,50,0.94,0.0,0.94,222,1,0.94,0.18666666666666668,ok,0.94 0.94 0.94,"vegetable, veggie, veg",8,butternut squash,spaghetti squash
+DINOv3-L known K,28,225,49,0.8299319727891157,0.3333333333333333,0.8299319727891157,221,12,0.8299319727891157,0.1292517006802721,ok,0.82 0.82 0.86,"vegetable, veggie, veg",8,"cucumber, cuke","zucchini, courgette"
+DINOv3-L known K,28,226,49,0.6122448979591837,0.0,0.6122448979591837,227,1,0.6122448979591837,0.16326530612244897,ok,0.61 0.61 0.61,"vegetable, veggie, veg",8,"artichoke, globe artichoke",cardoon
+DINOv3-L known K,28,227,50,0.9866666666666667,0.0,0.9866666666666667,226,18,0.9866666666666667,0.86,ok,0.98 0.98 1.00,"vegetable, veggie, veg",8,cardoon,"artichoke, globe artichoke"
+DINOv3-L known K,29,228,50,0.92,0.0,0.92,-1,0,0.92,0.98,ok,0.92 0.92 0.92,fruit,8,Granny Smith,
+DINOv3-L known K,29,229,50,0.7399999999999999,0.0,0.7399999999999999,-1,0,0.7399999999999999,0.92,ok,0.74 0.74 0.74,fruit,8,strawberry,
+DINOv3-L known K,29,230,50,0.96,0.0,0.96,-1,0,0.96,0.98,ok,0.96 0.96 0.96,fruit,8,"pineapple, ananas",
+DINOv3-L known K,29,231,50,0.98,0.0,0.98,229,2,0.98,1.0,ok,0.98 0.98 0.98,fruit,8,"jackfruit, jak, jack",strawberry
+DINOv3-L known K,29,236,47,0.851063829787234,1.0,0.851063829787234,239,29,0.851063829787234,0.9574468085106383,ok,0.85 0.85 0.85,fruit,8,corn,"ear, spike, capitulum"
+DINOv3-L known K,29,237,50,1.0,0.0,1.0,238,1,1.0,1.0,ok,1.00 1.00 1.00,fruit,8,acorn,"buckeye, horse chestnut, conker"
+DINOv3-L known K,29,238,50,0.84,0.0,0.84,-1,0,0.84,1.0,ok,0.84 0.84 0.84,fruit,8,"buckeye, horse chestnut, conker",
+DINOv3-L known K,29,239,32,0.09375,1.0,0.90625,236,40,0.09375,0.0,shared,0.09 0.09 0.09,fruit,8,"ear, spike, capitulum",corn
+DINOv3-L unknown K,0,17,50,0.9466666666666667,0.3333333333333333,0.9466666666666667,18,50,0.92,0.9466666666666667,ok,1.00 0.92 0.92,serpentes,8,"thunder snake, worm snake, Carphophis amoenus","ringneck snake, ring-necked snake, ring snake"
+DINOv3-L unknown K,0,18,50,0.64,0.3333333333333333,0.9733333333333333,17,50,0.96,0.64,ok,0.00 0.96 0.96,serpentes,8,"ringneck snake, ring-necked snake, ring snake","thunder snake, worm snake, Carphophis amoenus"
+DINOv3-L unknown K,0,19,39,0.2222222222222222,1.0,0.6410256410256411,17,50,0.3333333333333333,0.2222222222222222,shared,0.00 0.33 0.33,serpentes,8,"green snake, grass snake","thunder snake, worm snake, Carphophis amoenus"
+DINOv3-L unknown K,0,20,50,0.64,0.3333333333333333,0.9533333333333333,17,50,0.96,0.64,ok,0.00 0.96 0.96,serpentes,8,"king snake, kingsnake","thunder snake, worm snake, Carphophis amoenus"
+DINOv3-L unknown K,0,21,50,0.6666666666666666,0.3333333333333333,1.0,17,50,1.0,0.6666666666666666,ok,0.00 1.00 1.00,serpentes,8,"garter snake, grass snake","thunder snake, worm snake, Carphophis amoenus"
+DINOv3-L unknown K,0,22,50,0.8466666666666667,0.3333333333333333,0.8466666666666667,23,46,0.7799999999999999,0.8466666666666667,ok,0.98 0.78 0.78,serpentes,8,"boa constrictor, Constrictor constrictor","rock python, rock snake, Python sebae"
+DINOv3-L unknown K,0,23,50,0.5733333333333334,0.3333333333333333,0.88,22,49,0.86,0.5733333333333334,ok,0.00 0.86 0.86,serpentes,8,"rock python, rock snake, Python sebae","boa constrictor, Constrictor constrictor"
+DINOv3-L unknown K,0,24,50,0.6533333333333333,1.0,0.98,17,50,0.98,0.6533333333333333,ok,0.00 0.98 0.98,serpentes,8,green mamba,"thunder snake, worm snake, Carphophis amoenus"
+DINOv3-L unknown K,1,1,50,1.0,0.0,1.0,2,3,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,"brambling, Fringilla montifringilla","goldfinch, Carduelis carduelis"
+DINOv3-L unknown K,1,2,50,0.9,0.0,0.9,4,1,0.9,0.9,ok,0.90 0.90 0.90,"passerine, passeriform bird",8,"goldfinch, Carduelis carduelis","indigo bunting, indigo finch, indigo bird, Passerina cyanea"
+DINOv3-L unknown K,1,3,50,1.0,0.0,1.0,4,2,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,"house finch, linnet, Carpodacus mexicanus","indigo bunting, indigo finch, indigo bird, Passerina cyanea"
+DINOv3-L unknown K,1,4,50,0.94,0.0,0.94,8,1,0.94,0.94,ok,0.94 0.94 0.94,"passerine, passeriform bird",8,"indigo bunting, indigo finch, indigo bird, Passerina cyanea","water ouzel, dipper"
+DINOv3-L unknown K,1,5,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.94 0.94 0.94,"passerine, passeriform bird",8,bulbul,
+DINOv3-L unknown K,1,6,50,1.0,0.0,1.0,2,2,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,magpie,"goldfinch, Carduelis carduelis"
+DINOv3-L unknown K,1,7,50,1.0,0.0,1.0,8,1,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,chickadee,"water ouzel, dipper"
+DINOv3-L unknown K,1,8,50,0.92,0.0,0.92,5,1,0.92,0.92,ok,0.92 0.92 0.92,"passerine, passeriform bird",8,"water ouzel, dipper",bulbul
+DINOv3-L unknown K,2,9,50,0.9,0.0,0.9,-1,0,0.9,0.9,ok,0.90 0.90 0.90,saurian,8,banded gecko,
+DINOv3-L unknown K,2,10,33,0.8484848484848485,0.0,0.8484848484848485,14,20,0.8484848484848485,0.8484848484848485,ok,0.85 0.85 0.85,saurian,8,"American chameleon, anole, Anolis carolinensis","green lizard, Lacerta viridis"
+DINOv3-L unknown K,2,11,50,0.6,0.0,0.6,15,2,0.6,0.6,ok,0.60 0.60 0.60,saurian,8,agama,"African chameleon, Chamaeleo chamaeleon"
+DINOv3-L unknown K,2,12,50,0.82,0.0,0.82,11,1,0.82,0.82,ok,0.82 0.82 0.82,saurian,8,alligator lizard,agama
+DINOv3-L unknown K,2,13,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,saurian,8,"Gila monster, Heloderma suspectum",
+DINOv3-L unknown K,2,14,48,0.5,0.0,0.5,11,19,0.5,0.5,ok,0.50 0.50 0.50,saurian,8,"green lizard, Lacerta viridis",agama
+DINOv3-L unknown K,2,15,50,0.94,0.0,0.94,14,3,0.94,0.94,ok,0.94 0.94 0.94,saurian,8,"African chameleon, Chamaeleo chamaeleon","green lizard, Lacerta viridis"
+DINOv3-L unknown K,2,16,50,1.0,0.0,1.0,13,5,1.0,1.0,ok,1.00 1.00 1.00,saurian,8,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis","Gila monster, Heloderma suspectum"
+DINOv3-L unknown K,3,25,50,0.98,0.0,0.98,32,3,1.0,0.98,ok,1.00 1.00 0.94,"arachnid, arachnoid",8,"harvestman, daddy longlegs, Phalangium opilio",tick
+DINOv3-L unknown K,3,26,50,1.0,0.0,1.0,29,1,1.0,1.0,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,scorpion,"black widow, Latrodectus mactans"
+DINOv3-L unknown K,3,27,45,0.8888888888888888,0.0,0.8888888888888888,32,3,0.8888888888888888,0.8888888888888888,ok,0.89 0.89 0.89,"arachnid, arachnoid",8,"black and gold garden spider, Argiope aurantia",tick
+DINOv3-L unknown K,3,28,50,0.7999999999999999,0.0,0.7999999999999999,29,16,0.82,0.7999999999999999,ok,0.82 0.82 0.76,"arachnid, arachnoid",8,"barn spider, Araneus cavaticus","black widow, Latrodectus mactans"
+DINOv3-L unknown K,3,29,49,0.5850340136054423,0.0,0.5850340136054423,27,4,0.6326530612244898,0.5850340136054423,ok,0.63 0.63 0.49,"arachnid, arachnoid",8,"black widow, Latrodectus mactans","black and gold garden spider, Argiope aurantia"
+DINOv3-L unknown K,3,30,48,0.9791666666666666,0.0,0.9791666666666666,28,1,0.9791666666666666,0.9791666666666666,ok,0.98 0.98 0.98,"arachnid, arachnoid",8,tarantula,"barn spider, Araneus cavaticus"
+DINOv3-L unknown K,3,31,47,0.8723404255319149,0.0,0.8723404255319149,28,5,0.8723404255319149,0.8723404255319149,ok,0.87 0.87 0.87,"arachnid, arachnoid",8,"wolf spider, hunting spider","barn spider, Araneus cavaticus"
+DINOv3-L unknown K,3,32,50,0.8133333333333334,0.0,0.8133333333333334,-1,0,0.82,0.8133333333333334,ok,0.82 0.82 0.80,"arachnid, arachnoid",8,tick,
+DINOv3-L unknown K,4,33,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,aquatic bird,8,drake,
+DINOv3-L unknown K,4,34,50,0.98,0.0,0.98,33,4,0.98,0.98,ok,0.98 0.98 0.98,aquatic bird,8,goose,drake
+DINOv3-L unknown K,4,43,50,1.0,0.0,1.0,45,1,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"white stork, Ciconia ciconia","limpkin, Aramus pictus"
+DINOv3-L unknown K,4,44,50,1.0,0.0,1.0,34,1,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,crane,goose
+DINOv3-L unknown K,4,45,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,aquatic bird,8,"limpkin, Aramus pictus",
+DINOv3-L unknown K,4,46,50,1.0,0.0,1.0,47,7,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"red-backed sandpiper, dunlin, Erolia alpina",dowitcher
+DINOv3-L unknown K,4,47,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,aquatic bird,8,dowitcher,
+DINOv3-L unknown K,4,48,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"albatross, mollymawk",
+DINOv3-L unknown K,5,35,49,0.9591836734693877,1.0,0.9591836734693877,36,43,0.9047619047619048,0.9591836734693877,ok,0.96 0.96 0.96,crustacean,8,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+DINOv3-L unknown K,5,36,48,0.0,1.0,0.8958333333333334,35,47,0.8958333333333334,0.0,run only,0.00 0.00 0.00,crustacean,8,"rock crab, Cancer irroratus","Dungeness crab, Cancer magister"
+DINOv3-L unknown K,5,37,49,0.6326530612244898,0.0,0.6326530612244898,-1,0,0.6122448979591837,0.6326530612244898,ok,0.63 0.63 0.63,crustacean,8,fiddler crab,
+DINOv3-L unknown K,5,38,49,0.9183673469387755,0.0,0.9183673469387755,35,2,0.9183673469387755,0.9183673469387755,ok,0.92 0.92 0.92,crustacean,8,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+DINOv3-L unknown K,5,39,49,0.9591836734693877,1.0,0.9591836734693877,41,44,0.9183673469387755,0.9591836734693877,ok,0.96 0.96 0.96,crustacean,8,"American lobster, Northern lobster, Maine lobster, Homarus americanus","crayfish, crawfish, crawdad, crawdaddy"
+DINOv3-L unknown K,5,40,48,0.9583333333333334,0.0,0.9583333333333334,39,2,0.9583333333333334,0.9583333333333334,ok,0.96 0.96 0.96,crustacean,8,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+DINOv3-L unknown K,5,41,46,0.0,1.0,0.9565217391304349,39,47,0.9565217391304349,0.0,run only,0.00 0.00 0.00,crustacean,8,"crayfish, crawfish, crawdad, crawdaddy","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+DINOv3-L unknown K,5,42,48,1.0,0.0,1.0,36,3,1.0,1.0,ok,1.00 1.00 1.00,crustacean,8,hermit crab,"rock crab, Cancer irroratus"
+DINOv3-L unknown K,6,49,50,0.94,0.0,0.94,51,1,0.94,0.94,ok,0.94 0.94 0.94,carnivore,8,Shih-Tzu,"otterhound, otter hound"
+DINOv3-L unknown K,6,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,Italian greyhound,
+DINOv3-L unknown K,6,51,50,0.98,0.0,0.98,52,1,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,"otterhound, otter hound",Bedlington terrier
+DINOv3-L unknown K,6,52,50,0.98,0.0,0.98,49,1,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,Bedlington terrier,Shih-Tzu
+DINOv3-L unknown K,6,53,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"Boston bull, Boston terrier",
+DINOv3-L unknown K,6,54,50,0.98,0.0,0.98,49,1,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,flat-coated retriever,Shih-Tzu
+DINOv3-L unknown K,6,55,50,1.0,0.0,1.0,49,1,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,basenji,Shih-Tzu
+DINOv3-L unknown K,6,72,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"black-footed ferret, ferret, Mustela nigripes",
+DINOv3-L unknown K,7,56,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,insect,8,"long-horned beetle, longicorn, longicorn beetle",
+DINOv3-L unknown K,7,57,50,1.0,0.0,1.0,59,1,1.0,1.0,ok,1.00 1.00 1.00,insect,8,dung beetle,"grasshopper, hopper"
+DINOv3-L unknown K,7,58,50,0.96,0.0,0.96,61,3,0.96,0.96,ok,0.96 0.96 0.96,insect,8,fly,"lacewing, lacewing fly"
+DINOv3-L unknown K,7,59,50,0.96,0.0,0.96,60,1,0.96,0.96,ok,0.96 0.96 0.96,insect,8,"grasshopper, hopper",leafhopper
+DINOv3-L unknown K,7,60,49,0.9795918367346937,0.0,0.9795918367346937,61,2,0.9795918367346937,0.9795918367346937,ok,0.98 0.98 0.98,insect,8,leafhopper,"lacewing, lacewing fly"
+DINOv3-L unknown K,7,61,50,0.88,0.0,0.88,58,2,0.88,0.88,ok,0.88 0.88 0.88,insect,8,"lacewing, lacewing fly",fly
+DINOv3-L unknown K,7,62,50,0.86,0.0,0.86,59,1,0.86,0.86,ok,0.86 0.86 0.86,insect,8,admiral,"grasshopper, hopper"
+DINOv3-L unknown K,7,63,50,1.0,0.0,1.0,62,7,1.0,1.0,ok,1.00 1.00 1.00,insect,8,"sulphur butterfly, sulfur butterfly",admiral
+DINOv3-L unknown K,8,64,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,zebra,
+DINOv3-L unknown K,8,65,50,0.96,0.0,0.96,66,1,0.96,0.96,ok,0.96 0.96 0.96,"ungulate, hoofed mammal",8,"hog, pig, grunter, squealer, Sus scrofa",warthog
+DINOv3-L unknown K,8,66,50,0.98,0.0,0.98,65,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,warthog,"hog, pig, grunter, squealer, Sus scrofa"
+DINOv3-L unknown K,8,67,50,1.0,0.0,1.0,65,1,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,"hippopotamus, hippo, river horse, Hippopotamus amphibius","hog, pig, grunter, squealer, Sus scrofa"
+DINOv3-L unknown K,8,68,50,1.0,0.0,1.0,64,1,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,ox,zebra
+DINOv3-L unknown K,8,69,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,hartebeest,
+DINOv3-L unknown K,8,70,50,0.98,0.0,0.98,69,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,gazelle,hartebeest
+DINOv3-L unknown K,8,71,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,llama,
+DINOv3-L unknown K,9,73,50,0.98,0.0,0.98,75,3,0.98,0.98,ok,0.98 0.98 0.98,primate,8,"chimpanzee, chimp, Pan troglodytes","patas, hussar monkey, Erythrocebus patas"
+DINOv3-L unknown K,9,74,49,0.9591836734693877,0.0,0.9591836734693877,77,2,0.9591836734693877,0.9591836734693877,ok,0.96 0.96 0.96,primate,8,"siamang, Hylobates syndactylus, Symphalangus syndactylus","capuchin, ringtail, Cebus capucinus"
+DINOv3-L unknown K,9,75,49,0.7142857142857143,0.0,0.7142857142857143,-1,0,0.7142857142857143,0.7142857142857143,ok,0.71 0.71 0.71,primate,8,"patas, hussar monkey, Erythrocebus patas",
+DINOv3-L unknown K,9,76,49,1.0,0.0,1.0,75,9,1.0,1.0,ok,1.00 1.00 1.00,primate,8,baboon,"patas, hussar monkey, Erythrocebus patas"
+DINOv3-L unknown K,9,77,50,0.88,0.0,0.88,-1,0,0.88,0.88,ok,0.88 0.88 0.88,primate,8,"capuchin, ringtail, Cebus capucinus",
+DINOv3-L unknown K,9,78,49,1.0,0.0,1.0,77,4,1.0,1.0,ok,1.00 1.00 1.00,primate,8,"howler monkey, howler","capuchin, ringtail, Cebus capucinus"
+DINOv3-L unknown K,9,79,47,0.9787234042553191,0.0,0.9787234042553191,80,2,0.9787234042553191,0.9787234042553191,ok,0.98 0.98 0.98,primate,8,"Madagascar cat, ring-tailed lemur, Lemur catta","indri, indris, Indri indri, Indri brevicaudatus"
+DINOv3-L unknown K,9,80,50,0.94,0.0,0.94,79,1,0.94,0.94,ok,0.94 0.94 0.94,primate,8,"indri, indris, Indri indri, Indri brevicaudatus","Madagascar cat, ring-tailed lemur, Lemur catta"
+DINOv3-L unknown K,10,0,50,0.9866666666666667,0.3333333333333333,0.9866666666666667,82,50,0.98,0.9866666666666667,ok,1.00 0.98 0.98,bony fish,8,"tench, Tinca tinca","coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch"
+DINOv3-L unknown K,10,81,50,0.49333333333333335,0.3333333333333333,0.7533333333333333,86,50,0.8000000000000002,0.49333333333333335,run only,0.00 0.74 0.74,bony fish,8,eel,lionfish
+DINOv3-L unknown K,10,82,50,0.64,0.3333333333333333,0.9733333333333333,0,50,0.98,0.64,ok,0.00 0.96 0.96,bony fish,8,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch","tench, Tinca tinca"
+DINOv3-L unknown K,10,83,49,0.6666666666666666,0.3333333333333333,1.0,86,50,1.0,0.6666666666666666,ok,0.00 1.00 1.00,bony fish,8,"rock beauty, Holocanthus tricolor",lionfish
+DINOv3-L unknown K,10,84,50,0.6266666666666666,0.3333333333333333,0.96,0,50,0.98,0.6266666666666666,ok,0.00 0.94 0.94,bony fish,8,sturgeon,"tench, Tinca tinca"
+DINOv3-L unknown K,10,85,50,0.6,0.3333333333333333,0.9333333333333332,0,50,1.0,0.6,ok,0.00 0.90 0.90,bony fish,8,"gar, garfish, garpike, billfish, Lepisosteus osseus","tench, Tinca tinca"
+DINOv3-L unknown K,10,86,50,1.0,0.3333333333333333,1.0,87,50,1.0,1.0,ok,1.00 1.00 1.00,bony fish,8,lionfish,"puffer, pufferfish, blowfish, globefish"
+DINOv3-L unknown K,10,87,50,0.6533333333333333,0.3333333333333333,0.9866666666666667,86,50,0.98,0.6533333333333333,ok,0.00 0.98 0.98,bony fish,8,"puffer, pufferfish, blowfish, globefish",lionfish
+DINOv3-L unknown K,11,94,50,1.0,0.0,1.0,128,1,1.0,1.0,ok,1.00 1.00 1.00,barrier,8,"bannister, banister, balustrade, balusters, handrail","dam, dike, dyke"
+DINOv3-L unknown K,11,106,49,0.9795918367346937,0.0,0.9795918367346937,128,2,0.9795918367346937,0.9795918367346937,ok,0.98 0.98 0.98,barrier,8,"breakwater, groin, groyne, mole, bulwark, seawall, jetty","dam, dike, dyke"
+DINOv3-L unknown K,11,112,50,0.9866666666666667,0.0,0.9866666666666667,212,4,1.0,0.9866666666666667,ok,1.00 1.00 0.96,barrier,8,chainlink fence,"worm fence, snake fence, snake-rail fence, Virginia fence"
+DINOv3-L unknown K,11,128,50,0.94,0.0,0.94,106,1,0.94,0.94,ok,0.94 0.94 0.94,barrier,8,"dam, dike, dyke","breakwater, groin, groyne, mole, bulwark, seawall, jetty"
+DINOv3-L unknown K,11,174,49,0.9931972789115647,0.0,0.9931972789115647,212,5,1.0,0.9931972789115647,ok,1.00 1.00 0.98,barrier,8,"picket fence, paling","worm fence, snake fence, snake-rail fence, Virginia fence"
+DINOv3-L unknown K,11,192,50,0.9266666666666666,0.0,0.9266666666666666,212,1,0.94,0.9266666666666666,ok,0.94 0.94 0.90,barrier,8,stone wall,"worm fence, snake fence, snake-rail fence, Virginia fence"
+DINOv3-L unknown K,11,201,50,0.8533333333333334,0.0,0.8533333333333334,-1,0,1.0,0.8533333333333334,ok,1.00 1.00 0.56,barrier,8,turnstile,
+DINOv3-L unknown K,11,212,50,0.7200000000000001,0.0,0.7200000000000001,-1,0,0.8000000000000002,0.7200000000000001,ok,0.80 0.80 0.56,barrier,8,"worm fence, snake fence, snake-rail fence, Virginia fence",
+DINOv3-L unknown K,12,98,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.98,0.9733333333333333,ok,0.96 0.98 0.98,"building, edifice",8,"beacon, lighthouse, beacon light, pharos",
+DINOv3-L unknown K,12,104,50,0.8266666666666667,0.0,0.8266666666666667,98,1,0.96,0.8266666666666667,ok,0.64 0.92 0.92,"building, edifice",8,"bookshop, bookstore, bookstall","beacon, lighthouse, beacon light, pharos"
+DINOv3-L unknown K,12,107,50,0.98,0.0,0.98,144,4,0.98,0.98,ok,0.98 0.98 0.98,"building, edifice",8,"butcher shop, meat market","grocery store, grocery, food market, market"
+DINOv3-L unknown K,12,110,50,0.9333333333333332,0.6666666666666666,0.9333333333333332,170,8,0.94,0.9333333333333332,ok,0.88 0.96 0.96,"building, edifice",8,castle,palace
+DINOv3-L unknown K,12,144,50,0.2866666666666667,0.6666666666666666,0.7533333333333333,197,1,0.9,0.2866666666666667,run only,0.86 0.00 0.00,"building, edifice",8,"grocery store, grocery, food market, market",toyshop
+DINOv3-L unknown K,12,165,50,0.8666666666666667,0.0,0.8666666666666667,170,3,0.6,0.8666666666666667,ok,0.60 1.00 1.00,"building, edifice",8,mosque,palace
+DINOv3-L unknown K,12,170,49,0.2585034013605442,0.6666666666666666,0.8571428571428571,110,4,0.0,0.2585034013605442,shared,0.78 0.00 0.00,"building, edifice",8,palace,castle
+DINOv3-L unknown K,12,197,50,0.98,0.6666666666666666,0.98,110,2,1.0,0.98,ok,0.94 1.00 1.00,"building, edifice",8,toyshop,castle
+DINOv3-L unknown K,13,109,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,electronic equipment,8,cassette player,
+DINOv3-L unknown K,13,120,50,0.82,0.0,0.82,-1,0,0.82,0.82,ok,0.82 0.82 0.82,electronic equipment,8,"computer keyboard, keypad",
+DINOv3-L unknown K,13,129,49,1.0,0.0,1.0,120,1,1.0,1.0,ok,1.00 1.00 1.00,electronic equipment,8,"dial telephone, dial phone","computer keyboard, keypad"
+DINOv3-L unknown K,13,158,50,1.0,0.0,1.0,163,2,1.0,1.0,ok,1.00 1.00 1.00,electronic equipment,8,"microphone, mike",monitor
+DINOv3-L unknown K,13,162,50,0.94,0.0,0.94,109,3,0.94,0.94,ok,0.94 0.94 0.94,electronic equipment,8,modem,cassette player
+DINOv3-L unknown K,13,163,50,0.94,0.0,0.94,120,8,0.94,0.94,ok,0.94 0.94 0.94,electronic equipment,8,monitor,"computer keyboard, keypad"
+DINOv3-L unknown K,13,172,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,electronic equipment,8,"pay-phone, pay-station",
+DINOv3-L unknown K,13,176,50,0.96,0.0,0.96,163,1,0.96,0.96,ok,0.96 0.96 0.96,electronic equipment,8,printer,monitor
+DINOv3-L unknown K,14,113,50,1.0,0.0,1.0,123,1,1.0,1.0,ok,1.00 1.00 1.00,"footwear, legwear",8,Christmas stocking,cowboy boot
+DINOv3-L unknown K,14,115,50,0.6,0.0,0.6,153,1,0.6,0.6,ok,0.60 0.60 0.60,"footwear, legwear",8,"clog, geta, patten, sabot",Loafer
+DINOv3-L unknown K,14,123,50,0.88,0.0,0.88,115,1,0.88,0.88,ok,0.88 0.88 0.88,"footwear, legwear",8,cowboy boot,"clog, geta, patten, sabot"
+DINOv3-L unknown K,14,149,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"footwear, legwear",8,knee pad,
+DINOv3-L unknown K,14,153,50,0.98,0.0,0.98,115,1,0.98,0.98,ok,0.98 0.98 0.98,"footwear, legwear",8,Loafer,"clog, geta, patten, sabot"
+DINOv3-L unknown K,14,155,50,1.0,0.0,1.0,123,5,1.0,1.0,ok,1.00 1.00 1.00,"footwear, legwear",8,maillot,cowboy boot
+DINOv3-L unknown K,14,180,49,0.9387755102040817,0.0,0.9387755102040817,115,1,0.9387755102040817,0.9387755102040817,ok,0.94 0.94 0.94,"footwear, legwear",8,running shoe,"clog, geta, patten, sabot"
+DINOv3-L unknown K,14,181,50,0.92,0.0,0.92,115,16,0.92,0.92,ok,0.92 0.92 0.92,"footwear, legwear",8,sandal,"clog, geta, patten, sabot"
+DINOv3-L unknown K,15,88,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,garment,8,"academic gown, academic robe, judge's robe",
+DINOv3-L unknown K,15,92,50,1.0,0.0,1.0,160,1,1.0,1.0,ok,1.00 1.00 1.00,garment,8,apron,"miniskirt, mini"
+DINOv3-L unknown K,15,140,50,1.0,0.0,1.0,148,2,1.0,1.0,ok,1.00 1.00 1.00,garment,8,fur coat,"jean, blue jean, denim"
+DINOv3-L unknown K,15,148,49,0.7755102040816326,0.0,0.7755102040816326,193,1,0.7755102040816326,0.7755102040816326,ok,0.78 0.78 0.78,garment,8,"jean, blue jean, denim","swimming trunks, bathing trunks"
+DINOv3-L unknown K,15,160,50,0.92,0.0,0.92,148,7,0.92,0.92,ok,0.92 0.92 0.92,garment,8,"miniskirt, mini","jean, blue jean, denim"
+DINOv3-L unknown K,15,182,50,0.96,0.0,0.96,-1,0,0.96,0.96,ok,0.96 0.96 0.96,garment,8,sarong,
+DINOv3-L unknown K,15,193,50,0.98,0.0,0.98,148,1,0.98,0.98,ok,0.98 0.98 0.98,garment,8,"swimming trunks, bathing trunks","jean, blue jean, denim"
+DINOv3-L unknown K,15,204,50,1.0,0.0,1.0,148,1,1.0,1.0,ok,1.00 1.00 1.00,garment,8,vestment,"jean, blue jean, denim"
+DINOv3-L unknown K,16,96,50,1.0,0.0,1.0,187,1,1.0,1.0,ok,1.00 1.00 1.00,"headdress, headgear",8,"bathing cap, swimming cap",shower cap
+DINOv3-L unknown K,16,99,50,1.0,1.0,1.0,173,46,1.0,1.0,ok,1.00 1.00 1.00,"headdress, headgear",8,"bearskin, busby, shako",pickelhaube
+DINOv3-L unknown K,16,103,50,0.96,0.0,0.96,145,2,0.96,0.96,ok,0.96 0.96 0.96,"headdress, headgear",8,"bonnet, poke bonnet",hair slide
+DINOv3-L unknown K,16,124,50,0.9533333333333333,0.0,0.9533333333333333,103,2,0.98,0.9533333333333333,ok,0.98 0.94 0.94,"headdress, headgear",8,"cowboy hat, ten-gallon hat","bonnet, poke bonnet"
+DINOv3-L unknown K,16,125,50,0.9466666666666667,0.0,0.9466666666666667,145,1,0.96,0.9466666666666667,ok,0.96 0.94 0.94,"headdress, headgear",8,crash helmet,hair slide
+DINOv3-L unknown K,16,145,50,0.8933333333333334,0.0,0.8933333333333334,125,1,0.92,0.8933333333333334,ok,0.92 0.88 0.88,"headdress, headgear",8,hair slide,crash helmet
+DINOv3-L unknown K,16,173,49,0.06122448979591836,1.0,0.9387755102040817,99,50,0.06122448979591836,0.06122448979591836,shared,0.06 0.06 0.06,"headdress, headgear",8,pickelhaube,"bearskin, busby, shako"
+DINOv3-L unknown K,16,187,49,0.9387755102040817,0.0,0.9387755102040817,-1,0,0.9387755102040817,0.9387755102040817,ok,0.94 0.94 0.94,"headdress, headgear",8,shower cap,
+DINOv3-L unknown K,17,126,50,0.98,0.0,0.98,132,1,0.98,0.98,ok,0.98 0.98 0.98,"home appliance, household appliance",8,Crock Pot,"dishwasher, dish washer, dishwashing machine"
+DINOv3-L unknown K,17,132,50,0.58,0.0,0.58,189,1,0.58,0.58,ok,0.58 0.58 0.58,"home appliance, household appliance",8,"dishwasher, dish washer, dishwashing machine",space heater
+DINOv3-L unknown K,17,135,47,0.8723404255319149,0.0,0.8723404255319149,126,1,1.0,0.8723404255319149,ok,0.81 0.81 1.00,"home appliance, household appliance",8,espresso maker,Crock Pot
+DINOv3-L unknown K,17,159,49,0.7278911564625851,0.0,0.7278911564625851,195,1,0.9183673469387755,0.7278911564625851,ok,0.63 0.63 0.92,"home appliance, household appliance",8,"microwave, microwave oven",toaster
+DINOv3-L unknown K,17,189,50,0.94,0.0,0.94,135,8,0.94,0.94,ok,0.94 0.94 0.94,"home appliance, household appliance",8,space heater,espresso maker
+DINOv3-L unknown K,17,195,50,0.94,0.0,0.94,135,1,0.94,0.94,ok,0.94 0.94 0.94,"home appliance, household appliance",8,toaster,espresso maker
+DINOv3-L unknown K,17,203,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"home appliance, household appliance",8,"vacuum, vacuum cleaner",
+DINOv3-L unknown K,17,207,50,0.9666666666666667,0.0,0.9666666666666667,132,1,0.98,0.9666666666666667,ok,0.96 0.96 0.98,"home appliance, household appliance",8,"washer, automatic washer, washing machine","dishwasher, dish washer, dishwashing machine"
+DINOv3-L unknown K,18,108,50,0.66,0.0,0.66,-1,0,0.66,0.66,ok,0.66 0.66 0.66,kitchen utensil,8,"caldron, cauldron",
+DINOv3-L unknown K,18,114,50,0.8533333333333334,0.0,0.8533333333333334,-1,0,0.92,0.8533333333333334,ok,0.92 0.82 0.82,kitchen utensil,8,"cleaver, meat cleaver, chopper",
+DINOv3-L unknown K,18,116,50,0.8466666666666667,0.0,0.8466666666666667,-1,0,0.86,0.8466666666666667,ok,0.86 0.84 0.84,kitchen utensil,8,cocktail shaker,
+DINOv3-L unknown K,18,118,48,0.6805555555555557,0.0,0.6805555555555557,116,6,1.0,0.6805555555555557,ok,1.00 0.52 0.52,kitchen utensil,8,coffeepot,cocktail shaker
+DINOv3-L unknown K,18,139,49,0.6802721088435374,0.0,0.6802721088435374,108,17,0.9387755102040817,0.6802721088435374,ok,0.94 0.55 0.55,kitchen utensil,8,"frying pan, frypan, skillet","caldron, cauldron"
+DINOv3-L unknown K,18,157,50,0.94,0.0,0.94,116,1,0.94,0.94,ok,0.94 0.94 0.94,kitchen utensil,8,measuring cup,cocktail shaker
+DINOv3-L unknown K,18,190,50,0.7600000000000001,0.0,0.7600000000000001,139,2,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,kitchen utensil,8,spatula,"frying pan, frypan, skillet"
+DINOv3-L unknown K,18,199,50,0.9066666666666667,0.0,0.9066666666666667,139,1,0.92,0.9066666666666667,ok,0.92 0.90 0.90,kitchen utensil,8,tray,"frying pan, frypan, skillet"
+DINOv3-L unknown K,19,91,49,0.8775510204081632,1.0,0.8775510204081632,206,36,0.8775510204081632,0.8775510204081632,ok,0.88 0.88 0.88,"measuring instrument, measuring system, measuring device",8,analog clock,wall clock
+DINOv3-L unknown K,19,95,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.94 0.94 0.94,"measuring instrument, measuring system, measuring device",8,barometer,
+DINOv3-L unknown K,19,130,49,0.8979591836734694,0.0,0.8979591836734694,91,1,0.8979591836734694,0.8979591836734694,ok,0.90 0.90 0.90,"measuring instrument, measuring system, measuring device",8,digital clock,analog clock
+DINOv3-L unknown K,19,131,48,0.9375,0.0,0.9375,130,3,0.9375,0.9375,ok,0.94 0.94 0.94,"measuring instrument, measuring system, measuring device",8,digital watch,digital clock
+DINOv3-L unknown K,19,147,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"measuring instrument, measuring system, measuring device",8,hourglass,
+DINOv3-L unknown K,19,154,50,0.96,0.0,0.96,131,2,0.96,0.96,ok,0.96 0.96 0.96,"measuring instrument, measuring system, measuring device",8,magnetic compass,digital watch
+DINOv3-L unknown K,19,171,50,0.9,0.0,0.9,131,1,0.9,0.9,ok,0.90 0.90 0.90,"measuring instrument, measuring system, measuring device",8,parking meter,digital watch
+DINOv3-L unknown K,19,206,50,0.28,1.0,0.7200000000000001,91,43,0.28,0.28,shared,0.28 0.28 0.28,"measuring instrument, measuring system, measuring device",8,wall clock,analog clock
+DINOv3-L unknown K,20,97,50,0.7399999999999999,0.0,0.7399999999999999,122,19,0.7399999999999999,0.7399999999999999,ok,0.74 0.74 0.74,"motor vehicle, automotive vehicle",8,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",convertible
+DINOv3-L unknown K,20,122,50,0.41333333333333333,0.3333333333333333,0.6133333333333333,175,16,0.62,0.41333333333333333,run only,0.62 0.00 0.62,"motor vehicle, automotive vehicle",8,convertible,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+DINOv3-L unknown K,20,141,50,0.98,0.0,0.98,198,4,0.98,0.98,ok,0.98 0.98 0.98,"motor vehicle, automotive vehicle",8,"garbage truck, dustcart","trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi"
+DINOv3-L unknown K,20,151,50,0.9533333333333333,0.3333333333333333,0.9533333333333333,97,3,0.96,0.9533333333333333,ok,0.96 0.94 0.96,"motor vehicle, automotive vehicle",8,"limousine, limo","beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon"
+DINOv3-L unknown K,20,164,50,0.9666666666666667,0.0,0.9666666666666667,-1,0,0.9266666666666666,0.9666666666666667,ok,0.96 0.98 0.96,"motor vehicle, automotive vehicle",8,moped,
+DINOv3-L unknown K,20,175,49,0.6258503401360543,0.0,0.6258503401360543,141,1,0.6122448979591837,0.6258503401360543,ok,0.61 0.65 0.61,"motor vehicle, automotive vehicle",8,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria","garbage truck, dustcart"
+DINOv3-L unknown K,20,183,50,1.0,0.0,1.0,175,1,1.0,1.0,ok,1.00 1.00 1.00,"motor vehicle, automotive vehicle",8,school bus,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+DINOv3-L unknown K,20,198,50,0.92,0.0,0.92,-1,0,0.92,0.92,ok,0.92 0.92 0.92,"motor vehicle, automotive vehicle",8,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi",
+DINOv3-L unknown K,21,89,47,0.8085106382978723,0.0,0.8085106382978723,134,3,0.8085106382978723,0.8085106382978723,ok,0.81 0.81 0.81,"musical instrument, instrument",8,acoustic guitar,electric guitar
+DINOv3-L unknown K,21,134,49,0.9387755102040817,0.0,0.9387755102040817,89,7,0.9387755102040817,0.9387755102040817,ok,0.94 0.94 0.94,"musical instrument, instrument",8,electric guitar,acoustic guitar
+DINOv3-L unknown K,21,138,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"French horn, horn",
+DINOv3-L unknown K,21,143,47,0.8723404255319149,0.0,0.8723404255319149,202,3,0.8723404255319149,0.8723404255319149,ok,0.87 0.87 0.87,"musical instrument, instrument",8,"grand piano, grand","upright, upright piano"
+DINOv3-L unknown K,21,156,49,1.0,0.0,1.0,89,1,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,maraca,acoustic guitar
+DINOv3-L unknown K,21,168,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"organ, pipe organ",
+DINOv3-L unknown K,21,202,50,0.9,0.0,0.9,143,6,0.9,0.9,ok,0.90 0.90 0.90,"musical instrument, instrument",8,"upright, upright piano","grand piano, grand"
+DINOv3-L unknown K,21,205,50,0.96,0.0,0.96,89,1,0.96,0.96,ok,0.96 0.96 0.96,"musical instrument, instrument",8,"violin, fiddle",acoustic guitar
+DINOv3-L unknown K,22,101,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,bib,
+DINOv3-L unknown K,22,102,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.94 0.94 0.94,neckwear,8,"bolo tie, bolo, bola tie, bola",
+DINOv3-L unknown K,22,105,50,0.9199999999999999,0.0,0.9199999999999999,210,15,0.96,0.9199999999999999,ok,0.96 0.96 0.84,neckwear,8,"bow tie, bow-tie, bowtie",Windsor tie
+DINOv3-L unknown K,22,136,50,0.98,0.0,0.98,191,1,0.98,0.98,ok,0.98 0.98 0.98,neckwear,8,"feather boa, boa",stole
+DINOv3-L unknown K,22,166,50,0.9466666666666667,0.0,0.9466666666666667,-1,0,0.96,0.9466666666666667,ok,0.96 0.96 0.92,neckwear,8,neck brace,
+DINOv3-L unknown K,22,167,50,1.0,0.0,1.0,102,2,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,necklace,"bolo tie, bolo, bola tie, bola"
+DINOv3-L unknown K,22,191,50,0.98,0.0,0.98,136,1,0.98,0.98,ok,0.98 0.98 0.98,neckwear,8,stole,"feather boa, boa"
+DINOv3-L unknown K,22,210,50,0.6933333333333334,0.0,0.6933333333333334,105,2,0.6999999999999998,0.6933333333333334,ok,0.70 0.70 0.68,neckwear,8,Windsor tie,"bow tie, bow-tie, bowtie"
+DINOv3-L unknown K,23,93,48,0.9166666666666666,0.0,0.9166666666666666,146,14,0.9375,0.9166666666666666,ok,0.92 0.92 0.92,sports equipment,8,"balance beam, beam","horizontal bar, high bar"
+DINOv3-L unknown K,23,127,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,croquet ball,
+DINOv3-L unknown K,23,133,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,dumbbell,
+DINOv3-L unknown K,23,146,50,0.56,0.0,0.56,179,12,0.56,0.56,ok,0.56 0.56 0.56,sports equipment,8,"horizontal bar, high bar",rugby ball
+DINOv3-L unknown K,23,178,50,1.0,0.0,1.0,194,8,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,"racket, racquet",tennis ball
+DINOv3-L unknown K,23,179,50,0.7600000000000001,0.0,0.7600000000000001,194,1,0.7600000000000001,0.7600000000000001,ok,0.76 0.76 0.76,sports equipment,8,rugby ball,tennis ball
+DINOv3-L unknown K,23,188,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,ski,
+DINOv3-L unknown K,23,194,50,0.8000000000000002,0.0,0.8000000000000002,-1,0,0.8000000000000002,0.8000000000000002,ok,0.80 0.80 0.80,sports equipment,8,tennis ball,
+DINOv3-L unknown K,24,100,50,0.94,0.0,0.94,142,6,0.94,0.94,ok,0.94 0.94 0.94,tableware,8,beer glass,goblet
+DINOv3-L unknown K,24,117,50,0.94,1.0,0.94,209,29,0.9133333333333334,0.94,ok,0.94 0.94 0.94,tableware,8,coffee mug,water jug
+DINOv3-L unknown K,24,142,50,0.82,0.0,0.82,100,3,0.82,0.82,ok,0.82 0.82 0.82,tableware,8,goblet,beer glass
+DINOv3-L unknown K,24,161,50,0.88,0.0,0.88,-1,0,0.9,0.88,ok,0.88 0.88 0.88,tableware,8,mixing bowl,
+DINOv3-L unknown K,24,208,50,0.94,0.0,0.94,209,17,0.62,0.94,ok,0.94 0.94 0.94,tableware,8,water bottle,water jug
+DINOv3-L unknown K,24,209,50,0.0,1.0,0.58,117,47,0.7733333333333334,0.0,run only,0.00 0.00 0.00,tableware,8,water jug,coffee mug
+DINOv3-L unknown K,24,211,50,0.98,0.0,0.98,142,2,0.96,0.98,ok,0.98 0.98 0.98,tableware,8,wine bottle,goblet
+DINOv3-L unknown K,24,215,50,1.0,0.0,1.0,208,2,0.96,1.0,ok,1.00 1.00 1.00,tableware,8,plate,water bottle
+DINOv3-L unknown K,25,119,49,0.32653061224489793,0.3333333333333333,0.6530612244897959,169,1,0.42857142857142855,0.32653061224489793,shared,0.41 0.00 0.57,tool,8,combination lock,padlock
+DINOv3-L unknown K,25,137,50,1.0,0.0,1.0,177,2,1.0,1.0,ok,1.00 1.00 1.00,tool,8,fountain pen,"quill, quill pen"
+DINOv3-L unknown K,25,169,50,0.9733333333333333,0.3333333333333333,0.9733333333333333,119,14,0.98,0.9733333333333333,ok,0.98 1.00 0.94,tool,8,padlock,combination lock
+DINOv3-L unknown K,25,177,50,0.96,0.0,0.96,-1,0,0.96,0.96,ok,0.96 0.96 0.96,tool,8,"quill, quill pen",
+DINOv3-L unknown K,25,184,50,0.9,0.0,0.9,185,1,1.0,0.9,ok,0.70 1.00 1.00,tool,8,screw,screwdriver
+DINOv3-L unknown K,25,185,49,0.8503401360544217,0.0,0.8503401360544217,184,1,0.8979591836734694,0.8503401360544217,ok,0.82 0.90 0.84,tool,8,screwdriver,screw
+DINOv3-L unknown K,25,186,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,tool,8,shovel,
+DINOv3-L unknown K,25,196,50,0.88,0.0,0.88,-1,0,1.0,0.88,ok,0.96 1.00 0.68,tool,8,torch,
+DINOv3-L unknown K,26,90,50,0.6533333333333333,0.3333333333333333,0.98,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.00,"vessel, watercraft",8,"aircraft carrier, carrier, flattop, attack aircraft carrier",
+DINOv3-L unknown K,26,111,50,0.14,1.0,0.7666666666666666,200,38,0.22,0.14,shared,0.20 0.22 0.00,"vessel, watercraft",8,catamaran,trimaran
+DINOv3-L unknown K,26,121,50,1.0,0.3333333333333333,1.0,152,1,1.0,1.0,ok,1.00 1.00 1.00,"vessel, watercraft",8,"container ship, containership, container vessel","liner, ocean liner"
+DINOv3-L unknown K,26,150,50,0.5933333333333334,0.3333333333333333,0.9266666666666667,-1,0,0.98,0.5933333333333334,ok,0.80 0.98 0.00,"vessel, watercraft",8,lifeboat,
+DINOv3-L unknown K,26,152,49,0.6530612244897959,0.3333333333333333,0.9863945578231292,90,1,0.9795918367346937,0.6530612244897959,ok,0.98 0.98 0.00,"vessel, watercraft",8,"liner, ocean liner","aircraft carrier, carrier, flattop, attack aircraft carrier"
+DINOv3-L unknown K,26,200,49,0.8503401360544217,1.0,0.8503401360544217,111,35,0.7755102040816326,0.8503401360544217,ok,0.78 0.78 1.00,"vessel, watercraft",8,trimaran,catamaran
+DINOv3-L unknown K,26,213,50,0.6533333333333333,0.3333333333333333,0.9733333333333333,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.00,"vessel, watercraft",8,wreck,
+DINOv3-L unknown K,26,214,50,0.4666666666666666,0.3333333333333333,0.7933333333333333,-1,0,0.6999999999999998,0.4666666666666666,run only,0.70 0.70 0.00,"vessel, watercraft",8,yawl,
+DINOv3-L unknown K,27,216,50,1.0,0.0,1.0,219,1,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hot pot, hotpot",mashed potato
+DINOv3-L unknown K,27,217,50,0.98,0.0,0.98,232,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,cheeseburger,"meat loaf, meatloaf"
+DINOv3-L unknown K,27,218,50,1.0,0.0,1.0,217,1,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hotdog, hot dog, red hot",cheeseburger
+DINOv3-L unknown K,27,219,48,0.9166666666666666,0.0,0.9166666666666666,232,7,0.9166666666666666,0.9166666666666666,ok,0.92 0.92 0.92,dish,8,mashed potato,"meat loaf, meatloaf"
+DINOv3-L unknown K,27,232,50,0.8000000000000002,0.0,0.8000000000000002,219,1,0.8000000000000002,0.8000000000000002,ok,0.80 0.80 0.80,dish,8,"meat loaf, meatloaf",mashed potato
+DINOv3-L unknown K,27,233,50,0.98,0.0,0.98,232,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,"pizza, pizza pie","meat loaf, meatloaf"
+DINOv3-L unknown K,27,234,50,1.0,0.0,1.0,219,2,1.0,1.0,ok,1.00 1.00 1.00,dish,8,potpie,mashed potato
+DINOv3-L unknown K,27,235,50,0.98,0.0,0.98,233,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,burrito,"pizza, pizza pie"
+DINOv3-L unknown K,28,220,50,0.2333333333333333,0.6666666666666666,0.8866666666666667,227,50,0.9866666666666667,0.2333333333333333,run only,0.00 0.00 0.70,"vegetable, veggie, veg",8,cauliflower,cardoon
+DINOv3-L unknown K,28,221,50,0.82,0.6666666666666666,0.82,222,50,0.58,0.82,ok,1.00 1.00 0.46,"vegetable, veggie, veg",8,"zucchini, courgette",spaghetti squash
+DINOv3-L unknown K,28,222,50,0.18000000000000002,0.6666666666666666,0.8466666666666667,221,50,0.84,0.18000000000000002,run only,0.00 0.00 0.54,"vegetable, veggie, veg",8,spaghetti squash,"zucchini, courgette"
+DINOv3-L unknown K,28,223,50,0.12666666666666668,0.6666666666666666,0.7933333333333333,221,50,0.8933333333333334,0.12666666666666668,run only,0.00 0.00 0.38,"vegetable, veggie, veg",8,acorn squash,"zucchini, courgette"
+DINOv3-L unknown K,28,224,50,0.18666666666666668,0.6666666666666666,0.8533333333333334,221,50,0.94,0.18666666666666668,run only,0.00 0.00 0.56,"vegetable, veggie, veg",8,butternut squash,"zucchini, courgette"
+DINOv3-L unknown K,28,225,49,0.1292517006802721,0.6666666666666666,0.7959183673469387,221,50,0.8299319727891157,0.1292517006802721,run only,0.00 0.00 0.39,"vegetable, veggie, veg",8,"cucumber, cuke","zucchini, courgette"
+DINOv3-L unknown K,28,226,49,0.16326530612244897,0.6666666666666666,0.8299319727891157,227,50,0.6122448979591837,0.16326530612244897,run only,0.00 0.00 0.49,"vegetable, veggie, veg",8,"artichoke, globe artichoke",cardoon
+DINOv3-L unknown K,28,227,50,0.86,0.6666666666666666,0.86,220,49,0.9866666666666667,0.86,ok,1.00 1.00 0.58,"vegetable, veggie, veg",8,cardoon,cauliflower
+DINOv3-L unknown K,29,228,50,0.98,0.0,0.98,230,1,0.92,0.98,ok,0.98 0.98 0.98,fruit,8,Granny Smith,"pineapple, ananas"
+DINOv3-L unknown K,29,229,50,0.92,0.0,0.92,-1,0,0.7399999999999999,0.92,ok,0.92 0.92 0.92,fruit,8,strawberry,
+DINOv3-L unknown K,29,230,50,0.98,0.0,0.98,229,1,0.96,0.98,ok,0.98 0.98 0.98,fruit,8,"pineapple, ananas",strawberry
+DINOv3-L unknown K,29,231,50,1.0,0.0,1.0,229,2,0.98,1.0,ok,1.00 1.00 1.00,fruit,8,"jackfruit, jak, jack",strawberry
+DINOv3-L unknown K,29,236,47,0.9574468085106383,1.0,0.9574468085106383,239,32,0.851063829787234,0.9574468085106383,ok,0.96 0.96 0.96,fruit,8,corn,"ear, spike, capitulum"
+DINOv3-L unknown K,29,237,50,1.0,0.0,1.0,236,2,1.0,1.0,ok,1.00 1.00 1.00,fruit,8,acorn,corn
+DINOv3-L unknown K,29,238,50,1.0,0.0,1.0,229,1,0.84,1.0,ok,1.00 1.00 1.00,fruit,8,"buckeye, horse chestnut, conker",strawberry
+DINOv3-L unknown K,29,239,32,0.0,1.0,1.0,236,45,0.09375,0.0,shared,0.00 0.00 0.00,fruit,8,"ear, spike, capitulum",corn
+ksub a1,0,17,50,0.64,0.6666666666666666,0.96,18,50,0.92,0.9466666666666667,ok,1.00 0.00 0.92,serpentes,8,"thunder snake, worm snake, Carphophis amoenus","ringneck snake, ring-necked snake, ring snake"
+ksub a1,0,18,50,0.6533333333333333,0.6666666666666666,0.9866666666666667,17,50,0.96,0.64,ok,0.00 1.00 0.96,serpentes,8,"ringneck snake, ring-necked snake, ring snake","thunder snake, worm snake, Carphophis amoenus"
+ksub a1,0,19,39,0.1111111111111111,1.0,0.7521367521367521,17,50,0.3333333333333333,0.2222222222222222,shared,0.00 0.00 0.33,serpentes,8,"green snake, grass snake","thunder snake, worm snake, Carphophis amoenus"
+ksub a1,0,20,50,0.26666666666666666,0.6666666666666666,0.9266666666666667,17,50,0.96,0.64,run only,0.00 0.00 0.80,serpentes,8,"king snake, kingsnake","thunder snake, worm snake, Carphophis amoenus"
+ksub a1,0,21,50,0.6666666666666666,0.6666666666666666,1.0,17,50,1.0,0.6666666666666666,ok,0.00 1.00 1.00,serpentes,8,"garter snake, grass snake","thunder snake, worm snake, Carphophis amoenus"
+ksub a1,0,22,50,0.9199999999999999,0.6666666666666666,0.9199999999999999,23,43,0.7799999999999999,0.8466666666666667,ok,0.98 0.94 0.84,serpentes,8,"boa constrictor, Constrictor constrictor","rock python, rock snake, Python sebae"
+ksub a1,0,23,50,0.27999999999999997,0.6666666666666666,0.8533333333333334,22,49,0.86,0.5733333333333334,run only,0.00 0.00 0.84,serpentes,8,"rock python, rock snake, Python sebae","boa constrictor, Constrictor constrictor"
+ksub a1,0,24,50,0.66,1.0,0.9866666666666667,17,50,0.98,0.6533333333333333,ok,0.00 1.00 0.98,serpentes,8,green mamba,"thunder snake, worm snake, Carphophis amoenus"
+ksub a1,1,1,50,1.0,1.0,1.0,2,45,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,"brambling, Fringilla montifringilla","goldfinch, Carduelis carduelis"
+ksub a1,1,2,50,0.0,1.0,0.9,1,50,0.9,0.9,run only,0.00 0.00 0.00,"passerine, passeriform bird",8,"goldfinch, Carduelis carduelis","brambling, Fringilla montifringilla"
+ksub a1,1,3,50,0.6666666666666666,1.0,1.0,4,50,1.0,1.0,ok,1.00 0.00 1.00,"passerine, passeriform bird",8,"house finch, linnet, Carpodacus mexicanus","indigo bunting, indigo finch, indigo bird, Passerina cyanea"
+ksub a1,1,4,50,0.32,1.0,0.9733333333333333,3,50,0.94,0.94,run only,0.00 0.96 0.00,"passerine, passeriform bird",8,"indigo bunting, indigo finch, indigo bird, Passerina cyanea","house finch, linnet, Carpodacus mexicanus"
+ksub a1,1,5,50,0.3333333333333333,1.0,0.9866666666666667,7,50,0.94,0.94,run only,1.00 0.00 0.00,"passerine, passeriform bird",8,bulbul,chickadee
+ksub a1,1,6,50,1.0,1.0,1.0,8,46,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,magpie,"water ouzel, dipper"
+ksub a1,1,7,50,0.6666666666666666,1.0,1.0,5,50,1.0,1.0,ok,0.00 1.00 1.00,"passerine, passeriform bird",8,chickadee,bulbul
+ksub a1,1,8,50,0.0,1.0,0.92,6,50,0.92,0.92,run only,0.00 0.00 0.00,"passerine, passeriform bird",8,"water ouzel, dipper",magpie
+ksub a1,2,9,50,0.98,0.0,0.98,-1,0,0.9,0.9,ok,0.98 0.98 0.98,saurian,8,banded gecko,
+ksub a1,2,10,33,0.8585858585858586,0.0,0.8585858585858586,14,18,0.8484848484848485,0.8484848484848485,ok,0.88 0.88 0.82,saurian,8,"American chameleon, anole, Anolis carolinensis","green lizard, Lacerta viridis"
+ksub a1,2,11,50,0.9133333333333334,0.6666666666666666,0.9133333333333334,14,26,0.6,0.6,ok,0.98 0.98 0.78,saurian,8,agama,"green lizard, Lacerta viridis"
+ksub a1,2,12,50,0.7933333333333333,0.0,0.7933333333333333,11,1,0.82,0.82,ok,0.78 0.80 0.80,saurian,8,alligator lizard,agama
+ksub a1,2,13,50,0.84,0.0,0.84,-1,0,0.86,0.86,ok,0.84 0.84 0.84,saurian,8,"Gila monster, Heloderma suspectum",
+ksub a1,2,14,48,0.18055555555555555,0.6666666666666666,0.5416666666666666,11,49,0.5,0.5,run only,0.00 0.00 0.54,saurian,8,"green lizard, Lacerta viridis",agama
+ksub a1,2,15,50,0.9533333333333333,0.0,0.9533333333333333,14,2,0.94,0.94,ok,0.96 0.96 0.94,saurian,8,"African chameleon, Chamaeleo chamaeleon","green lizard, Lacerta viridis"
+ksub a1,2,16,50,0.9866666666666667,0.0,0.9866666666666667,13,4,1.0,1.0,ok,1.00 1.00 0.96,saurian,8,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis","Gila monster, Heloderma suspectum"
+ksub a1,3,25,50,0.98,0.6666666666666666,0.98,28,42,1.0,0.98,ok,1.00 1.00 0.94,"arachnid, arachnoid",8,"harvestman, daddy longlegs, Phalangium opilio","barn spider, Araneus cavaticus"
+ksub a1,3,26,50,1.0,0.6666666666666666,1.0,32,42,1.0,1.0,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,scorpion,tick
+ksub a1,3,27,45,0.9481481481481481,0.6666666666666666,0.9481481481481481,29,28,0.8888888888888888,0.8888888888888888,ok,0.98 0.89 0.98,"arachnid, arachnoid",8,"black and gold garden spider, Argiope aurantia","black widow, Latrodectus mactans"
+ksub a1,3,28,50,0.5666666666666667,0.3333333333333333,0.8466666666666667,25,50,0.82,0.7999999999999999,ok,0.00 0.82 0.88,"arachnid, arachnoid",8,"barn spider, Araneus cavaticus","harvestman, daddy longlegs, Phalangium opilio"
+ksub a1,3,29,49,0.18367346938775508,0.6666666666666666,0.54421768707483,27,44,0.6326530612244898,0.5850340136054423,run only,0.00 0.55 0.00,"arachnid, arachnoid",8,"black widow, Latrodectus mactans","black and gold garden spider, Argiope aurantia"
+ksub a1,3,30,48,0.9930555555555555,0.3333333333333333,0.9930555555555555,31,43,0.9791666666666666,0.9791666666666666,ok,1.00 1.00 0.98,"arachnid, arachnoid",8,tarantula,"wolf spider, hunting spider"
+ksub a1,3,31,47,0.3049645390070922,0.6666666666666666,0.900709219858156,30,48,0.8723404255319149,0.8723404255319149,run only,0.00 0.91 0.00,"arachnid, arachnoid",8,"wolf spider, hunting spider",tarantula
+ksub a1,3,32,50,0.2733333333333333,0.6666666666666666,0.8333333333333334,26,50,0.82,0.8133333333333334,run only,0.00 0.82 0.00,"arachnid, arachnoid",8,tick,scorpion
+ksub a1,4,33,50,1.0,1.0,1.0,34,49,0.92,0.92,ok,1.00 1.00 1.00,aquatic bird,8,drake,goose
+ksub a1,4,34,50,0.0,1.0,0.98,33,50,0.98,0.98,run only,0.00 0.00 0.00,aquatic bird,8,goose,drake
+ksub a1,4,43,50,0.9933333333333333,1.0,0.9933333333333333,44,49,1.0,1.0,ok,1.00 0.98 1.00,aquatic bird,8,"white stork, Ciconia ciconia",crane
+ksub a1,4,44,50,0.0,1.0,0.98,43,50,1.0,1.0,run only,0.00 0.00 0.00,aquatic bird,8,crane,"white stork, Ciconia ciconia"
+ksub a1,4,45,50,0.6666666666666666,1.0,0.9933333333333333,48,50,0.98,0.98,ok,1.00 0.00 1.00,aquatic bird,8,"limpkin, Aramus pictus","albatross, mollymawk"
+ksub a1,4,46,50,1.0,1.0,1.0,47,50,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"red-backed sandpiper, dunlin, Erolia alpina",dowitcher
+ksub a1,4,47,50,0.0,1.0,1.0,46,50,0.86,0.86,run only,0.00 0.00 0.00,aquatic bird,8,dowitcher,"red-backed sandpiper, dunlin, Erolia alpina"
+ksub a1,4,48,50,0.3333333333333333,1.0,1.0,45,50,1.0,1.0,run only,0.00 1.00 0.00,aquatic bird,8,"albatross, mollymawk","limpkin, Aramus pictus"
+ksub a1,5,35,49,0.9591836734693877,1.0,0.9591836734693877,36,43,0.9047619047619048,0.9591836734693877,ok,0.96 0.96 0.96,crustacean,8,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+ksub a1,5,36,48,0.0,1.0,0.8819444444444445,35,47,0.8958333333333334,0.0,run only,0.00 0.00 0.00,crustacean,8,"rock crab, Cancer irroratus","Dungeness crab, Cancer magister"
+ksub a1,5,37,49,0.7414965986394558,0.0,0.7414965986394558,-1,0,0.6122448979591837,0.6326530612244898,ok,0.71 0.76 0.76,crustacean,8,fiddler crab,
+ksub a1,5,38,49,0.9319727891156463,0.0,0.9319727891156463,35,1,0.9183673469387755,0.9183673469387755,ok,0.94 0.92 0.94,crustacean,8,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+ksub a1,5,39,49,0.9659863945578232,1.0,0.9659863945578232,41,44,0.9183673469387755,0.9591836734693877,ok,0.96 0.98 0.96,crustacean,8,"American lobster, Northern lobster, Maine lobster, Homarus americanus","crayfish, crawfish, crawdad, crawdaddy"
+ksub a1,5,40,48,0.9375,0.0,0.9375,39,2,0.9583333333333334,0.9583333333333334,ok,0.94 0.94 0.94,crustacean,8,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+ksub a1,5,41,46,0.0,1.0,0.9637681159420289,39,47,0.9565217391304349,0.0,run only,0.00 0.00 0.00,crustacean,8,"crayfish, crawfish, crawdad, crawdaddy","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+ksub a1,5,42,48,1.0,0.0,1.0,36,4,1.0,1.0,ok,1.00 1.00 1.00,crustacean,8,hermit crab,"rock crab, Cancer irroratus"
+ksub a1,6,49,50,0.96,0.3333333333333333,0.96,-1,0,0.94,0.94,ok,0.92 0.96 1.00,carnivore,8,Shih-Tzu,
+ksub a1,6,50,50,0.9866666666666667,0.3333333333333333,0.9866666666666667,-1,0,0.98,0.98,ok,0.98 0.98 1.00,carnivore,8,Italian greyhound,
+ksub a1,6,51,50,0.6666666666666666,0.3333333333333333,1.0,49,4,0.98,0.98,ok,1.00 1.00 0.00,carnivore,8,"otterhound, otter hound",Shih-Tzu
+ksub a1,6,52,50,0.9933333333333333,0.3333333333333333,0.9933333333333333,-1,0,0.98,0.98,ok,1.00 0.98 1.00,carnivore,8,Bedlington terrier,
+ksub a1,6,53,50,1.0,0.3333333333333333,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"Boston bull, Boston terrier",
+ksub a1,6,54,50,0.6466666666666666,0.3333333333333333,0.9666666666666667,-1,0,0.98,0.98,ok,0.96 0.98 0.00,carnivore,8,flat-coated retriever,
+ksub a1,6,55,50,0.6666666666666666,0.3333333333333333,1.0,50,1,1.0,1.0,ok,1.00 1.00 0.00,carnivore,8,basenji,Italian greyhound
+ksub a1,6,72,50,0.6666666666666666,0.3333333333333333,1.0,-1,0,1.0,1.0,ok,1.00 1.00 0.00,carnivore,8,"black-footed ferret, ferret, Mustela nigripes",
+ksub a1,7,56,50,1.0,0.6666666666666666,1.0,57,49,1.0,1.0,ok,1.00 1.00 1.00,insect,8,"long-horned beetle, longicorn, longicorn beetle",dung beetle
+ksub a1,7,57,50,0.32666666666666666,0.6666666666666666,0.98,56,50,1.0,1.0,run only,0.00 0.98 0.00,insect,8,dung beetle,"long-horned beetle, longicorn, longicorn beetle"
+ksub a1,7,58,50,0.9866666666666667,0.6666666666666666,0.9866666666666667,61,47,0.96,0.96,ok,1.00 0.96 1.00,insect,8,fly,"lacewing, lacewing fly"
+ksub a1,7,59,50,0.9733333333333333,0.6666666666666666,0.9733333333333333,60,47,0.96,0.96,ok,0.98 0.96 0.98,insect,8,"grasshopper, hopper",leafhopper
+ksub a1,7,60,49,0.31972789115646255,0.6666666666666666,0.9591836734693877,59,49,0.9795918367346937,0.9795918367346937,run only,0.00 0.96 0.00,insect,8,leafhopper,"grasshopper, hopper"
+ksub a1,7,61,50,0.2866666666666667,0.6666666666666666,0.9199999999999999,58,50,0.88,0.88,run only,0.00 0.86 0.00,insect,8,"lacewing, lacewing fly",fly
+ksub a1,7,62,50,0.9533333333333333,0.6666666666666666,0.9533333333333333,63,50,0.86,0.86,ok,1.00 0.86 1.00,insect,8,admiral,"sulphur butterfly, sulfur butterfly"
+ksub a1,7,63,50,0.3333333333333333,0.6666666666666666,1.0,62,50,1.0,1.0,run only,0.00 1.00 0.00,insect,8,"sulphur butterfly, sulfur butterfly",admiral
+ksub a1,8,64,50,0.32666666666666666,0.6666666666666666,0.98,67,50,0.98,0.98,run only,0.00 0.00 0.98,"ungulate, hoofed mammal",8,zebra,"hippopotamus, hippo, river horse, Hippopotamus amphibius"
+ksub a1,8,65,50,0.32,0.6666666666666666,0.9733333333333333,66,50,0.96,0.96,run only,0.00 0.00 0.96,"ungulate, hoofed mammal",8,"hog, pig, grunter, squealer, Sus scrofa",warthog
+ksub a1,8,66,50,0.9933333333333333,0.6666666666666666,0.9933333333333333,65,49,0.98,0.98,ok,1.00 1.00 0.98,"ungulate, hoofed mammal",8,warthog,"hog, pig, grunter, squealer, Sus scrofa"
+ksub a1,8,67,50,1.0,0.6666666666666666,1.0,64,49,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,"hippopotamus, hippo, river horse, Hippopotamus amphibius",zebra
+ksub a1,8,68,50,1.0,0.6666666666666666,1.0,71,50,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,ox,llama
+ksub a1,8,69,50,0.9933333333333333,0.6666666666666666,0.9933333333333333,70,49,0.98,0.98,ok,1.00 1.00 0.98,"ungulate, hoofed mammal",8,hartebeest,gazelle
+ksub a1,8,70,50,0.32666666666666666,0.6666666666666666,0.98,69,50,0.98,0.98,run only,0.00 0.00 0.98,"ungulate, hoofed mammal",8,gazelle,hartebeest
+ksub a1,8,71,50,0.3333333333333333,0.6666666666666666,1.0,68,50,1.0,1.0,run only,0.00 0.00 1.00,"ungulate, hoofed mammal",8,llama,ox
+ksub a1,9,73,50,0.9933333333333333,0.6666666666666666,0.9933333333333333,74,47,0.98,0.98,ok,1.00 1.00 0.98,primate,8,"chimpanzee, chimp, Pan troglodytes","siamang, Hylobates syndactylus, Symphalangus syndactylus"
+ksub a1,9,74,49,0.31972789115646255,0.6666666666666666,0.9659863945578232,73,50,0.9591836734693877,0.9591836734693877,run only,0.00 0.00 0.96,primate,8,"siamang, Hylobates syndactylus, Symphalangus syndactylus","chimpanzee, chimp, Pan troglodytes"
+ksub a1,9,75,49,0.0,1.0,0.8707482993197279,76,49,0.7142857142857143,0.7142857142857143,run only,0.00 0.00 0.00,primate,8,"patas, hussar monkey, Erythrocebus patas",baboon
+ksub a1,9,76,49,1.0,1.0,1.0,75,43,1.0,1.0,ok,1.00 1.00 1.00,primate,8,baboon,"patas, hussar monkey, Erythrocebus patas"
+ksub a1,9,77,50,0.9333333333333332,0.6666666666666666,0.9333333333333332,79,46,0.88,0.88,ok,0.94 0.94 0.92,primate,8,"capuchin, ringtail, Cebus capucinus","Madagascar cat, ring-tailed lemur, Lemur catta"
+ksub a1,9,78,49,1.0,1.0,1.0,80,49,1.0,1.0,ok,1.00 1.00 1.00,primate,8,"howler monkey, howler","indri, indris, Indri indri, Indri brevicaudatus"
+ksub a1,9,79,47,0.326241134751773,0.6666666666666666,0.9787234042553191,77,47,0.9787234042553191,0.9787234042553191,run only,0.00 0.00 0.98,primate,8,"Madagascar cat, ring-tailed lemur, Lemur catta","capuchin, ringtail, Cebus capucinus"
+ksub a1,9,80,50,0.0,1.0,0.98,78,49,0.94,0.94,run only,0.00 0.00 0.00,primate,8,"indri, indris, Indri indri, Indri brevicaudatus","howler monkey, howler"
+ksub a1,10,0,50,0.98,0.3333333333333333,0.98,82,50,0.98,0.9866666666666667,ok,1.00 0.96 0.98,bony fish,8,"tench, Tinca tinca","coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch"
+ksub a1,10,81,50,0.5733333333333334,0.3333333333333333,0.8333333333333334,86,50,0.8000000000000002,0.49333333333333335,ok,0.00 0.72 1.00,bony fish,8,eel,lionfish
+ksub a1,10,82,50,0.6533333333333333,0.3333333333333333,0.9866666666666667,0,50,0.98,0.64,ok,0.00 0.98 0.98,bony fish,8,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch","tench, Tinca tinca"
+ksub a1,10,83,49,0.6666666666666666,0.3333333333333333,1.0,86,50,1.0,0.6666666666666666,ok,0.00 1.00 1.00,bony fish,8,"rock beauty, Holocanthus tricolor",lionfish
+ksub a1,10,84,50,0.6666666666666666,0.3333333333333333,1.0,0,50,0.98,0.6266666666666666,ok,0.00 1.00 1.00,bony fish,8,sturgeon,"tench, Tinca tinca"
+ksub a1,10,85,50,0.5733333333333334,0.3333333333333333,0.9066666666666666,0,50,1.0,0.6,ok,0.00 0.86 0.86,bony fish,8,"gar, garfish, garpike, billfish, Lepisosteus osseus","tench, Tinca tinca"
+ksub a1,10,86,50,1.0,0.3333333333333333,1.0,87,50,1.0,1.0,ok,1.00 1.00 1.00,bony fish,8,lionfish,"puffer, pufferfish, blowfish, globefish"
+ksub a1,10,87,50,0.6533333333333333,0.3333333333333333,0.9866666666666667,86,50,0.98,0.6533333333333333,ok,0.00 0.98 0.98,bony fish,8,"puffer, pufferfish, blowfish, globefish",lionfish
+ksub a1,11,94,50,1.0,1.0,1.0,201,49,1.0,1.0,ok,1.00 1.00 1.00,barrier,8,"bannister, banister, balustrade, balusters, handrail",turnstile
+ksub a1,11,106,49,1.0,1.0,1.0,128,48,0.9795918367346937,0.9795918367346937,ok,1.00 1.00 1.00,barrier,8,"breakwater, groin, groyne, mole, bulwark, seawall, jetty","dam, dike, dyke"
+ksub a1,11,112,50,0.9666666666666667,1.0,0.9666666666666667,192,48,1.0,0.9866666666666667,ok,0.98 0.96 0.96,barrier,8,chainlink fence,stone wall
+ksub a1,11,128,50,0.0,1.0,0.9666666666666667,106,49,0.94,0.94,run only,0.00 0.00 0.00,barrier,8,"dam, dike, dyke","breakwater, groin, groyne, mole, bulwark, seawall, jetty"
+ksub a1,11,174,49,0.9863945578231292,1.0,0.9863945578231292,212,46,1.0,0.9931972789115647,ok,0.98 1.00 0.98,barrier,8,"picket fence, paling","worm fence, snake fence, snake-rail fence, Virginia fence"
+ksub a1,11,192,50,0.0,1.0,0.9533333333333333,112,49,0.94,0.9266666666666666,run only,0.00 0.00 0.00,barrier,8,stone wall,chainlink fence
+ksub a1,11,201,50,0.0,1.0,0.9933333333333333,94,50,1.0,0.8533333333333334,run only,0.00 0.00 0.00,barrier,8,turnstile,"bannister, banister, balustrade, balusters, handrail"
+ksub a1,11,212,50,0.0,1.0,0.9333333333333332,174,48,0.8000000000000002,0.7200000000000001,run only,0.00 0.00 0.00,barrier,8,"worm fence, snake fence, snake-rail fence, Virginia fence","picket fence, paling"
+ksub a1,12,98,50,0.9666666666666667,0.0,0.9666666666666667,110,1,0.98,0.9733333333333333,ok,0.96 0.96 0.98,"building, edifice",8,"beacon, lighthouse, beacon light, pharos",castle
+ksub a1,12,104,50,0.9466666666666667,0.0,0.9466666666666667,98,1,0.96,0.8266666666666667,ok,1.00 0.92 0.92,"building, edifice",8,"bookshop, bookstore, bookstall","beacon, lighthouse, beacon light, pharos"
+ksub a1,12,107,50,0.98,0.0,0.98,144,7,0.98,0.98,ok,0.98 0.98 0.98,"building, edifice",8,"butcher shop, meat market","grocery store, grocery, food market, market"
+ksub a1,12,110,50,0.9733333333333333,0.6666666666666666,0.9733333333333333,170,5,0.94,0.9333333333333332,ok,0.92 1.00 1.00,"building, edifice",8,castle,palace
+ksub a1,12,144,50,0.27999999999999997,0.6666666666666666,0.8133333333333334,107,1,0.9,0.2866666666666667,run only,0.84 0.00 0.00,"building, edifice",8,"grocery store, grocery, food market, market","butcher shop, meat market"
+ksub a1,12,165,50,1.0,0.0,1.0,170,2,0.6,0.8666666666666667,ok,1.00 1.00 1.00,"building, edifice",8,mosque,palace
+ksub a1,12,170,49,0.2857142857142857,0.6666666666666666,0.9183673469387754,110,3,0.0,0.2585034013605442,shared,0.86 0.00 0.00,"building, edifice",8,palace,castle
+ksub a1,12,197,50,0.9933333333333333,0.6666666666666666,0.9933333333333333,-1,0,1.0,0.98,ok,0.98 1.00 1.00,"building, edifice",8,toyshop,
+ksub a1,13,109,50,1.0,0.6666666666666666,1.0,-1,0,0.92,0.92,ok,1.00 1.00 1.00,electronic equipment,8,cassette player,
+ksub a1,13,120,50,0.9533333333333333,0.6666666666666666,0.9533333333333333,162,1,0.82,0.82,ok,0.86 1.00 1.00,electronic equipment,8,"computer keyboard, keypad",modem
+ksub a1,13,129,49,0.32653061224489793,0.6666666666666666,0.9795918367346937,172,4,1.0,1.0,run only,0.98 0.00 0.00,electronic equipment,8,"dial telephone, dial phone","pay-phone, pay-station"
+ksub a1,13,158,50,0.66,0.6666666666666666,0.9933333333333333,163,1,1.0,1.0,ok,0.98 0.00 1.00,electronic equipment,8,"microphone, mike",monitor
+ksub a1,13,162,50,0.3066666666666667,0.6666666666666666,0.9199999999999999,129,1,0.94,0.94,run only,0.92 0.00 0.00,electronic equipment,8,modem,"dial telephone, dial phone"
+ksub a1,13,163,50,0.32,0.6666666666666666,0.9466666666666667,120,7,0.94,0.94,run only,0.96 0.00 0.00,electronic equipment,8,monitor,"computer keyboard, keypad"
+ksub a1,13,172,50,0.9733333333333333,0.6666666666666666,0.9733333333333333,-1,0,1.0,1.0,ok,0.92 1.00 1.00,electronic equipment,8,"pay-phone, pay-station",
+ksub a1,13,176,50,0.6466666666666666,0.6666666666666666,0.9666666666666667,162,1,0.96,0.96,ok,0.96 0.98 0.00,electronic equipment,8,printer,modem
+ksub a1,14,113,50,1.0,0.6666666666666666,1.0,155,49,1.0,1.0,ok,1.00 1.00 1.00,"footwear, legwear",8,Christmas stocking,maillot
+ksub a1,14,115,50,0.19999999999999998,0.6666666666666666,0.7066666666666667,181,46,0.6,0.6,run only,0.00 0.00 0.60,"footwear, legwear",8,"clog, geta, patten, sabot",sandal
+ksub a1,14,123,50,0.6266666666666666,0.6666666666666666,0.9333333333333332,153,49,0.88,0.88,ok,0.00 1.00 0.88,"footwear, legwear",8,cowboy boot,Loafer
+ksub a1,14,149,50,0.64,0.6666666666666666,0.96,180,48,0.98,0.98,ok,0.96 0.00 0.96,"footwear, legwear",8,knee pad,running shoe
+ksub a1,14,153,50,0.9866666666666667,0.6666666666666666,0.9866666666666667,123,46,0.98,0.98,ok,0.98 1.00 0.98,"footwear, legwear",8,Loafer,cowboy boot
+ksub a1,14,155,50,0.3333333333333333,0.6666666666666666,0.9933333333333333,113,50,1.0,1.0,run only,0.00 0.00 1.00,"footwear, legwear",8,maillot,Christmas stocking
+ksub a1,14,180,49,0.6326530612244898,0.6666666666666666,0.9591836734693877,149,48,0.9387755102040817,0.9387755102040817,ok,0.00 0.96 0.94,"footwear, legwear",8,running shoe,knee pad
+ksub a1,14,181,50,0.6133333333333334,0.6666666666666666,0.92,115,44,0.92,0.92,ok,0.92 0.00 0.92,"footwear, legwear",8,sandal,"clog, geta, patten, sabot"
+ksub a1,15,88,50,1.0,0.3333333333333333,1.0,204,49,1.0,1.0,ok,1.00 1.00 1.00,garment,8,"academic gown, academic robe, judge's robe",vestment
+ksub a1,15,92,50,0.9933333333333333,0.3333333333333333,0.9933333333333333,182,47,1.0,1.0,ok,1.00 1.00 0.98,garment,8,apron,sarong
+ksub a1,15,140,50,1.0,0.3333333333333333,1.0,148,37,1.0,1.0,ok,1.00 1.00 1.00,garment,8,fur coat,"jean, blue jean, denim"
+ksub a1,15,148,49,0.489795918367347,0.3333333333333333,0.7414965986394558,140,50,0.7755102040816326,0.7755102040816326,run only,0.00 0.73 0.73,garment,8,"jean, blue jean, denim",fur coat
+ksub a1,15,160,50,0.9466666666666667,0.3333333333333333,0.9466666666666667,193,47,0.92,0.92,ok,0.94 0.94 0.96,garment,8,"miniskirt, mini","swimming trunks, bathing trunks"
+ksub a1,15,182,50,0.6266666666666666,0.3333333333333333,0.94,92,50,0.96,0.96,ok,0.00 0.94 0.94,garment,8,sarong,apron
+ksub a1,15,193,50,0.64,0.3333333333333333,0.9533333333333333,160,47,0.98,0.98,ok,0.00 0.96 0.96,garment,8,"swimming trunks, bathing trunks","miniskirt, mini"
+ksub a1,15,204,50,0.6533333333333333,0.3333333333333333,0.98,88,50,1.0,1.0,ok,0.00 0.98 0.98,garment,8,vestment,"academic gown, academic robe, judge's robe"
+ksub a1,16,96,50,0.9866666666666667,1.0,0.9866666666666667,187,47,1.0,1.0,ok,1.00 0.98 0.98,"headdress, headgear",8,"bathing cap, swimming cap",shower cap
+ksub a1,16,99,50,1.0,1.0,1.0,173,49,1.0,1.0,ok,1.00 1.00 1.00,"headdress, headgear",8,"bearskin, busby, shako",pickelhaube
+ksub a1,16,103,50,0.6533333333333333,1.0,0.96,124,47,0.96,0.96,ok,1.00 0.96 0.00,"headdress, headgear",8,"bonnet, poke bonnet","cowboy hat, ten-gallon hat"
+ksub a1,16,124,50,0.66,1.0,0.9733333333333333,103,50,0.98,0.9533333333333333,ok,0.00 1.00 0.98,"headdress, headgear",8,"cowboy hat, ten-gallon hat","bonnet, poke bonnet"
+ksub a1,16,125,50,0.32666666666666666,1.0,0.9866666666666667,145,46,0.96,0.9466666666666667,run only,0.98 0.00 0.00,"headdress, headgear",8,crash helmet,hair slide
+ksub a1,16,145,50,0.32666666666666666,1.0,0.9533333333333333,125,49,0.92,0.8933333333333334,run only,0.00 0.00 0.98,"headdress, headgear",8,hair slide,crash helmet
+ksub a1,16,173,49,0.0,1.0,1.0,99,50,0.06122448979591836,0.06122448979591836,shared,0.00 0.00 0.00,"headdress, headgear",8,pickelhaube,"bearskin, busby, shako"
+ksub a1,16,187,49,0.0,1.0,0.9659863945578232,96,50,0.9387755102040817,0.9387755102040817,run only,0.00 0.00 0.00,"headdress, headgear",8,shower cap,"bathing cap, swimming cap"
+ksub a1,17,126,50,0.98,0.3333333333333333,0.98,207,47,0.98,0.98,ok,0.98 0.98 0.98,"home appliance, household appliance",8,Crock Pot,"washer, automatic washer, washing machine"
+ksub a1,17,132,50,0.38000000000000006,0.3333333333333333,0.6866666666666666,159,47,0.58,0.58,run only,0.00 0.56 0.58,"home appliance, household appliance",8,"dishwasher, dish washer, dishwashing machine","microwave, microwave oven"
+ksub a1,17,135,47,0.9858156028368793,0.3333333333333333,0.9858156028368793,195,46,1.0,0.8723404255319149,ok,1.00 0.98 0.98,"home appliance, household appliance",8,espresso maker,toaster
+ksub a1,17,159,49,0.8503401360544217,0.3333333333333333,0.8503401360544217,132,46,0.9183673469387755,0.7278911564625851,ok,0.96 0.65 0.94,"home appliance, household appliance",8,"microwave, microwave oven","dishwasher, dish washer, dishwashing machine"
+ksub a1,17,189,50,0.64,0.3333333333333333,0.9666666666666667,203,50,0.94,0.94,ok,0.00 0.96 0.96,"home appliance, household appliance",8,space heater,"vacuum, vacuum cleaner"
+ksub a1,17,195,50,0.64,0.3333333333333333,0.9466666666666667,135,47,0.94,0.94,ok,0.00 0.96 0.96,"home appliance, household appliance",8,toaster,espresso maker
+ksub a1,17,203,50,1.0,0.3333333333333333,1.0,189,49,1.0,1.0,ok,1.00 1.00 1.00,"home appliance, household appliance",8,"vacuum, vacuum cleaner",space heater
+ksub a1,17,207,50,0.64,0.3333333333333333,0.9533333333333333,126,49,0.98,0.9666666666666667,ok,0.00 0.94 0.98,"home appliance, household appliance",8,"washer, automatic washer, washing machine",Crock Pot
+ksub a1,18,108,50,0.25333333333333335,0.6666666666666666,0.7066666666666667,139,1,0.66,0.66,run only,0.76 0.00 0.00,kitchen utensil,8,"caldron, cauldron","frying pan, frypan, skillet"
+ksub a1,18,114,50,0.9066666666666667,0.6666666666666666,0.9066666666666667,-1,0,0.92,0.8533333333333334,ok,0.90 0.92 0.90,kitchen utensil,8,"cleaver, meat cleaver, chopper",
+ksub a1,18,116,50,0.2733333333333333,0.6666666666666666,0.82,-1,0,0.86,0.8466666666666667,run only,0.82 0.00 0.00,kitchen utensil,8,cocktail shaker,
+ksub a1,18,118,48,1.0,0.0,1.0,116,9,1.0,0.6805555555555557,ok,1.00 1.00 1.00,kitchen utensil,8,coffeepot,cocktail shaker
+ksub a1,18,139,49,0.9251700680272109,0.0,0.9251700680272109,108,12,0.9387755102040817,0.6802721088435374,ok,0.92 0.94 0.92,kitchen utensil,8,"frying pan, frypan, skillet","caldron, cauldron"
+ksub a1,18,157,50,0.92,0.6666666666666666,0.92,-1,0,0.94,0.94,ok,0.92 0.92 0.92,kitchen utensil,8,measuring cup,
+ksub a1,18,190,50,0.26,0.6666666666666666,0.7266666666666667,114,3,0.7600000000000001,0.7600000000000001,run only,0.78 0.00 0.00,kitchen utensil,8,spatula,"cleaver, meat cleaver, chopper"
+ksub a1,18,199,50,0.7933333333333333,0.6666666666666666,0.7933333333333333,114,1,0.92,0.9066666666666667,ok,0.86 0.76 0.76,kitchen utensil,8,tray,"cleaver, meat cleaver, chopper"
+ksub a1,19,91,49,0.0,1.0,0.9727891156462585,206,50,0.8775510204081632,0.8775510204081632,run only,0.00 0.00 0.00,"measuring instrument, measuring system, measuring device",8,analog clock,wall clock
+ksub a1,19,95,50,0.0,1.0,0.96,154,50,0.94,0.94,run only,0.00 0.00 0.00,"measuring instrument, measuring system, measuring device",8,barometer,magnetic compass
+ksub a1,19,130,49,0.9863945578231292,1.0,0.9863945578231292,131,44,0.8979591836734694,0.8979591836734694,ok,0.98 1.00 0.98,"measuring instrument, measuring system, measuring device",8,digital clock,digital watch
+ksub a1,19,131,48,0.0,1.0,0.923611111111111,130,48,0.9375,0.9375,run only,0.00 0.00 0.00,"measuring instrument, measuring system, measuring device",8,digital watch,digital clock
+ksub a1,19,147,50,0.6666666666666666,1.0,0.9933333333333333,171,49,1.0,1.0,ok,1.00 0.00 1.00,"measuring instrument, measuring system, measuring device",8,hourglass,parking meter
+ksub a1,19,154,50,0.9866666666666667,1.0,0.9866666666666667,95,48,0.96,0.96,ok,1.00 0.98 0.98,"measuring instrument, measuring system, measuring device",8,magnetic compass,barometer
+ksub a1,19,171,50,0.3333333333333333,1.0,0.9866666666666667,147,50,0.9,0.9,run only,0.00 1.00 0.00,"measuring instrument, measuring system, measuring device",8,parking meter,hourglass
+ksub a1,19,206,50,0.9933333333333333,1.0,0.9933333333333333,91,48,0.28,0.28,fixed,1.00 0.98 1.00,"measuring instrument, measuring system, measuring device",8,wall clock,analog clock
+ksub a1,20,97,50,0.25333333333333335,0.6666666666666666,0.7466666666666667,164,50,0.7399999999999999,0.7399999999999999,run only,0.00 0.76 0.00,"motor vehicle, automotive vehicle",8,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",moped
+ksub a1,20,122,50,0.0,1.0,0.64,151,46,0.62,0.41333333333333333,run only,0.00 0.00 0.00,"motor vehicle, automotive vehicle",8,convertible,"limousine, limo"
+ksub a1,20,141,50,0.6533333333333333,0.6666666666666666,0.98,198,50,0.98,0.98,ok,0.00 0.98 0.98,"motor vehicle, automotive vehicle",8,"garbage truck, dustcart","trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi"
+ksub a1,20,151,50,0.9266666666666667,1.0,0.9266666666666667,122,32,0.96,0.9533333333333333,ok,0.92 0.92 0.94,"motor vehicle, automotive vehicle",8,"limousine, limo",convertible
+ksub a1,20,164,50,0.9866666666666667,0.6666666666666666,0.9866666666666667,97,37,0.9266666666666666,0.9666666666666667,ok,1.00 1.00 0.96,"motor vehicle, automotive vehicle",8,moped,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon"
+ksub a1,20,175,49,0.21768707482993196,0.6666666666666666,0.6530612244897959,183,50,0.6122448979591837,0.6258503401360543,run only,0.00 0.65 0.00,"motor vehicle, automotive vehicle",8,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria",school bus
+ksub a1,20,183,50,1.0,0.6666666666666666,1.0,175,33,1.0,1.0,ok,1.00 1.00 1.00,"motor vehicle, automotive vehicle",8,school bus,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+ksub a1,20,198,50,0.6466666666666666,0.6666666666666666,0.9733333333333333,141,49,0.92,0.92,ok,1.00 0.94 0.00,"motor vehicle, automotive vehicle",8,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi","garbage truck, dustcart"
+ksub a1,21,89,47,0.28368794326241137,0.6666666666666666,0.9432624113475176,134,48,0.8085106382978723,0.8085106382978723,run only,0.00 0.00 0.85,"musical instrument, instrument",8,acoustic guitar,electric guitar
+ksub a1,21,134,49,0.9659863945578232,0.6666666666666666,0.9659863945578232,89,46,0.9387755102040817,0.9387755102040817,ok,0.98 0.98 0.94,"musical instrument, instrument",8,electric guitar,acoustic guitar
+ksub a1,21,138,50,1.0,0.6666666666666666,1.0,205,49,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"French horn, horn","violin, fiddle"
+ksub a1,21,143,47,0.2765957446808511,0.6666666666666666,0.9290780141843972,202,49,0.8723404255319149,0.8723404255319149,run only,0.00 0.00 0.83,"musical instrument, instrument",8,"grand piano, grand","upright, upright piano"
+ksub a1,21,156,49,0.3333333333333333,0.6666666666666666,1.0,168,50,1.0,1.0,run only,0.00 0.00 1.00,"musical instrument, instrument",8,maraca,"organ, pipe organ"
+ksub a1,21,168,50,1.0,0.6666666666666666,1.0,156,49,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"organ, pipe organ",maraca
+ksub a1,21,202,50,0.9533333333333333,0.6666666666666666,0.9533333333333333,143,46,0.9,0.9,ok,0.98 0.98 0.90,"musical instrument, instrument",8,"upright, upright piano","grand piano, grand"
+ksub a1,21,205,50,0.32666666666666666,0.6666666666666666,0.9733333333333333,138,50,0.96,0.96,run only,0.00 0.00 0.98,"musical instrument, instrument",8,"violin, fiddle","French horn, horn"
+ksub a1,22,101,50,0.9866666666666667,0.3333333333333333,0.9866666666666667,-1,0,1.0,1.0,ok,0.96 1.00 1.00,neckwear,8,bib,
+ksub a1,22,102,50,0.6266666666666666,0.3333333333333333,0.9533333333333333,-1,0,0.94,0.94,ok,0.94 0.00 0.94,neckwear,8,"bolo tie, bolo, bola tie, bola",
+ksub a1,22,105,50,0.9666666666666667,0.3333333333333333,0.9666666666666667,210,14,0.96,0.9199999999999999,ok,0.94 1.00 0.96,neckwear,8,"bow tie, bow-tie, bowtie",Windsor tie
+ksub a1,22,136,50,0.64,0.3333333333333333,0.96,191,1,0.98,0.98,ok,0.96 0.00 0.96,neckwear,8,"feather boa, boa",stole
+ksub a1,22,166,50,0.9533333333333333,0.3333333333333333,0.9533333333333333,-1,0,0.96,0.9466666666666667,ok,0.94 1.00 0.92,neckwear,8,neck brace,
+ksub a1,22,167,50,1.0,0.3333333333333333,1.0,102,2,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,necklace,"bolo tie, bolo, bola tie, bola"
+ksub a1,22,191,50,0.6533333333333333,0.3333333333333333,0.98,136,2,0.98,0.98,ok,0.98 0.00 0.98,neckwear,8,stole,"feather boa, boa"
+ksub a1,22,210,50,0.4666666666666666,0.3333333333333333,0.7933333333333333,105,3,0.6999999999999998,0.6933333333333334,run only,0.72 0.00 0.68,neckwear,8,Windsor tie,"bow tie, bow-tie, bowtie"
+ksub a1,23,93,48,0.9236111111111112,0.0,0.9236111111111112,146,12,0.9375,0.9166666666666666,ok,0.92 0.96 0.90,sports equipment,8,"balance beam, beam","horizontal bar, high bar"
+ksub a1,23,127,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,1.0,ok,1.00 0.98 1.00,sports equipment,8,croquet ball,
+ksub a1,23,133,50,0.8266666666666667,0.3333333333333333,0.84,-1,0,1.0,1.0,ok,1.00 1.00 0.48,sports equipment,8,dumbbell,
+ksub a1,23,146,50,0.45999999999999996,0.6666666666666666,0.64,93,4,0.56,0.56,run only,0.76 0.00 0.62,sports equipment,8,"horizontal bar, high bar","balance beam, beam"
+ksub a1,23,178,50,1.0,0.0,1.0,194,9,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,"racket, racquet",tennis ball
+ksub a1,23,179,50,0.8933333333333332,0.0,0.8933333333333332,-1,0,0.7600000000000001,0.7600000000000001,ok,0.98 0.70 1.00,sports equipment,8,rugby ball,
+ksub a1,23,188,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,ski,
+ksub a1,23,194,50,0.7933333333333333,0.3333333333333333,0.7933333333333333,-1,0,0.8000000000000002,0.8000000000000002,ok,0.80 0.80 0.78,sports equipment,8,tennis ball,
+ksub a1,24,100,50,0.96,0.3333333333333333,0.96,142,3,0.94,0.94,ok,0.96 0.98 0.94,tableware,8,beer glass,goblet
+ksub a1,24,117,50,0.9066666666666667,1.0,0.9066666666666667,209,31,0.9133333333333334,0.94,ok,0.90 0.90 0.92,tableware,8,coffee mug,water jug
+ksub a1,24,142,50,0.6,0.3333333333333333,0.9066666666666667,100,2,0.82,0.82,ok,0.90 0.00 0.90,tableware,8,goblet,beer glass
+ksub a1,24,161,50,0.96,0.3333333333333333,0.96,117,1,0.9,0.88,ok,0.96 1.00 0.92,tableware,8,mixing bowl,coffee mug
+ksub a1,24,208,50,0.94,0.0,0.94,209,17,0.62,0.94,ok,0.94 0.96 0.92,tableware,8,water bottle,water jug
+ksub a1,24,209,50,0.0,1.0,0.5866666666666667,117,45,0.7733333333333334,0.0,run only,0.00 0.00 0.00,tableware,8,water jug,coffee mug
+ksub a1,24,211,50,0.98,0.0,0.98,208,2,0.96,0.98,ok,0.98 0.98 0.98,tableware,8,wine bottle,water bottle
+ksub a1,24,215,50,0.6533333333333333,0.3333333333333333,0.9866666666666667,117,2,0.96,1.0,ok,0.98 0.00 0.98,tableware,8,plate,coffee mug
+ksub a1,25,119,49,0.0,1.0,0.9795918367346937,169,50,0.42857142857142855,0.32653061224489793,shared,0.00 0.00 0.00,tool,8,combination lock,padlock
+ksub a1,25,137,50,0.9866666666666667,0.6666666666666666,0.9866666666666667,177,50,1.0,1.0,ok,1.00 0.98 0.98,tool,8,fountain pen,"quill, quill pen"
+ksub a1,25,169,50,1.0,1.0,1.0,119,48,0.98,0.9733333333333333,ok,1.00 1.00 1.00,tool,8,padlock,combination lock
+ksub a1,25,177,50,0.32666666666666666,0.6666666666666666,0.9866666666666667,137,50,0.96,0.96,run only,0.00 0.98 0.00,tool,8,"quill, quill pen",fountain pen
+ksub a1,25,184,50,0.9933333333333333,0.6666666666666666,0.9933333333333333,185,46,1.0,0.9,ok,1.00 0.98 1.00,tool,8,screw,screwdriver
+ksub a1,25,185,49,0.30612244897959184,0.6666666666666666,0.9319727891156463,184,50,0.8979591836734694,0.8503401360544217,run only,0.00 0.92 0.00,tool,8,screwdriver,screw
+ksub a1,25,186,50,0.32666666666666666,0.6666666666666666,0.98,196,50,0.98,0.98,run only,0.00 0.98 0.00,tool,8,shovel,torch
+ksub a1,25,196,50,1.0,0.6666666666666666,1.0,186,49,1.0,0.88,ok,1.00 1.00 1.00,tool,8,torch,shovel
+ksub a1,26,90,50,0.9866666666666667,0.3333333333333333,0.9866666666666667,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 1.00,"vessel, watercraft",8,"aircraft carrier, carrier, flattop, attack aircraft carrier",
+ksub a1,26,111,50,0.20000000000000004,1.0,0.7733333333333333,200,38,0.22,0.14,shared,0.32 0.28 0.00,"vessel, watercraft",8,catamaran,trimaran
+ksub a1,26,121,50,0.6666666666666666,0.3333333333333333,1.0,152,1,1.0,1.0,ok,1.00 1.00 0.00,"vessel, watercraft",8,"container ship, containership, container vessel","liner, ocean liner"
+ksub a1,26,150,50,0.6066666666666666,0.3333333333333333,0.94,-1,0,0.98,0.5933333333333334,ok,0.82 1.00 0.00,"vessel, watercraft",8,lifeboat,
+ksub a1,26,152,49,0.6530612244897959,0.3333333333333333,0.9863945578231292,90,1,0.9795918367346937,0.6530612244897959,ok,0.98 0.98 0.00,"vessel, watercraft",8,"liner, ocean liner","aircraft carrier, carrier, flattop, attack aircraft carrier"
+ksub a1,26,200,49,0.5170068027210885,1.0,0.8435374149659864,111,34,0.7755102040816326,0.8503401360544217,ok,0.78 0.78 0.00,"vessel, watercraft",8,trimaran,catamaran
+ksub a1,26,213,50,0.6533333333333333,0.3333333333333333,0.98,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.00,"vessel, watercraft",8,wreck,
+ksub a1,26,214,50,0.8466666666666667,0.3333333333333333,0.8466666666666667,-1,0,0.6999999999999998,0.4666666666666666,ok,0.74 0.80 1.00,"vessel, watercraft",8,yawl,
+ksub a1,27,216,50,1.0,0.6666666666666666,1.0,219,1,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hot pot, hotpot",mashed potato
+ksub a1,27,217,50,0.9866666666666667,0.6666666666666666,0.9866666666666667,232,1,0.98,0.98,ok,0.96 1.00 1.00,dish,8,cheeseburger,"meat loaf, meatloaf"
+ksub a1,27,218,50,0.3333333333333333,0.6666666666666666,0.9866666666666667,217,2,1.0,1.0,run only,1.00 0.00 0.00,dish,8,"hotdog, hot dog, red hot",cheeseburger
+ksub a1,27,219,48,0.2847222222222222,0.6666666666666666,0.9027777777777777,232,8,0.9166666666666666,0.9166666666666666,run only,0.85 0.00 0.00,dish,8,mashed potato,"meat loaf, meatloaf"
+ksub a1,27,232,50,0.8866666666666667,0.6666666666666666,0.8866666666666667,219,4,0.8000000000000002,0.8000000000000002,ok,0.80 0.94 0.92,dish,8,"meat loaf, meatloaf",mashed potato
+ksub a1,27,233,50,0.32,0.6666666666666666,0.9666666666666667,-1,0,0.98,0.98,run only,0.96 0.00 0.00,dish,8,"pizza, pizza pie",
+ksub a1,27,234,50,0.3333333333333333,0.6666666666666666,1.0,219,2,1.0,1.0,run only,1.00 0.00 0.00,dish,8,potpie,mashed potato
+ksub a1,27,235,50,1.0,0.6666666666666666,1.0,-1,0,0.98,0.98,ok,1.00 1.00 1.00,dish,8,burrito,
+ksub a1,28,220,50,0.58,0.6666666666666666,0.9066666666666666,227,50,0.9866666666666667,0.2333333333333333,ok,0.00 1.00 0.74,"vegetable, veggie, veg",8,cauliflower,cardoon
+ksub a1,28,221,50,0.4266666666666667,1.0,0.8866666666666667,222,50,0.58,0.82,run only,0.00 1.00 0.28,"vegetable, veggie, veg",8,"zucchini, courgette",spaghetti squash
+ksub a1,28,222,50,0.6,0.6666666666666666,0.9333333333333332,223,50,0.84,0.18000000000000002,ok,1.00 0.00 0.80,"vegetable, veggie, veg",8,spaghetti squash,acorn squash
+ksub a1,28,223,50,0.3,0.6666666666666666,0.9666666666666667,222,50,0.8933333333333334,0.12666666666666668,run only,0.00 0.00 0.90,"vegetable, veggie, veg",8,acorn squash,spaghetti squash
+ksub a1,28,224,50,0.3,0.6666666666666666,0.9666666666666667,222,50,0.94,0.18666666666666668,run only,0.00 0.00 0.90,"vegetable, veggie, veg",8,butternut squash,spaghetti squash
+ksub a1,28,225,49,0.2380952380952381,1.0,0.9047619047619048,222,50,0.8299319727891157,0.1292517006802721,run only,0.00 0.00 0.71,"vegetable, veggie, veg",8,"cucumber, cuke",spaghetti squash
+ksub a1,28,226,49,0.2108843537414966,0.6666666666666666,0.8639455782312925,227,50,0.6122448979591837,0.16326530612244897,run only,0.00 0.00 0.63,"vegetable, veggie, veg",8,"artichoke, globe artichoke",cardoon
+ksub a1,28,227,50,0.6466666666666666,0.6666666666666666,0.98,220,49,0.9866666666666667,0.86,ok,1.00 0.00 0.94,"vegetable, veggie, veg",8,cardoon,cauliflower
+ksub a1,29,228,50,0.9866666666666667,0.0,0.9866666666666667,239,1,0.92,0.98,ok,1.00 0.98 0.98,fruit,8,Granny Smith,"ear, spike, capitulum"
+ksub a1,29,229,50,0.9066666666666666,0.0,0.9066666666666666,236,1,0.7399999999999999,0.92,ok,0.86 0.92 0.94,fruit,8,strawberry,corn
+ksub a1,29,230,50,0.98,0.0,0.98,229,5,0.96,0.98,ok,0.98 0.98 0.98,fruit,8,"pineapple, ananas",strawberry
+ksub a1,29,231,50,1.0,0.0,1.0,230,1,0.98,1.0,ok,1.00 1.00 1.00,fruit,8,"jackfruit, jak, jack","pineapple, ananas"
+ksub a1,29,236,47,0.9929078014184397,1.0,0.9929078014184397,239,31,0.851063829787234,0.9574468085106383,ok,0.98 1.00 1.00,fruit,8,corn,"ear, spike, capitulum"
+ksub a1,29,237,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,fruit,8,acorn,
+ksub a1,29,238,50,1.0,0.0,1.0,229,2,0.84,1.0,ok,1.00 1.00 1.00,fruit,8,"buckeye, horse chestnut, conker",strawberry
+ksub a1,29,239,32,0.0,1.0,0.9895833333333334,236,46,0.09375,0.0,shared,0.00 0.00 0.00,fruit,8,"ear, spike, capitulum",corn
+ksub a2f,0,17,50,0.6133333333333333,0.3333333333333333,0.94,18,50,0.92,0.9466666666666667,ok,0.00 0.88 0.96,serpentes,8,"thunder snake, worm snake, Carphophis amoenus","ringneck snake, ring-necked snake, ring snake"
+ksub a2f,0,18,50,0.9466666666666667,0.3333333333333333,0.9466666666666667,20,50,0.96,0.64,ok,1.00 0.92 0.92,serpentes,8,"ringneck snake, ring-necked snake, ring snake","king snake, kingsnake"
+ksub a2f,0,19,39,0.34188034188034183,0.6666666666666666,0.7264957264957266,21,50,0.3333333333333333,0.2222222222222222,shared,0.00 0.41 0.62,serpentes,8,"green snake, grass snake","garter snake, grass snake"
+ksub a2f,0,20,50,0.52,0.3333333333333333,0.8533333333333334,18,50,0.96,0.64,ok,0.00 0.64 0.92,serpentes,8,"king snake, kingsnake","ringneck snake, ring-necked snake, ring snake"
+ksub a2f,0,21,50,0.98,0.3333333333333333,0.98,24,50,1.0,0.6666666666666666,ok,1.00 0.98 0.96,serpentes,8,"garter snake, grass snake",green mamba
+ksub a2f,0,22,50,0.5,0.3333333333333333,0.8266666666666667,21,50,0.7799999999999999,0.8466666666666667,ok,0.00 0.72 0.78,serpentes,8,"boa constrictor, Constrictor constrictor","garter snake, grass snake"
+ksub a2f,0,23,50,0.54,0.3333333333333333,0.8266666666666667,21,50,0.86,0.5733333333333334,ok,0.00 0.82 0.80,serpentes,8,"rock python, rock snake, Python sebae","garter snake, grass snake"
+ksub a2f,0,24,50,0.5733333333333334,0.6666666666666666,0.9066666666666666,21,50,0.98,0.6533333333333333,ok,0.00 0.98 0.74,serpentes,8,green mamba,"garter snake, grass snake"
+ksub a2f,1,1,50,0.9866666666666667,0.0,0.9866666666666667,2,5,1.0,1.0,ok,1.00 0.96 1.00,"passerine, passeriform bird",8,"brambling, Fringilla montifringilla","goldfinch, Carduelis carduelis"
+ksub a2f,1,2,50,0.9,0.0,0.9,3,1,0.9,0.9,ok,0.90 0.90 0.90,"passerine, passeriform bird",8,"goldfinch, Carduelis carduelis","house finch, linnet, Carpodacus mexicanus"
+ksub a2f,1,3,50,0.98,0.0,0.98,4,1,1.0,1.0,ok,0.96 1.00 0.98,"passerine, passeriform bird",8,"house finch, linnet, Carpodacus mexicanus","indigo bunting, indigo finch, indigo bird, Passerina cyanea"
+ksub a2f,1,4,50,0.96,0.0,0.96,-1,0,0.94,0.94,ok,0.96 0.96 0.96,"passerine, passeriform bird",8,"indigo bunting, indigo finch, indigo bird, Passerina cyanea",
+ksub a2f,1,5,50,1.0,0.0,1.0,8,4,0.94,0.94,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,bulbul,"water ouzel, dipper"
+ksub a2f,1,6,50,0.9933333333333333,0.0,0.9933333333333333,8,1,1.0,1.0,ok,0.98 1.00 1.00,"passerine, passeriform bird",8,magpie,"water ouzel, dipper"
+ksub a2f,1,7,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,chickadee,
+ksub a2f,1,8,50,0.8933333333333334,0.0,0.8933333333333334,-1,0,0.92,0.92,ok,0.88 0.90 0.90,"passerine, passeriform bird",8,"water ouzel, dipper",
+ksub a2f,2,9,50,0.98,0.0,0.98,-1,0,0.9,0.9,ok,0.98 0.98 0.98,saurian,8,banded gecko,
+ksub a2f,2,10,33,0.8989898989898989,0.0,0.8989898989898989,14,18,0.8484848484848485,0.8484848484848485,ok,0.91 0.91 0.88,saurian,8,"American chameleon, anole, Anolis carolinensis","green lizard, Lacerta viridis"
+ksub a2f,2,11,50,0.8266666666666667,0.0,0.8266666666666667,15,2,0.6,0.6,ok,0.90 0.80 0.78,saurian,8,agama,"African chameleon, Chamaeleo chamaeleon"
+ksub a2f,2,12,50,0.7466666666666667,0.0,0.7466666666666667,11,1,0.82,0.82,ok,0.74 0.72 0.78,saurian,8,alligator lizard,agama
+ksub a2f,2,13,50,0.84,0.0,0.84,-1,0,0.86,0.86,ok,0.84 0.84 0.84,saurian,8,"Gila monster, Heloderma suspectum",
+ksub a2f,2,14,48,0.5555555555555555,0.0,0.5555555555555555,12,9,0.5,0.5,ok,0.56 0.56 0.54,saurian,8,"green lizard, Lacerta viridis",alligator lizard
+ksub a2f,2,15,50,0.94,0.0,0.94,14,2,0.94,0.94,ok,0.96 0.94 0.92,saurian,8,"African chameleon, Chamaeleo chamaeleon","green lizard, Lacerta viridis"
+ksub a2f,2,16,50,0.9866666666666667,0.0,0.9866666666666667,13,4,1.0,1.0,ok,1.00 0.98 0.98,saurian,8,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis","Gila monster, Heloderma suspectum"
+ksub a2f,3,25,50,0.96,0.0,0.96,32,3,1.0,0.98,ok,1.00 0.94 0.94,"arachnid, arachnoid",8,"harvestman, daddy longlegs, Phalangium opilio",tick
+ksub a2f,3,26,50,1.0,0.0,1.0,29,1,1.0,1.0,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,scorpion,"black widow, Latrodectus mactans"
+ksub a2f,3,27,45,0.9481481481481481,0.0,0.9481481481481481,28,2,0.8888888888888888,0.8888888888888888,ok,0.98 0.98 0.89,"arachnid, arachnoid",8,"black and gold garden spider, Argiope aurantia","barn spider, Araneus cavaticus"
+ksub a2f,3,28,50,0.84,0.0,0.84,29,3,0.82,0.7999999999999999,ok,0.82 0.84 0.86,"arachnid, arachnoid",8,"barn spider, Araneus cavaticus","black widow, Latrodectus mactans"
+ksub a2f,3,29,49,0.8979591836734694,0.0,0.8979591836734694,28,1,0.6326530612244898,0.5850340136054423,ok,0.92 0.92 0.86,"arachnid, arachnoid",8,"black widow, Latrodectus mactans","barn spider, Araneus cavaticus"
+ksub a2f,3,30,48,0.8888888888888888,0.0,0.8888888888888888,31,1,0.9791666666666666,0.9791666666666666,ok,0.98 0.98 0.71,"arachnid, arachnoid",8,tarantula,"wolf spider, hunting spider"
+ksub a2f,3,31,47,0.9078014184397163,0.0,0.9078014184397163,28,6,0.8723404255319149,0.8723404255319149,ok,0.89 0.94 0.89,"arachnid, arachnoid",8,"wolf spider, hunting spider","barn spider, Araneus cavaticus"
+ksub a2f,3,32,50,0.82,0.0,0.82,-1,0,0.82,0.8133333333333334,ok,0.82 0.82 0.82,"arachnid, arachnoid",8,tick,
+ksub a2f,4,33,50,0.62,0.0,0.62,-1,0,0.92,0.92,ok,0.62 0.62 0.62,aquatic bird,8,drake,
+ksub a2f,4,34,50,0.9933333333333333,0.0,0.9933333333333333,33,19,0.98,0.98,ok,1.00 0.98 1.00,aquatic bird,8,goose,drake
+ksub a2f,4,43,50,0.9466666666666667,0.0,0.9466666666666667,-1,0,1.0,1.0,ok,0.94 0.94 0.96,aquatic bird,8,"white stork, Ciconia ciconia",
+ksub a2f,4,44,50,0.98,0.0,0.98,43,3,1.0,1.0,ok,0.98 0.98 0.98,aquatic bird,8,crane,"white stork, Ciconia ciconia"
+ksub a2f,4,45,50,0.9199999999999999,0.0,0.9199999999999999,-1,0,0.98,0.98,ok,0.96 0.90 0.90,aquatic bird,8,"limpkin, Aramus pictus",
+ksub a2f,4,46,50,1.0,0.0,1.0,47,8,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"red-backed sandpiper, dunlin, Erolia alpina",dowitcher
+ksub a2f,4,47,50,0.84,0.0,0.84,-1,0,0.86,0.86,ok,0.84 0.84 0.84,aquatic bird,8,dowitcher,
+ksub a2f,4,48,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"albatross, mollymawk",
+ksub a2f,5,35,49,0.9387755102040817,0.0,0.9387755102040817,36,14,0.9047619047619048,0.9591836734693877,ok,0.94 0.94 0.94,crustacean,8,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+ksub a2f,5,36,48,0.0,1.0,0.6458333333333334,37,39,0.8958333333333334,0.0,run only,0.00 0.00 0.00,crustacean,8,"rock crab, Cancer irroratus",fiddler crab
+ksub a2f,5,37,49,0.8775510204081632,1.0,0.8775510204081632,36,28,0.6122448979591837,0.6326530612244898,ok,0.80 0.92 0.92,crustacean,8,fiddler crab,"rock crab, Cancer irroratus"
+ksub a2f,5,38,49,0.9387755102040817,0.0,0.9387755102040817,35,2,0.9183673469387755,0.9183673469387755,ok,0.94 0.94 0.94,crustacean,8,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+ksub a2f,5,39,49,0.9591836734693877,1.0,0.9591836734693877,41,44,0.9183673469387755,0.9591836734693877,ok,0.92 0.98 0.98,crustacean,8,"American lobster, Northern lobster, Maine lobster, Homarus americanus","crayfish, crawfish, crawdad, crawdaddy"
+ksub a2f,5,40,48,0.9583333333333334,0.0,0.9583333333333334,39,3,0.9583333333333334,0.9583333333333334,ok,0.96 0.96 0.96,crustacean,8,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+ksub a2f,5,41,46,0.0,1.0,0.9565217391304349,39,45,0.9565217391304349,0.0,run only,0.00 0.00 0.00,crustacean,8,"crayfish, crawfish, crawdad, crawdaddy","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+ksub a2f,5,42,48,1.0,0.0,1.0,36,4,1.0,1.0,ok,1.00 1.00 1.00,crustacean,8,hermit crab,"rock crab, Cancer irroratus"
+ksub a2f,6,49,50,0.9933333333333333,0.0,0.9933333333333333,51,3,0.94,0.94,ok,0.98 1.00 1.00,carnivore,8,Shih-Tzu,"otterhound, otter hound"
+ksub a2f,6,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,Italian greyhound,
+ksub a2f,6,51,50,0.9533333333333333,0.0,0.9533333333333333,49,1,0.98,0.98,ok,0.92 0.98 0.96,carnivore,8,"otterhound, otter hound",Shih-Tzu
+ksub a2f,6,52,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,Bedlington terrier,
+ksub a2f,6,53,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"Boston bull, Boston terrier",
+ksub a2f,6,54,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,flat-coated retriever,
+ksub a2f,6,55,50,1.0,0.0,1.0,50,1,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,basenji,Italian greyhound
+ksub a2f,6,72,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"black-footed ferret, ferret, Mustela nigripes",
+ksub a2f,7,56,50,0.9866666666666667,0.0,0.9866666666666667,-1,0,1.0,1.0,ok,0.98 0.98 1.00,insect,8,"long-horned beetle, longicorn, longicorn beetle",
+ksub a2f,7,57,50,0.98,0.0,0.98,-1,0,1.0,1.0,ok,0.98 0.98 0.98,insect,8,dung beetle,
+ksub a2f,7,58,50,0.98,0.0,0.98,62,7,0.96,0.96,ok,0.98 0.98 0.98,insect,8,fly,admiral
+ksub a2f,7,59,50,0.9666666666666667,0.0,0.9666666666666667,61,1,0.96,0.96,ok,0.96 0.96 0.98,insect,8,"grasshopper, hopper","lacewing, lacewing fly"
+ksub a2f,7,60,49,0.9659863945578232,0.0,0.9659863945578232,61,2,0.9795918367346937,0.9795918367346937,ok,0.96 0.98 0.96,insect,8,leafhopper,"lacewing, lacewing fly"
+ksub a2f,7,61,50,0.84,0.0,0.84,58,1,0.88,0.88,ok,0.84 0.84 0.84,insect,8,"lacewing, lacewing fly",fly
+ksub a2f,7,62,50,0.86,0.0,0.86,59,1,0.86,0.86,ok,0.86 0.86 0.86,insect,8,admiral,"grasshopper, hopper"
+ksub a2f,7,63,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,1.0,ok,1.00 1.00 0.98,insect,8,"sulphur butterfly, sulfur butterfly",
+ksub a2f,8,64,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,zebra,
+ksub a2f,8,65,50,0.98,0.0,0.98,66,1,0.96,0.96,ok,1.00 0.98 0.96,"ungulate, hoofed mammal",8,"hog, pig, grunter, squealer, Sus scrofa",warthog
+ksub a2f,8,66,50,0.98,0.0,0.98,70,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,warthog,gazelle
+ksub a2f,8,67,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,"hippopotamus, hippo, river horse, Hippopotamus amphibius",
+ksub a2f,8,68,50,1.0,0.0,1.0,64,1,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,ox,zebra
+ksub a2f,8,69,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,hartebeest,
+ksub a2f,8,70,50,0.98,0.0,0.98,69,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,gazelle,hartebeest
+ksub a2f,8,71,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,1.0,ok,0.98 1.00 1.00,"ungulate, hoofed mammal",8,llama,
+ksub a2f,9,73,50,0.98,0.0,0.98,75,4,0.98,0.98,ok,0.98 0.98 0.98,primate,8,"chimpanzee, chimp, Pan troglodytes","patas, hussar monkey, Erythrocebus patas"
+ksub a2f,9,74,49,0.9795918367346937,0.0,0.9795918367346937,77,2,0.9591836734693877,0.9591836734693877,ok,0.98 0.98 0.98,primate,8,"siamang, Hylobates syndactylus, Symphalangus syndactylus","capuchin, ringtail, Cebus capucinus"
+ksub a2f,9,75,49,0.6938775510204082,0.0,0.6938775510204082,-1,0,0.7142857142857143,0.7142857142857143,ok,0.67 0.73 0.67,primate,8,"patas, hussar monkey, Erythrocebus patas",
+ksub a2f,9,76,49,1.0,0.0,1.0,75,9,1.0,1.0,ok,1.00 1.00 1.00,primate,8,baboon,"patas, hussar monkey, Erythrocebus patas"
+ksub a2f,9,77,50,0.9533333333333333,0.0,0.9533333333333333,75,1,0.88,0.88,ok,0.94 0.96 0.96,primate,8,"capuchin, ringtail, Cebus capucinus","patas, hussar monkey, Erythrocebus patas"
+ksub a2f,9,78,49,1.0,0.0,1.0,75,1,1.0,1.0,ok,1.00 1.00 1.00,primate,8,"howler monkey, howler","patas, hussar monkey, Erythrocebus patas"
+ksub a2f,9,79,47,0.9574468085106383,0.0,0.9574468085106383,80,1,0.9787234042553191,0.9787234042553191,ok,0.96 0.96 0.96,primate,8,"Madagascar cat, ring-tailed lemur, Lemur catta","indri, indris, Indri indri, Indri brevicaudatus"
+ksub a2f,9,80,50,0.96,0.0,0.96,75,1,0.94,0.94,ok,0.96 0.96 0.96,primate,8,"indri, indris, Indri indri, Indri brevicaudatus","patas, hussar monkey, Erythrocebus patas"
+ksub a2f,10,0,50,0.9866666666666667,0.3333333333333333,0.9866666666666667,82,50,0.98,0.9866666666666667,ok,1.00 0.98 0.98,bony fish,8,"tench, Tinca tinca","coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch"
+ksub a2f,10,81,50,0.5,0.3333333333333333,0.7600000000000001,83,49,0.8000000000000002,0.49333333333333335,ok,0.00 0.76 0.74,bony fish,8,eel,"rock beauty, Holocanthus tricolor"
+ksub a2f,10,82,50,0.62,0.3333333333333333,0.9533333333333333,0,50,0.98,0.64,ok,0.00 0.92 0.94,bony fish,8,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch","tench, Tinca tinca"
+ksub a2f,10,83,49,0.9931972789115647,0.3333333333333333,0.9931972789115647,87,49,1.0,0.6666666666666666,ok,1.00 0.98 1.00,bony fish,8,"rock beauty, Holocanthus tricolor","puffer, pufferfish, blowfish, globefish"
+ksub a2f,10,84,50,0.6466666666666666,0.3333333333333333,0.98,0,50,0.98,0.6266666666666666,ok,0.00 0.98 0.96,bony fish,8,sturgeon,"tench, Tinca tinca"
+ksub a2f,10,85,50,0.5533333333333333,0.3333333333333333,0.8866666666666667,0,50,1.0,0.6,ok,0.00 0.82 0.84,bony fish,8,"gar, garfish, garpike, billfish, Lepisosteus osseus","tench, Tinca tinca"
+ksub a2f,10,86,50,0.6666666666666666,0.3333333333333333,1.0,0,50,1.0,1.0,ok,0.00 1.00 1.00,bony fish,8,lionfish,"tench, Tinca tinca"
+ksub a2f,10,87,50,0.6466666666666666,0.3333333333333333,0.9733333333333333,83,49,0.98,0.6533333333333333,ok,0.00 0.98 0.96,bony fish,8,"puffer, pufferfish, blowfish, globefish","rock beauty, Holocanthus tricolor"
+ksub a2f,11,94,50,1.0,0.0,1.0,128,1,1.0,1.0,ok,1.00 1.00 1.00,barrier,8,"bannister, banister, balustrade, balusters, handrail","dam, dike, dyke"
+ksub a2f,11,106,49,0.8979591836734694,0.0,0.8979591836734694,112,1,0.9795918367346937,0.9795918367346937,ok,1.00 0.98 0.71,barrier,8,"breakwater, groin, groyne, mole, bulwark, seawall, jetty",chainlink fence
+ksub a2f,11,112,50,0.9666666666666667,0.0,0.9666666666666667,212,3,1.0,0.9866666666666667,ok,0.96 0.98 0.96,barrier,8,chainlink fence,"worm fence, snake fence, snake-rail fence, Virginia fence"
+ksub a2f,11,128,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.96 0.94 0.92,barrier,8,"dam, dike, dyke",
+ksub a2f,11,174,49,1.0,0.0,1.0,212,7,1.0,0.9931972789115647,ok,1.00 1.00 1.00,barrier,8,"picket fence, paling","worm fence, snake fence, snake-rail fence, Virginia fence"
+ksub a2f,11,192,50,0.9733333333333333,0.0,0.9733333333333333,128,1,0.94,0.9266666666666666,ok,1.00 0.98 0.94,barrier,8,stone wall,"dam, dike, dyke"
+ksub a2f,11,201,50,0.8333333333333334,0.0,0.8333333333333334,-1,0,1.0,0.8533333333333334,ok,0.98 0.98 0.54,barrier,8,turnstile,
+ksub a2f,11,212,50,0.7866666666666667,0.0,0.7866666666666667,201,1,0.8000000000000002,0.7200000000000001,ok,0.80 0.80 0.76,barrier,8,"worm fence, snake fence, snake-rail fence, Virginia fence",turnstile
+ksub a2f,12,98,50,0.49333333333333335,0.3333333333333333,0.8133333333333334,-1,0,0.98,0.9733333333333333,run only,0.52 0.96 0.00,"building, edifice",8,"beacon, lighthouse, beacon light, pharos",
+ksub a2f,12,104,50,1.0,0.0,1.0,98,1,0.96,0.8266666666666667,ok,1.00 1.00 1.00,"building, edifice",8,"bookshop, bookstore, bookstall","beacon, lighthouse, beacon light, pharos"
+ksub a2f,12,107,50,0.8133333333333334,0.0,0.8133333333333334,144,2,0.98,0.98,ok,0.50 0.98 0.96,"building, edifice",8,"butcher shop, meat market","grocery store, grocery, food market, market"
+ksub a2f,12,110,50,0.9666666666666667,0.6666666666666666,0.9666666666666667,170,9,0.94,0.9333333333333332,ok,0.94 0.98 0.98,"building, edifice",8,castle,palace
+ksub a2f,12,144,50,0.62,0.3333333333333333,0.8933333333333332,107,1,0.9,0.2866666666666667,ok,0.94 0.00 0.92,"building, edifice",8,"grocery store, grocery, food market, market","butcher shop, meat market"
+ksub a2f,12,165,50,1.0,0.3333333333333333,1.0,170,1,0.6,0.8666666666666667,ok,1.00 1.00 1.00,"building, edifice",8,mosque,palace
+ksub a2f,12,170,49,0.2653061224489796,0.6666666666666666,0.9115646258503401,110,3,0.0,0.2585034013605442,shared,0.80 0.00 0.00,"building, edifice",8,palace,castle
+ksub a2f,12,197,50,0.9666666666666667,0.3333333333333333,0.9666666666666667,-1,0,1.0,0.98,ok,0.98 0.96 0.96,"building, edifice",8,toyshop,
+ksub a2f,13,109,50,1.0,0.0,1.0,-1,0,0.92,0.92,ok,1.00 1.00 1.00,electronic equipment,8,cassette player,
+ksub a2f,13,120,50,0.86,0.0,0.86,162,1,0.82,0.82,ok,0.84 0.88 0.86,electronic equipment,8,"computer keyboard, keypad",modem
+ksub a2f,13,129,49,0.9795918367346937,0.0,0.9795918367346937,172,2,1.0,1.0,ok,0.98 0.98 0.98,electronic equipment,8,"dial telephone, dial phone","pay-phone, pay-station"
+ksub a2f,13,158,50,0.98,0.0,0.98,120,1,1.0,1.0,ok,0.98 1.00 0.96,electronic equipment,8,"microphone, mike","computer keyboard, keypad"
+ksub a2f,13,162,50,0.92,0.0,0.92,120,1,0.94,0.94,ok,0.92 0.92 0.92,electronic equipment,8,modem,"computer keyboard, keypad"
+ksub a2f,13,163,50,0.96,0.0,0.96,120,6,0.94,0.94,ok,0.96 0.94 0.98,electronic equipment,8,monitor,"computer keyboard, keypad"
+ksub a2f,13,172,50,0.96,0.0,0.96,-1,0,1.0,1.0,ok,0.96 0.96 0.96,electronic equipment,8,"pay-phone, pay-station",
+ksub a2f,13,176,50,0.96,0.0,0.96,162,1,0.96,0.96,ok,0.96 0.96 0.96,electronic equipment,8,printer,modem
+ksub a2f,14,113,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"footwear, legwear",8,Christmas stocking,
+ksub a2f,14,115,50,0.22666666666666666,0.6666666666666666,0.6133333333333333,153,44,0.6,0.6,run only,0.04 0.04 0.60,"footwear, legwear",8,"clog, geta, patten, sabot",Loafer
+ksub a2f,14,123,50,0.84,0.0,0.84,115,1,0.88,0.88,ok,0.84 0.84 0.84,"footwear, legwear",8,cowboy boot,"clog, geta, patten, sabot"
+ksub a2f,14,149,50,0.9466666666666667,0.0,0.9466666666666667,-1,0,0.98,0.98,ok,0.94 0.94 0.96,"footwear, legwear",8,knee pad,
+ksub a2f,14,153,50,0.88,0.6666666666666666,0.88,115,31,0.98,0.98,ok,0.88 0.86 0.90,"footwear, legwear",8,Loafer,"clog, geta, patten, sabot"
+ksub a2f,14,155,50,0.9866666666666667,0.0,0.9866666666666667,123,1,1.0,1.0,ok,0.98 0.98 1.00,"footwear, legwear",8,maillot,cowboy boot
+ksub a2f,14,180,49,0.9251700680272109,0.0,0.9251700680272109,181,1,0.9387755102040817,0.9387755102040817,ok,0.92 0.94 0.92,"footwear, legwear",8,running shoe,sandal
+ksub a2f,14,181,50,0.9066666666666667,0.0,0.9066666666666667,115,16,0.92,0.92,ok,0.90 0.90 0.92,"footwear, legwear",8,sandal,"clog, geta, patten, sabot"
+ksub a2f,15,88,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,1.0,ok,1.00 1.00 0.98,garment,8,"academic gown, academic robe, judge's robe",
+ksub a2f,15,92,50,0.9866666666666667,0.0,0.9866666666666667,160,1,1.0,1.0,ok,1.00 0.98 0.98,garment,8,apron,"miniskirt, mini"
+ksub a2f,15,140,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,1.0,ok,0.98 1.00 1.00,garment,8,fur coat,
+ksub a2f,15,148,49,0.7278911564625851,0.0,0.7278911564625851,-1,0,0.7755102040816326,0.7755102040816326,ok,0.71 0.73 0.73,garment,8,"jean, blue jean, denim",
+ksub a2f,15,160,50,0.9666666666666667,0.0,0.9666666666666667,148,13,0.92,0.92,ok,0.98 0.96 0.96,garment,8,"miniskirt, mini","jean, blue jean, denim"
+ksub a2f,15,182,50,0.8866666666666667,0.0,0.8866666666666667,-1,0,0.96,0.96,ok,0.88 0.90 0.88,garment,8,sarong,
+ksub a2f,15,193,50,0.9666666666666667,0.0,0.9666666666666667,182,3,0.98,0.98,ok,0.96 0.96 0.98,garment,8,"swimming trunks, bathing trunks",sarong
+ksub a2f,15,204,50,1.0,0.0,1.0,148,1,1.0,1.0,ok,1.00 1.00 1.00,garment,8,vestment,"jean, blue jean, denim"
+ksub a2f,16,96,50,0.8533333333333334,0.0,0.8533333333333334,187,1,1.0,1.0,ok,0.96 0.62 0.98,"headdress, headgear",8,"bathing cap, swimming cap",shower cap
+ksub a2f,16,99,50,1.0,0.6666666666666666,1.0,173,4,1.0,1.0,ok,1.00 1.00 1.00,"headdress, headgear",8,"bearskin, busby, shako",pickelhaube
+ksub a2f,16,103,50,0.9333333333333332,0.0,0.9333333333333332,187,1,0.96,0.96,ok,0.92 0.96 0.92,"headdress, headgear",8,"bonnet, poke bonnet",shower cap
+ksub a2f,16,124,50,0.94,0.3333333333333333,0.94,173,42,0.98,0.9533333333333333,ok,1.00 1.00 0.82,"headdress, headgear",8,"cowboy hat, ten-gallon hat",pickelhaube
+ksub a2f,16,125,50,0.94,0.0,0.94,187,1,0.96,0.9466666666666667,ok,0.94 0.94 0.94,"headdress, headgear",8,crash helmet,shower cap
+ksub a2f,16,145,50,0.9466666666666667,0.0,0.9466666666666667,-1,0,0.92,0.8933333333333334,ok,0.92 0.96 0.96,"headdress, headgear",8,hair slide,
+ksub a2f,16,173,49,0.06122448979591836,1.0,0.9115646258503401,124,50,0.06122448979591836,0.06122448979591836,shared,0.06 0.06 0.06,"headdress, headgear",8,pickelhaube,"cowboy hat, ten-gallon hat"
+ksub a2f,16,187,49,0.9183673469387755,0.0,0.9183673469387755,96,1,0.9387755102040817,0.9387755102040817,ok,0.90 0.94 0.92,"headdress, headgear",8,shower cap,"bathing cap, swimming cap"
+ksub a2f,17,126,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"home appliance, household appliance",8,Crock Pot,
+ksub a2f,17,132,50,0.7200000000000001,0.0,0.7200000000000001,159,1,0.58,0.58,ok,0.70 0.74 0.72,"home appliance, household appliance",8,"dishwasher, dish washer, dishwashing machine","microwave, microwave oven"
+ksub a2f,17,135,47,0.9858156028368793,0.0,0.9858156028368793,132,1,1.0,0.8723404255319149,ok,0.98 1.00 0.98,"home appliance, household appliance",8,espresso maker,"dishwasher, dish washer, dishwashing machine"
+ksub a2f,17,159,49,0.6462585034013606,0.0,0.6462585034013606,126,1,0.9183673469387755,0.7278911564625851,ok,0.49 0.53 0.92,"home appliance, household appliance",8,"microwave, microwave oven",Crock Pot
+ksub a2f,17,189,50,0.9733333333333333,0.0,0.9733333333333333,132,3,0.94,0.94,ok,0.98 0.98 0.96,"home appliance, household appliance",8,space heater,"dishwasher, dish washer, dishwashing machine"
+ksub a2f,17,195,50,0.9466666666666667,0.0,0.9466666666666667,135,1,0.94,0.94,ok,0.96 0.94 0.94,"home appliance, household appliance",8,toaster,espresso maker
+ksub a2f,17,203,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"home appliance, household appliance",8,"vacuum, vacuum cleaner",
+ksub a2f,17,207,50,0.9266666666666666,0.0,0.9266666666666666,159,2,0.98,0.9666666666666667,ok,0.90 0.94 0.94,"home appliance, household appliance",8,"washer, automatic washer, washing machine","microwave, microwave oven"
+ksub a2f,18,108,50,0.8666666666666667,0.0,0.8666666666666667,139,2,0.66,0.66,ok,0.96 0.74 0.90,kitchen utensil,8,"caldron, cauldron","frying pan, frypan, skillet"
+ksub a2f,18,114,50,0.8466666666666667,0.0,0.8466666666666667,-1,0,0.92,0.8533333333333334,ok,0.92 0.78 0.84,kitchen utensil,8,"cleaver, meat cleaver, chopper",
+ksub a2f,18,116,50,0.7066666666666667,0.0,0.7066666666666667,-1,0,0.86,0.8466666666666667,ok,0.76 0.76 0.60,kitchen utensil,8,cocktail shaker,
+ksub a2f,18,118,48,0.8472222222222222,0.0,0.8472222222222222,116,12,1.0,0.6805555555555557,ok,1.00 1.00 0.54,kitchen utensil,8,coffeepot,cocktail shaker
+ksub a2f,18,139,49,0.6598639455782312,0.0,0.6598639455782312,190,11,0.9387755102040817,0.6802721088435374,ok,0.82 0.65 0.51,kitchen utensil,8,"frying pan, frypan, skillet",spatula
+ksub a2f,18,157,50,0.92,0.0,0.92,139,2,0.94,0.94,ok,0.92 0.92 0.92,kitchen utensil,8,measuring cup,"frying pan, frypan, skillet"
+ksub a2f,18,190,50,0.7666666666666666,0.0,0.7666666666666666,139,4,0.7600000000000001,0.7600000000000001,ok,0.78 0.76 0.76,kitchen utensil,8,spatula,"frying pan, frypan, skillet"
+ksub a2f,18,199,50,0.8333333333333334,0.0,0.8333333333333334,139,1,0.92,0.9066666666666667,ok,0.84 0.84 0.82,kitchen utensil,8,tray,"frying pan, frypan, skillet"
+ksub a2f,19,91,49,0.7551020408163266,1.0,0.7551020408163266,206,24,0.8775510204081632,0.8775510204081632,ok,0.73 0.73 0.80,"measuring instrument, measuring system, measuring device",8,analog clock,wall clock
+ksub a2f,19,95,50,0.96,0.0,0.96,130,1,0.94,0.94,ok,0.96 0.96 0.96,"measuring instrument, measuring system, measuring device",8,barometer,digital clock
+ksub a2f,19,130,49,0.8979591836734694,0.0,0.8979591836734694,171,1,0.8979591836734694,0.8979591836734694,ok,0.88 0.90 0.92,"measuring instrument, measuring system, measuring device",8,digital clock,parking meter
+ksub a2f,19,131,48,0.923611111111111,0.0,0.923611111111111,130,3,0.9375,0.9375,ok,0.92 0.94 0.92,"measuring instrument, measuring system, measuring device",8,digital watch,digital clock
+ksub a2f,19,147,50,0.9933333333333333,0.0,0.9933333333333333,206,1,1.0,1.0,ok,1.00 1.00 0.98,"measuring instrument, measuring system, measuring device",8,hourglass,wall clock
+ksub a2f,19,154,50,0.9866666666666667,0.0,0.9866666666666667,91,2,0.96,0.96,ok,1.00 0.98 0.98,"measuring instrument, measuring system, measuring device",8,magnetic compass,analog clock
+ksub a2f,19,171,50,0.88,0.0,0.88,-1,0,0.9,0.9,ok,0.86 0.90 0.88,"measuring instrument, measuring system, measuring device",8,parking meter,
+ksub a2f,19,206,50,0.43999999999999995,1.0,0.5466666666666666,91,36,0.28,0.28,shared,0.48 0.42 0.42,"measuring instrument, measuring system, measuring device",8,wall clock,analog clock
+ksub a2f,20,97,50,0.7533333333333333,0.0,0.7533333333333333,122,18,0.7399999999999999,0.7399999999999999,ok,0.76 0.78 0.72,"motor vehicle, automotive vehicle",8,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",convertible
+ksub a2f,20,122,50,0.42,0.3333333333333333,0.6133333333333333,175,16,0.62,0.41333333333333333,run only,0.62 0.00 0.64,"motor vehicle, automotive vehicle",8,convertible,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+ksub a2f,20,141,50,0.98,0.0,0.98,198,4,0.98,0.98,ok,0.98 0.98 0.98,"motor vehicle, automotive vehicle",8,"garbage truck, dustcart","trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi"
+ksub a2f,20,151,50,0.9,0.0,0.9,122,1,0.96,0.9533333333333333,ok,0.92 0.88 0.90,"motor vehicle, automotive vehicle",8,"limousine, limo",convertible
+ksub a2f,20,164,50,0.9866666666666667,0.0,0.9866666666666667,-1,0,0.9266666666666666,0.9666666666666667,ok,1.00 1.00 0.96,"motor vehicle, automotive vehicle",8,moped,
+ksub a2f,20,175,49,0.7142857142857143,0.3333333333333333,0.7142857142857143,141,1,0.6122448979591837,0.6258503401360543,ok,0.61 0.92 0.61,"motor vehicle, automotive vehicle",8,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria","garbage truck, dustcart"
+ksub a2f,20,183,50,1.0,0.0,1.0,175,1,1.0,1.0,ok,1.00 1.00 1.00,"motor vehicle, automotive vehicle",8,school bus,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+ksub a2f,20,198,50,0.9266666666666667,0.0,0.9266666666666667,-1,0,0.92,0.92,ok,0.92 0.92 0.94,"motor vehicle, automotive vehicle",8,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi",
+ksub a2f,21,89,47,0.8652482269503546,0.0,0.8652482269503546,134,2,0.8085106382978723,0.8085106382978723,ok,0.85 0.81 0.94,"musical instrument, instrument",8,acoustic guitar,electric guitar
+ksub a2f,21,134,49,0.836734693877551,0.0,0.836734693877551,89,7,0.9387755102040817,0.9387755102040817,ok,0.96 0.96 0.59,"musical instrument, instrument",8,electric guitar,acoustic guitar
+ksub a2f,21,138,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"French horn, horn",
+ksub a2f,21,143,47,0.8297872340425533,0.0,0.8297872340425533,202,3,0.8723404255319149,0.8723404255319149,ok,0.77 0.83 0.89,"musical instrument, instrument",8,"grand piano, grand","upright, upright piano"
+ksub a2f,21,156,49,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,maraca,
+ksub a2f,21,168,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,1.0,1.0,ok,0.96 1.00 0.96,"musical instrument, instrument",8,"organ, pipe organ",
+ksub a2f,21,202,50,0.88,0.0,0.88,143,10,0.9,0.9,ok,0.92 0.86 0.86,"musical instrument, instrument",8,"upright, upright piano","grand piano, grand"
+ksub a2f,21,205,50,0.96,0.0,0.96,-1,0,0.96,0.96,ok,0.96 0.96 0.96,"musical instrument, instrument",8,"violin, fiddle",
+ksub a2f,22,101,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,bib,
+ksub a2f,22,102,50,0.92,0.0,0.92,136,1,0.94,0.94,ok,0.92 0.92 0.92,neckwear,8,"bolo tie, bolo, bola tie, bola","feather boa, boa"
+ksub a2f,22,105,50,0.8733333333333334,0.0,0.8733333333333334,210,1,0.96,0.9199999999999999,ok,0.82 0.92 0.88,neckwear,8,"bow tie, bow-tie, bowtie",Windsor tie
+ksub a2f,22,136,50,0.8933333333333332,0.0,0.8933333333333332,191,1,0.98,0.98,ok,0.96 0.98 0.74,neckwear,8,"feather boa, boa",stole
+ksub a2f,22,166,50,0.9666666666666667,0.0,0.9666666666666667,210,16,0.96,0.9466666666666667,ok,0.98 0.96 0.96,neckwear,8,neck brace,Windsor tie
+ksub a2f,22,167,50,1.0,0.0,1.0,102,3,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,necklace,"bolo tie, bolo, bola tie, bola"
+ksub a2f,22,191,50,0.9733333333333333,0.0,0.9733333333333333,136,1,0.98,0.98,ok,0.96 0.98 0.98,neckwear,8,stole,"feather boa, boa"
+ksub a2f,22,210,50,0.7466666666666667,0.0,0.7466666666666667,105,3,0.6999999999999998,0.6933333333333334,ok,0.66 0.64 0.94,neckwear,8,Windsor tie,"bow tie, bow-tie, bowtie"
+ksub a2f,23,93,48,0.8055555555555557,0.0,0.8055555555555557,146,13,0.9375,0.9166666666666666,ok,0.96 0.96 0.50,sports equipment,8,"balance beam, beam","horizontal bar, high bar"
+ksub a2f,23,127,50,0.98,0.0,0.98,-1,0,1.0,1.0,ok,0.98 1.00 0.96,sports equipment,8,croquet ball,
+ksub a2f,23,133,50,0.9,0.0,0.9,-1,0,1.0,1.0,ok,1.00 0.70 1.00,sports equipment,8,dumbbell,
+ksub a2f,23,146,50,0.7466666666666667,0.0,0.7466666666666667,93,2,0.56,0.56,ok,0.74 0.70 0.80,sports equipment,8,"horizontal bar, high bar","balance beam, beam"
+ksub a2f,23,178,50,1.0,0.0,1.0,194,9,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,"racket, racquet",tennis ball
+ksub a2f,23,179,50,0.6466666666666666,0.0,0.6466666666666666,-1,0,0.7600000000000001,0.7600000000000001,ok,0.54 0.70 0.70,sports equipment,8,rugby ball,
+ksub a2f,23,188,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,ski,
+ksub a2f,23,194,50,0.7999999999999999,0.0,0.7999999999999999,179,15,0.8000000000000002,0.8000000000000002,ok,0.82 0.78 0.80,sports equipment,8,tennis ball,rugby ball
+ksub a2f,24,100,50,0.9533333333333333,0.0,0.9533333333333333,142,3,0.94,0.94,ok,0.94 0.96 0.96,tableware,8,beer glass,goblet
+ksub a2f,24,117,50,0.9333333333333332,1.0,0.9333333333333332,209,38,0.9133333333333334,0.94,ok,0.96 0.90 0.94,tableware,8,coffee mug,water jug
+ksub a2f,24,142,50,0.8866666666666667,0.0,0.8866666666666667,100,3,0.82,0.82,ok,0.88 0.88 0.90,tableware,8,goblet,beer glass
+ksub a2f,24,161,50,0.96,0.0,0.96,209,1,0.9,0.88,ok,0.96 0.96 0.96,tableware,8,mixing bowl,water jug
+ksub a2f,24,208,50,0.98,0.0,0.98,209,10,0.62,0.94,ok,0.98 0.98 0.98,tableware,8,water bottle,water jug
+ksub a2f,24,209,50,0.0,1.0,0.7600000000000001,117,48,0.7733333333333334,0.0,run only,0.00 0.00 0.00,tableware,8,water jug,coffee mug
+ksub a2f,24,211,50,0.9533333333333333,0.0,0.9533333333333333,142,1,0.96,0.98,ok,0.98 0.98 0.90,tableware,8,wine bottle,goblet
+ksub a2f,24,215,50,0.9866666666666667,0.0,0.9866666666666667,117,2,0.96,1.0,ok,0.98 1.00 0.98,tableware,8,plate,coffee mug
+ksub a2f,25,119,49,0.6530612244897959,0.3333333333333333,0.9795918367346937,185,4,0.42857142857142855,0.32653061224489793,fixed,0.98 0.00 0.98,tool,8,combination lock,screwdriver
+ksub a2f,25,137,50,0.98,0.0,0.98,177,2,1.0,1.0,ok,0.98 0.98 0.98,tool,8,fountain pen,"quill, quill pen"
+ksub a2f,25,169,50,0.9733333333333333,0.3333333333333333,0.9733333333333333,-1,0,0.98,0.9733333333333333,ok,0.94 1.00 0.98,tool,8,padlock,
+ksub a2f,25,177,50,0.6866666666666666,0.0,0.6866666666666666,-1,0,0.96,0.96,ok,0.50 0.94 0.62,tool,8,"quill, quill pen",
+ksub a2f,25,184,50,0.8933333333333332,0.0,0.8933333333333332,185,1,1.0,0.9,ok,0.72 0.98 0.98,tool,8,screw,screwdriver
+ksub a2f,25,185,49,0.945578231292517,0.0,0.945578231292517,119,1,0.8979591836734694,0.8503401360544217,ok,0.90 0.98 0.96,tool,8,screwdriver,combination lock
+ksub a2f,25,186,50,0.8333333333333334,0.0,0.8333333333333334,-1,0,0.98,0.98,ok,0.96 0.98 0.56,tool,8,shovel,
+ksub a2f,25,196,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,0.88,ok,1.00 1.00 0.98,tool,8,torch,
+ksub a2f,26,90,50,0.9866666666666667,0.3333333333333333,0.9866666666666667,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 1.00,"vessel, watercraft",8,"aircraft carrier, carrier, flattop, attack aircraft carrier",
+ksub a2f,26,111,50,0.12666666666666668,1.0,0.7799999999999999,200,38,0.22,0.14,shared,0.18 0.20 0.00,"vessel, watercraft",8,catamaran,trimaran
+ksub a2f,26,121,50,0.5466666666666667,0.3333333333333333,0.88,-1,0,1.0,1.0,ok,0.78 0.86 0.00,"vessel, watercraft",8,"container ship, containership, container vessel",
+ksub a2f,26,150,50,0.6066666666666666,0.3333333333333333,0.94,-1,0,0.98,0.5933333333333334,ok,0.82 1.00 0.00,"vessel, watercraft",8,lifeboat,
+ksub a2f,26,152,49,0.5918367346938775,0.3333333333333333,0.9251700680272109,90,1,0.9795918367346937,0.6530612244897959,ok,0.88 0.90 0.00,"vessel, watercraft",8,"liner, ocean liner","aircraft carrier, carrier, flattop, attack aircraft carrier"
+ksub a2f,26,200,49,0.5102040816326531,1.0,0.8435374149659864,111,35,0.7755102040816326,0.8503401360544217,ok,0.78 0.76 0.00,"vessel, watercraft",8,trimaran,catamaran
+ksub a2f,26,213,50,0.64,0.3333333333333333,0.96,-1,0,0.98,0.6533333333333333,ok,0.96 0.96 0.00,"vessel, watercraft",8,wreck,
+ksub a2f,26,214,50,0.8666666666666667,0.3333333333333333,0.8666666666666667,-1,0,0.6999999999999998,0.4666666666666666,ok,0.76 0.84 1.00,"vessel, watercraft",8,yawl,
+ksub a2f,27,216,50,1.0,0.0,1.0,219,1,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hot pot, hotpot",mashed potato
+ksub a2f,27,217,50,0.98,0.0,0.98,232,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,cheeseburger,"meat loaf, meatloaf"
+ksub a2f,27,218,50,0.9866666666666667,0.0,0.9866666666666667,217,1,1.0,1.0,ok,0.98 1.00 0.98,dish,8,"hotdog, hot dog, red hot",cheeseburger
+ksub a2f,27,219,48,0.8819444444444445,0.0,0.8819444444444445,232,10,0.9166666666666666,0.9166666666666666,ok,0.90 0.83 0.92,dish,8,mashed potato,"meat loaf, meatloaf"
+ksub a2f,27,232,50,0.7733333333333334,0.0,0.7733333333333334,219,3,0.8000000000000002,0.8000000000000002,ok,0.76 0.76 0.80,dish,8,"meat loaf, meatloaf",mashed potato
+ksub a2f,27,233,50,0.94,0.0,0.94,-1,0,0.98,0.98,ok,0.94 0.94 0.94,dish,8,"pizza, pizza pie",
+ksub a2f,27,234,50,0.9533333333333333,0.0,0.9533333333333333,218,1,1.0,1.0,ok,1.00 0.92 0.94,dish,8,potpie,"hotdog, hot dog, red hot"
+ksub a2f,27,235,50,1.0,0.0,1.0,-1,0,0.98,0.98,ok,1.00 1.00 1.00,dish,8,burrito,
+ksub a2f,28,220,50,0.9866666666666667,0.6666666666666666,0.9866666666666667,227,50,0.9866666666666667,0.2333333333333333,ok,1.00 1.00 0.96,"vegetable, veggie, veg",8,cauliflower,cardoon
+ksub a2f,28,221,50,0.09333333333333334,0.6666666666666666,0.7399999999999999,220,50,0.58,0.82,run only,0.00 0.00 0.28,"vegetable, veggie, veg",8,"zucchini, courgette",cauliflower
+ksub a2f,28,222,50,0.49333333333333335,0.6666666666666666,0.8066666666666666,223,48,0.84,0.18000000000000002,run only,0.96 0.00 0.52,"vegetable, veggie, veg",8,spaghetti squash,acorn squash
+ksub a2f,28,223,50,0.12666666666666668,0.6666666666666666,0.7666666666666666,222,48,0.8933333333333334,0.12666666666666668,run only,0.00 0.00 0.38,"vegetable, veggie, veg",8,acorn squash,spaghetti squash
+ksub a2f,28,224,50,0.3133333333333333,0.6666666666666666,0.9533333333333333,222,48,0.94,0.18666666666666668,run only,0.00 0.00 0.94,"vegetable, veggie, veg",8,butternut squash,spaghetti squash
+ksub a2f,28,225,49,0.10204081632653061,0.6666666666666666,0.7687074829931974,220,50,0.8299319727891157,0.1292517006802721,run only,0.00 0.00 0.31,"vegetable, veggie, veg",8,"cucumber, cuke",cauliflower
+ksub a2f,28,226,49,0.1564625850340136,0.6666666666666666,0.8231292517006802,220,50,0.6122448979591837,0.16326530612244897,run only,0.00 0.00 0.47,"vegetable, veggie, veg",8,"artichoke, globe artichoke",cauliflower
+ksub a2f,28,227,50,0.54,0.6666666666666666,0.8733333333333334,220,50,0.9866666666666667,0.86,ok,0.00 1.00 0.62,"vegetable, veggie, veg",8,cardoon,cauliflower
+ksub a2f,29,228,50,0.94,0.3333333333333333,0.94,229,31,0.92,0.98,ok,0.94 0.96 0.92,fruit,8,Granny Smith,strawberry
+ksub a2f,29,229,50,0.5133333333333333,0.3333333333333333,0.7200000000000001,228,47,0.7399999999999999,0.92,ok,0.00 0.92 0.62,fruit,8,strawberry,Granny Smith
+ksub a2f,29,230,50,0.9733333333333333,0.0,0.9733333333333333,229,2,0.96,0.98,ok,0.98 0.94 1.00,fruit,8,"pineapple, ananas",strawberry
+ksub a2f,29,231,50,1.0,0.0,1.0,230,1,0.98,1.0,ok,1.00 1.00 1.00,fruit,8,"jackfruit, jak, jack","pineapple, ananas"
+ksub a2f,29,236,47,0.8723404255319149,0.6666666666666666,0.8723404255319149,229,15,0.851063829787234,0.9574468085106383,ok,0.66 0.96 1.00,fruit,8,corn,strawberry
+ksub a2f,29,237,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,fruit,8,acorn,
+ksub a2f,29,238,50,1.0,0.0,1.0,229,2,0.84,1.0,ok,1.00 1.00 1.00,fruit,8,"buckeye, horse chestnut, conker",strawberry
+ksub a2f,29,239,32,0.20833333333333334,0.6666666666666666,0.84375,236,16,0.09375,0.0,shared,0.62 0.00 0.00,fruit,8,"ear, spike, capitulum",corn
+ksub known K,0,17,50,0.9266666666666667,0.0,0.9266666666666667,22,1,0.92,0.9466666666666667,ok,0.94 0.92 0.92,serpentes,8,"thunder snake, worm snake, Carphophis amoenus","boa constrictor, Constrictor constrictor"
+ksub known K,0,18,50,0.9733333333333333,0.0,0.9733333333333333,17,1,0.96,0.64,ok,1.00 0.94 0.98,serpentes,8,"ringneck snake, ring-necked snake, ring snake","thunder snake, worm snake, Carphophis amoenus"
+ksub known K,0,19,39,0.6923076923076924,0.0,0.6923076923076924,24,9,0.3333333333333333,0.2222222222222222,fixed,0.56 0.77 0.74,serpentes,8,"green snake, grass snake",green mamba
+ksub known K,0,20,50,0.9866666666666667,0.0,0.9866666666666667,23,7,0.96,0.64,ok,0.98 1.00 0.98,serpentes,8,"king snake, kingsnake","rock python, rock snake, Python sebae"
+ksub known K,0,21,50,1.0,0.0,1.0,17,1,1.0,0.6666666666666666,ok,1.00 1.00 1.00,serpentes,8,"garter snake, grass snake","thunder snake, worm snake, Carphophis amoenus"
+ksub known K,0,22,50,0.84,0.0,0.84,23,1,0.7799999999999999,0.8466666666666667,ok,0.84 0.84 0.84,serpentes,8,"boa constrictor, Constrictor constrictor","rock python, rock snake, Python sebae"
+ksub known K,0,23,50,0.84,0.0,0.84,22,5,0.86,0.5733333333333334,ok,0.84 0.84 0.84,serpentes,8,"rock python, rock snake, Python sebae","boa constrictor, Constrictor constrictor"
+ksub known K,0,24,50,0.8533333333333334,0.0,0.8533333333333334,19,16,0.98,0.6533333333333333,ok,0.82 0.90 0.84,serpentes,8,green mamba,"green snake, grass snake"
+ksub known K,1,1,50,1.0,0.0,1.0,8,1,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,"brambling, Fringilla montifringilla","water ouzel, dipper"
+ksub known K,1,2,50,0.9,0.0,0.9,-1,0,0.9,0.9,ok,0.90 0.90 0.90,"passerine, passeriform bird",8,"goldfinch, Carduelis carduelis",
+ksub known K,1,3,50,1.0,0.0,1.0,4,2,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,"house finch, linnet, Carpodacus mexicanus","indigo bunting, indigo finch, indigo bird, Passerina cyanea"
+ksub known K,1,4,50,0.96,0.0,0.96,-1,0,0.94,0.94,ok,0.96 0.96 0.96,"passerine, passeriform bird",8,"indigo bunting, indigo finch, indigo bird, Passerina cyanea",
+ksub known K,1,5,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,0.94,0.94,ok,1.00 0.98 1.00,"passerine, passeriform bird",8,bulbul,
+ksub known K,1,6,50,1.0,0.0,1.0,2,5,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,magpie,"goldfinch, Carduelis carduelis"
+ksub known K,1,7,50,1.0,0.0,1.0,8,2,1.0,1.0,ok,1.00 1.00 1.00,"passerine, passeriform bird",8,chickadee,"water ouzel, dipper"
+ksub known K,1,8,50,0.9,0.0,0.9,-1,0,0.92,0.92,ok,0.90 0.90 0.90,"passerine, passeriform bird",8,"water ouzel, dipper",
+ksub known K,2,9,50,0.98,0.0,0.98,-1,0,0.9,0.9,ok,0.98 0.98 0.98,saurian,8,banded gecko,
+ksub known K,2,10,33,0.8181818181818182,0.0,0.8181818181818182,14,18,0.8484848484848485,0.8484848484848485,ok,0.79 0.85 0.82,saurian,8,"American chameleon, anole, Anolis carolinensis","green lizard, Lacerta viridis"
+ksub known K,2,11,50,0.82,0.0,0.82,15,2,0.6,0.6,ok,0.82 0.84 0.80,saurian,8,agama,"African chameleon, Chamaeleo chamaeleon"
+ksub known K,2,12,50,0.7933333333333333,0.0,0.7933333333333333,11,1,0.82,0.82,ok,0.78 0.80 0.80,saurian,8,alligator lizard,agama
+ksub known K,2,13,50,0.84,0.0,0.84,-1,0,0.86,0.86,ok,0.84 0.84 0.84,saurian,8,"Gila monster, Heloderma suspectum",
+ksub known K,2,14,48,0.5555555555555555,0.0,0.5555555555555555,11,8,0.5,0.5,ok,0.56 0.56 0.54,saurian,8,"green lizard, Lacerta viridis",agama
+ksub known K,2,15,50,0.9533333333333333,0.0,0.9533333333333333,14,2,0.94,0.94,ok,0.96 0.94 0.96,saurian,8,"African chameleon, Chamaeleo chamaeleon","green lizard, Lacerta viridis"
+ksub known K,2,16,50,0.98,0.0,0.98,13,6,1.0,1.0,ok,1.00 0.96 0.98,saurian,8,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis","Gila monster, Heloderma suspectum"
+ksub known K,3,25,50,1.0,0.0,1.0,32,3,1.0,0.98,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,"harvestman, daddy longlegs, Phalangium opilio",tick
+ksub known K,3,26,50,1.0,0.0,1.0,29,1,1.0,1.0,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,scorpion,"black widow, Latrodectus mactans"
+ksub known K,3,27,45,0.8888888888888888,0.0,0.8888888888888888,32,2,0.8888888888888888,0.8888888888888888,ok,0.89 0.89 0.89,"arachnid, arachnoid",8,"black and gold garden spider, Argiope aurantia",tick
+ksub known K,3,28,50,0.8466666666666667,0.0,0.8466666666666667,29,20,0.82,0.7999999999999999,ok,0.84 0.84 0.86,"arachnid, arachnoid",8,"barn spider, Araneus cavaticus","black widow, Latrodectus mactans"
+ksub known K,3,29,49,0.5714285714285714,0.0,0.5714285714285714,27,4,0.6326530612244898,0.5850340136054423,ok,0.57 0.55 0.59,"arachnid, arachnoid",8,"black widow, Latrodectus mactans","black and gold garden spider, Argiope aurantia"
+ksub known K,3,30,48,1.0,0.0,1.0,28,1,0.9791666666666666,0.9791666666666666,ok,1.00 1.00 1.00,"arachnid, arachnoid",8,tarantula,"barn spider, Araneus cavaticus"
+ksub known K,3,31,47,0.900709219858156,0.0,0.900709219858156,28,5,0.8723404255319149,0.8723404255319149,ok,0.89 0.89 0.91,"arachnid, arachnoid",8,"wolf spider, hunting spider","barn spider, Araneus cavaticus"
+ksub known K,3,32,50,0.82,0.0,0.82,-1,0,0.82,0.8133333333333334,ok,0.82 0.82 0.82,"arachnid, arachnoid",8,tick,
+ksub known K,4,33,50,0.92,0.0,0.92,34,1,0.92,0.92,ok,0.92 0.92 0.92,aquatic bird,8,drake,goose
+ksub known K,4,34,50,0.9733333333333333,0.0,0.9733333333333333,33,4,0.98,0.98,ok,0.94 0.98 1.00,aquatic bird,8,goose,drake
+ksub known K,4,43,50,1.0,0.0,1.0,45,1,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"white stork, Ciconia ciconia","limpkin, Aramus pictus"
+ksub known K,4,44,50,0.98,0.0,0.98,34,1,1.0,1.0,ok,0.98 0.98 0.98,aquatic bird,8,crane,goose
+ksub known K,4,45,50,0.9866666666666667,0.0,0.9866666666666667,34,1,0.98,0.98,ok,0.98 0.98 1.00,aquatic bird,8,"limpkin, Aramus pictus",goose
+ksub known K,4,46,50,1.0,0.0,1.0,47,7,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"red-backed sandpiper, dunlin, Erolia alpina",dowitcher
+ksub known K,4,47,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,aquatic bird,8,dowitcher,
+ksub known K,4,48,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,aquatic bird,8,"albatross, mollymawk",
+ksub known K,5,35,49,0.8775510204081632,0.0,0.8775510204081632,36,5,0.9047619047619048,0.9591836734693877,ok,0.88 0.88 0.88,crustacean,8,"Dungeness crab, Cancer magister","rock crab, Cancer irroratus"
+ksub known K,5,36,48,0.8125,0.0,0.8125,37,18,0.8958333333333334,0.0,ok,0.79 0.81 0.83,crustacean,8,"rock crab, Cancer irroratus",fiddler crab
+ksub known K,5,37,49,0.6326530612244898,0.0,0.6326530612244898,-1,0,0.6122448979591837,0.6326530612244898,ok,0.63 0.63 0.63,crustacean,8,fiddler crab,
+ksub known K,5,38,49,0.9115646258503401,0.0,0.9115646258503401,35,1,0.9183673469387755,0.9183673469387755,ok,0.92 0.92 0.90,crustacean,8,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica","Dungeness crab, Cancer magister"
+ksub known K,5,39,49,0.8979591836734694,0.0,0.8979591836734694,35,1,0.9183673469387755,0.9591836734693877,ok,0.90 0.90 0.90,crustacean,8,"American lobster, Northern lobster, Maine lobster, Homarus americanus","Dungeness crab, Cancer magister"
+ksub known K,5,40,48,0.9305555555555555,0.0,0.9305555555555555,39,1,0.9583333333333334,0.9583333333333334,ok,0.94 0.94 0.92,crustacean,8,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+ksub known K,5,41,46,0.9782608695652174,0.0,0.9782608695652174,39,4,0.9565217391304349,0.0,ok,0.98 0.98 0.98,crustacean,8,"crayfish, crawfish, crawdad, crawdaddy","American lobster, Northern lobster, Maine lobster, Homarus americanus"
+ksub known K,5,42,48,1.0,0.0,1.0,36,4,1.0,1.0,ok,1.00 1.00 1.00,crustacean,8,hermit crab,"rock crab, Cancer irroratus"
+ksub known K,6,49,50,0.9533333333333333,0.0,0.9533333333333333,-1,0,0.94,0.94,ok,0.98 0.96 0.92,carnivore,8,Shih-Tzu,
+ksub known K,6,50,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,carnivore,8,Italian greyhound,
+ksub known K,6,51,50,1.0,0.0,1.0,52,2,0.98,0.98,ok,1.00 1.00 1.00,carnivore,8,"otterhound, otter hound",Bedlington terrier
+ksub known K,6,52,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.98,0.98,ok,0.94 0.98 1.00,carnivore,8,Bedlington terrier,
+ksub known K,6,53,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"Boston bull, Boston terrier",
+ksub known K,6,54,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.98,0.98,ok,0.96 0.98 0.98,carnivore,8,flat-coated retriever,
+ksub known K,6,55,50,1.0,0.0,1.0,50,1,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,basenji,Italian greyhound
+ksub known K,6,72,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,carnivore,8,"black-footed ferret, ferret, Mustela nigripes",
+ksub known K,7,56,50,1.0,0.0,1.0,60,1,1.0,1.0,ok,1.00 1.00 1.00,insect,8,"long-horned beetle, longicorn, longicorn beetle",leafhopper
+ksub known K,7,57,50,0.98,0.0,0.98,-1,0,1.0,1.0,ok,0.98 0.98 0.98,insect,8,dung beetle,
+ksub known K,7,58,50,0.9666666666666667,0.0,0.9666666666666667,61,4,0.96,0.96,ok,0.98 0.96 0.96,insect,8,fly,"lacewing, lacewing fly"
+ksub known K,7,59,50,0.96,0.0,0.96,61,1,0.96,0.96,ok,0.96 0.96 0.96,insect,8,"grasshopper, hopper","lacewing, lacewing fly"
+ksub known K,7,60,49,0.9591836734693877,0.0,0.9591836734693877,61,2,0.9795918367346937,0.9795918367346937,ok,0.96 0.96 0.96,insect,8,leafhopper,"lacewing, lacewing fly"
+ksub known K,7,61,50,0.86,0.0,0.86,58,1,0.88,0.88,ok,0.86 0.86 0.86,insect,8,"lacewing, lacewing fly",fly
+ksub known K,7,62,50,0.86,0.0,0.86,-1,0,0.86,0.86,ok,0.86 0.86 0.86,insect,8,admiral,
+ksub known K,7,63,50,1.0,0.0,1.0,62,7,1.0,1.0,ok,1.00 1.00 1.00,insect,8,"sulphur butterfly, sulfur butterfly",admiral
+ksub known K,8,64,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,zebra,
+ksub known K,8,65,50,0.9733333333333333,0.0,0.9733333333333333,66,1,0.96,0.96,ok,0.96 0.96 1.00,"ungulate, hoofed mammal",8,"hog, pig, grunter, squealer, Sus scrofa",warthog
+ksub known K,8,66,50,0.98,0.0,0.98,70,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,warthog,gazelle
+ksub known K,8,67,50,1.0,0.0,1.0,65,1,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,"hippopotamus, hippo, river horse, Hippopotamus amphibius","hog, pig, grunter, squealer, Sus scrofa"
+ksub known K,8,68,50,1.0,0.0,1.0,64,1,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,ox,zebra
+ksub known K,8,69,50,0.98,0.0,0.98,-1,0,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,hartebeest,
+ksub known K,8,70,50,0.98,0.0,0.98,69,1,0.98,0.98,ok,0.98 0.98 0.98,"ungulate, hoofed mammal",8,gazelle,hartebeest
+ksub known K,8,71,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"ungulate, hoofed mammal",8,llama,
+ksub known K,9,73,50,0.98,0.0,0.98,75,3,0.98,0.98,ok,0.98 0.98 0.98,primate,8,"chimpanzee, chimp, Pan troglodytes","patas, hussar monkey, Erythrocebus patas"
+ksub known K,9,74,49,0.9795918367346937,0.0,0.9795918367346937,77,2,0.9591836734693877,0.9591836734693877,ok,0.98 0.98 0.98,primate,8,"siamang, Hylobates syndactylus, Symphalangus syndactylus","capuchin, ringtail, Cebus capucinus"
+ksub known K,9,75,49,0.7142857142857143,0.0,0.7142857142857143,-1,0,0.7142857142857143,0.7142857142857143,ok,0.73 0.71 0.69,primate,8,"patas, hussar monkey, Erythrocebus patas",
+ksub known K,9,76,49,1.0,0.0,1.0,75,8,1.0,1.0,ok,1.00 1.00 1.00,primate,8,baboon,"patas, hussar monkey, Erythrocebus patas"
+ksub known K,9,77,50,0.92,0.0,0.92,-1,0,0.88,0.88,ok,0.92 0.92 0.92,primate,8,"capuchin, ringtail, Cebus capucinus",
+ksub known K,9,78,49,1.0,0.0,1.0,75,1,1.0,1.0,ok,1.00 1.00 1.00,primate,8,"howler monkey, howler","patas, hussar monkey, Erythrocebus patas"
+ksub known K,9,79,47,0.9787234042553191,0.0,0.9787234042553191,75,1,0.9787234042553191,0.9787234042553191,ok,0.98 0.98 0.98,primate,8,"Madagascar cat, ring-tailed lemur, Lemur catta","patas, hussar monkey, Erythrocebus patas"
+ksub known K,9,80,50,0.96,0.0,0.96,79,1,0.94,0.94,ok,0.96 0.96 0.96,primate,8,"indri, indris, Indri indri, Indri brevicaudatus","Madagascar cat, ring-tailed lemur, Lemur catta"
+ksub known K,10,0,50,0.98,0.0,0.98,-1,0,0.98,0.9866666666666667,ok,0.98 0.98 0.98,bony fish,8,"tench, Tinca tinca",
+ksub known K,10,81,50,0.7733333333333334,0.0,0.7733333333333334,-1,0,0.8000000000000002,0.49333333333333335,ok,0.76 0.78 0.78,bony fish,8,eel,
+ksub known K,10,82,50,0.9866666666666667,0.0,0.9866666666666667,-1,0,0.98,0.64,ok,0.98 0.98 1.00,bony fish,8,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch",
+ksub known K,10,83,49,1.0,0.0,1.0,-1,0,1.0,0.6666666666666666,ok,1.00 1.00 1.00,bony fish,8,"rock beauty, Holocanthus tricolor",
+ksub known K,10,84,50,0.9933333333333333,0.0,0.9933333333333333,85,1,0.98,0.6266666666666666,ok,1.00 1.00 0.98,bony fish,8,sturgeon,"gar, garfish, garpike, billfish, Lepisosteus osseus"
+ksub known K,10,85,50,0.9866666666666667,0.0,0.9866666666666667,81,11,1.0,0.6,ok,0.98 1.00 0.98,bony fish,8,"gar, garfish, garpike, billfish, Lepisosteus osseus",eel
+ksub known K,10,86,50,1.0,0.0,1.0,87,1,1.0,1.0,ok,1.00 1.00 1.00,bony fish,8,lionfish,"puffer, pufferfish, blowfish, globefish"
+ksub known K,10,87,50,0.98,0.0,0.98,81,1,0.98,0.6533333333333333,ok,0.98 0.98 0.98,bony fish,8,"puffer, pufferfish, blowfish, globefish",eel
+ksub known K,11,94,50,1.0,0.0,1.0,128,1,1.0,1.0,ok,1.00 1.00 1.00,barrier,8,"bannister, banister, balustrade, balusters, handrail","dam, dike, dyke"
+ksub known K,11,106,49,0.9863945578231292,0.0,0.9863945578231292,128,1,0.9795918367346937,0.9795918367346937,ok,1.00 0.98 0.98,barrier,8,"breakwater, groin, groyne, mole, bulwark, seawall, jetty","dam, dike, dyke"
+ksub known K,11,112,50,0.98,0.0,0.98,212,3,1.0,0.9866666666666667,ok,0.98 0.98 0.98,barrier,8,chainlink fence,"worm fence, snake fence, snake-rail fence, Virginia fence"
+ksub known K,11,128,50,0.9466666666666667,0.0,0.9466666666666667,-1,0,0.94,0.94,ok,0.94 0.96 0.94,barrier,8,"dam, dike, dyke",
+ksub known K,11,174,49,1.0,0.0,1.0,212,8,1.0,0.9931972789115647,ok,1.00 1.00 1.00,barrier,8,"picket fence, paling","worm fence, snake fence, snake-rail fence, Virginia fence"
+ksub known K,11,192,50,0.9466666666666667,0.0,0.9466666666666667,128,1,0.94,0.9266666666666666,ok,0.96 0.94 0.94,barrier,8,stone wall,"dam, dike, dyke"
+ksub known K,11,201,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,0.8533333333333334,ok,1.00 0.98 1.00,barrier,8,turnstile,
+ksub known K,11,212,50,0.7866666666666667,0.0,0.7866666666666667,-1,0,0.8000000000000002,0.7200000000000001,ok,0.78 0.78 0.80,barrier,8,"worm fence, snake fence, snake-rail fence, Virginia fence",
+ksub known K,12,98,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.98,0.9733333333333333,ok,0.98 0.98 0.96,"building, edifice",8,"beacon, lighthouse, beacon light, pharos",
+ksub known K,12,104,50,0.9733333333333333,0.0,0.9733333333333333,98,1,0.96,0.8266666666666667,ok,0.96 0.98 0.98,"building, edifice",8,"bookshop, bookstore, bookstall","beacon, lighthouse, beacon light, pharos"
+ksub known K,12,107,50,0.98,0.0,0.98,144,5,0.98,0.98,ok,0.98 0.98 0.98,"building, edifice",8,"butcher shop, meat market","grocery store, grocery, food market, market"
+ksub known K,12,110,50,0.9866666666666667,1.0,0.9866666666666667,170,42,0.94,0.9333333333333332,ok,1.00 0.98 0.98,"building, edifice",8,castle,palace
+ksub known K,12,144,50,0.86,0.0,0.86,104,2,0.9,0.2866666666666667,ok,0.88 0.86 0.84,"building, edifice",8,"grocery store, grocery, food market, market","bookshop, bookstore, bookstall"
+ksub known K,12,165,50,0.64,0.0,0.64,170,4,0.6,0.8666666666666667,ok,0.54 0.88 0.50,"building, edifice",8,mosque,palace
+ksub known K,12,170,49,0.06802721088435375,1.0,0.8435374149659864,110,50,0.0,0.2585034013605442,shared,0.06 0.06 0.08,"building, edifice",8,palace,castle
+ksub known K,12,197,50,1.0,0.0,1.0,144,1,1.0,0.98,ok,1.00 1.00 1.00,"building, edifice",8,toyshop,"grocery store, grocery, food market, market"
+ksub known K,13,109,50,1.0,0.0,1.0,-1,0,0.92,0.92,ok,1.00 1.00 1.00,electronic equipment,8,cassette player,
+ksub known K,13,120,50,0.8533333333333334,0.0,0.8533333333333334,162,1,0.82,0.82,ok,0.86 0.86 0.84,electronic equipment,8,"computer keyboard, keypad",modem
+ksub known K,13,129,49,0.9795918367346937,0.0,0.9795918367346937,172,2,1.0,1.0,ok,0.98 0.98 0.98,electronic equipment,8,"dial telephone, dial phone","pay-phone, pay-station"
+ksub known K,13,158,50,0.9933333333333333,0.0,0.9933333333333333,163,2,1.0,1.0,ok,1.00 0.98 1.00,electronic equipment,8,"microphone, mike",monitor
+ksub known K,13,162,50,0.92,0.0,0.92,129,1,0.94,0.94,ok,0.92 0.92 0.92,electronic equipment,8,modem,"dial telephone, dial phone"
+ksub known K,13,163,50,0.94,0.0,0.94,120,7,0.94,0.94,ok,0.94 0.96 0.92,electronic equipment,8,monitor,"computer keyboard, keypad"
+ksub known K,13,172,50,0.96,0.0,0.96,-1,0,1.0,1.0,ok,0.96 0.96 0.96,electronic equipment,8,"pay-phone, pay-station",
+ksub known K,13,176,50,0.96,0.0,0.96,162,1,0.96,0.96,ok,0.96 0.96 0.96,electronic equipment,8,printer,modem
+ksub known K,14,113,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"footwear, legwear",8,Christmas stocking,
+ksub known K,14,115,50,0.5866666666666666,0.0,0.5866666666666666,181,1,0.6,0.6,ok,0.58 0.58 0.60,"footwear, legwear",8,"clog, geta, patten, sabot",sandal
+ksub known K,14,123,50,0.9266666666666667,0.0,0.9266666666666667,115,1,0.88,0.88,ok,0.90 0.90 0.98,"footwear, legwear",8,cowboy boot,"clog, geta, patten, sabot"
+ksub known K,14,149,50,0.9733333333333333,0.0,0.9733333333333333,155,1,0.98,0.98,ok,0.98 0.96 0.98,"footwear, legwear",8,knee pad,maillot
+ksub known K,14,153,50,0.9933333333333333,0.0,0.9933333333333333,115,3,0.98,0.98,ok,1.00 1.00 0.98,"footwear, legwear",8,Loafer,"clog, geta, patten, sabot"
+ksub known K,14,155,50,0.98,0.0,0.98,123,5,1.0,1.0,ok,0.98 0.98 0.98,"footwear, legwear",8,maillot,cowboy boot
+ksub known K,14,180,49,0.9319727891156463,0.0,0.9319727891156463,181,1,0.9387755102040817,0.9387755102040817,ok,0.94 0.92 0.94,"footwear, legwear",8,running shoe,sandal
+ksub known K,14,181,50,0.9,0.0,0.9,115,16,0.92,0.92,ok,0.90 0.90 0.90,"footwear, legwear",8,sandal,"clog, geta, patten, sabot"
+ksub known K,15,88,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,garment,8,"academic gown, academic robe, judge's robe",
+ksub known K,15,92,50,0.9933333333333333,0.0,0.9933333333333333,160,2,1.0,1.0,ok,0.98 1.00 1.00,garment,8,apron,"miniskirt, mini"
+ksub known K,15,140,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,garment,8,fur coat,
+ksub known K,15,148,49,0.7414965986394558,0.0,0.7414965986394558,193,1,0.7755102040816326,0.7755102040816326,ok,0.76 0.73 0.73,garment,8,"jean, blue jean, denim","swimming trunks, bathing trunks"
+ksub known K,15,160,50,0.9466666666666667,0.0,0.9466666666666667,148,10,0.92,0.92,ok,0.94 0.94 0.96,garment,8,"miniskirt, mini","jean, blue jean, denim"
+ksub known K,15,182,50,0.94,0.0,0.94,92,1,0.96,0.96,ok,0.94 0.94 0.94,garment,8,sarong,apron
+ksub known K,15,193,50,0.96,0.0,0.96,160,1,0.98,0.98,ok,0.96 0.96 0.96,garment,8,"swimming trunks, bathing trunks","miniskirt, mini"
+ksub known K,15,204,50,0.9866666666666667,0.0,0.9866666666666667,148,1,1.0,1.0,ok,1.00 0.98 0.98,garment,8,vestment,"jean, blue jean, denim"
+ksub known K,16,96,50,0.98,0.0,0.98,187,2,1.0,1.0,ok,1.00 0.96 0.98,"headdress, headgear",8,"bathing cap, swimming cap",shower cap
+ksub known K,16,99,50,1.0,1.0,1.0,173,46,1.0,1.0,ok,1.00 1.00 1.00,"headdress, headgear",8,"bearskin, busby, shako",pickelhaube
+ksub known K,16,103,50,0.9733333333333333,0.0,0.9733333333333333,145,3,0.96,0.96,ok,0.96 0.98 0.98,"headdress, headgear",8,"bonnet, poke bonnet",hair slide
+ksub known K,16,124,50,0.9666666666666667,0.0,0.9666666666666667,103,1,0.98,0.9533333333333333,ok,0.96 1.00 0.94,"headdress, headgear",8,"cowboy hat, ten-gallon hat","bonnet, poke bonnet"
+ksub known K,16,125,50,1.0,0.0,1.0,103,1,0.96,0.9466666666666667,ok,1.00 1.00 1.00,"headdress, headgear",8,crash helmet,"bonnet, poke bonnet"
+ksub known K,16,145,50,0.9333333333333332,0.0,0.9333333333333332,124,1,0.92,0.8933333333333334,ok,0.92 0.92 0.96,"headdress, headgear",8,hair slide,"cowboy hat, ten-gallon hat"
+ksub known K,16,173,49,0.06122448979591836,1.0,0.9387755102040817,99,50,0.06122448979591836,0.06122448979591836,shared,0.06 0.06 0.06,"headdress, headgear",8,pickelhaube,"bearskin, busby, shako"
+ksub known K,16,187,49,0.9183673469387755,0.0,0.9183673469387755,-1,0,0.9387755102040817,0.9387755102040817,ok,0.90 0.92 0.94,"headdress, headgear",8,shower cap,
+ksub known K,17,126,50,0.9666666666666667,0.0,0.9666666666666667,132,1,0.98,0.98,ok,0.96 0.98 0.96,"home appliance, household appliance",8,Crock Pot,"dishwasher, dish washer, dishwashing machine"
+ksub known K,17,132,50,0.6,0.0,0.6,159,1,0.58,0.58,ok,0.62 0.60 0.58,"home appliance, household appliance",8,"dishwasher, dish washer, dishwashing machine","microwave, microwave oven"
+ksub known K,17,135,47,0.9787234042553191,0.0,0.9787234042553191,126,1,1.0,0.8723404255319149,ok,0.98 0.98 0.98,"home appliance, household appliance",8,espresso maker,Crock Pot
+ksub known K,17,159,49,0.9251700680272109,0.0,0.9251700680272109,132,15,0.9183673469387755,0.7278911564625851,ok,0.94 0.90 0.94,"home appliance, household appliance",8,"microwave, microwave oven","dishwasher, dish washer, dishwashing machine"
+ksub known K,17,189,50,0.9533333333333333,0.0,0.9533333333333333,132,2,0.94,0.94,ok,0.94 0.96 0.96,"home appliance, household appliance",8,space heater,"dishwasher, dish washer, dishwashing machine"
+ksub known K,17,195,50,0.9533333333333333,0.0,0.9533333333333333,135,1,0.94,0.94,ok,0.94 0.96 0.96,"home appliance, household appliance",8,toaster,espresso maker
+ksub known K,17,203,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,1.0,ok,0.98 1.00 1.00,"home appliance, household appliance",8,"vacuum, vacuum cleaner",
+ksub known K,17,207,50,0.94,0.0,0.94,159,1,0.98,0.9666666666666667,ok,0.94 0.96 0.92,"home appliance, household appliance",8,"washer, automatic washer, washing machine","microwave, microwave oven"
+ksub known K,18,108,50,0.7533333333333333,0.0,0.7533333333333333,-1,0,0.66,0.66,ok,0.74 0.78 0.74,kitchen utensil,8,"caldron, cauldron",
+ksub known K,18,114,50,0.9133333333333334,0.0,0.9133333333333334,-1,0,0.92,0.8533333333333334,ok,0.88 0.92 0.94,kitchen utensil,8,"cleaver, meat cleaver, chopper",
+ksub known K,18,116,50,0.8533333333333334,0.0,0.8533333333333334,-1,0,0.86,0.8466666666666667,ok,0.84 0.86 0.86,kitchen utensil,8,cocktail shaker,
+ksub known K,18,118,48,1.0,0.0,1.0,116,7,1.0,0.6805555555555557,ok,1.00 1.00 1.00,kitchen utensil,8,coffeepot,cocktail shaker
+ksub known K,18,139,49,0.9115646258503401,0.0,0.9115646258503401,108,13,0.9387755102040817,0.6802721088435374,ok,0.90 0.94 0.90,kitchen utensil,8,"frying pan, frypan, skillet","caldron, cauldron"
+ksub known K,18,157,50,0.92,0.0,0.92,139,1,0.94,0.94,ok,0.92 0.92 0.92,kitchen utensil,8,measuring cup,"frying pan, frypan, skillet"
+ksub known K,18,190,50,0.7799999999999999,0.0,0.7799999999999999,139,3,0.7600000000000001,0.7600000000000001,ok,0.78 0.78 0.78,kitchen utensil,8,spatula,"frying pan, frypan, skillet"
+ksub known K,18,199,50,0.8866666666666667,0.0,0.8866666666666667,114,1,0.92,0.9066666666666667,ok,0.86 0.88 0.92,kitchen utensil,8,tray,"cleaver, meat cleaver, chopper"
+ksub known K,19,91,49,0.5510204081632653,0.3333333333333333,0.7619047619047619,206,24,0.8775510204081632,0.8775510204081632,ok,0.76 0.16 0.73,"measuring instrument, measuring system, measuring device",8,analog clock,wall clock
+ksub known K,19,95,50,0.94,0.0,0.94,131,1,0.94,0.94,ok,0.94 0.94 0.94,"measuring instrument, measuring system, measuring device",8,barometer,digital watch
+ksub known K,19,130,49,0.9387755102040817,0.0,0.9387755102040817,131,2,0.8979591836734694,0.8979591836734694,ok,0.94 0.94 0.94,"measuring instrument, measuring system, measuring device",8,digital clock,digital watch
+ksub known K,19,131,48,0.9166666666666666,0.0,0.9166666666666666,130,3,0.9375,0.9375,ok,0.90 0.94 0.92,"measuring instrument, measuring system, measuring device",8,digital watch,digital clock
+ksub known K,19,147,50,1.0,0.0,1.0,131,1,1.0,1.0,ok,1.00 1.00 1.00,"measuring instrument, measuring system, measuring device",8,hourglass,digital watch
+ksub known K,19,154,50,1.0,0.0,1.0,95,1,0.96,0.96,ok,1.00 1.00 1.00,"measuring instrument, measuring system, measuring device",8,magnetic compass,barometer
+ksub known K,19,171,50,1.0,0.0,1.0,-1,0,0.9,0.9,ok,1.00 1.00 1.00,"measuring instrument, measuring system, measuring device",8,parking meter,
+ksub known K,19,206,50,0.6133333333333334,0.3333333333333333,0.6133333333333334,91,11,0.28,0.28,fixed,0.52 0.80 0.52,"measuring instrument, measuring system, measuring device",8,wall clock,analog clock
+ksub known K,20,97,50,0.7533333333333333,0.0,0.7533333333333333,122,18,0.7399999999999999,0.7399999999999999,ok,0.76 0.76 0.74,"motor vehicle, automotive vehicle",8,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",convertible
+ksub known K,20,122,50,0.6266666666666666,0.0,0.6266666666666666,175,16,0.62,0.41333333333333333,ok,0.62 0.62 0.64,"motor vehicle, automotive vehicle",8,convertible,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+ksub known K,20,141,50,0.98,0.0,0.98,198,3,0.98,0.98,ok,0.98 0.98 0.98,"motor vehicle, automotive vehicle",8,"garbage truck, dustcart","trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi"
+ksub known K,20,151,50,0.9133333333333334,0.0,0.9133333333333334,122,1,0.96,0.9533333333333333,ok,0.90 0.92 0.92,"motor vehicle, automotive vehicle",8,"limousine, limo",convertible
+ksub known K,20,164,50,0.9866666666666667,0.0,0.9866666666666667,-1,0,0.9266666666666666,0.9666666666666667,ok,1.00 0.98 0.98,"motor vehicle, automotive vehicle",8,moped,
+ksub known K,20,175,49,0.6122448979591837,0.0,0.6122448979591837,141,1,0.6122448979591837,0.6258503401360543,ok,0.61 0.61 0.61,"motor vehicle, automotive vehicle",8,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria","garbage truck, dustcart"
+ksub known K,20,183,50,1.0,0.0,1.0,175,1,1.0,1.0,ok,1.00 1.00 1.00,"motor vehicle, automotive vehicle",8,school bus,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria"
+ksub known K,20,198,50,0.94,0.0,0.94,-1,0,0.92,0.92,ok,0.94 0.94 0.94,"motor vehicle, automotive vehicle",8,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi",
+ksub known K,21,89,47,0.851063829787234,0.0,0.851063829787234,134,2,0.8085106382978723,0.8085106382978723,ok,0.85 0.85 0.85,"musical instrument, instrument",8,acoustic guitar,electric guitar
+ksub known K,21,134,49,0.945578231292517,0.0,0.945578231292517,89,6,0.9387755102040817,0.9387755102040817,ok,0.96 0.94 0.94,"musical instrument, instrument",8,electric guitar,acoustic guitar
+ksub known K,21,138,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"French horn, horn",
+ksub known K,21,143,47,0.8226950354609929,0.0,0.8226950354609929,202,3,0.8723404255319149,0.8723404255319149,ok,0.81 0.83 0.83,"musical instrument, instrument",8,"grand piano, grand","upright, upright piano"
+ksub known K,21,156,49,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,maraca,
+ksub known K,21,168,50,1.0,0.0,1.0,202,1,1.0,1.0,ok,1.00 1.00 1.00,"musical instrument, instrument",8,"organ, pipe organ","upright, upright piano"
+ksub known K,21,202,50,0.9,0.0,0.9,143,8,0.9,0.9,ok,0.90 0.90 0.90,"musical instrument, instrument",8,"upright, upright piano","grand piano, grand"
+ksub known K,21,205,50,0.9733333333333333,0.0,0.9733333333333333,89,1,0.96,0.96,ok,0.98 0.96 0.98,"musical instrument, instrument",8,"violin, fiddle",acoustic guitar
+ksub known K,22,101,50,0.98,0.0,0.98,-1,0,1.0,1.0,ok,0.98 0.98 0.98,neckwear,8,bib,
+ksub known K,22,102,50,0.94,0.0,0.94,-1,0,0.94,0.94,ok,0.94 0.94 0.94,neckwear,8,"bolo tie, bolo, bola tie, bola",
+ksub known K,22,105,50,0.9266666666666667,0.0,0.9266666666666667,210,13,0.96,0.9199999999999999,ok,0.92 0.94 0.92,neckwear,8,"bow tie, bow-tie, bowtie",Windsor tie
+ksub known K,22,136,50,0.96,0.0,0.96,191,1,0.98,0.98,ok,0.96 0.98 0.94,neckwear,8,"feather boa, boa",stole
+ksub known K,22,166,50,0.9333333333333332,0.0,0.9333333333333332,-1,0,0.96,0.9466666666666667,ok,0.92 0.94 0.94,neckwear,8,neck brace,
+ksub known K,22,167,50,1.0,0.0,1.0,102,2,1.0,1.0,ok,1.00 1.00 1.00,neckwear,8,necklace,"bolo tie, bolo, bola tie, bola"
+ksub known K,22,191,50,0.98,0.0,0.98,166,4,0.98,0.98,ok,0.98 0.98 0.98,neckwear,8,stole,neck brace
+ksub known K,22,210,50,0.7066666666666667,0.0,0.7066666666666667,105,4,0.6999999999999998,0.6933333333333334,ok,0.74 0.66 0.72,neckwear,8,Windsor tie,"bow tie, bow-tie, bowtie"
+ksub known K,23,93,48,0.763888888888889,0.0,0.763888888888889,146,17,0.9375,0.9166666666666666,ok,0.77 0.75 0.77,sports equipment,8,"balance beam, beam","horizontal bar, high bar"
+ksub known K,23,127,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,croquet ball,
+ksub known K,23,133,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,dumbbell,
+ksub known K,23,146,50,0.6666666666666666,0.0,0.6666666666666666,93,11,0.56,0.56,ok,0.66 0.68 0.66,sports equipment,8,"horizontal bar, high bar","balance beam, beam"
+ksub known K,23,178,50,1.0,0.0,1.0,194,10,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,"racket, racquet",tennis ball
+ksub known K,23,179,50,1.0,0.0,1.0,-1,0,0.7600000000000001,0.7600000000000001,ok,1.00 1.00 1.00,sports equipment,8,rugby ball,
+ksub known K,23,188,50,1.0,0.0,1.0,-1,0,1.0,1.0,ok,1.00 1.00 1.00,sports equipment,8,ski,
+ksub known K,23,194,50,0.7866666666666667,0.0,0.7866666666666667,-1,0,0.8000000000000002,0.8000000000000002,ok,0.80 0.78 0.78,sports equipment,8,tennis ball,
+ksub known K,24,100,50,0.94,0.0,0.94,142,3,0.94,0.94,ok,0.94 0.94 0.94,tableware,8,beer glass,goblet
+ksub known K,24,117,50,0.9066666666666667,0.0,0.9066666666666667,209,2,0.9133333333333334,0.94,ok,0.92 0.90 0.90,tableware,8,coffee mug,water jug
+ksub known K,24,142,50,0.8933333333333334,0.0,0.8933333333333334,100,3,0.82,0.82,ok,0.90 0.88 0.90,tableware,8,goblet,beer glass
+ksub known K,24,161,50,0.9466666666666667,0.0,0.9466666666666667,215,1,0.9,0.88,ok,0.94 0.96 0.94,tableware,8,mixing bowl,plate
+ksub known K,24,208,50,0.6733333333333333,0.0,0.6733333333333333,209,6,0.62,0.94,ok,0.68 0.68 0.66,tableware,8,water bottle,water jug
+ksub known K,24,209,50,0.8133333333333334,0.0,0.8133333333333334,208,14,0.7733333333333334,0.0,ok,0.80 0.80 0.84,tableware,8,water jug,water bottle
+ksub known K,24,211,50,0.98,0.0,0.98,142,1,0.96,0.98,ok,0.98 0.98 0.98,tableware,8,wine bottle,goblet
+ksub known K,24,215,50,0.9866666666666667,0.0,0.9866666666666667,161,2,0.96,1.0,ok,0.98 0.98 1.00,tableware,8,plate,mixing bowl
+ksub known K,25,119,49,0.5850340136054422,0.6666666666666666,0.6666666666666666,185,2,0.42857142857142855,0.32653061224489793,fixed,0.90 0.43 0.43,tool,8,combination lock,screwdriver
+ksub known K,25,137,50,0.98,0.0,0.98,177,2,1.0,1.0,ok,0.98 0.98 0.98,tool,8,fountain pen,"quill, quill pen"
+ksub known K,25,169,50,0.7933333333333333,0.6666666666666666,0.7933333333333333,119,3,0.98,0.9733333333333333,ok,0.98 0.70 0.70,tool,8,padlock,combination lock
+ksub known K,25,177,50,0.9733333333333333,0.0,0.9733333333333333,-1,0,0.96,0.96,ok,0.96 0.98 0.98,tool,8,"quill, quill pen",
+ksub known K,25,184,50,0.9933333333333333,0.0,0.9933333333333333,185,1,1.0,0.9,ok,1.00 1.00 0.98,tool,8,screw,screwdriver
+ksub known K,25,185,49,0.945578231292517,0.0,0.945578231292517,119,2,0.8979591836734694,0.8503401360544217,ok,0.94 0.94 0.96,tool,8,screwdriver,combination lock
+ksub known K,25,186,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,0.98,0.98,ok,1.00 1.00 0.98,tool,8,shovel,
+ksub known K,25,196,50,1.0,0.0,1.0,-1,0,1.0,0.88,ok,1.00 1.00 1.00,tool,8,torch,
+ksub known K,26,90,50,0.98,0.0,0.98,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.98,"vessel, watercraft",8,"aircraft carrier, carrier, flattop, attack aircraft carrier",
+ksub known K,26,111,50,0.2733333333333334,1.0,0.6933333333333334,200,38,0.22,0.14,shared,0.26 0.28 0.28,"vessel, watercraft",8,catamaran,trimaran
+ksub known K,26,121,50,1.0,0.0,1.0,152,1,1.0,1.0,ok,1.00 1.00 1.00,"vessel, watercraft",8,"container ship, containership, container vessel","liner, ocean liner"
+ksub known K,26,150,50,1.0,0.0,1.0,111,3,0.98,0.5933333333333334,ok,1.00 1.00 1.00,"vessel, watercraft",8,lifeboat,catamaran
+ksub known K,26,152,49,0.9727891156462585,0.0,0.9727891156462585,90,1,0.9795918367346937,0.6530612244897959,ok,0.98 0.96 0.98,"vessel, watercraft",8,"liner, ocean liner","aircraft carrier, carrier, flattop, attack aircraft carrier"
+ksub known K,26,200,49,0.7891156462585034,1.0,0.7891156462585034,111,34,0.7755102040816326,0.8503401360544217,ok,0.78 0.78 0.82,"vessel, watercraft",8,trimaran,catamaran
+ksub known K,26,213,50,0.98,0.0,0.98,-1,0,0.98,0.6533333333333333,ok,0.98 0.98 0.98,"vessel, watercraft",8,wreck,
+ksub known K,26,214,50,0.7133333333333333,0.0,0.7133333333333333,-1,0,0.6999999999999998,0.4666666666666666,ok,0.72 0.72 0.70,"vessel, watercraft",8,yawl,
+ksub known K,27,216,50,1.0,0.0,1.0,219,2,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hot pot, hotpot",mashed potato
+ksub known K,27,217,50,0.98,0.0,0.98,232,1,0.98,0.98,ok,0.98 0.98 0.98,dish,8,cheeseburger,"meat loaf, meatloaf"
+ksub known K,27,218,50,1.0,0.0,1.0,217,1,1.0,1.0,ok,1.00 1.00 1.00,dish,8,"hotdog, hot dog, red hot",cheeseburger
+ksub known K,27,219,48,0.875,0.0,0.875,232,8,0.9166666666666666,0.9166666666666666,ok,0.85 0.92 0.85,dish,8,mashed potato,"meat loaf, meatloaf"
+ksub known K,27,232,50,0.7933333333333333,0.0,0.7933333333333333,219,3,0.8000000000000002,0.8000000000000002,ok,0.82 0.78 0.78,dish,8,"meat loaf, meatloaf",mashed potato
+ksub known K,27,233,50,0.9666666666666667,0.0,0.9666666666666667,-1,0,0.98,0.98,ok,0.96 0.96 0.98,dish,8,"pizza, pizza pie",
+ksub known K,27,234,50,0.9933333333333333,0.0,0.9933333333333333,219,2,1.0,1.0,ok,1.00 0.98 1.00,dish,8,potpie,mashed potato
+ksub known K,27,235,50,0.9933333333333333,0.0,0.9933333333333333,233,1,0.98,0.98,ok,1.00 1.00 0.98,dish,8,burrito,"pizza, pizza pie"
+ksub known K,28,220,50,0.96,0.0,0.96,221,1,0.9866666666666667,0.2333333333333333,ok,0.96 0.94 0.98,"vegetable, veggie, veg",8,cauliflower,"zucchini, courgette"
+ksub known K,28,221,50,0.62,0.3333333333333333,0.7600000000000001,225,9,0.58,0.82,ok,0.78 0.80 0.28,"vegetable, veggie, veg",8,"zucchini, courgette","cucumber, cuke"
+ksub known K,28,222,50,0.88,0.0,0.88,221,1,0.84,0.18000000000000002,ok,0.92 0.90 0.82,"vegetable, veggie, veg",8,spaghetti squash,"zucchini, courgette"
+ksub known K,28,223,50,0.9066666666666667,0.0,0.9066666666666667,222,1,0.8933333333333334,0.12666666666666668,ok,0.92 0.92 0.88,"vegetable, veggie, veg",8,acorn squash,spaghetti squash
+ksub known K,28,224,50,0.9266666666666666,0.0,0.9266666666666666,-1,0,0.94,0.18666666666666668,ok,0.90 0.94 0.94,"vegetable, veggie, veg",8,butternut squash,
+ksub known K,28,225,49,0.8231292517006802,0.3333333333333333,0.8231292517006802,221,9,0.8299319727891157,0.1292517006802721,ok,0.82 0.80 0.86,"vegetable, veggie, veg",8,"cucumber, cuke","zucchini, courgette"
+ksub known K,28,226,49,0.6326530612244898,0.0,0.6326530612244898,227,2,0.6122448979591837,0.16326530612244897,ok,0.63 0.63 0.63,"vegetable, veggie, veg",8,"artichoke, globe artichoke",cardoon
+ksub known K,28,227,50,0.96,0.0,0.96,226,17,0.9866666666666667,0.86,ok,0.96 0.96 0.96,"vegetable, veggie, veg",8,cardoon,"artichoke, globe artichoke"
+ksub known K,29,228,50,0.96,0.0,0.96,-1,0,0.92,0.98,ok,0.96 0.98 0.94,fruit,8,Granny Smith,
+ksub known K,29,229,50,0.84,0.0,0.84,-1,0,0.7399999999999999,0.92,ok,0.82 0.94 0.76,fruit,8,strawberry,
+ksub known K,29,230,50,0.9666666666666667,0.0,0.9666666666666667,-1,0,0.96,0.98,ok,0.94 0.98 0.98,fruit,8,"pineapple, ananas",
+ksub known K,29,231,50,1.0,0.0,1.0,230,1,0.98,1.0,ok,1.00 1.00 1.00,fruit,8,"jackfruit, jak, jack","pineapple, ananas"
+ksub known K,29,236,47,0.3829787234042554,1.0,0.6170212765957447,239,28,0.851063829787234,0.9574468085106383,run only,0.36 0.43 0.36,fruit,8,corn,"ear, spike, capitulum"
+ksub known K,29,237,50,0.9933333333333333,0.0,0.9933333333333333,-1,0,1.0,1.0,ok,1.00 1.00 0.98,fruit,8,acorn,
+ksub known K,29,238,50,0.8666666666666667,0.0,0.8666666666666667,-1,0,0.84,1.0,ok,0.80 1.00 0.80,fruit,8,"buckeye, horse chestnut, conker",
+ksub known K,29,239,32,0.8229166666666666,1.0,0.8229166666666666,236,30,0.09375,0.0,fixed,0.88 0.72 0.88,fruit,8,"ear, spike, capitulum",corn

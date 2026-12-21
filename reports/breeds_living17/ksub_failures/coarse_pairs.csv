@@ -1,0 +1,120 @@
+run,true,pred,rate,rate_ref,true_name,pred_name
+DINOv3-L known K,9,10,0.021052631578947368,0.021052631578947368,wolf,fox
+DINOv3-L known K,10,9,0.01694915254237288,0.01694915254237288,fox,wolf
+DINOv3-L known K,3,1,0.01015228426395939,0.01015228426395939,"snake, serpent, ophidian",turtle
+DINOv3-L known K,15,16,0.01,0.01,ape,monkey
+DINOv3-L known K,10,12,0.005649717514124294,0.005649717514124294,fox,bear
+DINOv3-L known K,9,12,0.005263157894736842,0.005263157894736842,wolf,bear
+DINOv3-L known K,16,2,0.005208333333333333,0.005208333333333333,monkey,lizard
+DINOv3-L known K,16,15,0.005208333333333333,0.005208333333333333,monkey,ape
+DINOv3-L known K,0,2,0.005128205128205128,0.005128205128205128,salamander,lizard
+DINOv3-L known K,0,14,0.005128205128205128,0.005128205128205128,salamander,butterfly
+DINOv3-L known K,7,2,0.00510204081632653,0.00510204081632653,crab,lizard
+DINOv3-L known K,1,3,0.005076142131979695,0.005076142131979695,turtle,"snake, serpent, ophidian"
+DINOv3-L known K,1,13,0.005076142131979695,0.005076142131979695,turtle,beetle
+DINOv3-L known K,12,1,0.005025125628140704,0.005025125628140704,bear,turtle
+DINOv3-L known K,2,0,0.005,0.005,lizard,salamander
+DINOv3-L known K,2,3,0.005,0.005,lizard,"snake, serpent, ophidian"
+DINOv3-L known K,5,10,0.005,0.005,grouse,fox
+DINOv3-L known K,8,11,0.005,0.005,"dog, domestic dog, Canis familiaris","domestic cat, house cat, Felis domesticus, Felis catus"
+DINOv3-L known K,15,12,0.005,0.005,ape,bear
+DINOv3-L unknown K,9,10,0.021052631578947368,0.021052631578947368,wolf,fox
+DINOv3-L unknown K,10,9,0.01694915254237288,0.01694915254237288,fox,wolf
+DINOv3-L unknown K,3,1,0.01015228426395939,0.01015228426395939,"snake, serpent, ophidian",turtle
+DINOv3-L unknown K,15,16,0.01,0.01,ape,monkey
+DINOv3-L unknown K,10,12,0.005649717514124294,0.005649717514124294,fox,bear
+DINOv3-L unknown K,9,12,0.005263157894736842,0.005263157894736842,wolf,bear
+DINOv3-L unknown K,16,2,0.005208333333333333,0.005208333333333333,monkey,lizard
+DINOv3-L unknown K,16,15,0.005208333333333333,0.005208333333333333,monkey,ape
+DINOv3-L unknown K,0,2,0.005128205128205128,0.005128205128205128,salamander,lizard
+DINOv3-L unknown K,0,14,0.005128205128205128,0.005128205128205128,salamander,butterfly
+DINOv3-L unknown K,7,2,0.00510204081632653,0.00510204081632653,crab,lizard
+DINOv3-L unknown K,1,3,0.005076142131979695,0.005076142131979695,turtle,"snake, serpent, ophidian"
+DINOv3-L unknown K,1,13,0.005076142131979695,0.005076142131979695,turtle,beetle
+DINOv3-L unknown K,12,1,0.005025125628140704,0.005025125628140704,bear,turtle
+DINOv3-L unknown K,2,0,0.005,0.005,lizard,salamander
+DINOv3-L unknown K,2,3,0.005,0.005,lizard,"snake, serpent, ophidian"
+DINOv3-L unknown K,5,10,0.005,0.005,grouse,fox
+DINOv3-L unknown K,8,11,0.005,0.005,"dog, domestic dog, Canis familiaris","domestic cat, house cat, Felis domesticus, Felis catus"
+DINOv3-L unknown K,15,12,0.005,0.005,ape,bear
+ksub a1,10,9,0.022598870056497175,0.01694915254237288,fox,wolf
+ksub a1,9,10,0.021052631578947368,0.021052631578947368,wolf,fox
+ksub a1,15,16,0.018333333333333337,0.01,ape,monkey
+ksub a1,0,2,0.013675213675213675,0.005128205128205128,salamander,lizard
+ksub a1,12,10,0.011725293132328308,0.0,bear,fox
+ksub a1,8,9,0.011666666666666665,0.0,"dog, domestic dog, Canis familiaris",wolf
+ksub a1,16,15,0.008680555555555554,0.005208333333333333,monkey,ape
+ksub a1,2,3,0.006666666666666667,0.005,lizard,"snake, serpent, ophidian"
+ksub a1,16,2,0.005208333333333333,0.005208333333333333,monkey,lizard
+ksub a1,0,3,0.005128205128205128,0.0,salamander,"snake, serpent, ophidian"
+ksub a1,7,2,0.00510204081632653,0.00510204081632653,crab,lizard
+ksub a1,1,3,0.00338409475465313,0.005076142131979695,turtle,"snake, serpent, ophidian"
+ksub a1,3,2,0.00338409475465313,0.0,"snake, serpent, ophidian",lizard
+ksub a1,3,5,0.00338409475465313,0.0,"snake, serpent, ophidian",grouse
+ksub a1,12,5,0.0033500837520938024,0.0,bear,grouse
+ksub a1,12,16,0.0033500837520938024,0.0,bear,monkey
+ksub a1,2,0,0.0033333333333333335,0.005,lizard,salamander
+ksub a1,10,12,0.0018832391713747645,0.005649717514124294,fox,bear
+ksub a1,10,16,0.0018832391713747645,0.0,fox,monkey
+ksub a1,3,15,0.001692047377326565,0.0,"snake, serpent, ophidian",ape
+ksub a1,12,3,0.0016750418760469012,0.0,bear,"snake, serpent, ophidian"
+ksub a1,2,4,0.0016666666666666668,0.0,lizard,spider
+ksub a1,5,10,0.0016666666666666668,0.005,grouse,fox
+ksub a1,5,16,0.0016666666666666668,0.0,grouse,monkey
+ksub a1,8,5,0.0016666666666666668,0.0,"dog, domestic dog, Canis familiaris",grouse
+ksub a1,11,5,0.0016666666666666668,0.0,"domestic cat, house cat, Felis domesticus, Felis catus",grouse
+ksub a1,13,14,0.0016666666666666668,0.0,beetle,butterfly
+ksub a2f,15,16,0.03333333333333333,0.01,ape,monkey
+ksub a2f,9,10,0.024561403508771926,0.021052631578947368,wolf,fox
+ksub a2f,10,9,0.022598870056497175,0.01694915254237288,fox,wolf
+ksub a2f,12,10,0.015075376884422112,0.0,bear,fox
+ksub a2f,0,2,0.013675213675213675,0.005128205128205128,salamander,lizard
+ksub a2f,8,9,0.008333333333333333,0.0,"dog, domestic dog, Canis familiaris",wolf
+ksub a2f,12,16,0.006700167504187605,0.0,bear,monkey
+ksub a2f,2,3,0.006666666666666667,0.005,lizard,"snake, serpent, ophidian"
+ksub a2f,4,7,0.0055248618784530384,0.0,spider,crab
+ksub a2f,16,2,0.005208333333333333,0.005208333333333333,monkey,lizard
+ksub a2f,7,2,0.00510204081632653,0.00510204081632653,crab,lizard
+ksub a2f,2,0,0.005,0.005,lizard,salamander
+ksub a2f,5,16,0.005,0.0,grouse,monkey
+ksub a2f,8,5,0.005,0.0,"dog, domestic dog, Canis familiaris",grouse
+ksub a2f,9,12,0.0035087719298245615,0.005263157894736842,wolf,bear
+ksub a2f,3,5,0.00338409475465313,0.0,"snake, serpent, ophidian",grouse
+ksub a2f,12,5,0.0033500837520938024,0.0,bear,grouse
+ksub a2f,8,11,0.0033333333333333335,0.005,"dog, domestic dog, Canis familiaris","domestic cat, house cat, Felis domesticus, Felis catus"
+ksub a2f,13,14,0.0033333333333333335,0.0,beetle,butterfly
+ksub a2f,10,15,0.0018832391713747645,0.0,fox,ape
+ksub a2f,4,13,0.0018416206261510127,0.0,spider,beetle
+ksub a2f,9,11,0.0017543859649122807,0.0,wolf,"domestic cat, house cat, Felis domesticus, Felis catus"
+ksub a2f,16,15,0.001736111111111111,0.005208333333333333,monkey,ape
+ksub a2f,0,3,0.0017094017094017094,0.0,salamander,"snake, serpent, ophidian"
+ksub a2f,1,3,0.001692047377326565,0.005076142131979695,turtle,"snake, serpent, ophidian"
+ksub a2f,3,2,0.001692047377326565,0.0,"snake, serpent, ophidian",lizard
+ksub a2f,3,16,0.001692047377326565,0.0,"snake, serpent, ophidian",monkey
+ksub a2f,12,3,0.0016750418760469012,0.0,bear,"snake, serpent, ophidian"
+ksub a2f,8,16,0.0016666666666666668,0.0,"dog, domestic dog, Canis familiaris",monkey
+ksub a2f,11,3,0.0016666666666666668,0.0,"domestic cat, house cat, Felis domesticus, Felis catus","snake, serpent, ophidian"
+ksub a2f,11,8,0.0016666666666666668,0.0,"domestic cat, house cat, Felis domesticus, Felis catus","dog, domestic dog, Canis familiaris"
+ksub a2f,13,16,0.0016666666666666668,0.0,beetle,monkey
+ksub a2f,15,11,0.0016666666666666668,0.0,ape,"domestic cat, house cat, Felis domesticus, Felis catus"
+ksub known K,10,9,0.026365348399246705,0.01694915254237288,fox,wolf
+ksub known K,9,10,0.022807017543859647,0.021052631578947368,wolf,fox
+ksub known K,16,15,0.015625,0.005208333333333333,monkey,ape
+ksub known K,8,9,0.013333333333333334,0.0,"dog, domestic dog, Canis familiaris",wolf
+ksub known K,0,2,0.010256410256410256,0.005128205128205128,salamander,lizard
+ksub known K,12,10,0.010050251256281407,0.0,bear,fox
+ksub known K,2,3,0.008333333333333333,0.005,lizard,"snake, serpent, ophidian"
+ksub known K,15,16,0.008333333333333333,0.01,ape,monkey
+ksub known K,16,2,0.005208333333333333,0.005208333333333333,monkey,lizard
+ksub known K,7,2,0.00510204081632653,0.00510204081632653,crab,lizard
+ksub known K,3,2,0.005076142131979695,0.0,"snake, serpent, ophidian",lizard
+ksub known K,12,1,0.005025125628140704,0.005025125628140704,bear,turtle
+ksub known K,5,10,0.005,0.005,grouse,fox
+ksub known K,15,12,0.005,0.005,ape,bear
+ksub known K,3,15,0.00338409475465313,0.0,"snake, serpent, ophidian",ape
+ksub known K,11,10,0.0033333333333333335,0.0,"domestic cat, house cat, Felis domesticus, Felis catus",fox
+ksub known K,13,14,0.0033333333333333335,0.0,beetle,butterfly
+ksub known K,4,13,0.0018416206261510127,0.0,spider,beetle
+ksub known K,3,1,0.001692047377326565,0.01015228426395939,"snake, serpent, ophidian",turtle
+ksub known K,12,16,0.0016750418760469012,0.0,bear,monkey
+ksub known K,11,12,0.0016666666666666668,0.0,"domestic cat, house cat, Felis domesticus, Felis catus",bear
