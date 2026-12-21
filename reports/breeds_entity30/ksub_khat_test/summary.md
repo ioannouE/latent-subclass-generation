@@ -1,12 +1,12 @@
 # ksub (known-K subclass baseline): breeds_entity30, frozen dinov3_large, test
 
 **K unknown**: every run uses a label-free K-hat per coarse class, estimated per seed on the frozen train features (estimate_k {'criterion': 'stability', 'n_splits': 10}, k_max 60); trained with ceil(k_over x K-hat) prototypes (K train), final assignment with K-hat re-estimated on the trained train z (k_max 60; K); methods with `readout: frozen` keep the frozen-feature K-hat (k-means on the trained train z) (fine labels are otherwise used for evaluation only).
-Provenance: summary written at git `fb89c280c8138fc5fa7137e63a6b45e37e527d28-dirty` from `configs/ksub_breeds_entity30_khat.yaml`; training git ['280ca95709559cc7f04089faed09931b76036f06-dirty'], R1-R5 git ['280ca95709559cc7f04089faed09931b76036f06-dirty'];
+Provenance: summary written at git `5dc9576e3231fb45a6e5108f6151d1b8f52b1a98-dirty` from `configs/ksub_breeds_entity30_khat.yaml`; training git ['280ca95709559cc7f04089faed09931b76036f06-dirty'], R1-R5 git ['f3288e17fd220152df12d7c54627ed86d90737fb-dirty'];
 seeds [0, 1, 2]; dataset manifest `80a680a51b0df11ef44af6aab5927e4d88a66fde4c80f22ef1b9b56ad0ef6068`. **1312 conflicting images ({'train': 1064, 'val': 125, 'test': 123}) are excluded from every split**
 (the `breeds_entity30` exclusion list, configs/labels.yaml). Per-run R1-R5 (with CIs): `<run>_224/`; per seed: `summary.csv`.
 
 Mean ± std over seeds of macro means over coarse classes. kNN coarse / probe coarse = R1 kNN@20 / linear probe; Recall@1 / fine probe = R2 within class; ACC / NMI oracle K = R2 k-means with K_c on z (per-class
-PCA-50); ACC / NMI K-hat (R2) = R2's own label-free k-means (silhouette K-hat, k_max 25; not the run's readout); d0/d1, d1/d2 = R3; var ratio = R4; ARI boot = R5; ACC own = Hungarian ACC of the model's own assignment argmax_g r_ig (frozen:
+PCA-50); ACC / NMI K-hat (R2) = R2's own label-free k-means (silhouette K-hat, k_max 60; not the run's readout); d0/d1, d1/d2 = R3; var ratio = R4; ARI boot = R5; ACC own = Hungarian ACC of the model's own assignment argmax_g r_ig (frozen:
 nearest k-means centroid of the train features), with the run's own K; K err = mean |K - K_c| over classes; K (per class) = mean over seeds. Classes with K_c = 1 are left out of the clustering columns.
 
 | run    | kNN coarse    | probe coarse   | Recall@1      | fine probe    | ACC oracle K   | NMI oracle K   | ACC K-hat (R2)   | NMI K-hat (R2)   | d0/d1         | d1/d2         | var ratio     | ARI boot      | ACC own       | K err         |

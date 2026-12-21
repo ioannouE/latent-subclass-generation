@@ -1,6 +1,6 @@
 {
- "git_hash": "280ca95709559cc7f04089faed09931b76036f06-dirty",
- "created_utc": "2026-12-12T12:50:53+00:00",
+ "git_hash": "f3288e17fd220152df12d7c54627ed86d90737fb-dirty",
+ "created_utc": "2026-12-18T19:32:04+00:00",
  "config": {
   "data_config": "configs/data_breeds_entity30.yaml",
   "labels": "breeds_entity30",
@@ -22,13 +22,7 @@
   "n_boot": 1000,
   "subsample": 0.632,
   "tables": [
-   "r1",
-   "r2_within_make",
-   "r2_oracle",
-   "r2_khat",
-   "r3",
-   "r4",
-   "r5"
+   "r2_khat"
   ],
   "n_jobs": 16,
   "seed": 0
@@ -46,7 +40,7 @@
   "r1": 62,
   "r2_within_make": 62,
   "r2_oracle": 93,
-  "r2_khat": 124,
+  "r2_khat": 155,
   "r3": 217,
   "r4": 62,
   "r5": 31
@@ -55,7 +49,7 @@
   "r1": "280ca95709559cc7f04089faed09931b76036f06-dirty",
   "r2_within_make": "280ca95709559cc7f04089faed09931b76036f06-dirty",
   "r2_oracle": "280ca95709559cc7f04089faed09931b76036f06-dirty",
-  "r2_khat": "280ca95709559cc7f04089faed09931b76036f06-dirty",
+  "r2_khat": "f3288e17fd220152df12d7c54627ed86d90737fb-dirty",
   "r3": "280ca95709559cc7f04089faed09931b76036f06-dirty",
   "r4": "280ca95709559cc7f04089faed09931b76036f06-dirty",
   "r5": "280ca95709559cc7f04089faed09931b76036f06-dirty"

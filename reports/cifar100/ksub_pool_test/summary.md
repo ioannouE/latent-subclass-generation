@@ -1,7 +1,7 @@
 # ksub (known-K subclass baseline): cifar100, frozen dinov3_large, test
 
 **K unknown**: every run uses a label-free K-hat per coarse class, estimated per seed on the frozen train features (estimate_k {'criterion': 'pooled'}, k_max 60); trained with ceil(k_over x K-hat) prototypes (K train), final assignment with K-hat re-estimated on the trained train z (k_max 60; K); methods with `readout: frozen` keep the frozen-feature K-hat (k-means on the trained train z) (fine labels are otherwise used for evaluation only).
-Provenance: summary written at git `f3288e17fd220152df12d7c54627ed86d90737fb-dirty` from `configs/ksub_cifar100_pool.yaml`; training git ['f3288e17fd220152df12d7c54627ed86d90737fb-dirty'], R1-R5 git ['f3288e17fd220152df12d7c54627ed86d90737fb-dirty'];
+Provenance: summary written at git `5dc9576e3231fb45a6e5108f6151d1b8f52b1a98-dirty` from `configs/ksub_cifar100_pool.yaml`; training git ['f3288e17fd220152df12d7c54627ed86d90737fb-dirty'], R1-R5 git ['f3288e17fd220152df12d7c54627ed86d90737fb-dirty'];
 seeds [0, 1, 2]; dataset manifest `1cf015739e9b592dcee9dfbf0050118bced8343b8aa77ea080a6f27d1c394038`. **90 conflicting images ({'train': 68, 'val': 5, 'test': 17}) are excluded from every split**
 (the `cifar100` exclusion list, configs/labels.yaml). Per-run R1-R5 (with CIs): `<run>_32/`; per seed: `summary.csv`.
 

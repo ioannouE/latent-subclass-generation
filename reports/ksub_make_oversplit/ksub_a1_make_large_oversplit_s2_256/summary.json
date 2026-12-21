@@ -1,6 +1,6 @@
 {
- "git_hash": "be67263f63f1e07c41f00580da26e826aee32598-dirty",
- "created_utc": "2026-12-01T17:41:01+00:00",
+ "git_hash": "f3288e17fd220152df12d7c54627ed86d90737fb-dirty",
+ "created_utc": "2026-12-18T18:24:46+00:00",
  "config": {
   "data_config": "configs/data.yaml",
   "labels": "make",
@@ -19,12 +19,7 @@
   "n_boot": 1000,
   "subsample": 0.632,
   "tables": [
-   "r1",
-   "r2_within_make",
-   "r2_oracle",
    "r2_khat",
-   "r3",
-   "r4",
    "r5"
   ],
   "n_jobs": 16,
@@ -43,7 +38,7 @@
   "r1": 100,
   "r2_within_make": 62,
   "r2_oracle": 93,
-  "r2_khat": 124,
+  "r2_khat": 155,
   "r3": 350,
   "r4": 62,
   "r5": 50
@@ -52,10 +47,10 @@
   "r1": "be67263f63f1e07c41f00580da26e826aee32598-dirty",
   "r2_within_make": "be67263f63f1e07c41f00580da26e826aee32598-dirty",
   "r2_oracle": "be67263f63f1e07c41f00580da26e826aee32598-dirty",
-  "r2_khat": "be67263f63f1e07c41f00580da26e826aee32598-dirty",
+  "r2_khat": "f3288e17fd220152df12d7c54627ed86d90737fb-dirty",
   "r3": "be67263f63f1e07c41f00580da26e826aee32598-dirty",
   "r4": "be67263f63f1e07c41f00580da26e826aee32598-dirty",
-  "r5": "be67263f63f1e07c41f00580da26e826aee32598-dirty"
+  "r5": "f3288e17fd220152df12d7c54627ed86d90737fb-dirty"
  },
  "encoder": "ksub_a1_make_large_oversplit_s2_256",
  "split": "test",

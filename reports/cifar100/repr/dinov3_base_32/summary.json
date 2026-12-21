@@ -1,6 +1,6 @@
 {
- "git_hash": "2d9957555eccb5480d1e3c0218646d7faa7b9072-dirty",
- "created_utc": "2026-12-18T10:29:58+00:00",
+ "git_hash": "5dc9576e3231fb45a6e5108f6151d1b8f52b1a98-dirty",
+ "created_utc": "2026-12-19T16:50:49+00:00",
  "config": {
   "data_config": "configs/data_cifar100.yaml",
   "labels": "cifar100",
@@ -18,7 +18,7 @@
   "n_boot": 1000,
   "subsample": 0.632,
   "tables": [
-   "literature"
+   "r2_khat"
   ],
   "n_jobs": 16,
   "seed": 0
@@ -36,7 +36,7 @@
   "r1": 42,
   "r2_within_make": 42,
   "r2_oracle": 63,
-  "r2_khat": 84,
+  "r2_khat": 105,
   "r3": 147,
   "r4": 42,
   "r5": 21,
@@ -46,7 +46,7 @@
   "r1": "3209598aaa42a252272526b1498994c419ff56c4-dirty",
   "r2_within_make": "3209598aaa42a252272526b1498994c419ff56c4-dirty",
   "r2_oracle": "3209598aaa42a252272526b1498994c419ff56c4-dirty",
-  "r2_khat": "3209598aaa42a252272526b1498994c419ff56c4-dirty",
+  "r2_khat": "5dc9576e3231fb45a6e5108f6151d1b8f52b1a98-dirty",
   "r3": "3209598aaa42a252272526b1498994c419ff56c4-dirty",
   "r4": "3209598aaa42a252272526b1498994c419ff56c4-dirty",
   "r5": "3209598aaa42a252272526b1498994c419ff56c4-dirty",

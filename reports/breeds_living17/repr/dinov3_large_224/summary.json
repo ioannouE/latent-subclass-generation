@@ -1,6 +1,6 @@
 {
- "git_hash": "2d9957555eccb5480d1e3c0218646d7faa7b9072-dirty",
- "created_utc": "2026-12-18T10:32:51+00:00",
+ "git_hash": "f3288e17fd220152df12d7c54627ed86d90737fb-dirty",
+ "created_utc": "2026-12-18T20:00:02+00:00",
  "config": {
   "data_config": "configs/data_breeds_living17.yaml",
   "labels": "breeds_living17",
@@ -18,7 +18,7 @@
   "n_boot": 1000,
   "subsample": 0.632,
   "tables": [
-   "literature"
+   "r2_khat"
   ],
   "n_jobs": 16,
   "seed": 0
@@ -36,7 +36,7 @@
   "r1": 36,
   "r2_within_make": 36,
   "r2_oracle": 54,
-  "r2_khat": 72,
+  "r2_khat": 90,
   "r3": 126,
   "r4": 36,
   "r5": 18,
@@ -46,7 +46,7 @@
   "r1": "6c6496e318bd5a0c6f05c01635e16587254f2808-dirty",
   "r2_within_make": "6c6496e318bd5a0c6f05c01635e16587254f2808-dirty",
   "r2_oracle": "6c6496e318bd5a0c6f05c01635e16587254f2808-dirty",
-  "r2_khat": "6c6496e318bd5a0c6f05c01635e16587254f2808-dirty",
+  "r2_khat": "f3288e17fd220152df12d7c54627ed86d90737fb-dirty",
   "r3": "6c6496e318bd5a0c6f05c01635e16587254f2808-dirty",
   "r4": "6c6496e318bd5a0c6f05c01635e16587254f2808-dirty",
   "r5": "6c6496e318bd5a0c6f05c01635e16587254f2808-dirty",

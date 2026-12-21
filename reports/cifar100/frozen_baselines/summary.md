@@ -1,6 +1,6 @@
 # FALCON / GEORGE on frozen dinov3_large (ksub's protocol): cifar100, test
 
-Summary written at git `a35bf5a355fb3e7892eb5c69fa775863a97db85b-dirty` from `configs/frozen_baselines_cifar100.yaml`; seeds [0, 1, 2]. **Conflicting images excluded from every split:** {'train': 68, 'val': 5, 'test': 17}
+Summary written at git `5dc9576e3231fb45a6e5108f6151d1b8f52b1a98-dirty` from `configs/frozen_baselines_cifar100.yaml`; seeds [0, 1, 2]. **Conflicting images excluded from every split:** {'train': 68, 'val': 5, 'test': 17}
 
 Columns as scripts/summarize_ksub.py. ACC own: FALCON = its fine-classifier argmax on test (uses K); GEORGE = its own clusters on train (its own K, silhouette); george_erm has none. K err over all classes.
 

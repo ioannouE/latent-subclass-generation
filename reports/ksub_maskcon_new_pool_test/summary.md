@@ -1,7 +1,7 @@
 # ksub (known-K subclass baseline): maskcon_new, frozen dinov3_large, test
 
 **K unknown**: every run uses a label-free K-hat per coarse class, estimated per seed on the frozen train features (estimate_k {'criterion': 'pooled'}, k_max 60); trained with ceil(k_over x K-hat) prototypes (K train), final assignment with K-hat re-estimated on the trained train z (k_max 60; K); methods with `readout: frozen` keep the frozen-feature K-hat (k-means on the trained train z) (fine labels are otherwise used for evaluation only).
-Provenance: summary written at git `f3288e17fd220152df12d7c54627ed86d90737fb-dirty` from `configs/ksub_maskcon_new_pool.yaml`; training git ['2d9957555eccb5480d1e3c0218646d7faa7b9072-dirty'], R1-R5 git ['f3288e17fd220152df12d7c54627ed86d90737fb-dirty'];
+Provenance: summary written at git `5dc9576e3231fb45a6e5108f6151d1b8f52b1a98-dirty` from `configs/ksub_maskcon_new_pool.yaml`; training git ['2d9957555eccb5480d1e3c0218646d7faa7b9072-dirty'], R1-R5 git ['f3288e17fd220152df12d7c54627ed86d90737fb-dirty'];
 seeds [0, 1, 2]; dataset manifest `053a42cff21ab0f03c69b2c250be3e71672b9ba87740686f3e78d7fd75912fea`. **211 conflicting images ({'train': 98, 'val': 12, 'test': 101}) are excluded from every split**
 (the `maskcon_new` exclusion list, configs/labels.yaml). Per-run R1-R5 (with CIs): `<run>_256/`; per seed: `summary.csv`.
 
