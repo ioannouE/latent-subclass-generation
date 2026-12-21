@@ -45,3 +45,7 @@ latex/**/*.synctex.gz
 latex/**/*.out
 latex/**/*.bbl
 latex/**/*.blg
+
+# local clones and pip --target installs of third-party code (see slurm/run_deepdpm.sh, slurm/train_rcg.sh)
+/external/DeepDPM/
+/external/*_libs/

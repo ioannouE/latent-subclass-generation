@@ -288,6 +288,7 @@ Resolution therefore differs from the 128 px UNet ladder; recorded as `train_ima
 |---|---|---|---|---|
 | DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot 29 Nov 2026; coarse and oracle rungs 30 Nov 2026; frozen DINOv3-L cluster rungs next |
 | SiT-B/2 + REPA (Yu et al. 2025) | sihyun-yu/REPA (`67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | next |
+| RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | pilot ready 16 Dec 2026 (below, RCG); run before REPA and RAE |
 | RAE (Zheng et al. 2025) | bytetriper/RAE (`a4d18c4`, MIT) | DiT-DH on frozen DINOv2-B (registers) features, 16 x 16 x 768; released ImageNet ViT-XL decoder and normalisation statistics | dinov2_b_reg, rae_decoder (ImageNet) | after REPA |
 
 None of the extra encoders is an evaluator; DINOv2 is not the DINOv3 of the cluster methods. Per backbone: a pilot on coarse labels against
@@ -373,6 +374,38 @@ with K_c >= 2 (the quality of the conditioning labels; evaluation only).
   longer holds.
 - **FID does not see subclass conditioning:** coarse has the best FID and recall; every subclass metric ranks coarse < K-hat < true K < oracle.
 - Copying stays below the real rate (0.11 vs 0.13) on every DiT rung.
+
+### RCG (pilot, 16 Dec 2026)
+
+Question: does conditioning the generator on a sampled self-supervised embedding, instead of a label id, help subclass generation? REPA and RAE
+change the generator; RCG changes the condition. Two stages: label -> embedding (RDM: 72M-parameter MLP diffusion on the 256-d MoCo v3 ViT-B
+projection, standardised per image), embedding -> image (DiT-B/2). **In RCG's code the DiT ignores the class label when it gets an embedding**,
+so the label enters only through the RDM and one DiT serves every rung: a coarse / cluster / oracle ladder needs one DiT per seed and one RDM
+per rung and seed.
+
+The official code runs unmodified in the `diffusion` env through `lsgen/methods/gen/rcg.py` (stand-ins for modules removed since PyTorch 1.7,
+pinned timm 0.3.2). Deviations from the published recipe: an epoch is `ckpt_every` steps on the repeated train split; the ImageNet FID after each
+epoch is skipped; TF32 on and global batch 256 for the DiT, as in our DiT runs; `ddim_sample_loop` with guidance 1.5 for the images, as the DiT
+pilot. The encoder stays the published MoCo v3 (not an evaluator); a DINOv3 embedding would be our variant, not this baseline.
+
+Pilot: `configs/gen_rcg_pilot_maskcon_new.yaml`, coarse labels, seed 0, val only. Rules, fixed before the run:
+1. **RDM budget**, in embedding space (`scripts/select_rdm.py`; checkpoints every 2.5k steps to 25k): G-0c rule 2 with KID between 5,000 sampled
+   and the val embeddings, and copies = share of samples closer to a train embedding than 95% of val images are (real val 0.05, limit 0.10). The
+   main risk is here: 72M parameters, 7,231 images (a flip changes the embedding by a cosine of only ~0.002, 6 images checked), so it may memorise early.
+2. **DiT budget and DDIM steps**: G-0c rules 2 and 3 on val, unchanged (checkpoints every 25k to 150k; DDIM 25 / 50 / 100 / 250).
+3. **Compared with** the DiT coarse pilot at its own budget (75k steps, DDIM 25; same val reference, model size and guidance).
+
+Checkpoints and samples go to `out_root` (`/nvme/h/eioannou/lsgen_checkpoints/`), not the derived root: the project volume has 13 GB free.
+
+| Step | Command | Node |
+|---|---|---|
+| RDM, then DiT (resubmit after a time-out: it resumes) | `CONFIG=configs/gen_rcg_pilot_maskcon_new.yaml sbatch slurm/train_rcg.sh` | 4 GPUs |
+| choose the RDM checkpoint, sample, score on val, pilot summary | `CONFIG=configs/gen_rcg_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_rcg.sh` | GPU |
+
+Submitted 16 Dec 2026: train 516310, then 516311 (resumes after the 24 h limit; a100, 0.58 s per DiT step), sampling and scoring 516312 (rtx). A smoke run of
+every stage, including the resume, passed first. On a 40 GB A100 the sampler needs `batch_size` 50.
+
+Next, after the pilot: coarse, frozen DINOv3-L cluster and oracle rungs on test (3 seeds). The cluster rung runs whatever the oracle shows.
 
 ### Encoder comparison on DiT (Cars `maskcon_new`, test, seeds 0-2)
 Does a better (or different) encoder give better subclass generation? Only the cluster file changes; true K_c on every rung, so K is held
