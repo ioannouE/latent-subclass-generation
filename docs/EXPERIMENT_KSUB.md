@@ -1152,3 +1152,39 @@ one reference of the spec: Cars 0.701 -> 0.773 (the other three agree to three d
 **What can be claimed, and what not.** The row holds for benchmarks with subclasses of similar size: the rule assumes it, the imbalance control of
 step 0 removes the gain of plain pooling, and Cars make (19 of 49 makes with one subclass) fails it. The pooled arm (`sil_pool`, not the primary
 `sil_pool_tol`) and the four benchmarks were chosen with val fine labels after step 0; test was scored once, with nothing changed afterwards.
+
+## LeJEPA on DINOv3-L (spec, 21 Dec 2026, before any run)
+**Question.** LeJEPA is the one label-free fine-tuning baseline, and so far it ran only on DINOv3-B (seed 0), while ksub and the other
+competitors (FALCON, GEORGE, SCGM-G) are on DINOv3-L with 3 seeds. (1) With the same backbone and seeds, does LeJEPA's label-free adaptation
+give better subclass structure than frozen DINOv3-L? (2) Do ksub's results change if the frozen features it trains on are LeJEPA-L's instead of DINOv3-L's?
+
+**Step 1, LeJEPA-L vs frozen DINOv3-L (R1-R5).** `configs/repr_lejepa_large_{maskcon_new,cifar100,breeds_living17,breeds_entity30}.yaml`:
+the DINOv3-B lejepa entry and recipe with only backbone, tag and seeds (0-2) changed, as FALCON-L / SCGM-G-L. Not tuned: last 4 blocks +
+final norm + head, 50 epochs, batch 256 x 2 views, last epoch used. Scored once on test by the baselines' eval configs
+(`configs/eval_repr_{maskcon_new,cifar100,breeds_living17,breeds_entity30}_baselines.yaml`). Primary: R2 ACC K-hat. Secondary: ACC oracle K,
+ARI boot, coarse kNN / probe. References (test, frozen DINOv3-L): R2 ACC K-hat 0.711 / 0.774 / 0.763 / 0.812, ACC oracle K 0.800 / 0.892 /
+0.877 / 0.883 (Cars / CIFAR-100 / Living-17 / Entity-30).
+
+**Step 2, ksub on LeJEPA-L features.** `configs/ksub_{...}_lejepa_pool.yaml`: the pooled-K-hat `a2f` configs of "a2f with the pooled K-hat on
+test" with only backbone (the seed-0 LeJEPA-L features), tag and report_dir changed. All ksub settings are the ones chosen on DINOv3-L and
+are not tuned again. K-hat is estimated on the LeJEPA-L features. Seeds 0-2 are ksub seeds on one backbone seed, so their std leaves out
+LeJEPA's seed variance. Scored once on test. Primary: ACC own against the pooled `a2f` row on DINOv3-L (0.816 / 0.838 / 0.876 / 0.884).
+Also reported: the `frozen` arm (k-means with the pooled K-hat on the LeJEPA-L features) against the pooled `frozen` row (0.790 / 0.826 / 0.862 / 0.884).
+
+**Rule, fixed now.** A difference counts if it is above 2 x the larger seed std. Per benchmark the result is a gain, level or below. Asymmetry,
+reported and not corrected: ksub's settings were chosen on DINOv3-L features, and LeJEPA's recipe is the controlled baseline recipe (2 views),
+not the paper's multi-crop one.
+
+**Expected, written now:** on DINOv3-B, LeJEPA was below its own frozen backbone on ACC oracle K on every benchmark scored (Cars 0.688 vs 0.727,
+CIFAR-100 0.838 vs 0.849, Living-17 0.772 vs 0.818). So step 1 is expected to give level or below on all four, and step 2 level or below.
+A gain in step 2 without one in step 1 would mean ksub's head benefits from the adaptation even when k-means does not.
+
+Conflicting images excluded on every benchmark (`load_split`). Training cost on rtx (LeJEPA-B: 1.6 h Living-17, 5.7 h Entity-30; L about 3x):
+Entity-30 runs one seed per 24 h job (`SEEDS`).
+```
+CONFIG=configs/repr_lejepa_large_maskcon_new.yaml sbatch slurm/train_repr.sh
+CONFIG=configs/repr_lejepa_large_cifar100.yaml sbatch --time=24:00:00 slurm/train_repr.sh                 # likewise breeds_living17
+for s in 0 1 2; do CONFIG=configs/repr_lejepa_large_breeds_entity30.yaml SEEDS=$s sbatch --time=24:00:00 --mem=64G slurm/train_repr.sh; done
+CONFIG=configs/eval_repr_maskcon_new_baselines.yaml sbatch slurm/eval_representation.sh                   # likewise cifar100, breeds_living17, breeds_entity30
+CONFIG=configs/ksub_maskcon_new_lejepa_pool.yaml sbatch slurm/train_ksub.sh                               # after seed 0; commands per benchmark in each config
+```

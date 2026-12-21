@@ -1,11 +1,12 @@
 # BREEDS Entity-30: R1-R5 on test for the fine-tuned baselines (configs/repr_baselines_breeds_entity30.yaml, configs/repr_george_breeds_entity30.yaml,
-# configs/repr_scgm_large_breeds_entity30.yaml; names = <method>_s<seed>). Same protocol as configs/eval_repr_breeds_entity30.yaml; reference rows
+# configs/repr_scgm_large_breeds_entity30.yaml, configs/repr_lejepa_large_breeds_entity30.yaml; names = <method>_s<seed>). Same protocol as configs/eval_repr_breeds_entity30.yaml; reference rows
 # = dinov3_base_224 / dinov3_large_224 there. Run: CONFIG=configs/eval_repr_breeds_entity30_baselines.yaml sbatch slurm/eval_representation.sh
 data_config: configs/data_breeds_entity30.yaml
 labels: breeds_entity30
 report_dir: repr                 # under reports_root = reports/breeds_entity30
 encoders: [supcon_s0, simclr_s0, supcon_simclr_s0, lejepa_s0, maskcon_s0, falcon_s0, scgm_s0, scgm_s0_backbone, george_s0, george_erm_s0,
-           scgm_large_s0, scgm_large_s0_backbone, scgm_large_s1, scgm_large_s1_backbone, scgm_large_s2, scgm_large_s2_backbone]
+           scgm_large_s0, scgm_large_s0_backbone, scgm_large_s1, scgm_large_s1_backbone, scgm_large_s2, scgm_large_s2_backbone,
+           lejepa_large_s0, lejepa_large_s1, lejepa_large_s2]   # LeJEPA on DINOv3-L (docs/EXPERIMENT_KSUB.md, "LeJEPA on DINOv3-L")
 crop_sizes: [224]
 knn_k: 20
 n_boot: 1000          # bootstrap resamples of images within each superclass

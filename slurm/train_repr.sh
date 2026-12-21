@@ -22,5 +22,6 @@ source activate diffusion
 
 CONFIG=${CONFIG:-configs/repr_baselines.yaml}   # configs/repr_baselines_maskcon.yaml for the MaskCon label scheme, configs/repr_nhp.yaml for NHP
 METHODS=${METHODS:-}               # subset of the methods in the config, e.g. "maskcon falcon"; empty = all
+SEEDS=${SEEDS:-}                   # subset of the seeds in the config, e.g. "1" (one seed per job when 3 do not fit in 24 h); empty = all
 
-python scripts/train_repr.py --config $CONFIG --methods $METHODS
+python scripts/train_repr.py --config $CONFIG --methods $METHODS --seeds $SEEDS

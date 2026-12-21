@@ -165,6 +165,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/repr_baselines.yaml")
     ap.add_argument("--methods", nargs="*", help="subset of the methods in the config (default: all)")
+    ap.add_argument("--seeds", nargs="*", type=int, help="subset of the seeds in the config (default: all), e.g. one seed per 24 h job")
     args = ap.parse_args()
     cfg = load_config(args.config)
     dcfg = load_config(REPO_ROOT / cfg["data_config"])
@@ -184,6 +185,8 @@ def main():
         if args.methods and name not in args.methods:
             continue
         for seed in cfg["seeds"]:
+            if args.seeds and seed not in args.seeds:
+                continue
             run = f"{name}{cfg.get('tag', '')}_s{seed}"
             log.info("%s: %s, seed %d", run, params, seed)
             model, head, final_loss = train(cfg, params["kind"], params, seed, ids["train"], meta, derived, device,

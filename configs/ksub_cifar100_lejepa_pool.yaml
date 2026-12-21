@@ -1,0 +1,34 @@
+# ksub a2f with the pooled K-hat on LeJEPA-L features (docs/EXPERIMENT_KSUB.md, "LeJEPA on DINOv3-L", step 2): configs/ksub_cifar100_pool.yaml with only
+# backbone (frozen DINOv3-L -> the seed-0 LeJEPA fine-tune of DINOv3-L), tag and report_dir changed; every ksub setting as chosen on DINOv3-L, not re-tuned.
+# K-hat (training and readout) is estimated on the LeJEPA-L features. Scored once on test. Run after configs/repr_lejepa_large_cifar100.yaml (seed 0):
+#   CONFIG=configs/ksub_cifar100_lejepa_pool.yaml sbatch --time=12:00:00 slurm/train_ksub.sh
+#   CONFIG=configs/eval_repr_ksub_cifar100_lejepa_pool_test.yaml sbatch -p cpu --gres=none -c 16 --time=08:00:00 slurm/eval_representation.sh
+#   python scripts/summarize_ksub.py --config configs/ksub_cifar100_lejepa_pool.yaml
+data_config: configs/data_cifar100.yaml
+labels: cifar100               # configs/labels.yaml: also picks the exclusion list
+tag: _lejepa_large_pool  # run names ksub_<method>_lejepa_large_pool_s<seed>
+backbone: lejepa_large_s0 # LeJEPA on DINOv3-L, seed 0 (configs/repr_lejepa_large_cifar100.yaml); its cached clean features, used frozen
+crop: native_32
+report_dir: ksub_lejepa_pool_test # under reports_root: R1-R5 on test and scripts/summarize_ksub.py
+eval_split: test               # arms fixed in advance, scored once on test
+methods:
+  frozen: {readout: frozen}                                      # reference: k-means with the pooled K-hat on train f (no training)
+  a2f: {coarse: 0.1, sub: 1.0, var: 1.0, k_over: 2.0, readout: frozen}  # trains with 2 x the pooled K-hat, pooled K-hat readout
+seeds: [0, 1, 2]
+classes_per_batch: 20          # P: every superclass in every batch
+per_class: 16                  # m images per class: batch 320
+hidden: 2048                   # width of g, as geosub
+tau: 0.1                       # L_sub softmax temperature
+tau_a: 0.05                    # soft-assignment temperature
+temperature: 0.1               # L_coarse (SupCon)
+momentum: 0.99                 # prototype EMA
+epochs: 100
+lr: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 5
+eval_every: 20                 # val kNN@20 coarse accuracy (monitoring only)
+recluster_every: 1             # prototypes reset to a fresh k-means on z every epoch (with the training K)
+k: khat                        # label-free: coarse labels only
+k_max: 60                      # K-hat search range on frozen f (as configs/kest_pool_*.yaml)
+readout_k_max: 60              # switches the readout on; both arms keep the frozen-feature K-hat (readout: frozen)
+k_estimator: {criterion: pooled}  # estimate_k arguments: sil_pool, one granularity for all classes (pooled_k; val, docs/EXPERIMENT_KSUB.md "Pooled K-hat")

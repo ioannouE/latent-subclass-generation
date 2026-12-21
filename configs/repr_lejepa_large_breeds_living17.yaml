@@ -1,0 +1,23 @@
+# LeJEPA on DINOv3-L, 3 seeds (docs/EXPERIMENT_KSUB.md, "LeJEPA on DINOv3-L"): the lejepa entry and recipe of configs/repr_baselines_breeds_living17.yaml
+# with only backbone (dinov3_base -> dinov3_large), tag and seeds changed, as configs/repr_{falcon,scgm}_large_*.yaml. Label-free; not tuned.
+# Run: CONFIG=configs/repr_lejepa_large_breeds_living17.yaml sbatch --time=24:00:00 slurm/train_repr.sh   (3 seeds in one job, about 5 h each)
+data_config: configs/data_breeds_living17.yaml
+labels: breeds_living17       # configs/labels.yaml (coarse labels are not used by LeJEPA; monitoring kNN only)
+tag: _large                  # run names lejepa_large_s<seed>: the DINOv3-B run (lejepa_s0) is not overwritten
+backbone: dinov3_large         # key of lsgen.features.encoders.ENCODERS
+crop: center_224              # as the DINOv3-B run
+methods:
+  lejepa: {kind: lejepa, lam: 0.05, num_slices: 1024, num_points: 17}   # label-free, trained on the train split
+seeds: [0, 1, 2]               # 3 seeds, as ksub
+trainable_blocks: 4            # last N transformer blocks (+ final norm) are fine-tuned, the rest stays frozen
+head: [2048, 128]              # projection head hidden / output dims (dropped after training)
+epochs: 50
+batch_size: 256                # images per step (2 views each), as the DINOv3-B run
+lr_backbone: 2.0e-5
+lr_head: 1.0e-3
+weight_decay: 0.05
+warmup_epochs: 3
+aug: {scale_min: 0.4, color_jitter: 0.4, jitter_p: 0.8, grayscale_p: 0.2}   # + random resized crop and horizontal flip
+eval_every: 10                 # log val kNN@20 coarse accuracy (monitoring only: no model selection, last epoch is used)
+num_workers: 8                 # = --cpus-per-task in slurm/train_repr.sh
+batch_size_embed: 128
