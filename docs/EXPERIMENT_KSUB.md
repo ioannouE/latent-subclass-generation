@@ -1188,3 +1188,44 @@ for s in 0 1 2; do CONFIG=configs/repr_lejepa_large_breeds_entity30.yaml SEEDS=$
 CONFIG=configs/eval_repr_maskcon_new_baselines.yaml sbatch slurm/eval_representation.sh                   # likewise cifar100, breeds_living17, breeds_entity30
 CONFIG=configs/ksub_maskcon_new_lejepa_pool.yaml sbatch slurm/train_ksub.sh                               # after seed 0; commands per benchmark in each config
 ```
+
+### Result (22 Dec 2026; test, scored once): LeJEPA-L does not beat frozen DINOv3-L, and ksub on it is level or below
+Jobs: training 528912-528917, R1-R5 528918-528921, ksub 528922-528925, ksub R1-R5 528926-528929 (Cars / CIFAR-100 / Living-17 / Entity-30;
+Entity-30 one seed per job); git `cad520f`. All completed, no rerun. Mean ± std (ddof 1) of 3 seeds, macro over coarse classes. Conflicting images
+excluded on every benchmark (Cars 211, CIFAR-100 90, Living-17 1215, Entity-30 1312). Training time on rtx: 1.1 / 6.4 / 11.0 h for 3 seeds, 12.9 h per Entity-30 seed.
+R1-R5 in `reports/{repr_maskcon_new,cifar100/repr,breeds_living17/repr,breeds_entity30/repr}/lejepa*_large_s*`; ksub in
+`reports/ksub_maskcon_new_lejepa_pool_test/`, `reports/{cifar100,breeds_living17,breeds_entity30}/ksub_lejepa_pool_test/`.
+
+**Step 1, LeJEPA-L against frozen DINOv3-L** (bar = 2 x LeJEPA-L std; frozen has std 0):
+
+| (test) | Cars `maskcon_new` | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|
+| R2 ACC K-hat: LeJEPA-L / frozen L | 0.727 ± 0.012 / 0.711 | 0.773 ± 0.018 / 0.774 | 0.607 ± 0.063 / 0.763 | 0.730 ± 0.017 / 0.812 |
+| difference (bar), primary | +0.016 (0.024) level | -0.001 (0.036) level | **-0.156 (0.126) below** | **-0.082 (0.034) below** |
+| ACC oracle K: LeJEPA-L / frozen L | 0.770 ± 0.016 / 0.800 | **0.904 ± 0.002** / 0.892 | 0.857 ± 0.005 / 0.877 | 0.879 ± 0.005 / 0.883 |
+| difference (bar) | -0.030 (0.032) level | **+0.012 (0.004) gain** | **-0.020 (0.010) below** | -0.004 (0.010) level |
+| R2 K err: LeJEPA-L / frozen L | 5.1 / 5.4 | 2.6 / 1.7 | 12.0 / 3.9 | 5.2 / 2.3 |
+| ARI boot: LeJEPA-L / frozen L | 0.845 / 0.874 | 0.916 / 0.891 | 0.849 / 0.920 | 0.888 / 0.907 |
+| probe coarse: LeJEPA-L / frozen L | 0.970 / 0.973 | 0.976 / 0.966 | 0.991 / 0.991 | 0.968 / 0.965 |
+
+**Step 2, ksub pooled `a2f` on LeJEPA-L (seed 0) against the same on frozen DINOv3-L:**
+
+| (test) | Cars `maskcon_new` | CIFAR-100 | Living-17 | Entity-30 |
+|---|---|---|---|---|
+| `a2f` ACC own: on LeJEPA-L / on DINOv3-L | 0.799 ± 0.018 / 0.816 ± 0.014 | 0.838 ± 0.001 / 0.838 ± 0.002 | 0.779 ± 0.008 / 0.876 ± 0.008 | 0.755 ± 0.011 / 0.884 ± 0.020 |
+| difference (bar), primary | -0.017 (0.036) level | +0.000 (0.004) level | **-0.097 (0.016) below** | **-0.129 (0.040) below** |
+| `frozen` ACC own: LeJEPA-L / DINOv3-L | 0.760 / 0.790 | 0.828 / 0.826 | 0.783 / 0.862 | 0.759 / 0.884 |
+| pooled K err: LeJEPA-L / DINOv3-L | 2.42 / 0.75 | 1.00 / 1.00 | 1.00 / 0.00 | 3.57 / 0.61 |
+| `a2f` ACC oracle K: LeJEPA-L / DINOv3-L | 0.814 / 0.834 | 0.913 / 0.909 | 0.853 / 0.878 | 0.875 / 0.905 |
+| `a2f` R2 ACC K-hat: LeJEPA-L / DINOv3-L | 0.755 / 0.754 | 0.855 / 0.875 | 0.834 / 0.856 | 0.869 / 0.896 |
+
+- **Step 1, as expected on the primary:** level on Cars and CIFAR-100, below on Living-17 and Entity-30. LeJEPA-L never beats frozen
+  DINOv3-L on R2 ACC K-hat. On known K, CIFAR-100 is the one gain (+0.012, with a very small seed std); this was not expected in the spec.
+- **What LeJEPA changes is the K signal more than the partition.** At oracle K LeJEPA-L is within 0.03 of frozen L on all four. Its
+  silhouette K-hat is much worse on BREEDS (R2 K err 12.0 vs 3.9 on Living-17, 5.2 vs 2.3 on Entity-30), and that is where R2 ACC K-hat falls.
+- **Step 2: ksub does not gain from LeJEPA-L features.** Level on Cars and CIFAR-100, below on Living-17 (-0.097) and Entity-30 (-0.129).
+  Most of the BREEDS drop is the pooled K-hat: K err rises from 0.00 / 0.61 to 1.00 / 3.57, and the k-means-only `frozen` arm drops as much as
+  `a2f`. At oracle K the drop is smaller (-0.025 / -0.030). There is no case of a step-2 gain without a step-1 gain.
+- **For the paper:** LeJEPA on DINOv3-L, with the same backbone and seeds as ksub, does not beat frozen DINOv3-L, and it is not a better
+  feature source for ksub. Frozen DINOv3-L stays ksub's backbone. Caveats: 2-view controlled recipe, not the paper's multi-crop one; ksub
+  settings chosen on DINOv3-L; step 2 uses one LeJEPA seed.
