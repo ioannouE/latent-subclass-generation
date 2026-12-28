@@ -1,0 +1,2 @@
+recipe: configs/ksub_cifar100_pool.yaml
+pooled_counts: reports/cifar100/kest_pool_val/per_class.csv

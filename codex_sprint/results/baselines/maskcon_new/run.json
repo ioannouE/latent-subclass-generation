@@ -1,0 +1,30 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "methods": [
+      "dino",
+      "ksub",
+      "lejepa",
+      "maskcon",
+      "patch"
+    ],
+    "_config_path": "codex_sprint/configs/baselines.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data.yaml",
+    "counts": "reports/kest_pool_maskcon_new_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_256",
+      "ksub": "ksub_a2f_bodytype_new_large_pool_s{seed}_256",
+      "lejepa": "lejepa_bodytype_new_large_s{seed}_256",
+      "maskcon": "maskcon_bodytype_new_s0_256",
+      "patch": "dinov3_large_patch_256"
+    }
+  },
+  "job": "530295",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15"
+}

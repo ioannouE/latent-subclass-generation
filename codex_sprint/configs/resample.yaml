@@ -1,0 +1,9 @@
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+retain: 0.8
+forest: {trees: 6, fraction: 0.5, coarse: 0.6, fine: 0.8}
+methods:
+  dino: {dino: 1}
+  forest: {forest: 1}
+readouts:
+  kmeans: kmeans
+  split: {strength: 0.12}

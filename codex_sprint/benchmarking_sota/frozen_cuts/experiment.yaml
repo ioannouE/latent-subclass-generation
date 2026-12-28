@@ -1,0 +1,14 @@
+datasets: [maskcon_new, cifar100, breeds_living17, breeds_entity30]
+seeds: [0, 1, 2]
+spaces: [1024, 128]
+pca_seed: 0
+splits: [val, test]
+placements: [bucsfr, ksub_init, ksub_soft, sprint_search, ward_linkage]
+counts: [threshold, pooled, persistent, oracle]
+initialization: {n_init: 5, max_iter: 20}
+entropy:
+  maskcon_new: {initial: 125, threshold: 1.1}
+  cifar100: {initial: 25, threshold: 2.0}
+  breeds_living17: {initial: 25, threshold: 2.0}
+  breeds_entity30: {initial: 25, threshold: 2.0}
+bootstrap: 10000

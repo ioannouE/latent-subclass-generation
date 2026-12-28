@@ -1,0 +1,8 @@
+seeds: [0, 1, 2]
+forest: {trees: 6, fraction: 0.5}
+joint: {coarse: 0.5, fine: 0.6, strength: 0.12, penalty: 1.0}
+methods:
+  joint: {joint: 1}
+readouts:
+  kmeans: kmeans
+  split: {strength: 0.12}

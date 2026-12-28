@@ -1,0 +1,34 @@
+# Step 7 (claude_sprint/SPEC.md): step 6 with the similarity fitted on the groups of every class. Val only.
+#   CONFIG=claude_sprint/configs/chain_all.yaml sbatch claude_sprint/slurm/train.sh
+datasets:
+  cars:
+    data_config: configs/data.yaml
+    labels: maskcon_new
+    backbone: dinov3_large
+    size: 256
+    views: 8
+    khat: reports/kest_pool_maskcon_new_val/per_class.csv
+    references: {ksub_a2f: "ksub_a2f_bodytype_new_large_pool_s{seed}", exemplar: "exemplar_chain_large_s{seed}"}
+    train: {classes_per_batch: 8, per_class: 32}     # as ksub
+  cifar100:
+    data_config: configs/data_cifar100.yaml
+    labels: cifar100
+    backbone: dinov3_large
+    size: 32
+    views: 8
+    khat: reports/cifar100/kest_pool_val/per_class.csv
+    references: {ksub_a2f: "ksub_a2f_large_pool_s{seed}", exemplar: "exemplar_chain_large_s{seed}"}
+    train: {classes_per_batch: 20, per_class: 16}
+seeds: [0, 1, 2]
+arms:
+  chain_all: {space: all, target: soft}
+chain_rounds: 2     # rounds of step 5 behind the cross-class space
+results: chain_all
+partners: 3         # linked images drawn per anchor
+steps: 3000
+hidden: 2048        # head, tau, temperature, coarse weight, optimiser: as ksub
+tau: 0.1
+temperature: 0.1
+coarse: 0.1
+lr: 1.0e-3
+weight_decay: 0.05

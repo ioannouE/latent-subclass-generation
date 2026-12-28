@@ -1,0 +1,7 @@
+upstream/
+deps/
+*.pth
+logs/*
+!logs/.gitkeep
+runs/
+__pycache__/

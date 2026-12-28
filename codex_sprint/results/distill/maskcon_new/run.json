@@ -1,0 +1,89 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "forest": {
+      "trees": 6,
+      "fraction": 0.5
+    },
+    "distill": {
+      "distilled": {
+        "base": {
+          "dino": 1
+        },
+        "params": {}
+      },
+      "dual": {
+        "base": {
+          "dino": 1,
+          "ksub": 1
+        },
+        "params": {}
+      },
+      "dual_flip": {
+        "base": {
+          "tta": 1,
+          "ksub": 1
+        },
+        "params": {}
+      }
+    },
+    "methods": {
+      "distilled": {
+        "distilled": 1
+      },
+      "dual": {
+        "dual": 1
+      },
+      "tta": {
+        "tta": 1
+      },
+      "concat_flip": {
+        "tta": 1,
+        "ksub": 1
+      },
+      "dual_flip": {
+        "dual_flip": 1
+      }
+    },
+    "readouts": {
+      "kmeans": "kmeans",
+      "split": {
+        "strength": 0.12
+      }
+    },
+    "_config_path": "codex_sprint/configs/distill.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data.yaml",
+    "counts": "reports/kest_pool_maskcon_new_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_256",
+      "flip": "dinov3_large_256_flip",
+      "ksub": "ksub_a2f_bodytype_new_large_pool_s{seed}_256",
+      "lejepa": "lejepa_bodytype_new_large_s{seed}_256",
+      "maskcon": "maskcon_bodytype_new_s0_256",
+      "patch": "dinov3_large_patch_256"
+    }
+  },
+  "job": "530358",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+  "code": {
+    "probes.py": "12223814187d16b7dd52ab36a2f8056af8e440f4c95477a91cfff6b6b0a60edc",
+    "geometry.py": "baa73f743e1b885a9b9a21fc9cfc3f7c67597f9d46e726b7617cd10a916f6dd6",
+    "partition.py": "5ef77c02fb6d5badd52241f41aebb8e9b1df6dd4ac6b40f4db0473006783a521",
+    "validate.py": "13f3c2acad54ef2602314b143ef75e86520ba022631377dc75f933af298bab38",
+    "stability.py": "5bda8b2055c47c727965f1bba0f21dc739dd47a2c48f450400bbe262bc561d8a",
+    "matched.py": "9c5774d7af3620eb786c7e7b2c7a51f71e131dda66cc47d49555f7297c1ae97d",
+    "distill.py": "a8458ad9e4beeaca5406797c3953340eed436ede3e587b5671c099f3165996c1",
+    "adaptive.py": "b1de2fb72fe5415b1baeaf80fb23ff57863662780ccc60a788ee19056b7bb8d8",
+    "mass.py": "b9803b767a60a2256fcbb54f4ba8c1ff148727d7fd47007431c9badb7ed2b639",
+    "test_sprint.py": "85da7858dae4a9ad673521200cb27f098cd339677b96a70fe0ffccf1e5a13592",
+    "forest.py": "73d83a11d8f2d8df863a18898a27284da9e5dc9f81286b85733bc8a2ef6e880c",
+    "context.py": "51b54d571a9758a49080512deba040b23622b8e0fe7aa8ca7ca236baaa774e99",
+    "metrics/eval/score.py": "b7ec9983cb5221dc19f24a7faac711cedb8223ead7f1c63b3d2f4f3e2cbe2327"
+  }
+}

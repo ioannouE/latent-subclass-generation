@@ -1,0 +1,11 @@
+seeds: [0, 1, 2]
+forest: {trees: 6, fraction: 0.5}
+ablate: true
+methods:
+  plain_teacher: {plain_teacher: 1}
+  no_penalty: {no_penalty: 1}
+  only_coarse: {only_coarse: 1}
+  only_fine: {only_fine: 1}
+  repaired: {repaired: 1}
+readouts:
+  kmeans: kmeans

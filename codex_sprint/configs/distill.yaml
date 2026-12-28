@@ -1,0 +1,15 @@
+seeds: [0, 1, 2]
+forest: {trees: 6, fraction: 0.5}
+distill:
+  distilled: {base: {dino: 1}, params: {}}
+  dual: {base: {dino: 1, ksub: 1}, params: {}}
+  dual_flip: {base: {tta: 1, ksub: 1}, params: {}}
+methods:
+  distilled: {distilled: 1}
+  dual: {dual: 1}
+  tta: {tta: 1}
+  concat_flip: {tta: 1, ksub: 1}
+  dual_flip: {dual_flip: 1}
+readouts:
+  kmeans: kmeans
+  split: {strength: 0.12}

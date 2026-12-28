@@ -1,0 +1,30 @@
+{
+  "label": "maskcon_new",
+  "seed": 0,
+  "task": 0,
+  "split": "test",
+  "encoder": "ksub_a2f_bodytype_new_large_pool_s0_256",
+  "train": 7231,
+  "queries": 7940,
+  "job": "531358",
+  "config": "69e17ce89678036ff3b064f2a365d02d0756ac069df630656b4ed5629cb94fca",
+  "source": "d905176e0e24485d07cd61986ec5517875b3e7da185bd87c0c9de265f8064e66",
+  "blocks": "c69e8ee4ee52cc71a9eb717e314d6f326336d9d57fcef6e48228124408d94846",
+  "trees": "b97e6c99a13dca3f2ca68900ef2bd0d648b0a98178808d46ae21d3771e09e1a6",
+  "reference": "b6126e957f8abf3a6318eed9bbe1762d0f4cc3c4706636580f7f448fd3192774",
+  "widths": {
+    "dino_coarse": 1032,
+    "dino_joint": 2481,
+    "ksub_joint": 2481
+  },
+  "head": {
+    "coarse": 0.5,
+    "fine": 0.6,
+    "strength": 0.12,
+    "penalty": 1.0
+  },
+  "readout": {
+    "n_init": 10
+  },
+  "scores": "6c712b6013ea5b58b9b648ec2a4ebfaa2b32438a4ba0b81f147ab89782daad12"
+}

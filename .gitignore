@@ -49,3 +49,8 @@ latex/**/*.blg
 # local clones and pip --target installs of third-party code (see slurm/run_deepdpm.sh, slurm/train_rcg.sh)
 /external/DeepDPM/
 /external/*_libs/
+
+# sprint outputs: per-image results (regenerable) and matplotlib caches; the summaries are committed
+/claude_sprint/results/**/images.csv
+/codex_sprint/**/*.csv.gz
+/codex_sprint/**/logs/mpl-*/

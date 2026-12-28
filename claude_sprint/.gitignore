@@ -1,0 +1,4 @@
+logs/*
+results/**/*.npz
+__pycache__/
+!logs/.gitkeep

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "forest": {
+      "trees": 6,
+      "fraction": 0.5
+    },
+    "ablate": true,
+    "methods": {
+      "plain_teacher": {
+        "plain_teacher": 1
+      },
+      "no_penalty": {
+        "no_penalty": 1
+      },
+      "only_coarse": {
+        "only_coarse": 1
+      },
+      "only_fine": {
+        "only_fine": 1
+      },
+      "repaired": {
+        "repaired": 1
+      }
+    },
+    "readouts": {
+      "kmeans": "kmeans"
+    },
+    "_config_path": "codex_sprint/configs/ablation.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data_cifar100.yaml",
+    "counts": "reports/cifar100/kest_pool_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_32",
+      "flip": "dinov3_large_32_flip",
+      "ksub": "ksub_a2f_large_pool_s{seed}_32",
+      "lejepa": "lejepa_large_s{seed}_32",
+      "maskcon": "maskcon_s0_32",
+      "patch": "dinov3_large_patch_32"
+    }
+  },
+  "job": "530386",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+  "code": {
+    "probes.py": "12223814187d16b7dd52ab36a2f8056af8e440f4c95477a91cfff6b6b0a60edc",
+    "geometry.py": "baa73f743e1b885a9b9a21fc9cfc3f7c67597f9d46e726b7617cd10a916f6dd6",
+    "partition.py": "5ef77c02fb6d5badd52241f41aebb8e9b1df6dd4ac6b40f4db0473006783a521",
+    "validate.py": "13f3c2acad54ef2602314b143ef75e86520ba022631377dc75f933af298bab38",
+    "stability.py": "5bda8b2055c47c727965f1bba0f21dc739dd47a2c48f450400bbe262bc561d8a",
+    "matched.py": "26443ef19f7b64c828a314167407ef3c57a610799d7667989e8e67a1f48d2824",
+    "distill.py": "d78a96e51c3dac234154372fc4d7c0fa9d9d703d5de5dd75ed48466ce52bf08d",
+    "adaptive.py": "b1de2fb72fe5415b1baeaf80fb23ff57863662780ccc60a788ee19056b7bb8d8",
+    "mass.py": "b9803b767a60a2256fcbb54f4ba8c1ff148727d7fd47007431c9badb7ed2b639",
+    "test_sprint.py": "85da7858dae4a9ad673521200cb27f098cd339677b96a70fe0ffccf1e5a13592",
+    "forest.py": "73d83a11d8f2d8df863a18898a27284da9e5dc9f81286b85733bc8a2ef6e880c",
+    "context.py": "51b54d571a9758a49080512deba040b23622b8e0fe7aa8ca7ca236baaa774e99",
+    "metrics/eval/score.py": "b7ec9983cb5221dc19f24a7faac711cedb8223ead7f1c63b3d2f4f3e2cbe2327",
+    "metrics/eval/summarize.py": "78dd86b066d58fa756d3740af8de22a8fee578653a70e78d531e955bd0125f86"
+  }
+}

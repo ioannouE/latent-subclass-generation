@@ -1,0 +1,12 @@
+seeds: [0, 1, 2]
+forest: {trees: 6, fraction: 0.5, coarse: 0.6, fine: 0.8}
+methods:
+  dino: {dino: 1}
+  ksub: {ksub: 1}
+  forest: {forest: 1}
+  concat: {dino: 1, ksub: 1}
+  combined: {forest: 1, ksub: 0.7}
+readouts:
+  kmeans: kmeans
+  split: {strength: 0.12}
+  diffusion: diffusion

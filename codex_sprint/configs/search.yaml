@@ -1,0 +1,8 @@
+seeds: [0]
+methods:
+  raw_split: {mass: {}, readout: {}}
+  raw_unpenalized: {mass: {}, readout: {strength: 0}}
+  raw_balanced: {mass: {}, readout: {strength: 0.12}}
+  forest_split: {forest: {}, readout: {}}
+  forest_balanced: {forest: {}, readout: {strength: 0.12}}
+  ksub_split: {source: ksub, mass: {}, readout: {}}

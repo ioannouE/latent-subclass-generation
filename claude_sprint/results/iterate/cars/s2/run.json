@@ -1,0 +1,34 @@
+{
+ "git_hash": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+ "created_utc": "2026-12-21T21:45:09+00:00",
+ "config": {
+  "datasets": {
+   "cars": {
+    "data_config": "configs/data.yaml",
+    "labels": "maskcon_new",
+    "backbone": "dinov3_large",
+    "size": 256,
+    "views": 8,
+    "khat": "reports/kest_pool_maskcon_new_val/per_class.csv"
+   },
+   "cifar100": {
+    "data_config": "configs/data_cifar100.yaml",
+    "labels": "cifar100",
+    "backbone": "dinov3_large",
+    "size": 32,
+    "views": 8,
+    "khat": "reports/cifar100/kest_pool_val/per_class.csv"
+   }
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "rounds": 4
+ },
+ "config_path": "claude_sprint/configs/iterate.yaml",
+ "seed": 2,
+ "dataset_manifest_hash": null,
+ "split": "val"
+}

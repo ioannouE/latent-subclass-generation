@@ -1,0 +1,31 @@
+{
+  "label": "breeds_entity30",
+  "seed": 1,
+  "task": 7,
+  "split": "test",
+  "encoder": "ksub_a2f_large_pool_s1_224",
+  "train": 275981,
+  "queries": 11877,
+  "job": "531389",
+  "config": "69e17ce89678036ff3b064f2a365d02d0756ac069df630656b4ed5629cb94fca",
+  "source": "d905176e0e24485d07cd61986ec5517875b3e7da185bd87c0c9de265f8064e66",
+  "blocks": "c69e8ee4ee52cc71a9eb717e314d6f326336d9d57fcef6e48228124408d94846",
+  "trees": "06ce8c6c791a9258fa56ed3f006aa35184277e22b15bf1a12695d12ea9ff69b3",
+  "reference": "61301e02b88f539e5f81d1837fff0b53ffe73a1abed4cfa667b8cd32558b416d",
+  "widths": {
+    "concat_coarse": 2078,
+    "tree_only": 3655,
+    "prototype_only": 2330,
+    "random_width": 3907
+  },
+  "head": {
+    "coarse": 0.5,
+    "fine": 0.6,
+    "strength": 0.12,
+    "penalty": 1.0
+  },
+  "readout": {
+    "n_init": 10
+  },
+  "scores": "b93c155bc73a95f48ee74019c07117f1b881bb3d7df8fed83da3ad16effad56f"
+}

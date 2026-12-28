@@ -1,0 +1,369 @@
+\input{updates/preamble}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\newcommand{\updatedate}{21 December 2026}
+\newcommand{\updatetitle}{Understanding shortcomings}
+\newcommand{\Khat}{\hat{K}}
+\newcommand{\ksub}{\textsc{ksub}}
+\newcommand{\up}{$\uparrow$}
+\newcommand{\dn}{$\downarrow$}
+\definecolor{bestbg}{HTML}{BFE5C8}\definecolor{secondbg}{HTML}{CFE0F5}
+\DeclareRobustCommand{\best}[1]{{\setlength{\fboxsep}{1pt}\colorbox{bestbg}{\textbf{#1}}}}
+\DeclareRobustCommand{\second}[1]{{\setlength{\fboxsep}{1pt}\colorbox{secondbg}{\underline{#1}}}}
+\begin{document}
+\updateheader
+
+
+\section{Representation Overview}
+
+\textbf{Setup.} Four benchmarks: Cars body type (\texttt{maskcon\_new}; 8 coarse / 196 fine, $K_c$ 6--50, mean 24.5), CIFAR-100 (20 / 100, $K_c=5$), Living-17 (17 / 68, $K_c=4$) and Entity-30 (30 / 240, $K_c=8$). Table~\ref{tab:repr} averages test scores over coarse classes. \ksub{} trains a head on frozen DINOv3-L with $K_c$ prototypes when $K$ is known. With unknown $K$, a2f trains with $2\Khat_c$ prototypes and uses the pooled $\Khat_c$ for final clustering.
+
+\textbf{Metrics.} R1: coarse kNN@20 and linear probe. R2: within-class fine linear probe and Recall@1; $k$-means per coarse class with the true $K_c$ (ACC $K$) or with R2's silhouette estimate ($\Khat$ rescored over 2--60, independent of the method's final count). R3: $d_0/d_1$ (same subclass vs.\ same class) and $d_1/d_2$ (same class vs.\ other class); $<1$ is the desired order. R4: within-subclass variance / class variance. R5: bootstrap ARI of $k$-means at true $K$. ACC own: the method's own final assignment (frozen: train $k$-means centroids).
+
+\begin{table}[!h]\centering\footnotesize\setlength{\tabcolsep}{2.7pt}
+\caption{R1--R5 on test. Frozen R1--R5 are deterministic. Frozen ACC own, \ksub{} and -L baselines average 3 seeds (ACC $K$ std $\le$ .019). -B baselines use seed 0. \best{Best} and \second{second best} per dataset and column, ties shared. We leave variance unranked and exclude (K) and known $K$ from both $\Khat$ rankings. $^\ddagger$GEORGE caps its search at $\max_c K_c+2$ (52 Cars, 7 CIFAR-100). Its training ACC is .786 and .790. FALCON and SCGM-G use total $K$. We report SCGM-G backbone features. CIFAR-100 FALCON-B predates the EMA teacher fix.}\label{tab:repr}
+\begin{tabular}{@{}l cc ccccc cc c c c@{}}
+\toprule
+ & \multicolumn{2}{c}{R1 coarse} & \multicolumn{5}{c}{R2 subclasses} & \multicolumn{2}{c}{R3} & R4 & R5 & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}\cmidrule(lr){9-10}\cmidrule(lr){11-11}\cmidrule(lr){12-12}
+Method & kNN\up & probe\up & R@1\up & fine pr.\up & ACC $K$\up & ACC $\Khat$\up & $|\Khat-K|$\dn & $d_0/d_1$\dn & $d_1/d_2$\dn & var & ARI boot\up & ACC own\up \\
+\midrule
+\multicolumn{13}{@{}l}{\itshape Cars body type (mean $K_c$ 24.5)} \\
+DINOv3-B frozen             & .932 & .953 & \second{.934} & .950 & .727 & \second{.717} & 6.25 & .507 & .858 & .521 & .829 & -- \\
+DINOv3-L frozen             & .944 & .973 & \best{.935} & .950 & .800 & .711 & \second{5.38} & \best{.415} & .877 & .429 & .874 & .792 \\
+FALCON-L (K)                & \best{.987} & \second{.985} & \second{.934} & \second{.952} & .804 & .761 & 3.50 & \second{.418} & \second{.762} & .433 & .893 & .637 \\
+GEORGE-L (K)                & \best{.987} & \best{.986} & .933 & \best{.955} & .791 & .728 & 3.50 & .459 & \best{.620} & .474 & .856 & --$^\ddagger$ \\
+SCGM-G-L (K)                & .949 & .969 & .915 & .947 & .742 & .697 & 4.96 & .592 & .916 & .606 & .818 & -- \\
+\ksub{}, known $K$          & \second{.974} & .971 & .929 & .944 & \second{.820} & .797 & 3.08 & .473 & .937 & .487 & \best{.951} & \second{.813} \\
+\ksub{} a2f, pooled $\Khat$ & .971 & .976 & .931 & .947 & \best{.834} & \best{.754} & \best{4.50} & .444 & .933 & .457 & \second{.926} & \best{.816} \\
+\midrule
+\multicolumn{13}{@{}l}{\itshape CIFAR-100 ($K_c=5$)} \\
+DINOv3-B frozen             & .943 & .938 & .894 & .946 & .849 & .737 & 1.85 & .790 & .916 & .824 & .857 & -- \\
+DINOv3-L frozen             & .964 & \second{.966} & .923 & \second{.961} & .892 & \second{.774} & \second{1.65} & .733 & .921 & .773 & .891 & \second{.902} \\
+FALCON-B (K)                & .967 & \second{.966} & .918 & .951 & .876 & .783 & 1.05 & .694 & \second{.861} & .737 & .902 & -- \\
+GEORGE-L (K)                & \best{.979} & \best{.979} & \best{.939} & \best{.965} & .908 & .786 & 1.45 & \best{.623} & \best{.768} & .671 & .936 & --$^\ddagger$ \\
+SCGM-G-L (K)                & \second{.978} & \best{.979} & \second{.935} & \best{.965} & .905 & .754 & 3.23 & .756 & .948 & .794 & .891 & -- \\
+\ksub{}, known $K$          & .968 & .951 & .928 & .949 & \best{.919} & .918 & 0.03 & \second{.683} & .998 & .728 & \best{.990} & \best{.918} \\
+\ksub{} a2f, pooled $\Khat$ & .965 & .885 & .930 & .951 & \second{.909} & \best{.875} & \best{0.52} & .690 & 1.016 & .735 & \second{.985} & .838 \\
+\midrule
+\multicolumn{13}{@{}l}{\itshape Living-17 ($K_c=4$)} \\
+DINOv3-B frozen             & .988 & .987 & .867 & .909 & .818 & .673 & 6.53 & .758 & .834 & .805 & .841 & -- \\
+DINOv3-L frozen             & \best{.992} & \best{.991} & \best{.896} & \best{.925} & \second{.877} & \second{.763} & 3.94 & \second{.674} & .855 & .732 & .920 & .862 \\
+MaskCon-B                   & .989 & \second{.989} & .878 & .909 & .844 & .669 & \second{1.24} & .723 & \second{.829} & .774 & .851 & -- \\
+FALCON-B (K)                & \second{.990} & \second{.989} & .860 & .906 & .806 & .697 & 1.59 & .765 & \best{.756} & .812 & .832 & -- \\
+SCGM-G-L (K)                & .988 & \best{.991} & .876 & \second{.921} & .862 & .469 & 24.8 & .833 & .947 & .869 & .832 & -- \\
+\ksub{}, known $K$          & \second{.990} & \best{.991} & .879 & .909 & .868 & .868 & 0.02 & .680 & .927 & .738 & \best{.994} & \second{.867} \\
+\ksub{} a2f, pooled $\Khat$ & .989 & \second{.989} & \second{.884} & .912 & \best{.878} & \best{.856} & \best{0.35} & \best{.673} & .953 & .732 & \second{.982} & \best{.876} \\
+\midrule
+\multicolumn{13}{@{}l}{\itshape Entity-30 ($K_c=8$)} \\
+DINOv3-B frozen             & .955 & \second{.953} & .899 & \second{.944} & .828 & .771 & \second{1.80} & .716 & \best{.938} & .741 & .830 & -- \\
+DINOv3-L frozen             & .964 & \best{.965} & \best{.924} & \best{.956} & .883 & \second{.812} & 2.33 & .647 & \second{.950} & .676 & .907 & \second{.902} \\
+\ksub{}, known $K$          & \best{.969} & .789 & \second{.922} & .941 & \best{.908} & .904 & 0.24 & \second{.621} & 1.006 & .652 & \best{.991} & \best{.909} \\
+\ksub{} a2f, pooled $\Khat$ & \second{.965} & .846 & .915 & \second{.944} & \second{.905} & \best{.896} & \best{0.34} & \best{.620} & .990 & .651 & \second{.988} & .884 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{How many images does \ksub{} recover with known \texorpdfstring{$K$}{K}?}
+\ksub{} correctly groups \textbf{157 more test images on Cars} and \textbf{164 more on CIFAR-100} on average than $k$-means on frozen DINOv3-L. Both methods know the number of subclasses in each coarse class.
+
+\small
+Within each coarse class, we match clusters to subclasses one-to-one to maximise correct assignments (ACC own). An image counts as found if it lands in its subclass's matched cluster. Images found and $\Delta$ (\ksub{} minus DINO) are means over seeds 0--2, rounded separately.
+
+\setlength{\intextsep}{5pt}
+\begin{table}[!h]\centering\footnotesize
+\caption{Test images recovered by coarse class. For each subclass, we first average its matched share across seeds, then count it as a failure if that mean is below 50\%. Bold marks more images found or fewer failures. Ties are unmarked. We excluded 101 conflicting test images on Cars and 17 on CIFAR-100. Totals weight images equally. Table~\ref{tab:repr} weights coarse classes equally.}\label{tab:known-k-groups}
+% Test counts from reports/{visualisations/ksub_failures_maskcon_new,cifar100/ksub_failures}/subclasses.csv.
+% Sum n * matched and n * ref for 'ksub final' (Cars) and 'ksub sub_var_coarse01' (CIFAR).
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Test images} & \multicolumn{3}{c}{Images found\up} & \multicolumn{2}{c}{Failures\dn} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Group & Fine classes & Per subclass & Total & DINO & \ksub{} & $\Delta$ & DINO & \ksub{} \\
+\midrule
+\multicolumn{9}{@{}l}{\itshape Cars (\texttt{maskcon\_new})} \\
+Cab & 18 & 38--45 & 744 & 527.7 & \textbf{580.7} & $+53.0$ & 3 & 3 \\
+Sedan & 50 & 24--48 & 2,026 & 1,496.0 & \textbf{1,541.7} & $+45.7$ & 9 & \textbf{7} \\
+SUV & 36 & 32--45 & 1,488 & 1,257.0 & \textbf{1,279.7} & $+22.7$ & 4 & \textbf{2} \\
+Convertible & 30 & 29--48 & 1,176 & \textbf{934.3} & 931.3 & $-3.0$ & 6 & 6 \\
+Coupe & 29 & 30--46 & 1,167 & 896.0 & \textbf{911.7} & $+15.7$ & 5 & 5 \\
+Hatchback & 14 & 27--46 & 571 & 534.7 & \textbf{546.3} & $+11.7$ & 1 & \textbf{0} \\
+Wagon & 6 & 35--45 & 241 & 201.7 & \textbf{203.7} & $+2.0$ & 1 & 1 \\
+Van & 13 & 26--68 & 527 & 373.7 & \textbf{383.3} & $+9.7$ & 4 & \textbf{3} \\
+\cmidrule{1-9}
+\textbf{All Cars} & 196 & 24--68 & 7,940 & 6,221.0 & \textbf{6,378.3} & $+157.3$ & 33 & \textbf{27} \\
+\midrule
+\multicolumn{9}{@{}l}{\itshape CIFAR-100} \\
+People & 5 & 97--100 & 496 & 317.0 & \textbf{356.3} & $+39.3$ & \textbf{1} & 2 \\
+Trees & 5 & 99--100 & 499 & 348.0 & \textbf{373.0} & $+25.0$ & 1 & \textbf{0} \\
+Aquatic mammals & 5 & 97--100 & 494 & \textbf{385.3} & 374.7 & $-10.7$ & 1 & 1 \\
+Small mammals & 5 & 99--100 & 499 & 401.0 & \textbf{442.0} & $+41.0$ & 1 & \textbf{0} \\
+Other 16 & 80 & 98--100 & 7,995 & 7,552.0 & \textbf{7,621.3} & $+69.3$ & 0 & 0 \\
+\cmidrule{1-9}
+\textbf{All CIFAR-100} & 100 & 97--100 & 9,983 & 9,003.3 & \textbf{9,167.3} & $+164.0$ & 4 & \textbf{3} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table}[!h]\centering\footnotesize
+\caption{The three largest losses and gains in images recovered per dataset. \best{Best} and \second{second best} mark the higher and lower counts within each subclass.}\label{tab:known-k-subclasses}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Coarse class & True subclass & Images & DINO found & \ksub{} found & $\Delta$ \\
+\midrule
+\multicolumn{6}{@{}l}{\itshape Cars} \\
+Cab & Chevrolet Silverado 1500 Hybrid Crew Cab 2012 & 39 & \best{30.7} & \second{5.0} & $-25.7$ \\
+SUV & BMW X5 SUV 2007 & 41 & \best{31.0} & \second{10.3} & $-20.7$ \\
+Convertible & Maybach Landaulet Convertible 2012 & 29 & \best{19.3} & \second{0.0} & $-19.3$ \\
+SUV & Jeep Liberty SUV 2012 & 44 & \second{18.0} & \best{42.7} & $+24.7$ \\
+SUV & Chrysler Aspen SUV 2009 & 43 & \second{15.3} & \best{37.3} & $+22.0$ \\
+Cab & Chevrolet Silverado 1500 Regular Cab 2012 & 41 & \second{1.7} & \best{23.3} & $+21.7$ \\
+\midrule
+\multicolumn{6}{@{}l}{\itshape CIFAR-100} \\
+Food containers & bowl & 100 & \best{85.7} & \second{71.0} & $-14.7$ \\
+Aquatic mammals & otter & 98 & \best{39.0} & \second{26.0} & $-13.0$ \\
+People & boy & 100 & \best{57.7} & \second{45.3} & $-12.3$ \\
+Small mammals & shrew & 100 & \second{44.0} & \best{73.0} & $+29.0$ \\
+Trees & willow tree & 99 & \second{41.0} & \best{61.0} & $+20.0$ \\
+People & baby & 97 & \second{64.7} & \best{83.7} & $+19.0$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Cars.} \ksub{} recovers 14 subclasses that DINO misses but loses eight others. In 24 of its 27 failures, two subclasses share their largest cluster in at least two seeds. Even within Cab, the gain of 53 images hides a loss of 26 for the Silverado Hybrid Crew Cab.
+% reports/visualisations/ksub_failures_maskcon_new/subclasses.csv, DINOv3-L diffusion
+With the same frozen DINO features, diffusion maps recover 6,594 images with 22 failed subclasses, compared with 6,378 and 27 for \ksub{}.
+
+\textbf{CIFAR-100.} Shrew and willow tree cross the 50\% threshold. Boy falls below it, even as the people group gains 39 images overall. Girl (42 of 99) and otter (26 of 98) remain below half with both methods.
+\clearpage
+\section{Where does \ksub{} fail when \texorpdfstring{$K$}{K} is unknown?}
+\small
+\textbf{Estimating $K$ on frozen DINO-L training features.} The per-class rule uses silhouette on Cars and stability on CIFAR-100. \textbf{Chain} merges groups linked by frequent walks. \textbf{Pooling} divides class size by the median images per cluster from silhouette. We chose pooling using validation labels. Its advantage faded under imbalance.
+
+\textbf{Plug-in} keeps the initial estimate. \textbf{a1} re-estimates $K$ on learned features. \textbf{a2f} doubles the initial count for training and restores it for final clustering. Cars plug-in and per-class a1 differ in temperature (.05 and .025).
+
+% summary.csv and per_class.csv in reports/{ksub_maskcon_new_,cifar100/ksub_}
+% khat (sub_var_coarse01), oversplit_test, kest_test, a2f_test, chain_test, pool_test.
+\setlength{\intextsep}{5pt}
+\begin{table}[!h]\centering\footnotesize
+\caption{Test means over coarse classes and three seeds. $60\to25$ gives the training and final caps. Error is \ksub{}'s mean final $|\Khat-K|$. DINO and \ksub{} show ACC own. Chain starts from up to 60 groups for DINO (error 1.42) and 150 for \ksub{} (2.33). R2 fits fresh $k$-means on test after PCA to 50 dimensions, using true $K$. \best{Best} and \second{second best} per column.}\label{tab:unknown-k-attempts}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Cars (\texttt{maskcon\_new})} & \multicolumn{4}{c}{CIFAR-100} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Training & $K$ estimator & Error\dn & DINO\up & \ksub{}\up & R2 $K$\up & Error\dn & DINO\up & \ksub{}\up & R2 $K$\up \\
+\midrule
+Plug-in & Silhouette, cap 60 & 5.42 & .719 & .721 & .767 & 3.05 & .720 & .725 & .850 \\
+a1 & Silhouette, $60\to25$ & 8.58 & .659 & .657 & .773 & 1.37 & .725 & .789 & .853 \\
+a1 & Per-class, cap 60 & 5.58 & .719 & .715 & .774 & \best{0.85} & \second{.791} & \second{.796} & .809 \\
+a2f & Per-class, cap 60 & 5.42 & .719 & .713 & .810 & \best{0.85} & \second{.791} & .788 & \second{.886} \\
+a2f & Chain & \second{2.33} & \second{.788} & \second{.813} & \second{.830} & -- & -- & -- & -- \\
+a2f & Pooled $K$ & \best{0.75} & \best{.790} & \best{.816} & \best{.834} & \second{1.00} & \best{.826} & \best{.838} & \best{.909} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Cars validation.} \texttt{split\_ad} tests held-out projections for normality before each split. We chose Chain over silhouette, overlooking \texttt{split\_ad} (count error 1.67 vs.\ 2.33 for Chain). With a2f, \texttt{split\_ad} later gained .052 ACC own over silhouette, below the .080 threshold for testing.
+
+\begin{table}[!h]\centering\footnotesize
+\caption{Final counts and test images found (three-seed means). Plug-in and per-class estimates use cap 60.}\label{tab:unknown-k-examples}
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{\hskip 8pt}rrrrr@{\hskip 8pt}rrrrrrr@{}}
+\toprule
+ & True & \multicolumn{5}{c}{Estimated $\Khat$} & \multicolumn{7}{c}{Test images} \\
+\cmidrule(lr){3-7}\cmidrule(l){8-14}
+ & & & \multicolumn{2}{c}{Per-class} & Chain & Pool & & & \multicolumn{2}{c}{Per-class} & Chain & \multicolumn{2}{c}{Pool} \\
+Class & $K$ & Plug-in & a1 & a2f & a2f & Both & Total & Plug-in & a1 & a2f & a2f & DINO & a2f \\
+\midrule
+Cab & \textbf{18} & 6.7 & 6.7 & 6.7 & 17.7 & 17.7 & 744 & 267 & 266 & 257 & \best{595} & 525 & \second{584} \\
+Sedan & \textbf{50} & 47.3 & 33.3 & 47.3 & 55.3 & 48.7 & 2,026 & 1,488 & 1,243 & 1,544 & \best{1,616} & 1,472 & \second{1,562} \\
+Convertible & \textbf{30} & 34 & 28 & 34 & 34 & 28 & 1,176 & 909 & 914 & 927 & \best{934} & 911 & \second{931} \\
+\midrule
+Aquatic mammals & \textbf{5} & 2 & 2 & 2 & -- & 6 & 494 & 199 & 199 & 194 & -- & \best{370} & \second{368} \\
+Trees & \textbf{5} & 2 & 2 & 2 & -- & 6 & 499 & 200 & 200 & 192 & -- & \second{323} & \best{337} \\
+Small mammals & \textbf{5} & 3 & 2.7 & 2.7 & -- & 6 & 499 & 293 & 260 & 258 & -- & \second{406} & \best{420} \\
+People & \textbf{5} & 20 & 3.7 & 3.7 & -- & 6 & 496 & 142 & \best{313} & 306 & -- & 286 & \second{308} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+% reports/soft_maskcon_new_val/summary.md and docs/EXPERIMENT_SOFT.md (M3b)
+\textbf{Does soft clustering help?} On Cars validation with known $K$, true subclass centroids on frozen DINO features achieve .915 ACC own. Running $k$-means from these centroids reduces accuracy to .870, suggesting that its objective can favour semantically incorrect groups. A probabilistic mixture produces nearly hard assignments and matches PCA $k$-means (.823). Within \ksub{}, recomputing prototypes each epoch using hard cluster assignments achieves .829. Allowing images to contribute to multiple prototypes gives no consistent improvement, while excessive sharing reduces accuracy to .723.
+
+\begin{table}[!h]\centering\footnotesize
+\caption{Likely causes of subclass recovery errors. (V) marks validation only. On CIFAR-100 we evaluated Chain only on frozen DINO. Unmatched clusters count as errors.}\label{tab:failure-diagnosis}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.00}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Approach & Cars (\texttt{maskcon\_new}) & CIFAR-100 \\
+\midrule
+\ksub{}, known $K$ & \textbf{Merges.} Training can pull similar models closer when they share a prototype. & \textbf{Feature overlap.} Even supervised DINO probes struggle more on people and trees. \\
+Plug-in & \textbf{Too few prototypes.} Cab gets 6.7 for 18 models during training and final assignment. & \textbf{Uneven counts.} Silhouette gives people 20 groups and trees two. Both need five. \\
+a1, per-class & \textbf{Re-estimation.} Sedan drops from 47.3 to 33.3 groups for 50 models after training. & \textbf{Weaker features.} For aquatic mammals, even true-$K$ clustering falls from .830 to .416. \\
+a2f, per-class & \textbf{Final count.} Cab trains with 13.3 groups but returns to 6.7 at assignment. & \textbf{Final count.} Aquatic mammals reach .735 at true $K$ but only .393 with two groups. \\
+a2f, Chain & \textbf{Splits and merges.} Sedan gets 55.3 groups for 50 models. Similar models still merge. & \textbf{Walk length (V).} Short walks leave too many groups. Longer walks can merge too many. \\
+a2f, pooled $K$ & \textbf{Residual merges.} Count error falls from 2.33 to .75 versus Chain, yet ACC barely changes. & \textbf{Surplus clusters.} All classes get six groups. One per class remains unmatched. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Generation: what information reaches DiT?}
+\small
+\definecolor{genblue}{HTML}{205684}
+\definecolor{genteal}{HTML}{11685B}
+\newcommand{\genpaper}[2]{\href{https://arxiv.org/abs/#1}{\textcolor{genblue}{\underline{#2}}}}
+\setlength{\intextsep}{5pt}
+\textbf{Table~\ref{tab:gen-ladder} compares label quality.} We train a separate DiT for each partition. Against frozen DINOv3-L, \ksub{} gains 2.0 percentage points in label accuracy. The 0.4-point CAS gain is within seed variation. The drop in G3 TV (.084 to .079) narrowly clears our threshold of twice the larger seed standard deviation.
+
+
+\begin{table}[!h]\centering\footnotesize
+\caption{Conditioning strategies and related work. The last column separates completed experiments from our planned adaptations. REPA and RAE can be combined with label or vector conditioning.}\label{tab:gen-alternatives}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}L{36mm}>{\raggedright\arraybackslash}X L{56mm}@{}}
+\toprule
+Approach and paper & Information available to the generator & Progress and next experiment \\
+\midrule
+\textbf{Given ID} (\genpaper{2212.09748}{DiT}) & Membership in a known class. & \textbf{Done.} Coarse and fine-label oracle runs. \\
+\textbf{Cluster ID} (\genpaper{2210.06462}{Hu et al.}, \genpaper{2006.10728}{Liu et al.}) & A discrete ID identifies the group without encoding distances between groups. & \textbf{Done.} Table~\ref{tab:gen-ladder} compares IDs from frozen DINO and learned \ksub{} features. \\
+\textbf{Cluster centroid} (our adaptation) & \href{https://arxiv.org/pdf/2210.07277\#page=23}{\textcolor{genblue}{\underline{Assran et al., App.~H}}} used learned prototypes at sampling after training on image vectors. & \textbf{Next.} Fix clusters and use their mean DINO or \ksub{} vectors in place of IDs during training and sampling. \\
+\textbf{Individual image vector} (\genpaper{2112.09164}{RCDM}, \genpaper{2109.05070}{IC-GAN}) & A real image's features can convey details beyond group identity. & \textbf{Planned.} Supply individual \ksub{} vectors and check for training-image copies. \\
+\textbf{Sampled vector} (\genpaper{2312.03701}{RCG}) & A separate model generates an embedding. Our pilot uses coarse labels to sample self-supervised MoCo v3 features. & \textbf{Pilot.} Coarse agreement on validation is .46 vs.\ .80 for DiT (seed 0). Our next variant samples \ksub{} vectors within a cluster. \\
+\textbf{Image prompts} (\genpaper{2308.06721}{IP-Adapter}) & Attend to features of reference images. & \textbf{Planned.} Use \ksub{} features of examples from unseen subclasses. \\
+\midrule
+\textbf{Alignment} (\genpaper{2410.06940}{REPA}) & An extra training loss aligns denoiser features with clean image features. & \textbf{Planned.} Use \ksub{} as the target and keep labels fixed. \\
+\textbf{Latent space} (\genpaper{2510.11690}{RAE}) & Denoise encoder features and decode them into images. & \textbf{Planned.} Test reconstruction from \ksub{} features before training a generator. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\tikzset{stage/.style={font=\footnotesize,align=center,rounded corners=2pt,draw=black!35,fill=black!3,inner sep=2pt,minimum height=10mm},
+bluepath/.style={stage,draw=genblue!65,fill=genblue!6},greenpath/.style={stage,draw=genteal!70,fill=genteal!6},
+flow/.style={-{Stealth[length=1.6mm]},semithick,draw=black!60,shorten <=1pt,shorten >=1pt}}
+\textbf{1. Training on Cars with known $K$.} Both paths use the same 7,231 real images and 196 groups across eight body types.
+\par\noindent\makebox[\linewidth]{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[stage,minimum width=30mm] (f) at (15,0) {Real images\\Frozen DINOv3-L};
+\node[bluepath,minimum width=39mm] (d) at (57,6) {\textbf{Frozen DINOv3-L}\\$k$-means per body type};
+\node[greenpath,minimum width=39mm] (k) at (57,-6) {\textbf{Train \ksub{} head}\\Assign to prototypes};
+\node[bluepath,minimum width=34mm] (a) at (100,6) {Image + DINO ID\\Label ACC 79.4\%};
+\node[greenpath,minimum width=34mm] (b) at (100,-6) {Image + \ksub{} ID\\Label ACC 81.4\%};
+\node[bluepath,minimum width=38mm] (da) at (143,6) {\textbf{Train DiT A}\\Learn one vector per ID};
+\node[greenpath,minimum width=38mm] (db) at (143,-6) {\textbf{Train DiT B}\\Learn one vector per ID};
+\draw[flow] (f.east) -- ++(3,0) |- (d.west);
+\draw[flow] (f.east) -- ++(3,0) |- (k.west);
+\foreach \i/\j in {d/a,k/b,a/da,b/db} \draw[flow] (\i) -- (\j);
+\end{tikzpicture}}\par
+An ID names a (body type, cluster) pair. Its number is arbitrary. Each DiT learns its own 768-dimensional vector per ID. The encoder features are discarded after grouping. For example, ID 29 in seed 0 groups Dodge Chargers in A and Rolls-Royce and Bentley sedans in B.
+
+\textbf{2. Sampling after training.} Run each trained DiT separately. Draw IDs in proportion to training group sizes.
+\par\noindent\makebox[\linewidth]{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[stage,minimum width=26mm] (id) at (13,6) {Requested ID};
+\node[stage,minimum width=26mm] (noise) at (13,-6) {Random noise};
+\node[stage,minimum width=31mm] (emb) at (48,6) {Look up learned\\768-D vector};
+\node[stage,minimum width=33mm,minimum height=18mm] (dit) at (87,0) {\textbf{DiT A or B}\\25 DDIM steps\\Guidance 1.5};
+\node[stage,minimum width=20mm] (vae) at (120,0) {SD-VAE\\decoder};
+\node[greenpath,minimum width=26mm] (im) at (150,0) {New image\\+ requested ID};
+\draw[flow] (id) -- (emb);
+\draw[flow] (emb.east) -- ([yshift=6mm]dit.west);
+\draw[flow] (noise.east) -- ([yshift=-6mm]dit.west) node[midway,above,font=\footnotesize]{initial latent};
+\draw[flow] (dit) -- (vae);
+\draw[flow] (vae) -- (im);
+\end{tikzpicture}}\par
+DiT adds the learned label vector to the timestep vector to modulate all transformer blocks. Changing the noise while keeping the ID fixed produces different images. We generate 8,000 labelled images per run.
+
+% reports/generation_maskcon_new/dit_{coarse,cluster_*,oracle}.md
+\begin{table}[!h]\centering\footnotesize
+\caption{Cars (\texttt{maskcon\_new}), DiT-B/2, three-seed means. Label ACC measures how well training groups match true models. CAS measures transfer from synthetic to real images. Real references compare the training and test sets for CAS and FID, disjoint test halves for G3 TV, and one test half with the training set for near-duplicates (Copies).}\label{tab:gen-ladder}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Conditioning label & Labels & Label ACC & CAS subclass\up & G3 TV\dn & FID\dn & Copies \\
+\midrule
+Coarse class only & 8 & -- & .067 & .253 & 11.1 & .038 \\
+SimCLR clusters & 196 & .500 & .485 & .128 & 11.4 & .116 \\
+DINOv3-L, silhouette $\Khat$ & 201 & .720 & .618 & .096 & 11.7 & .109 \\
+Frozen DINOv3-B clusters & 196 & .724 & .617 & .096 & 11.8 & .111 \\
+Frozen DINOv3-L clusters & 196 & .794 & .662 & .084 & 11.9 & .110 \\
+\ksub{} clusters & 196 & .814 & .666 & .079 & 11.9 & .100 \\
+Oracle (true models) & 196 & 1 & .747 & .056 & 11.9 & .115 \\
+\midrule
+Real reference & & & .873 & .049 & 2.8 & .134 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\clearpage
+\section*{Generation evaluation: synthetic data, oracle and real controls}
+\small
+\textbf{Classification Accuracy Score (CAS).} A linear probe on frozen CLIP-L features learns requested IDs from generated images and predicts them on real test images. We match IDs to subclasses one-to-one within each coarse class (Hungarian matching) and average accuracy across classes. Unmatched IDs count as errors.
+\textbf{Data split.} We reserve 10\% of training images for validation by subclass and keep official test images separate. After exclusions, train/val/test counts are 7,231/803/7,940 (Cars) and 44,932/4,995/9,983 (CIFAR-100).
+
+\textbf{Fine-label oracle.} We train on true subclass IDs and sample in training proportions. Each seed generates 8,000 Cars or 10,000 CIFAR-100 images from noise (25 DDIM steps, guidance 1.5).
+
+\textbf{Real-image controls.} For G1 and CAS we compare real training images with real test images. For G2--G6 we halve each test subclass, treating A as generated samples with true IDs and B as the reference. G7 flags generated images or real images from A with SSCD similarity $>0.5$ to any training image.
+
+% reports/generation_maskcon_new/{oracle,dit_oracle}.csv, reports/cifar100/generation/oracle.csv
+% G2 TV: mean of each oracle's three g2_prevalence.csv files. Real controls: metric_validation{_maskcon_new,}.md.
+\begin{table}[!h]\centering\footnotesize
+\caption{Oracle means over three seeds. G1 compares equal-sized sets. Classifiers measure label agreement, proportions and coverage (G2--G4). CLIP measures within-subclass variation (G5) and matches groups to subclasses (G6).}\label{tab:gen-oracles}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Cars (\texttt{maskcon\_new})} & \multicolumn{2}{c}{CIFAR-100} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Metric & U-Net & DiT-B/2 & Real & U-Net & Real \\
+\midrule
+G1 FID\dn{} / recall\up & 21.23 / .485 & 11.87 / .414 & 2.81 / .791 & 27.39 / .598 & 6.03 / .775 \\
+G1 KID $\times 10^3$\dn & 14.56 & 6.84 & .002 & 13.60 & .020 \\
+G2 coarse accuracy\up{} / TV\dn & .720 / .052 & .847 / .030 & .855 / .029 & .741 / .091 & .935 / .011 \\
+G3 subclass TV\dn{} / KL\dn & .130 / .060 & .056 / .013 & .049 / .008 & .076 / .020 & .023 / .002 \\
+G4 covered\up{} / rare covered\up & .973 / .936 & 1 / 1 & 1 / 1 & 1 / 1 & 1 / 1 \\
+G5 excess KID\dn{} / coverage ratio\up & 2.820 / .017 & 1.033 / .274 & .005 / 1.030 & .881 / .512 & $-.004$ / 1.008 \\
+G6 matched KID\dn{} / purity\up & 2.956 / .704 & 1.085 / .886 & .007 / .892 & .918 / .798 & $-.006$ / .927 \\
+G7 near-duplicate rate & .164 & .115 & .134 & .552 & .714 \\
+E1 fine accuracy\up & .539 & .814 & .849 & .636 & .884 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\textbf{Reading the controls.} E1 checks whether a real-data classifier recognises the requested subclass. G4 counts subclasses with at least five confident samples. G5 measures how well those samples cover real examples within each subclass in CLIP space, relative to a real training subset.
+
+\section*{What limits subclass recovery and generation?}
+% Same assignments and matching as Tables 2--3, including the Chain and pooled runs.
+% CIFAR-100 CAS from reports/cifar100/generation/{cluster_dinov3_large*,oracle}.csv.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stage & Cars (\texttt{maskcon\_new}) & CIFAR-100 \\
+\midrule
+Feature separation & Frozen DINO scores .950 on the fine probe, yet similar trims and model years still merge. & The .961 fine probe average hides weaker separation for people (.871) and trees (.854). \\
+\addlinespace
+Known $K$ & Changing the clustering alone helps. Frozen DINO with diffusion maps scores .829 ACC own against .813 for \ksub{}. & \ksub{} lifts ACC own from .902 to .918. Three subclasses still have less than 50\% recovery. \\
+\addlinespace
+Estimated $K$ & Pooling and Chain are close on macro ACC (.816 vs.\ .813). Chain recovers 48 more images and leaves 20 failures versus 25. & Pooling avoids severe undercounts. ACC own rises from .788 (stability) to .838, still .080 below known $K$. \\
+\addlinespace
+Learning features & With known $K$, clustering is more stable (ARI .874 to .951) while the fine probe slips from .950 to .944. & With stability, a2f improves ACC $K$ over a1 (.886 vs.\ .809). Pooled a2f beats frozen DINO (.909 vs.\ .892) but lowers the coarse probe from .966 to .885. \\
+\addlinespace
+Conditioning & DiT receives only group IDs. Label accuracy rises by two points, but the .004 CAS gain is within seed variation. & U-Net CAS with frozen DINO-L labels falls from .637 at true $K$ to .559 with silhouette. Unmatched IDs also lower CAS. \\
+\addlinespace
+Generation & Switching from \ksub{} to true IDs lifts DiT CAS from .666 to .747. Within-subclass coverage barely changes (.273 to .274, real 1.030). & Oracle U-Net covers every subclass, yet its coverage ratio within subclasses is .512 against 1.008 for real images. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\textbf{Conclusion.} On Cars, the main difficulty is grouping images by model even when the count is right. On CIFAR-100, estimating the count adds substantial error. Even with true labels, both generators cover a limited part of each subclass in CLIP space. Whether conditioning on individual image features closes that gap remains open.
+\end{document}

@@ -1,0 +1,9 @@
+seeds: [0]
+methods:
+  forest: {forest: {}}
+  counts_only: {forest: {coarse: 0, fine: 0}}
+  pooled_control: {forest: {pool: true}}
+  coarse_only: {forest: {fine: 0}}
+  fine_only: {forest: {coarse: 0}}
+  scatter: {forest: {scatter: 2}}
+  single: {forest: {trees: 1, fraction: 1}}

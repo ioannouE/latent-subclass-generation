@@ -1,0 +1,101 @@
+{
+ "git_hash": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+ "created_utc": "2026-12-21T22:06:11+00:00",
+ "config": {
+  "datasets": {
+   "cars": {
+    "data_config": "configs/data.yaml",
+    "labels": "maskcon_new",
+    "backbone": "dinov3_large",
+    "size": 256,
+    "views": 8,
+    "khat": "reports/kest_pool_maskcon_new_val/per_class.csv",
+    "references": {
+     "ksub_a2f": "ksub_a2f_bodytype_new_large_pool_s{seed}",
+     "exemplar": "exemplar_chain_large_s{seed}"
+    },
+    "train": {
+     "classes_per_batch": 8,
+     "per_class": 32
+    }
+   },
+   "cifar100": {
+    "data_config": "configs/data_cifar100.yaml",
+    "labels": "cifar100",
+    "backbone": "dinov3_large",
+    "size": 32,
+    "views": 8,
+    "khat": "reports/cifar100/kest_pool_val/per_class.csv",
+    "references": {
+     "ksub_a2f": "ksub_a2f_large_pool_s{seed}",
+     "exemplar": "exemplar_chain_large_s{seed}"
+    },
+    "train": {
+     "classes_per_batch": 20,
+     "per_class": 16
+    }
+   },
+   "living17": {
+    "data_config": "configs/data_breeds_living17.yaml",
+    "labels": "breeds_living17",
+    "backbone": "dinov3_large",
+    "size": 224,
+    "khat": "reports/breeds_living17/kest_pool_val/per_class.csv",
+    "references": {
+     "ksub_a2f": "ksub_a2f_large_pool_s{seed}",
+     "exemplar": "exemplar_chain_large_s{seed}"
+    },
+    "train": {
+     "classes_per_batch": 17,
+     "per_class": 12
+    }
+   },
+   "entity30": {
+    "data_config": "configs/data_breeds_entity30.yaml",
+    "labels": "breeds_entity30",
+    "backbone": "dinov3_large",
+    "size": 224,
+    "khat": "reports/breeds_entity30/kest_pool_val/per_class.csv",
+    "references": {
+     "ksub_a2f": "ksub_a2f_large_pool_s{seed}",
+     "exemplar": "exemplar_chain_large_s{seed}"
+    },
+    "train": {
+     "classes_per_batch": 30,
+     "per_class": 24
+    }
+   }
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "arms": {
+   "chain_cross_na": {
+    "space": "cross",
+    "target": "soft",
+    "augment": false
+   },
+   "chain_dino_na": {
+    "space": "dino",
+    "target": "soft",
+    "augment": false
+   }
+  },
+  "chain_rounds": 2,
+  "results": "chain_na",
+  "partners": 3,
+  "steps": 3000,
+  "hidden": 2048,
+  "tau": 0.1,
+  "temperature": 0.1,
+  "coarse": 0.1,
+  "lr": 0.001,
+  "weight_decay": 0.05
+ },
+ "config_path": "claude_sprint/configs/breeds.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": null,
+ "split": "val"
+}

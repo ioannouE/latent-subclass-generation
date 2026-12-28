@@ -1,0 +1,4 @@
+# CPU-only validation study. Seed 0, same batches, head, schedule and readout.
+epochs: 20
+arms: [pooled, ward, consensus]
+mix: 0.5

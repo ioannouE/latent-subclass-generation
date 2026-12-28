@@ -1,0 +1,7 @@
+seeds: [0]
+methods:
+  ward: {mass: {mode: full}}
+  ward_pca: {mass: {mode: pca}}
+  diffusion: {readout: diffusion}
+  ward_read: {readout: ward}
+  ksub_tree: {source: ksub, mass: {mode: full}}

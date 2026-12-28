@@ -1,0 +1,2 @@
+recipe: configs/ksub_maskcon_new_pool.yaml
+pooled_counts: reports/kest_pool_maskcon_new_val/per_class.csv

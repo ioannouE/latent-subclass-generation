@@ -1,0 +1,445 @@
+% From latex/ run pdflatex updates/2026-12-22.tex twice.
+% The shared preamble is the only project input. Figures and tables are inline.
+\input{updates/preamble}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\updatedate}{22 December 2026 (revised 23 December)}
+\newcommand{\updatetitle}{Discovering subclasses from coarse labels alone}
+\newcommand{\ksub}{\textsc{ksub}}
+\newcommand{\Kh}{\widehat K}
+\newcommand{\unit}{\mathcal N}
+\definecolor{bestbg}{HTML}{BFE5C8}
+\definecolor{secondbg}{HTML}{CFE0F5}
+\definecolor{inkblue}{HTML}{245580}
+\definecolor{inkgreen}{HTML}{12644E}
+\DeclareRobustCommand{\best}[1]{{\setlength{\fboxsep}{1pt}\colorbox{bestbg}{\textbf{#1}}}}
+\newcommand{\lead}[1]{\par\textbf{#1}\enspace}
+\captionsetup{hypcap=false}
+\setlength{\parskip}{3.6pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{document}
+\updateheader
+
+\section*{Summary}
+Given only a car's body type, can we recover its model and find other images of that model?
+We first estimate how many images typically form a subclass. We then train a predictor to
+recognise groups found in two different ways. Across four test sets, the resulting
+\textbf{Conditional} representation raises discovery accuracy from 87.71\% to
+\textbf{88.25\%} and retrieval mAP from 85.00\% to \textbf{86.33\%} over simply joining
+DINO and \ksub. Both scores improve on each dataset.
+We have yet to test image generation with this representation.
+
+\section{Preliminaries: what can the learner see?}
+A \emph{parent} is a known coarse class, such as sedan. Its $n_c$ training images may
+belong to $K_c$ hidden subclasses. We hide both their identities and $K_c$ during fitting.
+An \emph{embedding} represents each image by a vector. We rescale vectors to unit length
+so a larger dot product means a smaller angle and a closer visual match.
+
+\lead{The starting point.} DINOv3-L is a pretrained image encoder whose weights stay fixed.
+Our earlier \ksub{} head learns a second vector from DINO. A \emph{prototype} is a representative
+vector for a candidate group. Each image distributes its membership across prototypes of its
+parent. \ksub{} pulls together images with overlapping memberships, rewards agreement with the
+coarse label and penalises loss of variation within soft groups relative to DINO.
+The \texttt{a2f} recipe trains with twice the estimated count to allow extra subdivisions.
+We call the head \emph{pooled} or \emph{Ward} according to the estimate used during training.
+Both can use the same final count, which lets us compare what the embeddings learned.
+
+\lead{Two ways of grouping images.} $k$-means starts with a specified number of centres,
+alternates nearest-centre assignment and centre averaging, and returns a flat partition.
+Ward clustering starts with one group per image. It repeatedly joins the pair $A,B$ that
+causes the smallest increase in the sum of squared distances to group means:
+\[
+  \Delta(A,B)=\frac{|A|\,|B|}{|A|+|B|}\,\|\bar x_A-\bar x_B\|_2^2 .
+\]
+This gives a merge tree, or \emph{dendrogram}. In our implementation the height of a merge
+is $\sqrt{2\Delta}$. A group that forms low in the tree and joins a larger group much higher
+up survives a wide range of merge costs.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\draw[->,gray] (0,0)--(0,2.7) node[above right,black]{Merge height};
+\foreach \x/\name in {0.8/A,1.8/B,3.8/C,4.8/D}{
+  \fill[inkblue] (\x,0) circle (2pt);
+  \node[below] at (\x,0){\name};}
+\draw[thick] (.8,0)--(.8,.6)--(1.8,.6)--(1.8,0)
+ (3.8,0)--(3.8,.9)--(4.8,.9)--(4.8,0)
+ (4.3,.9)--(4.3,2.4)--(1.3,2.4);
+\draw[very thick,inkgreen] (1.3,.6)--(1.3,2.4);
+\draw[<->,inkgreen] (1.65,.62)--(1.65,2.38)
+ node[midway,right,align=left,fill=white,inner sep=1pt]{\footnotesize lifetime of\\[-2pt]\footnotesize group $AB$};
+\foreach \y/\n in {.6/1,2.4/4}{
+ \draw[densely dotted] (0,\y)--(1.3,\y);
+ \node[left] at (0,\y){\n};}
+\draw[inkblue,dashed] (.25,1.17)--(5.15,1.17);
+\node[anchor=west,text width=9.0cm,align=left] at (5.75,1.25){
+ \textbf{Reading the tree.} The four leaves are images. The dashed cut gives two groups,
+ $AB$ and $CD$. Group $AB$ forms at height 1 and merges again at 4. We record its size
+ 2 and its relative lifetime $\log(4/1)$.\\[4pt]
+ \textbf{From size to count.} Suppose many trees suggest 200 images per subclass.
+ Parents of sizes 600, 400 and 800 then receive counts 3, 2 and 4. These numbers are illustrative.};
+\end{tikzpicture}
+\end{center}
+
+\lead{How we score a new image.} A query needs no label to compute its embedding.
+For discovery and retrieval we know its parent. We fit $k$-means on that parent's training
+vectors with ten initialisations and assign queries to the closest normalised centre.
+Cluster names are arbitrary, so we match clusters one-to-one to hidden classes to maximise
+correct test assignments (Hungarian accuracy, ACC). Unmatched classes or clusters cost errors.
+For retrieval we rank the parent's training images by similarity. Average precision (AP)
+averages precision at the ranks where the true subclass occurs. mAP averages AP over queries
+within each parent, then over parents. This tests the representation without choosing a final
+cluster for the query.
+
+\newpage
+\section{How the representation is built}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ box/.style={draw=inkblue,rounded corners=2pt,fill=secondbg!45,align=center,
+ minimum height=1.02cm,inner sep=3pt},
+ fitbox/.style={box,draw=inkgreen,fill=bestbg!50},
+ edge/.style={->,semithick,draw=inkblue}]
+\node[box,text width=2.55cm] (d) at (1.45,1.55){Frozen DINO\\vector $d$};
+\node[box,text width=2.55cm] (z) at (1.45,0){DINO + \ksub\\vector $z$};
+\node[box,text width=3.55cm] (t) at (5.55,1.55){Six Ward trees\\size estimate and cuts};
+\node[box,text width=3.55cm] (p) at (5.55,0){$\Kh_c$ prototypes\\split and merge};
+\node[fitbox,text width=3.2cm] (a) at (10.05,1.55){Predict tree groups\\from $d$};
+\node[fitbox,text width=3.2cm] (b) at (10.05,0){Predict parent and\\prototype from $z$};
+\node[fitbox,text width=2.8cm,minimum height=1.8cm] (f) at (14.3,.775){Keep $z$ and append\\predicted scores\\[2pt]\textbf{embedding $e$}};
+\draw[edge] (d)--(z);
+\draw[edge] (d)--(t);
+\draw[edge] (z)--(p);
+\draw[edge] (t)--(p) node[midway,right,font=\scriptsize]{$\Kh_c$};
+\draw[edge] (t)--(a);
+\draw[edge] (p)--(b);
+\draw[edge] (a.east)--(f.west |- a.east);
+\draw[edge] (b.east)--(f.west |- b.east);
+\draw[edge] (z.south)--++(0,-.42) -| (f.south);
+\node[fill=white,font=\footnotesize] at (7.9,-.94){original features retained};
+\end{tikzpicture}
+\par{\footnotesize Training follows both paths. At inference only the two encoders, fitted linear maps and fusion are needed.}
+\end{center}
+
+\lead{1. Estimate a typical group size.} Within each parent we build six Ward trees on
+random subsets of 512 of the 1,024 DINO coordinates, renormalising each view. For each
+non-root internal branch $b$ with $s_b$ images, formation height $h_b$ and next merge
+height $h_b^+$, define $w_b=s_b\log^2(h_b^+/h_b)$. Normalise these weights to sum to one
+in each tree $T$. Large, long-lived groups cast stronger votes. We smooth the votes in
+log size and take the peak across parents and trees:
+\[
+ m^*=\arg\max_m\sum_T\sum_{b\in T}\frac{w_b}{\sum_{j\in T}w_j}
+ \exp\!\left[-\frac{\log^2(s_b/m)}{2(0.12)^2}\right],
+ \qquad \Kh_c=\max\{1,\operatorname{round}(n_c/m^*)\}.
+\]
+We search 512 log-spaced sizes from two to the largest eligible branch.
+The earlier pooled rule took the median images per group from separate parent estimates
+based on how much nearer images were to their own group than the next one (silhouette),
+with a random-reference check for weak scores. It is the fallback if $m^*<3$ or any
+$\Kh_c>120$. No run needed it.
+
+{\small\centering
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Mean absolute count error $\downarrow$ & Cars & CIFAR-100 & Living-17 & Entity-30\\
+\midrule
+Earlier pooled rule & .750 & 1.000 & .000 & .611\\
+Ward persistence & \best{.417} & \best{.000} & .000 & \best{.444}\\
+\bottomrule
+\end{tabular*}\par}
+
+
+\lead{2. Construct two sets of training targets.} Write $\unit$ for unit normalisation
+and $z=\unit[d,g(d)]$ for the concatenation of unit DINO and \ksub{} vectors.
+For the \textbf{tree} targets, either retain node $b$ at cost $(s_b/m^*-1)^2$ or pay the
+sum of the optimal costs of its children. The cheaper choice, computed from leaves to root,
+gives a partition for each tree. Its group count need not equal $\Kh_c$.
+
+For the \textbf{prototype} targets, start with $\Kh_c$ groups in $z$ space. Merge two
+groups and split a third when doing so improves
+$\sum_j\|\sum_{i\in j}z_i\|_2-(0.12/u)\sum_j(n_j-u)^2$, with $u=n_c/\Kh_c$.
+The first term rewards alignment and the second penalises extreme sizes. We use three
+starts, at most ten moves each, and label images by their nearest resulting centre.
+
+\lead{3. Predict what distinguishes siblings.} Encode membership as a vector with a one
+at the assigned group and zeros elsewhere. Stack the six tree codes. In \textbf{Conditional}
+subtract each parent's mean code from each fine target before fitting. For example, an
+assignment $(1,0)$ in a parent split 70/30 becomes $(0.3,-0.3)$. Negative scores now carry
+evidence against a group. The coarse code remains unchanged.
+
+For features $X$ and targets $Y$ fit $B=(X^\top X+\lambda I)^{-1}X^\top Y$, where
+$\lambda=\tr(X^\top X)/d_X$. Here $d_X$ is the input width. Ridge regression penalises large
+coefficients. The tree map uses $d$ and the parent and prototype map uses $z$.
+For training-gallery predictions we leave each row out of the regression with targets
+and penalty fixed. The clustering itself saw that row. Query predictions use the full fit.
+
+\lead{4. Fuse without discarding the input.} Let $p$ be the normalised positive part of
+the parent scores and $t,r$ the normalised tree and prototype scores. Joint uses uncentred
+targets and clips negative scores. Conditional keeps signed fine scores. Both return
+\[
+ e=\unit\big[z,\;0.5p,\;0.6\,\unit[t,r]\big].
+\]
+Renormalising the first block recovers $z$. Its length is at least $1/\sqrt{1.61}$, so
+$\|e_i-e_j\|^2\geq\|z_i-z_j\|^2/1.61$ for unit inputs. This prevents distinct base vectors
+from becoming identical. Neighbour rankings and subclass diversity still need measurement.
+
+\newpage
+\section{Held-out discovery and retrieval}
+We use the project splits and exclusions for Cars (\texttt{maskcon\_new}, 8 parents and
+196 subclasses), CIFAR-100 (20/100), Living-17 (17/68) and Entity-30 (30/240).
+We fit on train only, average test scores equally over parents, then over seeds 0--2.
+
+
+\begin{center}
+\small
+\captionof{table}{\textbf{ACC / mAP} in percent. \best{Best} per metric within the shared-count
+comparison. The final block changes the assignment rule and reports ACC alone.
+The mean gives each dataset equal weight.}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.00}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Representation & Cars & CIFAR-100 & Living-17 & Entity-30 & Mean\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Frozen DINOv3-L and earlier project baselines with Ward counts}}\\
+DINO & 78.95 / 79.63 & 90.19 / 76.64 & 86.19 / 78.43 & 88.89 / 80.80 & 86.06 / 78.87 \\
+\ksub{} alone & 82.42 / 83.20 & 90.93 / 84.96 & 87.64 / 80.77 & 88.40 / 84.42 & 87.35 / 83.34 \\
+DINO + \ksub{} (Concat) & 81.99 / 84.20 & 91.24 / 86.07 & 88.20 / 82.73 & 89.41 / 86.99 & 87.71 / 85.00 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Published methods adapted to frozen features, with the same Ward counts}}\\
+Grafit & 74.67 / 71.83 & 62.25 / 58.02 & 56.44 / 56.98 & 55.32 / 47.93 & 62.17 / 58.69 \\
+MaskCon & 77.68 / 80.40 & 75.77 / 74.49 & 82.75 / 80.68 & 47.91 / 41.71 & 71.03 / 69.32 \\
+FALCON & 77.38 / 79.99 & 80.78 / 79.65 & 83.62 / 80.95 & 85.00 / 79.99 & 81.69 / 80.15 \\
+BuCSFR & 80.91 / 82.34 & 89.94 / 84.69 & 70.25 / 68.14 & 87.01 / 83.27 & 82.03 / 79.61 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Phase 3A controls and proposed representations}}\\
+DINO + parent & 79.35 / 79.44 & 88.73 / 75.42 & 85.94 / 78.15 & 88.28 / 79.63 & 85.58 / 78.16 \\
+DINO only, Joint & 80.76 / 81.73 & 90.55 / 83.49 & 88.29 / 82.57 & 88.76 / 84.09 & 87.09 / 82.97 \\
+\ksub{} only, Joint & 82.48 / 84.09 & 90.99 / 85.60 & 87.62 / 81.43 & 88.44 / 84.86 & 87.38 / 84.00 \\
+Concat + parent & 82.68 / 84.05 & 91.18 / 85.35 & 88.17 / 82.60 & 89.26 / 86.38 & 87.82 / 84.59 \\
+Random expansion & 82.40 / 84.08 & 91.25 / 85.42 & 88.16 / 82.56 & 89.46 / 86.48 & 87.82 / 84.64 \\
+Shuffled targets & 82.70 / 83.71 & 91.11 / 83.79 & 88.19 / 82.31 & 89.16 / 85.07 & 87.79 / 83.72 \\
+Tree only & 82.08 / 84.65 & \best{91.99} / 87.45 & \best{88.74} / 84.25 & \best{90.04} / 87.47 & 88.21 / 85.95 \\
+Prototype only & \best{83.41} / \best{85.47} & 91.16 / 87.44 & 87.96 / 83.48 & 89.29 / 87.38 & 87.96 / 85.94 \\
+Joint pooled & 83.29 / 85.20 & 91.31 / 87.77 & 88.27 / 84.07 & 89.46 / 87.55 & 88.09 / 86.15 \\
+\textbf{Conditional pooled} & 83.40 / 85.11 & 91.42 / \best{88.20} & 88.46 / \best{84.42} & 89.74 / \best{87.60} & \best{88.25} / \best{86.33} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Alternative assignments, ACC only}}\\
+GEORGE & 79.56 & 76.86 & 77.27 & 84.00 & 79.42 \\
+DeepDPM & 47.62 & 71.04 & 49.39 & 43.43 & 52.87 \\
+Leiden & 79.30 & 67.32 & 52.94 & 68.68 & 67.06 \\
+HDBSCAN & 78.52 & 66.46 & 67.89 & 71.54 & 71.10 \\
+FALCON & 58.67 & 80.56 & 83.66 & 82.88 & 76.44 \\
+BuCSFR & 70.93 & 67.73 & 35.73 & 64.76 & 59.79 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Earlier baseline.} The 21 December \ksub{} system used pooled counts
+for both training and assignment. Its ACC was 81.60, 83.76, 87.64 and 88.41\%.
+We retain that 100-epoch head and change the final counts to Ward in the first block.
+On CIFAR-100 this alone takes ACC to 90.93\%. Conditional then reaches 91.42\%.
+Retraining the head with doubled Ward counts instead gave Joint Ward 88.10\% mean
+ACC and 86.04\% mAP, close to Joint pooled.
+
+\lead{Ablations.} Single inputs rebuild prototypes. Single branches keep the parent predictor.
+Joint beats a random projection of equal width and a within-parent shuffle of both targets.
+Tree only leads ACC on three datasets. Conditional gains just 0.04 points in mean ACC
+over Tree only and 0.38 points in mAP.
+
+\lead{Phase 3B.} We trained four 128-dimensional heads for 50 epochs
+using dropout views of frozen features. \href{https://proceedings.mlr.press/v235/grcic24a.html}{FALCON (ICML 2024)} receives the sum of Ward counts.
+\href{https://openaccess.thecvf.com/content/ICCV2025/papers/Shi_Learning_Separable_Fine-Grained_Representation_via_Dendrogram_Construction_from_Coarse_Labels_ICCV_2025_paper.pdf}{BuCSFR (ICCV 2025)} starts with 125 groups per Cars parent and 25 elsewhere. Its own assignments
+use the teacher, whereas the shared comparison uses the student. GEORGE (clustering stage only), DeepDPM, Leiden and HDBSCAN partition DINO directly.
+
+\lead{Which BuCSFR result?} The 80.91 / 82.34 Cars row uses a head trained on frozen
+DINO features. The 70.93 row uses that adaptation's own assignments. In a separate
+experiment we train the released image model. Section~5 compares the completed runs
+and isolates the effect of the merging rule on fixed features.
+
+\newpage
+\section{What improves, and what is still uncertain?}
+
+\lead{How to read R1--R5.} R1 predicts the parent by a vote of the 20 closest training
+images. R2 asks whether the nearest \emph{other} test image in the parent shares the
+subclass (R@1). Its separate oracle ACC clusters each parent's test images after projection
+onto up to 50 principal components, supplying the true count $K_c$.
+R3 compares mean squared distances within a subclass ($D_0$), between siblings ($D_1$)
+and across parents ($D_2$). Ratios below one indicate the desired ordering.
+
+R4 measures the fraction of parent variance retained within subclasses and their effective
+rank $(\sum_i\lambda_i)^2/\sum_i\lambda_i^2$, where $\lambda_i$ are subclass covariance
+eigenvalues. Rank counts how many directions carry substantial variation.
+R5 measures agreement between oracle clusterings with adjusted Rand index (ARI,
+1 for perfect agreement, 0 at chance). We vary initialisation three times or compare
+with 20 bootstrap fits. Coverage is the percentage of subclasses with at least half
+their images correctly assigned in the unknown-count evaluation.
+
+\begin{center}
+\footnotesize
+\captionof{table}{Four-dataset means. R1, R2 and coverage are percentages. R5 tests
+clustering stability at true $K$, not the stability of $\Kh$. Dashes mark missing diagnostics.
+The two Conditional rows differ in the count rule used to train \ksub.}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& R1 & \multicolumn{2}{c}{R2} & \multicolumn{2}{c}{R3} &
+\multicolumn{2}{c}{R4} & \multicolumn{2}{c}{R5} & Cover.\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Method & 20-NN & R@1 & ACC $K$ & $D_0/D_1$ & $D_1/D_2$ & Var. & Rank & Init. & Boot & $\Kh$\\
+\midrule
+DINO &96.58&91.95&86.29&.617&.901&.652&19.18&.956&.898&92.31\\
+\ksub{} pooled &97.27&91.50&88.16&.607&.973&.644&23.93&.983&.970&94.82\\
+Concat &97.40&92.37&88.24&.612&.938&.648&23.12&.980&.962&94.28\\
+\midrule
+Grafit &98.12&86.91&51.75&.689&.114&.717&4.16&.741&.621&66.86\\
+MaskCon &98.15&83.25&63.77&.345&.288&.373&4.24&.923&.881&75.44\\
+FALCON &98.12&91.27&81.94&.383&.547&.423&7.97&.969&.949&88.72\\
+BuCSFR &97.85&90.83&84.12&.383&.883&.422&2.81&.918&.869&89.35\\
+\midrule
+Joint Ward &97.85&92.48&88.43&.531&.806&.572&20.81&.986&.974&95.02\\
+Conditional Ward &97.79&92.51&88.58&.526&.859&.568&20.88&.986&.975&94.71\\
+Joint pooled &97.85&92.51&88.59&.531&.806&.572&20.80&.986&.974&94.81\\
+Tree only &97.82&92.54&--&.539&.798&.579&20.90&--&--&94.16\\
+Prototype only &97.82&92.44&--&.523&.815&.564&20.66&--&--&94.60\\
+\textbf{Conditional pooled} &97.80&92.54&--&.526&.859&.567&20.87&--&--&94.58\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Does predicting groups add anything to Concat?} Each dot below is the gain from
+Conditional pooled in percentage points. Bars show unadjusted 95\% intervals from
+10,000 paired resamples of parents after averaging seeds.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \origin/\heading/\col in {2.1/Discovery ACC/inkblue,9.3/Retrieval mAP/inkgreen}{
+ \begin{scope}[xshift=\origin cm,x=2.1cm]
+ \node[font=\small\bfseries] at (1.25,2.1){\heading};
+ \foreach \tick in {0,0.5,1,1.5,2,2.5}{
+   \draw[gray!25] (\tick,0)--(\tick,1.85);
+   \node[below] at (\tick,0){\tick};}
+ \draw[gray] (0,0)--(0,1.85);
+ \end{scope}}
+\foreach \y/\lab/\a/\b/\c/\d/\e/\f in {
+ 1.65/Cars/.69/1.40/2.23/.57/.91/1.33,
+ 1.19/CIFAR-100/.09/.18/.28/1.80/2.13/2.46,
+ .73/Living-17/.12/.26/.43/1.34/1.69/2.07,
+ .27/Entity-30/.07/.33/.61/.51/.62/.74}{
+ \node[anchor=east] at (1.98,\y){\lab};
+ \draw[inkblue,very thick] ({2.1+2.1*\a},\y)--({2.1+2.1*\c},\y);
+ \fill[inkblue] ({2.1+2.1*\b},\y) circle (2.1pt);
+ \node[inkblue,anchor=west] at (7.5,\y){$+\b$};
+ \draw[inkgreen,very thick] ({9.3+2.1*\d},\y)--({9.3+2.1*\f},\y);
+ \fill[inkgreen] ({9.3+2.1*\e},\y) circle (2.1pt);
+ \node[inkgreen,anchor=west] at (14.7,\y){$+\e$};}
+\end{tikzpicture}
+\end{center}
+
+\lead{Interpretation.} All eight intervals exclude zero. Against the best external frozen head per dataset,
+Conditional gains 1.49--4.83 ACC points and 2.77--4.33 mAP points. Some competitors separate classes
+more sharply by R3 or predict parents better. Conditional retains more directions than
+those heads but fewer than Concat, and coverage falls slightly on both BREEDS sets
+relative to Concat. Feature widths differ, so rank alone cannot establish resistance to collapse.
+
+\lead{Limits and decision.} The shared size assumption failed under uneven parent sampling
+on validation. With DINO, Cars ACC fell from 75.35\% for pooled counts to 71.72\% for Ward,
+and CIFAR from 75.44\% to 71.79\%. Keep Conditional as a retrieval candidate and Tree only
+as a discovery control. Previously inspected test sets and unequal training budgets limit
+claims of general superiority. Next compare at equal width on a fresh, imbalanced hierarchy.
+
+\newpage
+\section{BuCSFR follow-up: what determines the gap?}
+\textbf{Update of 23 December, 08:44 EET.} BuCSFR learns from groups that it progressively
+merges. We tested the released image-training procedure and, separately, its rule for
+merging groups. These answer different questions from the frozen-head comparison on page 3.
+
+\lead{A. Training from images.} We ran the
+\href{https://github.com/BeCarefulOfYournaoke/BuCSFR/tree/8f4da24806ed30662ab9be33e377d9b32b5f2cd9}{authors' implementation}
+for 100 epochs from ImageNet-pretrained ResNet-50 weights on our splits. It builds the
+hierarchy in a learned 128-dimensional projection. We score the final 2,048-dimensional
+encoder output. Both systems use Ward counts and training centroids for discovery.
+This comparison includes differences in backbone, pretraining and image processing.
+
+\begin{center}
+\footnotesize
+\captionof{table}{Three seeds per completed dataset. ACC and mAP show mean $\pm$ sample
+standard deviation. Global R@1 searches all other test images without a parent restriction.
+R5 is bootstrap ARI at true $K$. All other columns are percentages.}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Dataset & System & ACC & mAP & Coverage & R2 R@1 & Global R@1 & R5\\
+\midrule
+Cars & BuCSFR ResNet-50 & $29.97\pm0.51$ & $23.08\pm0.14$ & 16.25 & 54.04 & 47.32 & 0.431\\
+ & Joint pooled & $83.29\pm0.57$ & $85.20\pm0.18$ & 87.66 & 93.34 & 93.65 & 0.938\\
+CIFAR-100 & BuCSFR ResNet-50 & $76.33\pm0.25$ & $65.85\pm0.09$ & 87.67 & 79.83 & 72.84 & 0.835\\
+ & Joint pooled & $91.31\pm0.66$ & $87.77\pm0.41$ & 96.33 & 93.58 & 91.13 & 0.985\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The low Cars accuracy recurs across seeds. Even supplying true $K$ in the R2 diagnostic
+gives 31.13\% for BuCSFR. The cause remains open. Living-17 had two training jobs fail
+when data-loading workers aborted. Entity-30 was still training. Neither had a complete
+three-seed image evaluation, so we omit both from this comparison.
+
+\lead{B. Separate the number of groups from their placement.} Start with $k$-means on
+fixed DINO features within each parent. BuCSFR ranks pairs by how much coding length
+is saved by describing them together relative to the cost of the smaller group.
+The threshold stops at the first rejected merge. We can instead cut this same tree at
+a supplied count, continuing past rejection if needed. This diagnostic keeps one nested
+tree. The released training loop refits $k$-means as the features change.
+
+\begin{center}
+\small
+\captionof{table}{Test ACC (\%), three seeds. Within each panel all methods see identical
+features. Ward count fixes $\Kh$ from page 2. True count is an oracle diagnostic.
+The last panel projects DINO onto 128 principal components fitted on train.}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Group placement & Count source & Cars & CIFAR-100 & Living-17 & Entity-30\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{1,024 dimensions, varying the count on the same BuCSFR tree}}\\
+BuCSFR & Merge threshold & 37.94 & 28.24 & 76.14 & 79.67\\
+BuCSFR & Earlier pooled & 43.83 & 70.90 & 80.53 & 83.04\\
+BuCSFR & True count & 44.30 & 70.49 & 80.53 & 83.13\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{1,024 dimensions, varying placement at a common estimated count}}\\
+BuCSFR & Ward count & 44.13 & 70.49 & 80.53 & 83.51\\
+$k$-means & Ward count & 78.95 & 90.19 & 86.19 & 88.89\\
+Ward linkage & Ward count & 79.65 & 88.94 & 85.52 & 88.47\\
+Soft prototypes & Ward count & 80.16 & \best{90.98} & 88.37 & \best{89.82}\\
+Split and merge & Ward count & \best{82.45} & 90.20 & \best{88.42} & 89.24\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{128 dimensions, recomputing the threshold but keeping the original Ward count}}\\
+BuCSFR & Merge threshold & 56.72 & 47.61 & 32.34 & 53.37\\
+BuCSFR & Ward count & 73.47 & 88.77 & 84.75 & 88.02\\
+$k$-means & Ward count & 78.97 & 89.90 & 88.33 & 88.76\\
+Ward linkage & Ward count & 78.78 & 89.78 & 85.25 & 88.73\\
+Soft prototypes & Ward count & 79.43 & \best{90.46} & \best{88.51} & \best{89.38}\\
+Split and merge & Ward count & \best{82.00} & 89.99 & 88.28 & 89.09\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Reading the controls.} On CIFAR-100 the threshold gives 1.42 groups per parent
+instead of five. Fixing the count raises ACC by 42.25 points. On Cars even the true count
+leaves ACC at 44.30\%. At the same Ward count, reducing dimension narrows the Cars gap
+between split and merge and BuCSFR from 38.33 to 8.53 points. Both the stopping rule
+and the geometry matter. These fixed-feature tests alone cannot rank trained encoders.
+
+% Data lineage, relative to repository root. Values rounded from CSV files.
+% counts: codex_sprint/iteration2/results/count_summary.csv
+% old ACC own: reports/{ksub_maskcon_new_pool_test,*/ksub_pool_test}/summary.csv
+% discovery, controls, coverage, paired intervals: codex_sprint/iteration3/test_results/
+% Ward-head controls: codex_sprint/iteration2/results/summary_test/summary.csv
+% external runs: codex_sprint/benchmarking_sota/results/summary.csv
+% R2 oracle and R5: codex_sprint/benchmarking_sota/R1_R5_seeds.csv (Matched)
+% "Conditional" in that file denotes Conditional Ward only.
+% image-level check: codex_sprint/benchmarking_sota/original_bucsfr/runs/{maskcon_new,cifar100}/s{0,1,2}/{classes,global}.csv
+% fixed-feature controls: codex_sprint/benchmarking_sota/frozen_cuts/results/{summary,paired}.csv (split=test)
+% robustness: codex_sprint/REPORT.md, uneven sampling (30--100 percent).
+\end{document}

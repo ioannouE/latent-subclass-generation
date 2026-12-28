@@ -1,0 +1,65 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "forest": {
+      "trees": 6,
+      "fraction": 0.5,
+      "coarse": 0.6,
+      "fine": 0.8
+    },
+    "methods": {
+      "dino": {
+        "dino": 1
+      },
+      "ksub": {
+        "ksub": 1
+      },
+      "forest": {
+        "forest": 1
+      },
+      "concat": {
+        "dino": 1,
+        "ksub": 1
+      },
+      "combined": {
+        "forest": 1,
+        "ksub": 0.7
+      }
+    },
+    "readouts": {
+      "kmeans": "kmeans",
+      "split": {
+        "strength": 0.12
+      },
+      "diffusion": "diffusion"
+    },
+    "_config_path": "codex_sprint/configs/matched.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data.yaml",
+    "counts": "reports/kest_pool_maskcon_new_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_256",
+      "ksub": "ksub_a2f_bodytype_new_large_pool_s{seed}_256",
+      "lejepa": "lejepa_bodytype_new_large_s{seed}_256",
+      "maskcon": "maskcon_bodytype_new_s0_256",
+      "patch": "dinov3_large_patch_256"
+    }
+  },
+  "job": "530315",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+  "code": {
+    "geometry.py": "baa73f743e1b885a9b9a21fc9cfc3f7c67597f9d46e726b7617cd10a916f6dd6",
+    "partition.py": "5ef77c02fb6d5badd52241f41aebb8e9b1df6dd4ac6b40f4db0473006783a521",
+    "validate.py": "13f3c2acad54ef2602314b143ef75e86520ba022631377dc75f933af298bab38",
+    "stability.py": "5bda8b2055c47c727965f1bba0f21dc739dd47a2c48f450400bbe262bc561d8a",
+    "matched.py": "d8da6c4b2ca80a6b89154e8a6989ac2187580e8e83f97bfbba0882e0554ddb66",
+    "mass.py": "b9803b767a60a2256fcbb54f4ba8c1ff148727d7fd47007431c9badb7ed2b639",
+    "forest.py": "22a00d9e1c8492c68922e8ad6be82a5ac5b11eefc779bafcb7cd7fae56b9d9d2",
+    "metrics/eval/score.py": "529a8674848802fb7fadd071a2cf71a20145d281fb733d4bccc7081f2b281cc0"
+  }
+}

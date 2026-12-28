@@ -1,0 +1,58 @@
+{
+  "config": {
+    "seeds": [
+      0
+    ],
+    "methods": {
+      "forest": {
+        "forest": {}
+      },
+      "counts_only": {
+        "forest": {
+          "coarse": 0,
+          "fine": 0
+        }
+      },
+      "pooled_control": {
+        "forest": {
+          "pool": true
+        }
+      },
+      "coarse_only": {
+        "forest": {
+          "fine": 0
+        }
+      },
+      "fine_only": {
+        "forest": {
+          "coarse": 0
+        }
+      },
+      "scatter": {
+        "forest": {
+          "scatter": 2
+        }
+      },
+      "single": {
+        "forest": {
+          "trees": 1,
+          "fraction": 1
+        }
+      }
+    },
+    "_config_path": "codex_sprint/configs/forest.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data.yaml",
+    "counts": "reports/kest_pool_maskcon_new_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_256",
+      "ksub": "ksub_a2f_bodytype_new_large_pool_s{seed}_256",
+      "lejepa": "lejepa_bodytype_new_large_s{seed}_256",
+      "maskcon": "maskcon_bodytype_new_s0_256",
+      "patch": "dinov3_large_patch_256"
+    }
+  },
+  "job": "530307",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15"
+}

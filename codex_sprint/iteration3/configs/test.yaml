@@ -1,0 +1,9 @@
+# Iteration 2 task IDs, largest dataset first in each group.
+tasks: [3, 7, 11, 0, 1, 2, 4, 5, 6, 8, 9, 10]
+split: test
+groups:
+  single: [dino_coarse, dino_joint, ksub_joint]
+  blocks: [concat_coarse, tree_only, prototype_only, random_width]
+  joint: [pooled_joint, conditional, shuffled]
+references: [dino, pooled, pooled_concat]
+bootstrap: {draws: 10000, seed: 42}

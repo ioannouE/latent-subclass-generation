@@ -1,0 +1,91 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "forest": {
+      "trees": 6,
+      "fraction": 0.5
+    },
+    "context": {
+      "local": {
+        "base": {
+          "dino": 1
+        },
+        "coarse": 0.45,
+        "fine": 0.6
+      },
+      "fusion": {
+        "base": {
+          "dino": 1,
+          "ksub": 1
+        },
+        "coarse": 0.45,
+        "fine": 0.6
+      },
+      "coarse_vote": {
+        "base": {
+          "dino": 1,
+          "ksub": 1
+        },
+        "coarse": 0.45,
+        "fine": 0
+      },
+      "local_vote": {
+        "base": {
+          "dino": 1,
+          "ksub": 1
+        },
+        "coarse": 0,
+        "fine": 0.6
+      }
+    },
+    "methods": {
+      "local": {
+        "local": 1
+      },
+      "fusion": {
+        "fusion": 1
+      },
+      "coarse_vote": {
+        "coarse_vote": 1
+      },
+      "local_vote": {
+        "local_vote": 1
+      }
+    },
+    "readouts": {
+      "split": {
+        "strength": 0.12
+      }
+    },
+    "_config_path": "codex_sprint/configs/context.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data_cifar100.yaml",
+    "counts": "reports/cifar100/kest_pool_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_32",
+      "ksub": "ksub_a2f_large_pool_s{seed}_32",
+      "lejepa": "lejepa_large_s{seed}_32",
+      "maskcon": "maskcon_s0_32",
+      "patch": "dinov3_large_patch_32"
+    }
+  },
+  "job": "530317",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+  "code": {
+    "geometry.py": "baa73f743e1b885a9b9a21fc9cfc3f7c67597f9d46e726b7617cd10a916f6dd6",
+    "partition.py": "5ef77c02fb6d5badd52241f41aebb8e9b1df6dd4ac6b40f4db0473006783a521",
+    "validate.py": "13f3c2acad54ef2602314b143ef75e86520ba022631377dc75f933af298bab38",
+    "stability.py": "5bda8b2055c47c727965f1bba0f21dc739dd47a2c48f450400bbe262bc561d8a",
+    "matched.py": "d0b29bb22f004a8dc14198db9a87b43152aa27c12a173f70a66d15615981f3a5",
+    "mass.py": "b9803b767a60a2256fcbb54f4ba8c1ff148727d7fd47007431c9badb7ed2b639",
+    "test_sprint.py": "85da7858dae4a9ad673521200cb27f098cd339677b96a70fe0ffccf1e5a13592",
+    "forest.py": "73d83a11d8f2d8df863a18898a27284da9e5dc9f81286b85733bc8a2ef6e880c",
+    "context.py": "51b54d571a9758a49080512deba040b23622b8e0fe7aa8ca7ca236baaa774e99",
+    "metrics/eval/score.py": "529a8674848802fb7fadd071a2cf71a20145d281fb733d4bccc7081f2b281cc0"
+  }
+}

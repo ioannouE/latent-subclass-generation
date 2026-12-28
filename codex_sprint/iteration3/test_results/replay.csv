@@ -1,0 +1,13 @@
+dataset,seed,method,match,ap_error
+breeds_entity30,0,pooled_joint,1.0,0.0
+breeds_entity30,1,pooled_joint,1.0,0.0
+breeds_entity30,2,pooled_joint,1.0,0.0
+maskcon_new,0,pooled_joint,1.0,0.0
+cifar100,0,pooled_joint,1.0,0.0
+breeds_living17,0,pooled_joint,1.0,0.0
+maskcon_new,1,pooled_joint,1.0,0.0
+cifar100,1,pooled_joint,1.0,0.0
+breeds_living17,1,pooled_joint,1.0,0.0
+maskcon_new,2,pooled_joint,1.0,0.0
+cifar100,2,pooled_joint,1.0,0.0
+breeds_living17,2,pooled_joint,1.0,0.0

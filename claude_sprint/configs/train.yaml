@@ -1,0 +1,39 @@
+# Step 3 (claude_sprint/SPEC.md): head trained on the pairs that survive augmentation and resampling. Val only; one seed per task.
+#   sbatch claude_sprint/slurm/train.sh ; SCRIPT=score CONFIG=claude_sprint/configs/train.yaml sbatch claude_sprint/slurm/cpu.sh   (references)
+datasets:
+  cars:
+    data_config: configs/data.yaml
+    labels: maskcon_new
+    backbone: dinov3_large
+    size: 256
+    views: 8
+    khat: reports/kest_pool_maskcon_new_val/per_class.csv
+    references: {ksub_a2f: "ksub_a2f_bodytype_new_large_pool_s{seed}", exemplar: "exemplar_chain_large_s{seed}"}
+    train: {classes_per_batch: 8, per_class: 32}     # as ksub
+  cifar100:
+    data_config: configs/data_cifar100.yaml
+    labels: cifar100
+    backbone: dinov3_large
+    size: 32
+    views: 8
+    khat: reports/cifar100/kest_pool_val/per_class.csv
+    references: {ksub_a2f: "ksub_a2f_large_pool_s{seed}", exemplar: "exemplar_chain_large_s{seed}"}
+    train: {classes_per_batch: 20, per_class: 16}
+seeds: [0, 1, 2]
+arms:
+  agree: {space: cross, target: abstain}                       # the method
+  agree_dino: {space: dino, target: abstain}                   # without the similarity learned on the other classes
+  agree_noaug: {space: cross, target: abstain, augment: false} # clean inputs only
+  soft: {space: cross, target: soft}                           # co-association as soft weights, no abstention
+  partition: {space: cross, target: partition}                 # hard diffusion clusters as targets (no agreement, no abstention)
+runs: 60            # k-means runs per co-association matrix
+same: 0.9           # pairs together in at least this share of the runs attract
+different: 0.0      # pairs never together repel; everything between is left out
+partners: 3         # linked images drawn per anchor
+steps: 3000
+hidden: 2048        # head, tau, temperature, coarse weight, optimiser: as ksub
+tau: 0.1
+temperature: 0.1
+coarse: 0.1
+lr: 1.0e-3
+weight_decay: 0.05

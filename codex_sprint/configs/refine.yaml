@@ -1,0 +1,11 @@
+seeds: [0]
+methods:
+  local: {k: 5}
+  within: {k: 0}
+  local_weak: {k: 5, ridge: 5}
+  smooth: {graph: 10}
+  coarse: {coarse: 0.6}
+  local_smooth: {k: 5, graph: 10}
+  local_both: {k: 5, graph: 10, coarse: 0.6}
+  within_both: {k: 0, graph: 10, coarse: 0.6}
+  smooth_both: {graph: 10, coarse: 0.6}

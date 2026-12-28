@@ -1,0 +1,2 @@
+recipe: configs/ksub_breeds_entity30_pool.yaml
+pooled_counts: reports/breeds_entity30/kest_pool_val/per_class.csv

@@ -1,0 +1,20 @@
+maskcon_new:
+  data_config: configs/data.yaml
+  counts: reports/kest_pool_maskcon_new_val/per_class.csv
+  features:
+    dino: dinov3_large_256
+    flip: dinov3_large_256_flip
+    ksub: ksub_a2f_bodytype_new_large_pool_s{seed}_256
+    lejepa: lejepa_bodytype_new_large_s{seed}_256
+    maskcon: maskcon_bodytype_new_s0_256
+    patch: dinov3_large_patch_256
+cifar100:
+  data_config: configs/data_cifar100.yaml
+  counts: reports/cifar100/kest_pool_val/per_class.csv
+  features:
+    dino: dinov3_large_32
+    flip: dinov3_large_32_flip
+    ksub: ksub_a2f_large_pool_s{seed}_32
+    lejepa: lejepa_large_s{seed}_32
+    maskcon: maskcon_s0_32
+    patch: dinov3_large_patch_32

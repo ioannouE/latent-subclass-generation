@@ -1,0 +1,30 @@
+{
+  "label": "cifar100",
+  "seed": 1,
+  "task": 5,
+  "split": "test",
+  "encoder": "ksub_a2f_large_pool_s1_32",
+  "train": 44932,
+  "queries": 9983,
+  "job": "531368",
+  "config": "69e17ce89678036ff3b064f2a365d02d0756ac069df630656b4ed5629cb94fca",
+  "source": "d905176e0e24485d07cd61986ec5517875b3e7da185bd87c0c9de265f8064e66",
+  "blocks": "c69e8ee4ee52cc71a9eb717e314d6f326336d9d57fcef6e48228124408d94846",
+  "trees": "54c323b7c0d85309a60688c713e419245cb55dc78f74af099bb816490c9191f2",
+  "reference": "3c33fbf3d62d8c4ecbfdbf042a649e419fca4f711f1d98bac0153c68cd577d86",
+  "widths": {
+    "dino_coarse": 1044,
+    "dino_joint": 1809,
+    "ksub_joint": 1809
+  },
+  "head": {
+    "coarse": 0.5,
+    "fine": 0.6,
+    "strength": 0.12,
+    "penalty": 1.0
+  },
+  "readout": {
+    "n_init": 10
+  },
+  "scores": "bd462c3f6dbb55beb4163db87fd322cca2c109ba2d31204845da00bb25b17f7f"
+}

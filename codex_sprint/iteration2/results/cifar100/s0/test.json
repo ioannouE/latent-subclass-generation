@@ -1,0 +1,154 @@
+{
+ "git_hash": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+ "created_utc": "2026-12-22T03:55:12+00:00",
+ "config": {
+  "datasets": [
+   "maskcon_new",
+   "cifar100",
+   "breeds_living17",
+   "breeds_entity30"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "forest": {
+   "trees": 6,
+   "fraction": 0.5,
+   "width": 0.12,
+   "power": 2,
+   "min_mass": 3,
+   "max_count": 120
+  },
+  "head": {
+   "coarse": 0.5,
+   "fine": 0.6,
+   "strength": 0.12,
+   "penalty": 1.0
+  },
+  "methods": [
+   "dino",
+   "pooled",
+   "pooled_concat",
+   "pooled_joint",
+   "ward",
+   "ward_concat",
+   "ward_joint",
+   "conditional",
+   "shuffled"
+  ],
+  "readout": {
+   "n_init": 10
+  }
+ },
+ "config_path": "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/configs/experiment.yaml",
+ "seed": 0,
+ "dataset_manifest_hash": null,
+ "job": "530589",
+ "task": 1,
+ "recipe": {
+  "data_config": "configs/data_cifar100.yaml",
+  "labels": "cifar100",
+  "tag": "_large_pool",
+  "backbone": "dinov3_large",
+  "crop": "native_32",
+  "report_dir": "ksub_pool_test",
+  "eval_split": "test",
+  "methods": {
+   "frozen": {
+    "readout": "frozen"
+   },
+   "a2f": {
+    "coarse": 0.1,
+    "sub": 1.0,
+    "var": 1.0,
+    "k_over": 2.0,
+    "readout": "frozen"
+   }
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "classes_per_batch": 20,
+  "per_class": 16,
+  "hidden": 2048,
+  "tau": 0.1,
+  "tau_a": 0.05,
+  "temperature": 0.1,
+  "momentum": 0.99,
+  "epochs": 100,
+  "lr": 0.001,
+  "weight_decay": 0.05,
+  "warmup_epochs": 5,
+  "eval_every": 20,
+  "recluster_every": 1,
+  "k": "khat",
+  "k_max": 60,
+  "readout_k_max": 60,
+  "k_estimator": {
+   "criterion": "pooled"
+  },
+  "_config_path": "configs/ksub_cifar100_pool.yaml"
+ },
+ "paths": {
+  "recipe": "configs/ksub_cifar100_pool.yaml",
+  "pooled_counts": "reports/cifar100/kest_pool_val/per_class.csv",
+  "_config_path": "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/configs/cifar100.yaml"
+ },
+ "exclude_sha256": "2d8951e1952d5f0deddc5fc46e5f3cdbdd9701080806ee2e0ac065cad677cc8a",
+ "code": {
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/predict.py": "0520d730ab324e0ee1aab03009b94ec79137f579e21f7634644c716280dc5e00",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/estimate.py": "cd8139578e0456c2ba414abac7a05121079d2aba614097d43ab12d7ae94f9a0e",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/summarize.py": "70d0193ec022c7bc3487366b7526419e9b0122635397ca3c92b64e38607dcc0b",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/scale.py": "79daf81b5fcc1398c78233ed92b53a4573bc4cc9e87e71aa023b37da0cd389be",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/short_summary.py": "e3e952536a231db7b1ac820803b4b013b46d81f97039e2961297243a719fa8ab",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/inference.py": "56c76b640055b1fec329d9670c85edf50928832ebe31b1d8793d866be1a591e9",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/audit.py": "50b0abb5881bdde4e0532f4138bf930037456915afa0b982c324b0d7574032a0",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/evaluate.py": "b4967154535db082dd0b5600ad4e5a58ace6a7edd40454781e6348187f8effe4",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/test_iteration2.py": "414012711a696fca8f92224dea74bde89bdb7a2e6906c31d21d5db4a88310246",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/fit_head.py": "a9b8bb83dc68c8cf0fa0273f16ca26e65d2f3ad2d8553e329f3cbf694934bcae",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/short.py": "c86282bb44498b046386983a4663ad822ee29d8eab4ca0e00be5682a59c3dd74",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/iteration2/common.py": "3388136843cc5ee13135d63abcdb8b15a7868eda9678f70ad57cf6d79b5eeec5",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/probes.py": "676d70d5a7fdc2468d343f0e82d45c974f70017aedb0e38b83456a034c1451b1",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/geometry.py": "baa73f743e1b885a9b9a21fc9cfc3f7c67597f9d46e726b7617cd10a916f6dd6",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/partition.py": "2e86c16dcd9a48e1b186f0d703cf807530b6d1ff79ab265893b1e686dce0cbe2",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/tail.py": "ba4ccbe8c9a703891759c1bc29870b5bab6938359d0f919cac0c15c8129ecb87",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/validate.py": "72b655f2ab6ed46adbc23686ada6939323ad72d50a1fbd02956167074e4ba3fc",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/stability.py": "5bda8b2055c47c727965f1bba0f21dc739dd47a2c48f450400bbe262bc561d8a",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/matched.py": "48110f135521d8f7259b52c64d8fe459d81a5460e688b50f533ef182b8f4597b",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/distill.py": "d78a96e51c3dac234154372fc4d7c0fa9d9d703d5de5dd75ed48466ce52bf08d",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/adaptive.py": "b1de2fb72fe5415b1baeaf80fb23ff57863662780ccc60a788ee19056b7bb8d8",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/mass.py": "b9803b767a60a2256fcbb54f4ba8c1ff148727d7fd47007431c9badb7ed2b639",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/test_sprint.py": "38a1716dc211ecbbc226efddb0690db079942d11584b3e3b0ae6b662be7336ab",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/forest.py": "73d83a11d8f2d8df863a18898a27284da9e5dc9f81286b85733bc8a2ef6e880c",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/joint.py": "870de70cb05d5b9e549985774ea27beb618f43190604b2ef7fc89283c6c05254",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/context.py": "51b54d571a9758a49080512deba040b23622b8e0fe7aa8ca7ca236baaa774e99",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/metrics/eval/score.py": "b7ec9983cb5221dc19f24a7faac711cedb8223ead7f1c63b3d2f4f3e2cbe2327",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/metrics/eval/audit.py": "6302bb61055241effb2bc7f926d40c1e64ccc2eb80be06bace70afc5f502f8c0",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/metrics/eval/summarize.py": "fadd8ec94ab1dc5df3fba3e4dcf7248c50ad19d1b3186147599d62cb81d84b08",
+  "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/metrics/eval/plot.py": "eb90d8438aba88326012be707685cc84722d1709d6b7a1652ea0a9bf7a32355f",
+  "scripts/train_ksub.py": "16299b3a53cbd5851cf911e5b68bc7b393896e3bb0e8475ad44b9ea74525c725",
+  "lsgen/methods/repr/ksub/losses.py": "aa86cd4110c2093a41dedd2e5333b64cc22bae68e65097dadbf9e3f3979bb374",
+  "lsgen/methods/repr/ksub/model.py": "d0a71c07d3324c1add27f271f08073b6576816bf5441280d15e9457f940df552",
+  "lsgen/methods/repr/ksub/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "split": "test",
+ "train": 44932,
+ "queries": 9983,
+ "methods": [
+  "dino",
+  "pooled",
+  "pooled_concat",
+  "pooled_joint",
+  "ward",
+  "ward_concat",
+  "ward_joint",
+  "conditional",
+  "shuffled"
+ ],
+ "tree_hash": "9df8f9c2514827a85e2ac017bfa1c030bbe37d9c02e73202cae8ebab73f26598",
+ "score_hash": "bf4aca990bc9ca5bc6eab06ce236230e321808fab45e2f8ac439c60a8a3c25c9"
+}

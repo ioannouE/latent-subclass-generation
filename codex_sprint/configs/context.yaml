@@ -1,0 +1,14 @@
+seeds: [0, 1, 2]
+forest: {trees: 6, fraction: 0.5}
+context:
+  local: {base: {dino: 1}, coarse: 0.45, fine: 0.6}
+  fusion: {base: {dino: 1, ksub: 1}, coarse: 0.45, fine: 0.6}
+  coarse_vote: {base: {dino: 1, ksub: 1}, coarse: 0.45, fine: 0}
+  local_vote: {base: {dino: 1, ksub: 1}, coarse: 0, fine: 0.6}
+methods:
+  local: {local: 1}
+  fusion: {fusion: 1}
+  coarse_vote: {coarse_vote: 1}
+  local_vote: {local_vote: 1}
+readouts:
+  split: {strength: 0.12}

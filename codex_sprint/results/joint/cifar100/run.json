@@ -1,0 +1,64 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "forest": {
+      "trees": 6,
+      "fraction": 0.5
+    },
+    "joint": {
+      "coarse": 0.5,
+      "fine": 0.6,
+      "strength": 0.12,
+      "penalty": 1.0
+    },
+    "methods": {
+      "joint": {
+        "joint": 1
+      }
+    },
+    "readouts": {
+      "kmeans": "kmeans",
+      "split": {
+        "strength": 0.12
+      }
+    },
+    "_config_path": "codex_sprint/configs/joint.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data_cifar100.yaml",
+    "counts": "reports/cifar100/kest_pool_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_32",
+      "flip": "dinov3_large_32_flip",
+      "ksub": "ksub_a2f_large_pool_s{seed}_32",
+      "lejepa": "lejepa_large_s{seed}_32",
+      "maskcon": "maskcon_s0_32",
+      "patch": "dinov3_large_patch_32"
+    }
+  },
+  "job": "530434",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15",
+  "code": {
+    "probes.py": "676d70d5a7fdc2468d343f0e82d45c974f70017aedb0e38b83456a034c1451b1",
+    "geometry.py": "baa73f743e1b885a9b9a21fc9cfc3f7c67597f9d46e726b7617cd10a916f6dd6",
+    "partition.py": "5ef77c02fb6d5badd52241f41aebb8e9b1df6dd4ac6b40f4db0473006783a521",
+    "tail.py": "ba4ccbe8c9a703891759c1bc29870b5bab6938359d0f919cac0c15c8129ecb87",
+    "validate.py": "72b655f2ab6ed46adbc23686ada6939323ad72d50a1fbd02956167074e4ba3fc",
+    "stability.py": "5bda8b2055c47c727965f1bba0f21dc739dd47a2c48f450400bbe262bc561d8a",
+    "matched.py": "48110f135521d8f7259b52c64d8fe459d81a5460e688b50f533ef182b8f4597b",
+    "distill.py": "d78a96e51c3dac234154372fc4d7c0fa9d9d703d5de5dd75ed48466ce52bf08d",
+    "adaptive.py": "b1de2fb72fe5415b1baeaf80fb23ff57863662780ccc60a788ee19056b7bb8d8",
+    "mass.py": "b9803b767a60a2256fcbb54f4ba8c1ff148727d7fd47007431c9badb7ed2b639",
+    "test_sprint.py": "38a1716dc211ecbbc226efddb0690db079942d11584b3e3b0ae6b662be7336ab",
+    "forest.py": "73d83a11d8f2d8df863a18898a27284da9e5dc9f81286b85733bc8a2ef6e880c",
+    "joint.py": "870de70cb05d5b9e549985774ea27beb618f43190604b2ef7fc89283c6c05254",
+    "context.py": "51b54d571a9758a49080512deba040b23622b8e0fe7aa8ca7ca236baaa774e99",
+    "metrics/eval/score.py": "b7ec9983cb5221dc19f24a7faac711cedb8223ead7f1c63b3d2f4f3e2cbe2327",
+    "metrics/eval/summarize.py": "0eced5971b4a6e619dbbcf8ba54ad02f6af5f604ebf0363aeb618437264219ed",
+    "metrics/eval/plot.py": "41f467aa215fd60e6513899f2ebfac7b9052d9489f2b1ace09847106728da297"
+  }
+}

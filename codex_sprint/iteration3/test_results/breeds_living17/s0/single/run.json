@@ -1,0 +1,30 @@
+{
+  "label": "breeds_living17",
+  "seed": 0,
+  "task": 2,
+  "split": "test",
+  "encoder": "ksub_a2f_large_pool_s0_224",
+  "train": 78528,
+  "queries": 3323,
+  "job": "531362",
+  "config": "69e17ce89678036ff3b064f2a365d02d0756ac069df630656b4ed5629cb94fca",
+  "source": "d905176e0e24485d07cd61986ec5517875b3e7da185bd87c0c9de265f8064e66",
+  "blocks": "c69e8ee4ee52cc71a9eb717e314d6f326336d9d57fcef6e48228124408d94846",
+  "trees": "3eb8995f12d33433bbaa8d7312ec0ee91e8187ee2d65fa12a7cb36b629f11e2e",
+  "reference": "f07d688b3ecf0c4a8693093332a3210af5f148a8749979794d1d7151c46b86d2",
+  "widths": {
+    "dino_coarse": 1041,
+    "dino_joint": 1541,
+    "ksub_joint": 1541
+  },
+  "head": {
+    "coarse": 0.5,
+    "fine": 0.6,
+    "strength": 0.12,
+    "penalty": 1.0
+  },
+  "readout": {
+    "n_init": 10
+  },
+  "scores": "87533bb15ddaa3435f95006ab15099997c75f48aeadf808ff5c1e79586c59c41"
+}

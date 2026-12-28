@@ -1,0 +1,5 @@
+# Validation-only intervention. Keep the final estimated counts fixed.
+scales: {half: 0.5, estimated: 1.0, double: 2.0}
+coarse: 0.6
+fine: 0.8
+penalty: 1.0

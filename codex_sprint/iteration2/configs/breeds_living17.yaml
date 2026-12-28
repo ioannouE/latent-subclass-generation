@@ -1,0 +1,2 @@
+recipe: configs/ksub_breeds_living17_pool.yaml
+pooled_counts: reports/breeds_living17/kest_pool_val/per_class.csv

@@ -1,0 +1,57 @@
+{
+  "config": {
+    "seeds": [
+      0
+    ],
+    "methods": {
+      "local": {
+        "k": 5
+      },
+      "within": {
+        "k": 0
+      },
+      "local_weak": {
+        "k": 5,
+        "ridge": 5
+      },
+      "smooth": {
+        "graph": 10
+      },
+      "coarse": {
+        "coarse": 0.6
+      },
+      "local_smooth": {
+        "k": 5,
+        "graph": 10
+      },
+      "local_both": {
+        "k": 5,
+        "graph": 10,
+        "coarse": 0.6
+      },
+      "within_both": {
+        "k": 0,
+        "graph": 10,
+        "coarse": 0.6
+      },
+      "smooth_both": {
+        "graph": 10,
+        "coarse": 0.6
+      }
+    },
+    "_config_path": "codex_sprint/configs/refine.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data_cifar100.yaml",
+    "counts": "reports/cifar100/kest_pool_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_32",
+      "ksub": "ksub_a2f_large_pool_s{seed}_32",
+      "lejepa": "lejepa_large_s{seed}_32",
+      "maskcon": "maskcon_s0_32",
+      "patch": "dinov3_large_patch_32"
+    }
+  },
+  "job": "530301",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15"
+}

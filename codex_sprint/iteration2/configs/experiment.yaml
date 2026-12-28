@@ -1,0 +1,6 @@
+datasets: [maskcon_new, cifar100, breeds_living17, breeds_entity30]
+seeds: [0, 1, 2]
+forest: {trees: 6, fraction: 0.5, width: 0.12, power: 2, min_mass: 3, max_count: 120}
+head: {coarse: 0.5, fine: 0.6, strength: 0.12, penalty: 1.0}
+methods: [dino, pooled, pooled_concat, pooled_joint, ward, ward_concat, ward_joint, conditional, shuffled]
+readout: {n_init: 10}

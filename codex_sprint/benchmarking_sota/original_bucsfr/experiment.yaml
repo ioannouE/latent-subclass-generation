@@ -1,0 +1,22 @@
+source: 8f4da24806ed30662ab9be33e377d9b32b5f2cd9
+initializer: resnet50-0676ba61.pth
+sha256: 0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a
+seeds: [0, 1, 2]
+datasets:
+  maskcon_new: {dataset: cars196, initial: 125, threshold: 1.1, stages: 1}
+  cifar100: {dataset: cifar100, initial: 25, threshold: 2.0, stages: 1}
+  breeds_living17: {dataset: living17, initial: 25, threshold: 2.0, stages: 2}
+  breeds_entity30: {dataset: entity30, initial: 25, threshold: 2.0, stages: 5}
+epochs: 100
+warmup: 10
+batch: 256
+workers: 8
+lr: 0.03
+weight_decay: 0.0001
+momentum: 0.9
+img_size: 224
+aug_plus: true
+dim: 128
+queue: 65536
+ema: 0.999
+temperature: 0.2

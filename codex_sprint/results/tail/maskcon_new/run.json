@@ -1,0 +1,31 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "class_keep": [
+      0.3,
+      1.0
+    ],
+    "width": 0.12,
+    "trees": 6,
+    "fraction": 0.5,
+    "_config_path": "/nvme/h/eioannou/code/latent-subclass-generation/codex_sprint/configs/tail.yaml"
+  },
+  "paths": {
+    "data_config": "configs/data.yaml",
+    "counts": "reports/kest_pool_maskcon_new_val/per_class.csv",
+    "features": {
+      "dino": "dinov3_large_256",
+      "flip": "dinov3_large_256_flip",
+      "ksub": "ksub_a2f_bodytype_new_large_pool_s{seed}_256",
+      "lejepa": "lejepa_bodytype_new_large_s{seed}_256",
+      "maskcon": "maskcon_bodytype_new_s0_256",
+      "patch": "dinov3_large_patch_256"
+    }
+  },
+  "job": "530430",
+  "git": "cad520f8acf9f1ff6fe7256d8a4dc9a878dced15"
+}

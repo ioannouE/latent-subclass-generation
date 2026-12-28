@@ -1,0 +1,14 @@
+sample,method,mae,exact,abstain
+permuted,abstain,,0.0,1.0
+skew,adaptive,3.6,0.2125,0.0
+skew,global,6.9,0.0875,0.0
+skew,individual,3.725,0.2,0.0
+skew,shrink_0.15,6.1375,0.0625,0.0
+skew,shrink_0.35,4.0375,0.15,0.0
+skew,shrink_0.7,3.225,0.2,0.0
+uniform,adaptive,0.3375,0.7125,0.0
+uniform,global,0.3375,0.7125,0.0
+uniform,individual,3.8375,0.2,0.0
+uniform,shrink_0.15,0.6625,0.5375,0.0
+uniform,shrink_0.35,1.425,0.325,0.0
+uniform,shrink_0.7,2.6875,0.2625,0.0
