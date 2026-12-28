@@ -288,7 +288,7 @@ Resolution therefore differs from the 128 px UNet ladder; recorded as `train_ima
 |---|---|---|---|---|
 | DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot 29 Nov 2026; coarse and oracle rungs 30 Nov 2026; frozen DINOv3-L cluster rungs next |
 | SiT-B/2 + REPA (Yu et al. 2025) | sihyun-yu/REPA (`67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | next |
-| RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | pilot ready 16 Dec 2026 (below, RCG); run before REPA and RAE |
+| RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | coarse pilot done 18 Dec 2026 (val, seed 0; below, RCG); label check next, then the test rungs |
 | RAE (Zheng et al. 2025) | bytetriper/RAE (`a4d18c4`, MIT) | DiT-DH on frozen DINOv2-B (registers) features, 16 x 16 x 768; released ImageNet ViT-XL decoder and normalisation statistics | dinov2_b_reg, rae_decoder (ImageNet) | after REPA |
 
 None of the extra encoders is an evaluator; DINOv2 is not the DINOv3 of the cluster methods. Per backbone: a pilot on coarse labels against
@@ -403,9 +403,39 @@ Checkpoints and samples go to `out_root` (`/nvme/h/eioannou/lsgen_checkpoints/`)
 | choose the RDM checkpoint, sample, score on val, pilot summary | `CONFIG=configs/gen_rcg_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_rcg.sh` | GPU |
 
 Submitted 16 Dec 2026: train 516310, then 516311 (resumes after the 24 h limit; a100, 0.58 s per DiT step), sampling and scoring 516312 (rtx). A smoke run of
-every stage, including the resume, passed first. On a 40 GB A100 the sampler needs `batch_size` 50.
+every stage, including the resume, passed first. On a 40 GB A100 the sampler needs `batch_size` 50. 516312 sampled every set, then failed while scoring
+(a joblib worker died in a bootstrap); 521843 finished the scoring.
 
-Next, after the pilot: coarse, frozen DINOv3-L cluster and oracle rungs on test (3 seeds). The cluster rung runs whatever the oracle shows.
+RCG pilot results (18 Dec 2026; val only, seed 0; `reports/generation_maskcon_new/rcg_pilot_coarse_{rdm.csv,pilot.md}`; RDM selection git
+`2d99575`-dirty, summary `f3288e1`-dirty). Conflicting images excluded (98 / 12 / 101 train / val / test). The rules were applied unchanged:
+- **Rule 1, RDM: 5k steps.** Embedding KID .0061 / .0054 / .0057 at 2.5k / 5k / 7.5k steps (real train against val: .0043). No early memorisation: copies
+  .056 at 5k and .070 at 25k (real val .05, limit .10).
+- **Rule 2, DiT budget: 50k steps.** Val KID at DDIM 250 (25k ... 150k): .413 **.0049** .0081 .0115 .0136 .0149. G7 copies at 50k .127 (limit .184).
+- **Rule 2, DDIM steps: 25.** KID at 50k for 25 / 50 / 100 / 250 steps: .0050 .0048 .0045 .0049; 25 is within 10% of 250.
+- **Rule 3**, each pilot at its own budget, DDIM 25:
+
+| | G1 FID / KID | G1 recall | G2 coarse acc | G3 TV | G4 covered | G5 excess KID / cov. ratio | G7 copies (real val .134) | CAS coarse / subclass |
+|---|---|---|---|---|---|---|---|---|
+| DiT-B/2 coarse (75k) | 27.6 / .0060 | **.573** | **.795** | .262 | **.628** | 1.48 / .76 | **.035** | **.804 / .072** |
+| RCG coarse (50k) | **26.0 / .0050** | .514 | .464 | **.245** | .481 | **1.24 / .77** | .120 | .625 / .055 |
+
+- RCG is slightly better on FID / KID and G5 but **often draws another body type than requested** (G2 .464 against .795), copies more, and covers fewer
+  subclasses. One seed, so small differences are not resolved. The G2 gap holds at every usable checkpoint and DDIM setting (.455-.479).
+
+**Label check** (`scripts/check_rcg_labels.py`; val, seed 0; prepared 28 Dec 2026, not run yet). The label reaches the image only through the sampled
+embedding, so each stage is tested alone, as macro accuracy over the 8 body types: a linear probe fit on real train embeddings is applied to the real val
+embeddings (P_real) and the RDM samples (P_rdm, at the selected 5k checkpoint and at 25k; 1,000 embeddings each, 125 per body type); the coarse evaluator is applied to real val images (I_real), to
+DiT images conditioned on the 803 real val embeddings (I_dit) and to the pilot's set (I_rcg = G2). Reading, fixed before the run:
+- *Encoder*: P_real < .80 (the label-conditioned DiT's G2): the 256-d MoCo v3 embedding itself carries too little body type.
+- *RDM*: P_real - P_rdm > .10: the sampled embeddings do not follow the label. If P_rdm at 25k is higher by > .05, the label-blind KID rule stopped too early.
+- *DiT*: P_real - I_dit > .10: the DiT does not draw the body type its embedding carries.
+More than one can hold. The probe and the evaluator are different classifiers, so differences below .10 are not read.
+
+| Step | Command | Node |
+|---|---|---|
+| label check (needs the pilot's checkpoints and samples) | `sbatch slurm/check_rcg_labels.sh` | GPU |
+
+Next, after the label check: coarse, frozen DINOv3-L cluster and oracle rungs on test (3 seeds). The cluster rung runs whatever the oracle shows.
 
 ### Encoder comparison on DiT (Cars `maskcon_new`, test, seeds 0-2)
 Does a better (or different) encoder give better subclass generation? Only the cluster file changes; true K_c on every rung, so K is held

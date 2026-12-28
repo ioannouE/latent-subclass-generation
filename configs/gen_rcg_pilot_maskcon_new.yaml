@@ -43,3 +43,7 @@ sampling:
   ddim_steps: [25, 50, 100, 250]   # as the DiT pilot (ddim_sample_loop, eta = 0)
   guidance: 1.5                # as the DiT pilot; here against the null embedding
   batch_size: 250
+
+check:                         # scripts/check_rcg_labels.py: the DiT budget and DDIM steps the pilot chose
+  dit_step: 50000
+  ddim_steps: 25
