@@ -1,0 +1,45 @@
+# The RCG pilot's checkpoints (configs/gen_rcg_pilot_maskcon_new.yaml) sampled with RCG's own sampler instead of the ladder's guided DDIM: does G-0c
+# rule 2 still choose the DiT at 50k steps? Scored against val; test is not used. No training.
+# Run: CONFIG=configs/gen_rcg_pilot_official_sampler_maskcon_new.yaml sbatch slurm/sample_rcg.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+crop: bbox15
+image_size: 128                # scored size: samples are resized to it
+seed: 0
+out_root: /nvme/h/eioannou/lsgen_checkpoints   # not derived_root: the project volume is almost full (13 GB free, 16 Dec 2026)
+
+rcg:
+  name: rcg_pilot_coarse_official   # links to the checkpoints of rcg_pilot_coarse; output directory and set names
+  repo: external/rcg
+  libs: external/rcg_libs      # its pinned timm 0.3.2 (slurm/train_rcg.sh)
+  image_size: 256              # the bbox15_256 crops, 32 x 32 x 4 SD-VAE latents, as the DiT ladder
+  gpus: 4                      # = --gres in slurm/train_rcg.sh
+  num_workers: 8               # per GPU
+  encoder: {arch: mocov3_vit_base, dim: 256, weights: /nvme/h/eioannou/lsgen_checkpoints/weights/mocov3_vitb.pth.tar, uses: [mocov3_b]}
+  rdm:                         # official: batch 512, lr 1e-6 x 512, weight decay 0.01, 12-layer MLP of width 1536
+    config: config/rdm/mocov3vitb_simplemlp_l12_w1536_classcond.yaml
+    global_batch_size: 512
+    lr: 5.12e-4
+    weight_decay: 0.01
+    steps: 25000               # official: 500k on 1.28M images (200 epochs); 200 epochs of our 7.2k images are 2.8k steps
+    ckpt_every: 2500
+  dit:                         # the DiT pilot's model, batch and steps; lr and label-free conditioning as official
+    model: DiT-B/2
+    global_batch_size: 256
+    lr: 1.0e-4
+    weight_decay: 0.0
+    steps: 150000
+    ckpt_every: 25000
+
+autoencoders:                  # decoding of the samples (lsgen.methods.gen.ldm.Latents)
+  sd_vae: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
+
+sampling:
+  n: 5000                      # use case A, coarse labels in train prevalence
+  rdm_steps: 250               # official
+  rdm_eta: 1.0                 # official
+  rdm_batch_size: 1000
+  sampler: ancestral           # the three here: RCG's evaluation (main_dit.py --evaluate, --num-sampling-steps 250, default --cfg 1.0 = no guidance)
+  ddim_steps: [250]            # steps of that sampler; the name is shared with the other generators for the summaries
+  guidance: 1.0
+  batch_size: 250

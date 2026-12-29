@@ -449,7 +449,17 @@ Label check results (29 Dec 2026; val, seed 0, conflicting images excluded; git 
   but I_dit, which does not depend on the probe, agrees.
 
 Decided 29 Dec 2026: the published RCG gets its coarse rung on test only. Its cluster and oracle rungs are not run: an embedding that hardly carries 8 body
-types is not expected to carry 196 subclasses (expectation, not tested). The budgets are the pilot's: RDM 5k steps, DiT 50k, DDIM 25; 8,000 samples.
+types is not expected to carry 196 subclasses (expectation, not tested). The budgets are the pilot's: RDM 5k steps, DiT 50k; 8,000 samples.
+
+**Sampler changed to RCG's own (29 Dec 2026, before any rung was trained or sampled).** The pilot sampled the DiT with the ladder's guided DDIM (guidance 1.5). RCG's
+evaluation uses ancestral sampling, 250 steps, and no guidance by default (`--cfg 1.0`), so the published baseline now does too. The pilot's checkpoints are
+sampled again this way on val (`configs/gen_rcg_pilot_official_sampler_maskcon_new.yaml`, no training). Fixed before the run: if G-0c rule 2 then chooses another DiT
+budget than 50k, the rung is rerun at that budget and the 50k rung is discarded. Training differs from the published recipe in size and budget only: DiT-B/2 (published:
+L/2, XL/2), global batch 256 (published: 2,048 on 128 GPUs), steps chosen on val.
+
+| Step | Command | Node |
+|---|---|---|
+| pilot with RCG's sampler, val | `CONFIG=configs/gen_rcg_pilot_official_sampler_maskcon_new.yaml sbatch slurm/sample_rcg.sh` (its run directory links to the pilot's `dit/`, `rdm/` checkpoints and `labels.json`) | GPU |
 
 | Step | Command | Node |
 |---|---|---|
@@ -460,7 +470,8 @@ types is not expected to carry 196 subclasses (expectation, not tested). The bud
 
 Question: with an embedding that does carry the body type and subclass (frozen DINOv3-L; test coarse probe .97), does conditioning on a sampled embedding match
 or beat conditioning on a label? Only the encoder changes: the CLS token (1024-d, standardised per image as in RCG) replaces the 256-d MoCo v3 projection
-in both stages; `lsgen/methods/gen/rcg.py` registers it, external/rcg is unmodified. DINOv3-L is not an evaluator.
+in both stages; `lsgen/methods/gen/rcg.py` registers it, external/rcg is unmodified. DINOv3-L is not an evaluator. It keeps the first pilot's guided DDIM, so it
+compares with that pilot and with the DiT pilot.
 
 Pilot: `configs/gen_rcg_dinov3_large_pilot_maskcon_new.yaml`, coarse labels, seed 0, val only; the rules of the RCG pilot unchanged, except that the DiT stops at 100k
 steps (extended by resuming if val KID still improves by 10% there). Reading, fixed before the run, each pilot at its own budget and DDIM steps:
@@ -478,19 +489,17 @@ Submitted 29 Dec 2026: DINOv3-L pilot 557900 (train) and 557901 (sample); publis
 ### REPA (pilot, prepared 29 Dec 2026)
 
 Question: does aligning the denoiser with DINOv2 features during training give a better generator than DiT at the same size and labels? The official `train.py`
-runs unmodified (`scripts/train_repa.py`); sampling uses its model (EMA) and its default Euler-Maruyama sampler with our labels (`scripts/sample_repa.py`).
+runs unmodified (`scripts/train_repa.py`); sampling uses its model (EMA) and its sampler with our labels (`scripts/sample_repa.py`).
 
-Official defaults kept: DINOv2-B target at block 8, coefficient 0.5, linear path, v-prediction, AdamW 1e-4, batch 256, fp16, EMA 0.9999, label dropout 0.1.
-Deviations from the published recipe:
-- SiT-B/2, the size of the DiT ladder (paper's best: SiT-XL/2), trained from scratch on Cars; the budget is set on val.
-- Horizontal flips are added to the training set: REPA has no augmentation, every other generator here uses flips.
-- Guidance 1.5 at all noise levels, as the ladder (published for SiT-XL/2: 1.8, not in the noisiest 30%).
-- The label table keeps REPA's 1000 entries (its samplers hard-code 1000 as the null label); the entries after n_labels are never trained or used.
+As published: DINOv2-B target at block 8, coefficient 0.5, linear path, v-prediction, AdamW 1e-4, batch 256, fp16, EMA 0.9999, label dropout 0.1, no augmentation,
+label table of 1000 entries (its samplers hard-code 1000 as the null label; the entries after n_labels are never used), and the sampling of its evaluation command: SDE,
+250 steps, guidance 1.8 except in the noisiest 30%. That guidance was published for SiT-XL/2 on ImageNet.
+What differs: SiT-B/2 (an official option, the size of the DiT ladder; the paper's best is XL/2), our images and labels, and a budget set on val.
 
-Pilot: `configs/gen_repa_pilot_maskcon_new.yaml`, coarse labels, seed 0, val only, checkpoints every 25k steps to 150k. Rules, fixed before the run: G-0c rules 2
-and 3 unchanged, with REPA's sampler steps (25 / 50 / 100 / 250) in the place of DDIM steps (the set names keep `_ddim<steps>`). Compared with the DiT coarse
-pilot at its own budget (75k, DDIM 25; same val reference, size and guidance). Backbone, sampler and alignment differ from DiT together; only a run with
-`proj_coeff: 0` (plain SiT) would isolate the alignment.
+Pilot: `configs/gen_repa_pilot_maskcon_new.yaml`, coarse labels, seed 0, val only, checkpoints every 25k steps to 150k. Rule, fixed before the run: G-0c rule 2 for the
+budget; the sampling steps stay the published 250. Compared with the DiT coarse pilot at its own budget (75k, DDIM 25, guidance 1.5, flips in training as in DiT's code; same val
+reference and size). Each method keeps its own recipe, so backbone, sampler, guidance, augmentation and alignment differ together; only a run with `proj_coeff: 0` (plain SiT)
+would isolate the alignment.
 
 | Step | Command | Node |
 |---|---|---|

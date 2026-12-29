@@ -1,6 +1,6 @@
 """Train the official REPA (external/REPA, sihyun-yu/REPA at 67f7145: SiT with its block-`encoder_depth` tokens aligned to frozen DINOv2 patch tokens),
-unmodified, on the train split. The training data is written in its own format (lsgen.methods.gen.ldm.write_repa_data): the `<crop>_256` crops and
-their flips, conflicting images left out (load_split), labelled by lsgen.methods.gen.ldm.image_labels, with SD-VAE posteriors as its preprocessing
+unmodified, on the train split. The training data is written in its own format (lsgen.methods.gen.ldm.write_repa_data): the `<crop>_256` crops,
+conflicting images left out (load_split), labelled by lsgen.methods.gen.ldm.image_labels, with SD-VAE posteriors as its preprocessing
 computes them. Its label table keeps 1000 entries, because its samplers hard-code 1000 as the null label; ours use the first n_labels. GPU:
     CONFIG=configs/gen_repa_pilot_maskcon_new.yaml sbatch slurm/train_repa.sh
 Output: <out_root>/generation[_<labels>]/<run>/ with labels.json, data/ and results/checkpoints/<step>.pt.
@@ -57,7 +57,7 @@ def main():
         (out / "labels.json").write_text(json.dumps({"seed": seed, "pairs": pairs.tolist(), "train_counts": np.bincount(label).tolist(),
                                                       "config": cfg["_config_path"], "git_hash": git_hash()}))
         torch.cuda.empty_cache()
-        log.info("%s: %d train images and their flips, %d labels", run, len(ids), len(pairs))
+        log.info("%s: %d train images, %d labels", run, len(ids), len(pairs))
         cmd = ["torchrun", "--standalone", f"--nproc_per_node={R['gpus']}", REPO_ROOT / R["repo"] / "train.py", "--allow-tf32",
                "--mixed-precision", "fp16", "--seed", seed, "--path-type", "linear", "--prediction", "v", "--weighting", "uniform",
                "--model", R["model"], "--enc-type", R["enc_type"], "--proj-coeff", R["proj_coeff"], "--encoder-depth", R["encoder_depth"],

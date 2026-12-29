@@ -162,21 +162,19 @@ def write_imagefolder(out, images, ids, label):
 
 def write_repa_data(out, images, ids, label, encode, batch_size=64):
     """Training data in the format of REPA's CustomDataset (scripts/train_repa.py): out/images/<k>.png, out/vae-sd/<k>.npy (the SD-VAE posterior's
-    mean and std, `encode` of an image batch in [0, 1]) and the labels in out/vae-sd/dataset.json. REPA pairs the two folders by sorted name and has no
-    augmentation, so every image is followed by its horizontal flip, the augmentation of the other generators."""
+    mean and std, `encode` of an image batch in [0, 1]) and the labels in out/vae-sd/dataset.json. REPA pairs the two folders by sorted name.
+    No flips: its preprocessing and training have no augmentation."""
     shutil.rmtree(out, ignore_errors=True)
     for d in ("images", "vae-sd"):
         (out / d).mkdir(parents=True)
-    items = [(i, y, flip) for i, y in zip(ids, label) for flip in (False, True)]
-    for b in range(0, len(items), batch_size):
+    for b in range(0, len(ids), batch_size):
         batch = []
-        for k, (i, _, flip) in enumerate(items[b:b + batch_size], b):
+        for k, i in enumerate(ids[b:b + batch_size], b):
             with Image.open(images / f"{i}.png") as im:
                 im = im.convert("RGB")
-            im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if flip else im
             im.save(out / "images" / f"{k:08d}.png", compress_level=1)
             batch.append(torch.from_numpy(np.array(im)).permute(2, 0, 1).float() / 255)
         for k, m in enumerate(encode(torch.stack(batch)).cpu().numpy(), b):
             np.save(out / "vae-sd" / f"{k:08d}.npy", m)
-    labels = [[f"{k:08d}.npy", int(y)] for k, (_, y, _) in enumerate(items)]
+    labels = [[f"{k:08d}.npy", int(y)] for k, y in enumerate(label)]
     (out / "vae-sd" / "dataset.json").write_text(json.dumps({"labels": labels}))

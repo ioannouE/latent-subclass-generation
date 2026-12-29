@@ -89,20 +89,16 @@ def test_imagefolder_class_index_is_the_label(tmp_path):
 
 
 def test_repa_data_pairs_image_latent_and_label(tmp_path):
-    """REPA pairs images/ and vae-sd/ by sorted name: every entry must be the same image (or its flip) in both, with that image's label."""
+    """REPA pairs images/ and vae-sd/ by sorted name: every entry must be the same image in both, with that image's label."""
     import json
     from PIL import Image
     ids, label = ["b", "a", "c"], [2, 0, 1]
     for v, i in enumerate(ids):
-        im = np.full((4, 4, 3), 60 * v, np.uint8)
-        im[:, 0] += 40  # a bright left column: the flip moves it to the right
-        Image.fromarray(im).save(tmp_path / f"{i}.png")
-    write_repa_data(tmp_path / "out", tmp_path, ids, label, encode=lambda x: x, batch_size=4)
+        Image.fromarray(np.full((4, 4, 3), 60 * v, np.uint8)).save(tmp_path / f"{i}.png")
+    write_repa_data(tmp_path / "out", tmp_path, ids, label, encode=lambda x: x, batch_size=2)
     pngs, npys = (sorted((tmp_path / "out" / d).glob(p)) for d, p in (("images", "*.png"), ("vae-sd", "*.npy")))
     labels = dict(json.loads((tmp_path / "out" / "vae-sd" / "dataset.json").read_text())["labels"])
-    assert [p.stem for p in pngs] == [p.stem for p in npys] and len(pngs) == 6
+    assert [p.stem for p in pngs] == [p.stem for p in npys] and len(pngs) == 3
     for k, (png, npy) in enumerate(zip(pngs, npys)):
-        im = np.asarray(Image.open(png))
-        assert np.allclose(np.load(npy), im.transpose(2, 0, 1) / 255)
-        assert labels[npy.name] == label[k // 2] and im[0, 1, 0] == 60 * (k // 2)
-        assert im[0, 3 if k % 2 else 0, 0] == 60 * (k // 2) + 40
+        assert (np.asarray(Image.open(png)) == 60 * k).all() and np.allclose(np.load(npy), 60 * k / 255)
+        assert labels[npy.name] == label[k]

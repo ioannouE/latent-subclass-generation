@@ -1,5 +1,5 @@
 # RCG rung `coarse` (docs/EXPERIMENT_GENERATION.md, "RCG"): the published RCG (MoCo v3 embedding), the coarse class conditioning the RDM, Stanford
-# Cars maskcon_new. Budgets and DDIM steps fixed by the pilot on val (configs/gen_rcg_pilot_maskcon_new.yaml). Scored once on test.
+# Cars maskcon_new. Budgets fixed by the pilot on val (configs/gen_rcg_pilot_maskcon_new.yaml); RCG's own sampler. Scored once on test.
 # Run: for s in 0 1 2; do CONFIG=configs/gen_rcg_coarse_maskcon_new.yaml SEED=$s sbatch --parsable slurm/train_rcg.sh; done
 #   CONFIG=configs/gen_rcg_coarse_maskcon_new.yaml sbatch --dependency=afterok:<the three jobs> slurm/sample_rcg.sh
 data_config: configs/data.yaml
@@ -41,7 +41,8 @@ sampling:
   rdm_steps: 250               # official
   rdm_eta: 1.0                 # official
   rdm_batch_size: 1000
-  ddim_steps: [25]             # RCG pilot, G-0c rule 3 (ddim_sample_loop, eta = 0)
-  guidance: 1.5                # as the DiT pilot; here against the null embedding
+  sampler: ancestral           # the three here: RCG's evaluation (main_dit.py --evaluate, --num-sampling-steps 250, default --cfg 1.0 = no guidance)
+  ddim_steps: [250]            # steps of that sampler; the name is shared with the other generators for the summaries
+  guidance: 1.0
   batch_size: 250
   reference_split: test

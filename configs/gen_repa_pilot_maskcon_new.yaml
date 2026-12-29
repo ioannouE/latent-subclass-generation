@@ -1,5 +1,5 @@
 # REPA pilot (docs/EXPERIMENT_GENERATION.md, "REPA"): the official REPA code (external/REPA, sihyun-yu/REPA at 67f7145) on the Stanford Cars
-# maskcon_new train split, coarse class only, to set its budget and sampling steps (G-0c rules 2 and 3). Scored against val; test is not used.
+# maskcon_new train split, coarse class only, to set its budget (G-0c rule 2). Scored against val; test is not used.
 # Run: CONFIG=configs/gen_repa_pilot_maskcon_new.yaml sbatch slurm/train_repa.sh, then sbatch --dependency=afterok:<job> slurm/sample_repa.sh
 data_config: configs/data.yaml
 labels: maskcon_new
@@ -29,6 +29,7 @@ autoencoders:                  # decoding of the samples (lsgen.methods.gen.ldm.
 
 sampling:
   n: 5000                      # use case A, coarse labels in train prevalence
-  ddim_steps: [25, 50, 100, 250]   # steps of REPA's Euler-Maruyama sampler (official: 250)
-  guidance: 1.5                # as the ladder, at every noise level (official for SiT-XL/2: 1.8, not in the noisiest 30%)
+  ddim_steps: [250]            # the three below: REPA's evaluation command (--mode=sde --num-steps=250 --cfg-scale=1.8 --guidance-high=0.7)
+  guidance: 1.8
+  guidance_high: 0.7           # no guidance in the noisiest 30%
   batch_size: 250
