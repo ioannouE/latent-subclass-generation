@@ -1,5 +1,6 @@
 """Two-GPU image training using the authors' MoCo, augmentations and run_hkmeans."""
 from datetime import timedelta
+import gc
 import math
 import os
 import random
@@ -44,6 +45,7 @@ def refresh(model, loader, y, args, rank):
         features = extract(model, loader, key=True)
         labeled = np.column_stack((features.cpu().numpy(), y.astype("f")))
         result = run_hkmeans(labeled, args, args.dim)
+        gc.collect()  # free faiss GPU objects before the loader forks: a worker that inherits one aborts when it collects it
         size[0] = len(result["centroids"][0])
     dist.broadcast(size, 0)
     k = size.item()

@@ -1,5 +1,6 @@
 """R1-R5 of DINOv3-L, ksub, BuCSFR and Conditional (pooled) on test, mean over seeds 0-2: test_results/R1_R5.{md,csv}.
-DINOv3-L, ksub and Conditional come from the same evaluator. BuCSFR has the metrics of benchmarking_sota/R1_R5_seeds.csv only."""
+All columns come from the same evaluator. BuCSFR head: our adaptation on frozen DINOv3-L. BuCSFR images: ResNet-50 trained from
+images with the authors' code, ImageNet-pretrained, so it also differs from the others in backbone and pretraining."""
 from pathlib import Path
 
 import pandas as pd
@@ -13,20 +14,18 @@ PERCENT = {"knn_make": "R1 20-NN", "probe_make": "R1 probe", "recall1": "R2 R@1"
            "acc_khat": "R2 ACC, silhouette K"}
 RATIO = {"nmi_oracle": "R2 NMI, true K", "d0/d1": "R3 D0/D1", "d1/d2": "R3 D1/D2", "var_ratio": "R4 var.", "pr_subclass": "R4 rank",
          "ari_seeds": "R5 init", "ari_boot": "R5 boot"}
-SOTA = {"coarse": "knn_make", "d01": "d0/d1", "d12": "d1/d2"}  # names that differ in R1_R5_seeds.csv
+RUNS = {"BuCSFR head": "r1_r5_bucsfr_head", "BuCSFR images": "r1_r5_bucsfr_image", "Conditional": "r1_r5"}
 
 
 def rows():
-    sota = pd.read_csv(ROOT.parent / "benchmarking_sota/R1_R5_seeds.csv").rename(columns=SOTA)
     for labels, name in DATASETS.items():
         cfg = load_config(f"configs/eval_repr_ksub_{labels}_pool_test.yaml")
         folder = Path(load_config(cfg["data_config"])["reports_root"]) / cfg["report_dir"]
         dino, *ksub = [folder / f'{e}_{cfg["crop_sizes"][0]}' for e in cfg["encoders"]]
-        cond = [ROOT / "test_results" / labels / f"s{s}" / "r1_r5" for s in range(3)]
-        for method, runs in (("DINOv3-L", [dino]), ("ksub", ksub), ("Conditional", cond)):
+        ours = {m: [ROOT / "test_results" / labels / f"s{s}" / name for s in range(3)] for m, name in RUNS.items()}
+        for method, runs in {"DINOv3-L": [dino], "ksub": ksub, **ours}.items():
             for seed, run in enumerate(runs):
                 yield {"dataset": name, "method": method, "seed": seed, **macro_row(run)}
-        yield from sota[(sota.dataset == name) & (sota.method == "BuCSFR")].to_dict("records")
 
 
 def main():
@@ -37,9 +36,9 @@ def main():
     seeds[list(PERCENT)] *= 100
     mean = seeds.groupby(["dataset", "method"])[list(cols)].mean()
     std = seeds.groupby(["dataset", "method"])[list(cols)].std()
-    order = ["DINOv3-L", "ksub", "BuCSFR", "Conditional"]
+    order = ["DINOv3-L", "ksub", *RUNS]
     text = ["# R1-R5 on test", "", (__doc__ or "").strip(), "", "Conflicting images are excluded. The test sets had been inspected before, so this is exploratory.",
-            "Mean ± std over seeds; DINOv3-L is one deterministic run. A dash: not computed. BuCSFR is a head on frozen DINOv3-L."]
+            "Mean ± std over seeds; DINOv3-L is one deterministic run."]
     fmt = lambda v, s, c: "–" if pd.isna(v) else f"{v:.{2 if c in PERCENT else 3}f}" + ("" if pd.isna(s) else f" ± {s:.{2 if c in PERCENT else 3}f}")  # noqa: E731
     for name in [*DATASETS.values(), "Mean of the four"]:
         m, s = (mean.groupby("method").mean(), None) if name not in DATASETS.values() else (mean.loc[name], std.loc[name])
