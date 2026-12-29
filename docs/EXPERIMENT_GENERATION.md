@@ -288,7 +288,7 @@ Resolution therefore differs from the 128 px UNet ladder; recorded as `train_ima
 |---|---|---|---|---|
 | DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot 29 Nov 2026; coarse and oracle rungs 30 Nov 2026; frozen DINOv3-L cluster rungs next |
 | SiT-B/2 + REPA (Yu et al. 2025) | sihyun-yu/REPA (`67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | next |
-| RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | coarse pilot done 18 Dec 2026 (val, seed 0; below, RCG); label check next, then the test rungs |
+| RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | coarse pilot done 18 Dec 2026 (val, seed 0; below, RCG); label check done 29 Dec 2026: the MoCo v3 embedding carries too little body type; test rungs to decide |
 | RAE (Zheng et al. 2025) | bytetriper/RAE (`a4d18c4`, MIT) | DiT-DH on frozen DINOv2-B (registers) features, 16 x 16 x 768; released ImageNet ViT-XL decoder and normalisation statistics | dinov2_b_reg, rae_decoder (ImageNet) | after REPA |
 
 None of the extra encoders is an evaluator; DINOv2 is not the DINOv3 of the cluster methods. Per backbone: a pilot on coarse labels against
@@ -422,7 +422,7 @@ RCG pilot results (18 Dec 2026; val only, seed 0; `reports/generation_maskcon_ne
 - RCG is slightly better on FID / KID and G5 but **often draws another body type than requested** (G2 .464 against .795), copies more, and covers fewer
   subclasses. One seed, so small differences are not resolved. The G2 gap holds at every usable checkpoint and DDIM setting (.455-.479).
 
-**Label check** (`scripts/check_rcg_labels.py`; val, seed 0; prepared 28 Dec 2026, not run yet). The label reaches the image only through the sampled
+**Label check** (`scripts/check_rcg_labels.py`; val, seed 0; run 29 Dec 2026, job 557768). The label reaches the image only through the sampled
 embedding, so each stage is tested alone, as macro accuracy over the 8 body types: a linear probe fit on real train embeddings is applied to the real val
 embeddings (P_real) and the RDM samples (P_rdm, at the selected 5k checkpoint and at 25k; 1,000 embeddings each, 125 per body type); the coarse evaluator is applied to real val images (I_real), to
 DiT images conditioned on the 803 real val embeddings (I_dit) and to the pilot's set (I_rcg = G2). Reading, fixed before the run:
@@ -435,7 +435,20 @@ More than one can hold. The probe and the evaluator are different classifiers, s
 |---|---|---|
 | label check (needs the pilot's checkpoints and samples) | `sbatch slurm/check_rcg_labels.sh` | GPU |
 
-Next, after the label check: coarse, frozen DINOv3-L cluster and oracle rungs on test (3 seeds). The cluster rung runs whatever the oracle shows.
+Label check results (29 Dec 2026; val, seed 0, conflicting images excluded; git `bcf47f5`; `reports/generation_maskcon_new/rcg_pilot_coarse_label_check.{csv,json}`):
+
+| P_real | P_rdm, 5k / 25k steps | I_real | I_dit | I_rcg (G2) |
+|---|---|---|---|---|
+| **.393** | .476 / .449 | .877 | .397 | .464 |
+
+- ***Encoder*: yes.** P_real is .393, far below .80, although the evaluator reads the body type in .877 of the same images. Body types 5 and 6 are almost
+  absent from the embedding (probe .035 / .000).
+- ***RDM*: no.** Its samples are classified as requested at least as often as real embeddings (.476), and 25k steps is not better than 5k.
+- ***DiT*: no.** Its images from real val embeddings show the right body type as often as the probe reads it (.397 against .393).
+- So RCG's low G2 comes from its published condition, not from our training of its two stages. Caveat: P_real is a linear probe; a stronger one could read more,
+  but I_dit, which does not depend on the probe, agrees.
+
+Next (to decide after the label check): coarse, frozen DINOv3-L cluster and oracle rungs on test (3 seeds). The cluster rung runs whatever the oracle shows.
 
 ### Encoder comparison on DiT (Cars `maskcon_new`, test, seeds 0-2)
 Does a better (or different) encoder give better subclass generation? Only the cluster file changes; true K_c on every rung, so K is held
