@@ -485,6 +485,7 @@ steps (extended by resuming if val KID still improves by 10% there). Reading, fi
 | choose the RDM checkpoint, sample, score on val, pilot summary | `CONFIG=configs/gen_rcg_dinov3_large_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_rcg.sh` | GPU |
 
 Submitted 29 Dec 2026: DINOv3-L pilot 557900 (train) and 557901 (sample); published RCG, coarse rung 557902-557904 (train, seeds 0-2) and 557905 (sample).
+Pilot with RCG's sampler: 558108; 557905 also waits for it.
 
 ### REPA (pilot, prepared 29 Dec 2026)
 
@@ -505,6 +506,8 @@ would isolate the alignment.
 |---|---|---|
 | train | `CONFIG=configs/gen_repa_pilot_maskcon_new.yaml sbatch slurm/train_repa.sh` | 4 GPUs |
 | sample every checkpoint, score on val, pilot summary | `CONFIG=configs/gen_repa_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_repa.sh` | GPU |
+
+Submitted 29 Dec 2026: 558106 (train, rtx), 558107 (sample and score).
 
 Then the coarse and oracle rungs on test (3 seeds), and the cluster rungs if the oracle's E1 rises above DiT's (.81).
 
