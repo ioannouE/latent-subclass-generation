@@ -47,3 +47,4 @@ sampling:
 check:                         # scripts/check_rcg_labels.py: the DiT budget and DDIM steps the pilot chose
   dit_step: 50000
   ddim_steps: 25
+  batch_size: 50               # images; fits a 40 GB A100

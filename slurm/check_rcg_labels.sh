@@ -2,7 +2,7 @@
 # Which stage of the RCG pilot loses the coarse class (scripts/check_rcg_labels.py; val only). Submit from the repo root:
 #   sbatch slurm/check_rcg_labels.sh
 #SBATCH --job-name=lsgen-check-rcg
-#SBATCH --partition=rtx
+#SBATCH --partition=a100
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:1
 #SBATCH --ntasks-per-node=1
@@ -20,3 +20,4 @@ source activate diffusion
 CONFIG=${CONFIG:-configs/gen_rcg_pilot_maskcon_new.yaml}
 
 python scripts/check_rcg_labels.py --config $CONFIG
+python scripts/check_rcg_labels.py --config $CONFIG --score-images   # its own process: another timm version
