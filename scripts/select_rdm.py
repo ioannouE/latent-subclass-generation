@@ -44,7 +44,7 @@ def main():
     dcfg = load_config(REPO_ROOT / cfg["data_config"])
     setup_logging()
     R, s, sfx = cfg["rcg"], cfg["sampling"], suffix(cfg["labels"], dcfg)
-    setup(REPO_ROOT / R["repo"], REPO_ROOT / R["libs"])
+    setup(REPO_ROOT / R["repo"], REPO_ROOT / R["libs"], R["encoder"]["arch"])
     images = Path(dcfg["derived_root"]) / f"{cfg['crop']}_{R['image_size']}"
     paths = {split: [images / f"{i}.png" for i in load_split(Path(dcfg["data_root"]) / "splits", split, labels=cfg["labels"])] for split in ("train", "val")}
 

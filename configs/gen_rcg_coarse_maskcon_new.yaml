@@ -1,0 +1,47 @@
+# RCG rung `coarse` (docs/EXPERIMENT_GENERATION.md, "RCG"): the published RCG (MoCo v3 embedding), the coarse class conditioning the RDM, Stanford
+# Cars maskcon_new. Budgets and DDIM steps fixed by the pilot on val (configs/gen_rcg_pilot_maskcon_new.yaml). Scored once on test.
+# Run: for s in 0 1 2; do CONFIG=configs/gen_rcg_coarse_maskcon_new.yaml SEED=$s sbatch --parsable slurm/train_rcg.sh; done
+#   CONFIG=configs/gen_rcg_coarse_maskcon_new.yaml sbatch --dependency=afterok:<the three jobs> slurm/sample_rcg.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+crop: bbox15
+image_size: 128                # scored size: samples are resized to it
+seed: 0
+seeds: [0, 1, 2]               # one run per seed: <rcg.name>_s<seed>
+out_root: /nvme/h/eioannou/lsgen_checkpoints   # not derived_root: the project volume is almost full (13 GB free, 16 Dec 2026)
+
+rcg:
+  name: rcg_coarse       # output directory and set names
+  repo: external/rcg
+  libs: external/rcg_libs      # its pinned timm 0.3.2 (slurm/train_rcg.sh)
+  image_size: 256              # the bbox15_256 crops, 32 x 32 x 4 SD-VAE latents, as the DiT ladder
+  gpus: 4                      # = --gres in slurm/train_rcg.sh
+  num_workers: 8               # per GPU
+  encoder: {arch: mocov3_vit_base, dim: 256, weights: /nvme/h/eioannou/lsgen_checkpoints/weights/mocov3_vitb.pth.tar, uses: [mocov3_b]}
+  rdm:                         # official: batch 512, lr 1e-6 x 512, weight decay 0.01, 12-layer MLP of width 1536
+    config: config/rdm/mocov3vitb_simplemlp_l12_w1536_classcond.yaml
+    global_batch_size: 512
+    lr: 5.12e-4
+    weight_decay: 0.01
+    steps: 5000                # RCG pilot, rule 1 (constant learning rate: the same as the pilot's 5k checkpoint)
+    ckpt_every: 5000           # one checkpoint: the budget (scripts/select_rdm.py then only reports its KID and copies)
+  dit:                         # the DiT pilot's model, batch and steps; lr and label-free conditioning as official
+    model: DiT-B/2
+    global_batch_size: 256
+    lr: 1.0e-4
+    weight_decay: 0.0
+    steps: 50000               # RCG pilot, G-0c rule 2
+    ckpt_every: 50000
+
+autoencoders:                  # decoding of the samples (lsgen.methods.gen.ldm.Latents)
+  sd_vae: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
+
+sampling:
+  n: 8000                      # use case A, coarse labels in train prevalence, as the DiT ladder
+  rdm_steps: 250               # official
+  rdm_eta: 1.0                 # official
+  rdm_batch_size: 1000
+  ddim_steps: [25]             # RCG pilot, G-0c rule 3 (ddim_sample_loop, eta = 0)
+  guidance: 1.5                # as the DiT pilot; here against the null embedding
+  batch_size: 250
+  reference_split: test

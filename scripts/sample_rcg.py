@@ -44,7 +44,7 @@ def main():
     dcfg = load_config(REPO_ROOT / cfg["data_config"])
     setup_logging()
     R, s, sfx = cfg["rcg"], cfg["sampling"], suffix(cfg["labels"], dcfg)
-    setup(REPO_ROOT / R["repo"], REPO_ROOT / R["libs"])
+    setup(REPO_ROOT / R["repo"], REPO_ROOT / R["libs"], R["encoder"]["arch"])
     from pixel_generator.dit.diffusion import create_diffusion  # noqa: E402  (external/rcg)
     from pixel_generator.dit.models import DiT_models  # noqa: E402
     torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True

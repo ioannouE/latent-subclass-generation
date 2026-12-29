@@ -288,7 +288,7 @@ Resolution therefore differs from the 128 px UNet ladder; recorded as `train_ima
 |---|---|---|---|---|
 | DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot 29 Nov 2026; coarse and oracle rungs 30 Nov 2026; frozen DINOv3-L cluster rungs next |
 | SiT-B/2 + REPA (Yu et al. 2025) | sihyun-yu/REPA (`67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | next |
-| RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | coarse pilot done 18 Dec 2026 (val, seed 0; below, RCG); label check done 29 Dec 2026: the MoCo v3 embedding carries too little body type; test rungs to decide |
+| RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | coarse pilot done 18 Dec 2026 (val, seed 0; below, RCG); label check done 29 Dec 2026: the MoCo v3 embedding carries too little body type; coarse rung on test prepared; DINOv3-L variant below |
 | RAE (Zheng et al. 2025) | bytetriper/RAE (`a4d18c4`, MIT) | DiT-DH on frozen DINOv2-B (registers) features, 16 x 16 x 768; released ImageNet ViT-XL decoder and normalisation statistics | dinov2_b_reg, rae_decoder (ImageNet) | after REPA |
 
 None of the extra encoders is an evaluator; DINOv2 is not the DINOv3 of the cluster methods. Per backbone: a pilot on coarse labels against
@@ -448,7 +448,30 @@ Label check results (29 Dec 2026; val, seed 0, conflicting images excluded; git 
 - So RCG's low G2 comes from its published condition, not from our training of its two stages. Caveat: P_real is a linear probe; a stronger one could read more,
   but I_dit, which does not depend on the probe, agrees.
 
-Next (to decide after the label check): coarse, frozen DINOv3-L cluster and oracle rungs on test (3 seeds). The cluster rung runs whatever the oracle shows.
+Decided 29 Dec 2026: the published RCG gets its coarse rung on test only. Its cluster and oracle rungs are not run: an embedding that hardly carries 8 body
+types is not expected to carry 196 subclasses (expectation, not tested). The budgets are the pilot's: RDM 5k steps, DiT 50k, DDIM 25; 8,000 samples.
+
+| Step | Command | Node |
+|---|---|---|
+| train, one job per seed | `for s in 0 1 2; do CONFIG=configs/gen_rcg_coarse_maskcon_new.yaml SEED=$s sbatch --parsable slurm/train_rcg.sh; done` | 4 GPUs |
+| sample, score on test, rung summary | `CONFIG=configs/gen_rcg_coarse_maskcon_new.yaml sbatch --dependency=afterok:<the 3 jobs> slurm/sample_rcg.sh` | GPU |
+
+### RCG with DINOv3-L (our variant, not the published baseline; prepared 29 Dec 2026)
+
+Question: with an embedding that does carry the body type and subclass (frozen DINOv3-L; test coarse probe .97), does conditioning on a sampled embedding match
+or beat conditioning on a label? Only the encoder changes: the CLS token (1024-d, standardised per image as in RCG) replaces the 256-d MoCo v3 projection
+in both stages; `lsgen/methods/gen/rcg.py` registers it, external/rcg is unmodified. DINOv3-L is not an evaluator.
+
+Pilot: `configs/gen_rcg_dinov3_large_pilot_maskcon_new.yaml`, coarse labels, seed 0, val only; the rules of the RCG pilot unchanged, except that the DiT stops at 100k
+steps (extended by resuming if val KID still improves by 10% there). Reading, fixed before the run, each pilot at its own budget and DDIM steps:
+- **The encoder was the problem** if G2 coarse accuracy is within .05 of the label-conditioned DiT pilot (.795; MoCo v3 RCG .464).
+- **It is instance copying** if G7 copies exceed the real val rate (.134) by more than .05: a 1024-d embedding of one image can identify it.
+- If the first holds and the second does not, the next step is the cluster rung (RDM conditioned on the DINOv3-L cluster) against the DiT cluster rung with the same clusters.
+
+| Step | Command | Node |
+|---|---|---|
+| RDM, then DiT (resubmit after a time-out: it resumes) | `CONFIG=configs/gen_rcg_dinov3_large_pilot_maskcon_new.yaml sbatch slurm/train_rcg.sh` | 4 GPUs |
+| choose the RDM checkpoint, sample, score on val, pilot summary | `CONFIG=configs/gen_rcg_dinov3_large_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_rcg.sh` | GPU |
 
 ### Encoder comparison on DiT (Cars `maskcon_new`, test, seeds 0-2)
 Does a better (or different) encoder give better subclass generation? Only the cluster file changes; true K_c on every rung, so K is held

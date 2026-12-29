@@ -41,7 +41,7 @@ def embeddings_and_images(cfg, crops, ids, y, out_run, seed):
     from select_rdm import embed
     from lsgen.methods.gen.rcg import load_rdm, sample_embeddings, setup
     R, s, c = cfg["rcg"], cfg["sampling"], cfg["check"]
-    setup(REPO_ROOT / R["repo"], REPO_ROOT / R["libs"])
+    setup(REPO_ROOT / R["repo"], REPO_ROOT / R["libs"], R["encoder"]["arch"])
     from pixel_generator.dit.diffusion import create_diffusion  # (external/rcg)
     from pixel_generator.dit.models import DiT_models
     info, selected = (json.loads((out_run / f).read_text()) for f in ("labels.json", "rdm/selected.json"))

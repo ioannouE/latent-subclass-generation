@@ -1,6 +1,6 @@
 #!/bin/bash
 # Choose the RDM checkpoint on val (scripts/select_rdm.py), sample every DiT checkpoint of the RCG run (scripts/sample_rcg.py), score each set
-# (use case A, the config's reference split) and summarise the pilot curves. Submit from the repo root:
+# (use case A, the config's reference split) and summarise the pilot curves or the rung. Submit from the repo root:
 #   CONFIG=configs/gen_rcg_pilot_maskcon_new.yaml sbatch slurm/sample_rcg.sh
 #SBATCH --job-name=lsgen-sample-rcg
 #SBATCH --partition=rtx
@@ -26,4 +26,4 @@ sets=$(python scripts/sample_rcg.py --config $CONFIG)   # not inside the `for`: 
 for dir in $sets; do
     python scripts/eval_generation.py --config $EVAL --samples-dir "$dir" --use-case A
 done
-python scripts/summarize_pilot.py --config $CONFIG
+if grep -q '^seeds:' $CONFIG; then python scripts/summarize_generation.py --config $CONFIG; else python scripts/summarize_pilot.py --config $CONFIG; fi
