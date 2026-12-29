@@ -26,7 +26,7 @@ def main():
     cfg = load_config(ap.parse_args().config)
     dcfg = load_config(REPO_ROOT / cfg["data_config"])
     reports = Path(dcfg["reports_root"]) / f"generation{suffix(cfg['labels'], dcfg)}"
-    run = next(cfg[k]["name"] for k in ("ldm", "dit", "rcg") if k in cfg)
+    run = next(cfg[k]["name"] for k in ("ldm", "dit", "rcg", "repa") if k in cfg)
     recon = pd.DataFrame([generation_row(d) for d in sorted(reports.glob("recon_*_A"))])
     pilot = pd.DataFrame([generation_row(d) for d in sorted(reports.glob(f"{run}_step*_A"))])
     if len(pilot):

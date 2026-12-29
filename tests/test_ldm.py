@@ -6,7 +6,7 @@ import pytest
 import torch
 
 from lsgen.methods.gen.ldm import (build_unet, condition_labels, drop_labels, ema_update, guided_eps, kl_loss, prevalence_labels, runs, sample, schedulers,
-                                  write_imagefolder)
+                                  write_imagefolder, write_repa_data)
 
 SCHEDULE = {"num_train_timesteps": 1000, "schedule": "scaled_linear_beta", "beta_start": 0.0015, "beta_end": 0.0195}
 
@@ -86,3 +86,23 @@ def test_imagefolder_class_index_is_the_label(tmp_path):
     assert all(got[i] == y for i, y in zip(ids, label))
     with pytest.raises(ValueError):  # a gap (3-8 missing) would shift the class index of 9-11
         write_imagefolder(tmp_path / "gap", images, ids, [0, 2, 10, 1, 2, 10, 9, 0, 1, 11, 9, 11])
+
+
+def test_repa_data_pairs_image_latent_and_label(tmp_path):
+    """REPA pairs images/ and vae-sd/ by sorted name: every entry must be the same image (or its flip) in both, with that image's label."""
+    import json
+    from PIL import Image
+    ids, label = ["b", "a", "c"], [2, 0, 1]
+    for v, i in enumerate(ids):
+        im = np.full((4, 4, 3), 60 * v, np.uint8)
+        im[:, 0] += 40  # a bright left column: the flip moves it to the right
+        Image.fromarray(im).save(tmp_path / f"{i}.png")
+    write_repa_data(tmp_path / "out", tmp_path, ids, label, encode=lambda x: x, batch_size=4)
+    pngs, npys = (sorted((tmp_path / "out" / d).glob(p)) for d, p in (("images", "*.png"), ("vae-sd", "*.npy")))
+    labels = dict(json.loads((tmp_path / "out" / "vae-sd" / "dataset.json").read_text())["labels"])
+    assert [p.stem for p in pngs] == [p.stem for p in npys] and len(pngs) == 6
+    for k, (png, npy) in enumerate(zip(pngs, npys)):
+        im = np.asarray(Image.open(png))
+        assert np.allclose(np.load(npy), im.transpose(2, 0, 1) / 255)
+        assert labels[npy.name] == label[k // 2] and im[0, 1, 0] == 60 * (k // 2)
+        assert im[0, 3 if k % 2 else 0, 0] == 60 * (k // 2) + 40

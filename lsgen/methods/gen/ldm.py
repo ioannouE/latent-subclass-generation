@@ -1,6 +1,7 @@
 """Controlled latent diffusion generator (docs/EXPERIMENT_GENERATION.md): an autoencoder (own MONAI AutoencoderKL or the frozen SD-VAE),
 a MONAI latent UNet conditioned on one class label with classifier-free guidance, and DDIM sampling. Only the conditioning label changes
 between variants: the coarse class (G-0c pilot, coarse rung), or one label per (coarse class, cluster) pair (condition_labels)."""
+import json
 import shutil
 
 import numpy as np
@@ -9,6 +10,7 @@ import torch
 import torch.nn.functional as F
 from monai.networks.nets import AutoencoderKL, DiffusionModelUNet
 from monai.networks.schedulers import DDIMScheduler, DDPMScheduler
+from PIL import Image
 
 
 def build_autoencoder(arch):
@@ -156,3 +158,25 @@ def write_imagefolder(out, images, ids, label):
     for i, y in zip(ids, label):
         (out / f"{y:04d}").mkdir(parents=True, exist_ok=True)
         (out / f"{y:04d}" / f"{i}.png").symlink_to((images / f"{i}.png").resolve())
+
+
+def write_repa_data(out, images, ids, label, encode, batch_size=64):
+    """Training data in the format of REPA's CustomDataset (scripts/train_repa.py): out/images/<k>.png, out/vae-sd/<k>.npy (the SD-VAE posterior's
+    mean and std, `encode` of an image batch in [0, 1]) and the labels in out/vae-sd/dataset.json. REPA pairs the two folders by sorted name and has no
+    augmentation, so every image is followed by its horizontal flip, the augmentation of the other generators."""
+    shutil.rmtree(out, ignore_errors=True)
+    for d in ("images", "vae-sd"):
+        (out / d).mkdir(parents=True)
+    items = [(i, y, flip) for i, y in zip(ids, label) for flip in (False, True)]
+    for b in range(0, len(items), batch_size):
+        batch = []
+        for k, (i, _, flip) in enumerate(items[b:b + batch_size], b):
+            with Image.open(images / f"{i}.png") as im:
+                im = im.convert("RGB")
+            im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if flip else im
+            im.save(out / "images" / f"{k:08d}.png", compress_level=1)
+            batch.append(torch.from_numpy(np.array(im)).permute(2, 0, 1).float() / 255)
+        for k, m in enumerate(encode(torch.stack(batch)).cpu().numpy(), b):
+            np.save(out / "vae-sd" / f"{k:08d}.npy", m)
+    labels = [[f"{k:08d}.npy", int(y)] for k, (_, y, _) in enumerate(items)]
+    (out / "vae-sd" / "dataset.json").write_text(json.dumps({"labels": labels}))

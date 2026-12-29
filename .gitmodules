@@ -4,3 +4,6 @@
 [submodule "external/rcg"]
 	path = external/rcg
 	url = https://github.com/LTH14/rcg
+[submodule "external/REPA"]
+	path = external/REPA
+	url = https://github.com/sihyun-yu/REPA
