@@ -47,3 +47,5 @@ Report 532141 depends on all three evaluation arrays. This records submission on
 ## Living-17 resumed · 29 December 2026
 
 Stage 1 of Living-17 (532135, tasks 2, 6, 10) aborted in epoch 87 on all three seeds: when a stage starts after the warm-up, the data-loading workers are forked after the first faiss GPU clustering and inherit its objects, and a worker that garbage-collects one aborts. `train.py` now calls `gc.collect()` after each clustering, before the fork. This does not change the training computation. The runs resume from their epoch-85 checkpoints. The stuck jobs 532136 and 532141 were cancelled and resubmitted.
+
+All three seeds then completed 100 epochs (557751) and were scored (557752, seeds 0-2; conflicting images excluded): see RESULTS.md and `../comparison/`. Full R1-R5: `codex_sprint/iteration3/test_results/R1_R5.md`.
