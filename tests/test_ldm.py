@@ -95,10 +95,11 @@ def test_repa_data_pairs_image_latent_and_label(tmp_path):
     ids, label = ["b", "a", "c"], [2, 0, 1]
     for v, i in enumerate(ids):
         Image.fromarray(np.full((4, 4, 3), 60 * v, np.uint8)).save(tmp_path / f"{i}.png")
-    write_repa_data(tmp_path / "out", tmp_path, ids, label, encode=lambda x: x, batch_size=2)
+    write_repa_data(tmp_path / "out", tmp_path, ids, label, encode=lambda x: x, size=8, batch_size=2)
     pngs, npys = (sorted((tmp_path / "out" / d).glob(p)) for d, p in (("images", "*.png"), ("vae-sd", "*.npy")))
     labels = dict(json.loads((tmp_path / "out" / "vae-sd" / "dataset.json").read_text())["labels"])
     assert [p.stem for p in pngs] == [p.stem for p in npys] and len(pngs) == 3
     for k, (png, npy) in enumerate(zip(pngs, npys)):
+        assert Image.open(png).size == (8, 8) and np.load(npy).shape == (3, 8, 8)  # upsampled from 4 px
         assert (np.asarray(Image.open(png)) == 60 * k).all() and np.allclose(np.load(npy), 60 * k / 255)
         assert labels[npy.name] == label[k]

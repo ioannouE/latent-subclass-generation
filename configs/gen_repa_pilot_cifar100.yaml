@@ -1,0 +1,36 @@
+# REPA pilot on CIFAR-100 (docs/EXPERIMENT_GENERATION.md, "Official generators on CIFAR-100"): configs/gen_repa_pilot_maskcon_new.yaml on the train split
+# upsampled to 256 px, conditioned on the 20 superclasses. Samples are scored at 32 px against val; test is not used.
+# Run: CONFIG=configs/gen_repa_pilot_cifar100.yaml sbatch slurm/train_repa.sh, then sbatch --dependency=afterok:<job> slurm/sample_repa.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+crop: native
+source_size: 32               # the stored images; the official code trains on them upsampled to 256 px (bicubic)
+image_size: 32                 # scored size: samples are resized to it
+seed: 0
+out_root: /nvme/h/eioannou/lsgen_checkpoints/cifar100   # not derived_root: the project volume is almost full
+
+repa:
+  name: repa_pilot_coarse      # output directory and set names
+  repo: external/REPA
+  model: SiT-B/2               # the size of the DiT ladder; the paper's best model is SiT-XL/2
+  image_size: 256              # 32 x 32 x 4 SD-VAE latents, as the DiT ladder
+  enc_type: dinov2-vit-b       # official default: alignment target, DINOv2-B patch tokens
+  enc_dim: 768
+  uses: [dinov2_b]
+  proj_coeff: 0.5              # official default
+  encoder_depth: 8             # official default
+  global_batch_size: 256       # official default; so are AdamW 1e-4, fp16, EMA 0.9999 and label dropout 0.1
+  gpus: 4                      # = --gres in slurm/train_repa.sh
+  num_workers: 8               # per GPU
+  steps: 150000                # as the DiT pilot (official: 400k and more on 1.28M images)
+  ckpt_every: 25000
+
+autoencoders:                  # decoding of the samples (lsgen.methods.gen.ldm.Latents)
+  sd_vae: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
+
+sampling:
+  n: 5000                      # use case A, coarse labels in train prevalence (= val size)
+  ddim_steps: [250]            # the three below: REPA's evaluation command (--mode=sde --num-steps=250 --cfg-scale=1.8 --guidance-high=0.7)
+  guidance: 1.8
+  guidance_high: 0.7           # no guidance in the noisiest 30%
+  batch_size: 250

@@ -276,18 +276,20 @@ only (C5). C2 / C4 / C5: Cars make .909 / .632 / .554, Cars `maskcon_new` .850 /
 
 ## Generator backbones from the literature (official code)
 
+Results of all generators in one place: [reports/generation_baselines.md](../reports/generation_baselines.md).
+
 The ladder shows that the generator, not the subclass signal, is the bound (oracle E1 0.54 on Cars vs 0.85 real). Stronger published
 generators are run with their **official implementations**, pinned as git submodules in `external/` and not modified: our code only writes
 the training data in each repo's format, launches its training script, and samples with its own model and sampler code using our labels
 (use case A needs labels in train prevalence; the official sample scripts draw them uniformly). The conditioning labels, the evaluation and
-the G-0c budget rules are the ladder's. Stanford Cars `maskcon_new` only (decided 26 Nov 2026): the official scripts take 256 / 512 px only,
-so they train on the `bbox15_256` crops and their samples are resized to the scored 128 px; CIFAR-100 (32 px) would need 8x upsampling.
+the G-0c budget rules are the ladder's. The official scripts take 256 / 512 px only: on Stanford Cars `maskcon_new` they train on the `bbox15_256` crops and their samples
+are resized to the scored 128 px. CIFAR-100 (32 px) needs 8x upsampling; left out on 26 Nov 2026, prepared on 30 Dec 2026 (below).
 Resolution therefore differs from the 128 px UNet ladder; recorded as `train_image_size` in method.json.
 
 | Backbone | Official code | What it trains | Extra pretrained parts (`uses`) | Status |
 |---|---|---|---|---|
 | DiT-B/2 (Peebles & Xie 2023) | `external/DiT` (facebookresearch/DiT `ed81ce2`, CC-BY-NC 4.0) | DiT on SD-VAE latents (32 x 32 x 4), epsilon + learned sigma, 1000-step linear schedule, label dropout 0.1, EMA, AdamW 1e-4, batch 256, fp32/TF32 | sd_vae | pilot 29 Nov 2026; coarse and oracle rungs 30 Nov 2026; frozen DINOv3-L cluster rungs next |
-| SiT-B/2 + REPA (Yu et al. 2025) | `external/REPA` (sihyun-yu/REPA `67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | pilot ready 29 Dec 2026 (below, REPA) |
+| SiT-B/2 + REPA (Yu et al. 2025) | `external/REPA` (sihyun-yu/REPA `67f7145`, MIT) | SiT (velocity, linear path) + alignment of block-8 tokens to frozen DINOv2-B; `--proj-coeff 0` is plain SiT from the same code | sd_vae, dinov2_b | coarse pilot done 30 Dec 2026 (val, seed 0; below, REPA) |
 | RCG (Li, Katabi & He 2024) | `external/rcg` (LTH14/rcg `0c4433c`, MIT) | a diffusion MLP (RDM) samples a MoCo v3 embedding given the label; DiT-B/2 conditioned on the embedding only (adaLN), on SD-VAE latents | sd_vae, mocov3_b | coarse pilot done 18 Dec 2026 (val, seed 0; below, RCG); label check done 29 Dec 2026: the MoCo v3 embedding carries too little body type; coarse rung on test prepared; DINOv3-L variant below |
 | RAE (Zheng et al. 2025) | bytetriper/RAE (`a4d18c4`, MIT) | DiT-DH on frozen DINOv2-B (registers) features, 16 x 16 x 768; released ImageNet ViT-XL decoder and normalisation statistics | dinov2_b_reg, rae_decoder (ImageNet) | after REPA |
 
@@ -491,6 +493,13 @@ Pilot with RCG's sampler, results (29 Dec 2026; val only, seed 0, conflicting im
 val KID .0720 / **.0054** / .0076 / .0100 / .0117 / .0128 at 25k ... 150k, copies at 50k .139 (limit .184). **Rule 2 chooses 50k again**, so the rung keeps its budget.
 At 50k: FID 26.7, recall .480, G2 .452, G3 TV .256, G4 .444, CAS .595 / .051. Close to the guided DDIM set (26.0 / .0050, G2 .464): the low G2 does not come from the sampler.
 
+Results (30 Dec 2026; jobs 557900, 557901; val only, seed 0, conflicting images excluded; `reports/generation_maskcon_new/rcg_dinov3_large_pilot_coarse_{rdm.csv,pilot.md}`), rules unchanged:
+- **RDM: no checkpoint passes.** Copies are .314 at 2.5k steps and .702 at 17.5k (limit .10), so it memorises from the start; the rule falls back to the first checkpoint, 2.5k.
+- **DiT budget 50k, DDIM 25.** Val KID at DDIM 250 (25k ... 100k): .251 **.0291** .0424 .0458; at 50k for 25 / 50 / 100 / 250 steps .0299 .0294 .0305 .0291.
+- At that budget: FID 61.4, recall .309, G2 **.753**, G3 TV .199, G4 .876, G5 2.56, G7 copies .007, CAS .776 / .072.
+- **The encoder was the problem for the label**: G2 is within .05 of .795, by .008. **Not instance copying** in the images (.007 against .134).
+- Both readings formally lead to the cluster rung, but FID is more than twice the MoCo v3 pilot's (26.0) and the RDM memorises, which the readings did not foresee. Not run; to be decided.
+
 ### REPA (pilot, prepared 29 Dec 2026)
 
 Question: does aligning the denoiser with DINOv2 features during training give a better generator than DiT at the same size and labels? The official `train.py`
@@ -512,9 +521,39 @@ would isolate the alignment.
 | sample every checkpoint, score on val, pilot summary | `CONFIG=configs/gen_repa_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_repa.sh` | GPU |
 
 Submitted 29 Dec 2026: 558106 (train, rtx), 558107 (sample and score). 558106 finished (150k steps, 6.4 h); 558107 ran out of GPU memory because `sample_repa.py` left gradients
-on (REPA's `generate.py` switches them off; its sampler's last step does not). Fixed 30 Dec 2026, sampling resubmitted.
+on (REPA's `generate.py` switches them off; its sampler's last step does not). Fixed 30 Dec 2026, sampling resubmitted (562589).
+
+Results (30 Dec 2026; val only, seed 0, conflicting images excluded; `reports/generation_maskcon_new/repa_pilot_coarse_pilot.md`):
+
+| steps | 25k | **50k** | 75k | 100k | 125k | 150k |
+|---|---|---|---|---|---|---|
+| KID | .0891 | **.0125** | .0132 | .0090 | .0065 | .0046 |
+| G7 copies (limit .184) | 0 | **.165** | .408 | .595 | .706 | .772 |
+
+- **Rule 2 chooses 50k**: KID does not improve at 75k, and every later checkpoint is over the copy limit.
+- At 50k: FID 35.3, recall .417, G2 **.876**, G3 TV .290, G4 .784, G5 1.52, CAS .833 / .077. Against the DiT pilot (27.6 / .0060, recall .573, G2 .795, copies .035): the requested body type is drawn more often,
+  image quality is worse and copying starts earlier. The later KID gain comes with memorisation. No flips and guidance 1.8 are part of the recipe, so alignment is not shown to be the cause.
 
 Then the coarse and oracle rungs on test (3 seeds), and the cluster rungs if the oracle's E1 rises above DiT's (.81).
+
+### Official generators on CIFAR-100 (prepared 30 Dec 2026)
+
+DiT, REPA and RCG as published, unmodified. The 32 px images are upsampled to 256 px with bicubic interpolation (`source_size: 32`; DiT and RCG do it in their own transforms, for REPA
+`write_repa_data` does), and samples are downsampled to the scored 32 px. Labels: the 20 superclasses. All three keep their published samplers: DiT ancestral, 250 steps, guidance 1.5 (its
+`sample_ddp.py`; the Cars DiT rungs used DDIM 25); REPA and RCG as on Cars. Conflicting images are excluded (`data/cifar100/splits/exclude.txt`).
+
+**Step 0, reconstruction check, before any training.** Real val images go 32 -> 256 -> SD-VAE -> 256 -> 32 and are scored against val. Fixed before the run: go on if the fine evaluator's accuracy (E1) is at least
+.70, i.e. within about .02 of the UNet ladder's 64 px route (.7225; KID .0130; real val .8917). Otherwise the route loses subclass detail that the UNet keeps, and we stop and report.
+
+**Step 1, pilots** (seed 0, val, checkpoints every 25k steps to 150k): G-0c rule 2 for the budget; the RDM by `scripts/select_rdm.py`. The real copy rate is high on CIFAR-100 (about .71), so the copy limit
+binds less than on Cars. DiT first, then REPA and RCG. **Step 2**: coarse and oracle rungs on test, 3 seeds, at the budgets of step 1.
+
+| Step | Command | Node |
+|---|---|---|
+| 0 | `CONFIG=configs/recon_256_cifar100.yaml sbatch slurm/reconstruct_val.sh` | GPU |
+| 1, DiT | `CONFIG=configs/gen_dit_pilot_cifar100.yaml sbatch slurm/train_dit.sh`, then `CONFIG=... sbatch --dependency=afterok:<job> slurm/sample_dit.sh` | 4 GPUs, then 1 |
+| 1, REPA | `CONFIG=configs/gen_repa_pilot_cifar100.yaml sbatch slurm/train_repa.sh`, then `slurm/sample_repa.sh` in the same way | 4 GPUs, then 1 |
+| 1, RCG | `CONFIG=configs/gen_rcg_pilot_cifar100.yaml sbatch slurm/train_rcg.sh` (resubmit after a time-out: it resumes), then `slurm/sample_rcg.sh` in the same way | 4 GPUs, then 1 |
 
 ### Encoder comparison on DiT (Cars `maskcon_new`, test, seeds 0-2)
 Does a better (or different) encoder give better subclass generation? Only the cluster file changes; true K_c on every rung, so K is held

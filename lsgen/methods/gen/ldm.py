@@ -3,6 +3,7 @@ a MONAI latent UNet conditioned on one class label with classifier-free guidance
 between variants: the coarse class (G-0c pilot, coarse rung), or one label per (coarse class, cluster) pair (condition_labels)."""
 import json
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -160,21 +161,26 @@ def write_imagefolder(out, images, ids, label):
         (out / f"{y:04d}" / f"{i}.png").symlink_to((images / f"{i}.png").resolve())
 
 
-def write_repa_data(out, images, ids, label, encode, batch_size=64):
+def write_repa_data(out, images, ids, label, encode, size, batch_size=64):
     """Training data in the format of REPA's CustomDataset (scripts/train_repa.py): out/images/<k>.png, out/vae-sd/<k>.npy (the SD-VAE posterior's
     mean and std, `encode` of an image batch in [0, 1]) and the labels in out/vae-sd/dataset.json. REPA pairs the two folders by sorted name.
-    No flips: its preprocessing and training have no augmentation."""
+    No flips: its preprocessing and training have no augmentation. Smaller images are upsampled to `size` (bicubic, as its preprocessing).
+    Files are written in threads: one at a time took an hour for 7k images on the network disk."""
     shutil.rmtree(out, ignore_errors=True)
     for d in ("images", "vae-sd"):
         (out / d).mkdir(parents=True)
-    for b in range(0, len(ids), batch_size):
-        batch = []
-        for k, i in enumerate(ids[b:b + batch_size], b):
-            with Image.open(images / f"{i}.png") as im:
-                im = im.convert("RGB")
-            im.save(out / "images" / f"{k:08d}.png", compress_level=1)
-            batch.append(torch.from_numpy(np.array(im)).permute(2, 0, 1).float() / 255)
-        for k, m in enumerate(encode(torch.stack(batch)).cpu().numpy(), b):
-            np.save(out / "vae-sd" / f"{k:08d}.npy", m)
+
+    def write_image(k):
+        with Image.open(images / f"{ids[k]}.png") as im:
+            im = im.convert("RGB")
+        im = im if im.size == (size, size) else im.resize((size, size), Image.BICUBIC)
+        im.save(out / "images" / f"{k:08d}.png", compress_level=1)
+        return torch.from_numpy(np.array(im)).permute(2, 0, 1).float() / 255
+
+    with ThreadPoolExecutor(16) as pool:
+        for b in range(0, len(ids), batch_size):
+            ks = range(b, min(b + batch_size, len(ids)))
+            latents = encode(torch.stack(list(pool.map(write_image, ks)))).cpu().numpy()
+            list(pool.map(lambda k: np.save(out / "vae-sd" / f"{k:08d}.npy", latents[k - b]), ks))
     labels = [[f"{k:08d}.npy", int(y)] for k, y in enumerate(label)]
     (out / "vae-sd" / "dataset.json").write_text(json.dumps({"labels": labels}))

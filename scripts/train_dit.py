@@ -41,7 +41,7 @@ def main():
     meta = load_labels(derived, dcfg["data_root"], cfg["labels"])[["make_id"]]
     ids = load_split(Path(dcfg["data_root"]) / "splits", "train", labels=cfg["labels"])
     coarse = meta.make_id.loc[ids].to_numpy()
-    images = derived / f"{cfg['crop']}_{D['image_size']}"
+    images = derived / f"{cfg['crop']}_{cfg.get('source_size', D['image_size'])}"
 
     for seed, run in runs(cfg, "dit"):
         if args.seed is not None and seed != args.seed:

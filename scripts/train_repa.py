@@ -53,7 +53,8 @@ def main():
             continue
         out = Path(cfg["out_root"]) / f"generation{sfx}" / run
         label, pairs = image_labels(cfg, derived, ids, coarse, seed)
-        write_repa_data(out / "data", derived / f"{cfg['crop']}_{R['image_size']}", ids, label, vae_moments("cuda"))
+        write_repa_data(out / "data", derived / f"{cfg['crop']}_{cfg.get('source_size', R['image_size'])}", ids, label,
+                        vae_moments("cuda"), R["image_size"])
         (out / "labels.json").write_text(json.dumps({"seed": seed, "pairs": pairs.tolist(), "train_counts": np.bincount(label).tolist(),
                                                       "config": cfg["_config_path"], "git_hash": git_hash()}))
         torch.cuda.empty_cache()

@@ -1,0 +1,31 @@
+# DiT pilot on CIFAR-100 (docs/EXPERIMENT_GENERATION.md, "Official generators on CIFAR-100"): the official DiT code trained unchanged on the train
+# split upsampled to 256 px, conditioned on the 20 superclasses, to set its budget (G-0c rule 2). Samples are scored at 32 px against val; test is not used.
+# Run: CONFIG=configs/gen_dit_pilot_cifar100.yaml sbatch slurm/train_dit.sh, then sbatch --dependency=afterok:<job> slurm/sample_dit.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+crop: native
+source_size: 32               # the stored images; the official code trains on them upsampled to 256 px (bicubic)
+image_size: 32                 # scored size: samples are resized to it
+seed: 0
+
+dit:
+  name: dit_pilot_coarse       # output directory and set names
+  repo: external/DiT
+  model: DiT-B/2
+  image_size: 256              # official choices 256 / 512: 32 x 32 x 4 SD-VAE latents
+  vae: ema                     # stabilityai/sd-vae-ft-ema, as the UNet ladder
+  global_batch_size: 256       # official default, split over the GPUs by DiT's DDP
+  gpus: 4                      # = --gres in slurm/train_dit.sh; 1 GPU ran 0.63 steps/s (SD-VAE encoding every batch in fp32, as published)
+  steps: 150000                # training stops after the epoch that reaches this step
+  ckpt_every: 25000
+  num_workers: 8               # per GPU; gpus x num_workers = --cpus-per-task in slurm/train_dit.sh
+
+autoencoders:                  # decoding of the samples (lsgen.methods.gen.ldm.Latents)
+  sd_vae: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
+
+sampling:
+  n: 5000                      # use case A, coarse labels in train prevalence (= val size)
+  sampler: ancestral           # the three here: DiT's sample_ddp.py (p_sample_loop, 250 steps, --cfg-scale 1.5)
+  ddim_steps: [250]            # steps of that sampler; the name is shared with the other generators for the summaries
+  guidance: 1.5                # DiT forward_with_cfg (guidance on the first 3 latent channels, as published)
+  batch_size: 250

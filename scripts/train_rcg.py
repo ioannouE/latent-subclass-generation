@@ -45,7 +45,7 @@ def main():
             continue
         out = Path(cfg["out_root"]) / f"generation{sfx}" / run
         label, pairs = image_labels(cfg, derived, ids, coarse, seed)
-        write_imagefolder(out / "imagefolder" / "train", derived / f"{cfg['crop']}_{R['image_size']}", ids, label)
+        write_imagefolder(out / "imagefolder" / "train", derived / f"{cfg['crop']}_{cfg.get('source_size', R['image_size'])}", ids, label)
         (out / "labels.json").write_text(json.dumps({"seed": seed, "pairs": pairs.tolist(), "train_counts": np.bincount(label).tolist(),
                                                       "config": cfg["_config_path"], "git_hash": git_hash()}))
         rdm_cfg = yaml.safe_load((repo / R["rdm"]["config"]).read_text())

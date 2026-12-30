@@ -1,0 +1,13 @@
+evaluates,metric,set,value,lo,hi,validated
+realism,G1 FID,,29.77800761064148,,,True
+realism,G1 KID,,0.0075875909903921,,,True
+coverage of the real distribution,G1 recall,,0.4308841843088418,,,True
+subclass prevalence,G3 TV,,0.2796025542761735,,,True
+subclass prevalence,G3 KL,,0.2483319910126686,,,True
+subclass coverage,G4 covered,,0.4626786766872973,,,True
+subclass coverage,G4 rare covered,,0.4231398809523809,,,True
+within-subclass variation,G5 excess KID,,1.3563180083958308,1.2425280723580572,1.4117836287308223,True
+within-subclass variation,G5 coverage ratio,,0.6794734743161011,,,True
+copying of training images,G7 copies,,0.1584,,,True
+use as training data,CAS coarse,,0.6247401766194546,0.5934396706421028,0.6611669885880108,False
+use as training data,CAS subclass,,0.060629580233626,0.0378687791465939,0.0846642483566539,True

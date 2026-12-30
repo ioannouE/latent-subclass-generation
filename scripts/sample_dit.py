@@ -1,5 +1,5 @@
 """Sample use-case-A sets from the official DiT checkpoints of scripts/train_dit.py with DiT's own code: its model (EMA weights),
-`forward_with_cfg` and `ddim_sample_loop` (eta = 0). Only the labels are ours: DiT's sample scripts draw them uniformly or from a fixed list,
+`forward_with_cfg` and `ddim_sample_loop` (eta = 0) or, with `sampling.sampler: ancestral`, its default `p_sample_loop`. Only the labels are ours: DiT's sample scripts draw them uniformly or from a fixed list,
 use case A needs them in train prevalence (lsgen.methods.gen.ldm.prevalence_labels, from the run's labels.json). The initial and the sampler
 noise are seeded by the run's seed, the same for every set. Latents are decoded by the same SD-VAE and resized to `image_size` (the scored
 size). Sets are scored against `sampling.reference_split` (default val). Every checkpoint of every run in the config is sampled with each
@@ -41,11 +41,12 @@ def train_hours(log_txt, step):
 
 
 @torch.no_grad()
-def sample(model, diffusion, y, latent_size, w, null, device):
-    """DiT's sample.py with DDIM: classifier-free guidance by forward_with_cfg on [z, z] with [y, null]."""
+def sample(model, diffusion, y, latent_size, w, null, device, sampler="ddim"):
+    """DiT's classifier-free guidance, forward_with_cfg on [z, z] with [y, null]; `ancestral` is the sampler of its sample.py / sample_ddp.py."""
     z = torch.randn(len(y), 4, latent_size, latent_size, device=device)
     z, y = torch.cat([z, z]), torch.cat([y, torch.full_like(y, null)])
-    out = diffusion.ddim_sample_loop(model.forward_with_cfg, z.shape, z, clip_denoised=False, model_kwargs={"y": y, "cfg_scale": w}, device=device)
+    loop = {"ddim": diffusion.ddim_sample_loop, "ancestral": diffusion.p_sample_loop}[sampler]
+    out = loop(model.forward_with_cfg, z.shape, z, clip_denoised=False, model_kwargs={"y": y, "cfg_scale": w}, device=device)
     return out.chunk(2)[0]
 
 
@@ -88,7 +89,8 @@ def main():
                 torch.manual_seed(seed)
                 t0 = time.time()
                 for b in range(0, s["n"], s["batch_size"]):
-                    x = ae.decode(sample(model, diffusion, labels[b:b + s["batch_size"]], D["image_size"] // 8, w, n_classes, device))
+                    x = ae.decode(sample(model, diffusion, labels[b:b + s["batch_size"]], D["image_size"] // 8, w, n_classes, device,
+                                         s.get("sampler", "ddim")))
                     for i, im in enumerate((x * 255).round().to(torch.uint8).permute(0, 2, 3, 1).cpu().numpy()):
                         Image.fromarray(im).save(out / f"{b + i:06d}.png")
                 seconds = time.time() - t0
@@ -96,7 +98,7 @@ def main():
                 (out / "method.json").write_text(json.dumps({
                     "name": f"{run}_{name}", "generator": f"official {D['model']} ({D['repo']})", "uses": cfg["autoencoders"]["sd_vae"]["uses"] + cond.get("uses", []),
                     "reference_split": s.get("reference_split", "val"), "conditioning": cond, "n_labels": n_classes, "autoencoder": "sd_vae",
-                    "train_image_size": D["image_size"], "step": step, "train_hours": train_hours(latest / "log.txt", step), "ddim_steps": steps,
+                    "train_image_size": D["image_size"], "step": step, "train_hours": train_hours(latest / "log.txt", step), "sampler": s.get("sampler", "ddim"), "ddim_steps": steps,
                     "guidance": w, "sampling_seconds": seconds, "git_hash": git_hash(), "seed": seed}, indent=1))
                 log.info("%s/%s: %d samples in %.0f s", run, name, s["n"], seconds)
                 print(out, flush=True)

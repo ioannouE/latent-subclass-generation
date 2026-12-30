@@ -1,0 +1,15 @@
+# Does CIFAR-100 survive the route of the official generators (docs/EXPERIMENT_GENERATION.md, "Official generators on CIFAR-100")? Real val images:
+# 32 px -> 256 px -> SD-VAE -> 256 px -> 32 px, scored against val next to the UNet ladder's 64 px route (recon_sd_vae). Test is not used.
+# Run: CONFIG=configs/recon_256_cifar100.yaml sbatch slurm/reconstruct_val.sh
+data_config: configs/data_cifar100.yaml
+labels: cifar100
+crop: native
+image_size: 32
+num_workers: 8
+seed: 0
+
+autoencoders:                  # the key names the set: recon_<key>
+  sd_vae_256: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
+
+sampling:
+  batch_size: 50               # images per batch

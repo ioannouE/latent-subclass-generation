@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from torchvision.io import read_image
+from PIL import Image
 
 from lsgen.data.labels import suffix
 from lsgen.data.splits import load_split
@@ -30,7 +30,8 @@ def embed(rdm, paths, flip=False, batch_size=256):
     """Embeddings of real images through the RDM's own input pipeline (frozen encoder, per-image standardisation)."""
     out = []
     for b in range(0, len(paths), batch_size):
-        x = torch.stack([read_image(str(p)) for p in paths[b:b + batch_size]]).cuda().float() / 255
+        x = np.stack([np.asarray(Image.open(p).convert("RGB").resize((256, 256), Image.BICUBIC)) for p in paths[b:b + batch_size]])  # as RCG's transforms
+        x = torch.from_numpy(x).permute(0, 3, 1, 2).cuda().float() / 255
         x = x.flip(-1) if flip else x
         z, _ = rdm.get_input({"image": x.permute(0, 2, 3, 1), "class_label": None}, "image")
         out.append(z.flatten(1).cpu())
@@ -45,7 +46,7 @@ def main():
     setup_logging()
     R, s, sfx = cfg["rcg"], cfg["sampling"], suffix(cfg["labels"], dcfg)
     setup(REPO_ROOT / R["repo"], REPO_ROOT / R["libs"], R["encoder"]["arch"])
-    images = Path(dcfg["derived_root"]) / f"{cfg['crop']}_{R['image_size']}"
+    images = Path(dcfg["derived_root"]) / f"{cfg['crop']}_{cfg.get('source_size', R['image_size'])}"
     paths = {split: [images / f"{i}.png" for i in load_split(Path(dcfg["data_root"]) / "splits", split, labels=cfg["labels"])] for split in ("train", "val")}
 
     for seed, run in runs(cfg, "rcg"):

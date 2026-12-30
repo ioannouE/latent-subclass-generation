@@ -19,9 +19,10 @@ cd /nvme/h/eioannou/code/latent-subclass-generation
 source activate diffusion
 
 CONFIG=${CONFIG:-configs/gen_dit_pilot_maskcon_new.yaml}
-EVAL=configs/eval_generation_maskcon_new.yaml
+EVAL=configs/eval_generation_$(sed -n 's/^labels: *\([a-z0-9_]*\).*/\1/p' $CONFIG).yaml   # of the config's label scheme
 
-for dir in $(python scripts/sample_dit.py --config $CONFIG); do
+sets=$(python scripts/sample_dit.py --config $CONFIG)   # not inside the `for`: set -e would miss a failure there
+for dir in $sets; do
     python scripts/eval_generation.py --config $EVAL --samples-dir "$dir" --use-case A
 done
 if grep -q '^seeds:' $CONFIG; then python scripts/summarize_generation.py --config $CONFIG; else python scripts/summarize_pilot.py --config $CONFIG; fi
