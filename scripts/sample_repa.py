@@ -33,6 +33,7 @@ def main():
     sys.path.insert(0, str(REPO_ROOT / R["repo"]))
     from models.sit import SiT_models  # noqa: E402  (external/REPA)
     from samplers import euler_maruyama_sampler  # noqa: E402
+    torch.set_grad_enabled(False)  # as generate.py: REPA's samplers do not switch gradients off
     torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True
     ae = load_latents("sd_vae", cfg["autoencoders"]["sd_vae"], cfg["image_size"], None).cuda()
     cond, latent_size = cfg.get("conditioning", {"kind": "coarse"}), R["image_size"] // 8

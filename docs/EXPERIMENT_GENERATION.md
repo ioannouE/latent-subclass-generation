@@ -487,6 +487,10 @@ steps (extended by resuming if val KID still improves by 10% there). Reading, fi
 Submitted 29 Dec 2026: DINOv3-L pilot 557900 (train) and 557901 (sample); published RCG, coarse rung 557902-557904 (train, seeds 0-2) and 557905 (sample).
 Pilot with RCG's sampler: 558108; 557905 also waits for it.
 
+Pilot with RCG's sampler, results (29 Dec 2026; val only, seed 0, conflicting images excluded; git `92716fe`-dirty; `reports/generation_maskcon_new/rcg_pilot_coarse_official_pilot.md`):
+val KID .0720 / **.0054** / .0076 / .0100 / .0117 / .0128 at 25k ... 150k, copies at 50k .139 (limit .184). **Rule 2 chooses 50k again**, so the rung keeps its budget.
+At 50k: FID 26.7, recall .480, G2 .452, G3 TV .256, G4 .444, CAS .595 / .051. Close to the guided DDIM set (26.0 / .0050, G2 .464): the low G2 does not come from the sampler.
+
 ### REPA (pilot, prepared 29 Dec 2026)
 
 Question: does aligning the denoiser with DINOv2 features during training give a better generator than DiT at the same size and labels? The official `train.py`
@@ -507,7 +511,8 @@ would isolate the alignment.
 | train | `CONFIG=configs/gen_repa_pilot_maskcon_new.yaml sbatch slurm/train_repa.sh` | 4 GPUs |
 | sample every checkpoint, score on val, pilot summary | `CONFIG=configs/gen_repa_pilot_maskcon_new.yaml sbatch --dependency=afterok:<train job> slurm/sample_repa.sh` | GPU |
 
-Submitted 29 Dec 2026: 558106 (train, rtx), 558107 (sample and score).
+Submitted 29 Dec 2026: 558106 (train, rtx), 558107 (sample and score). 558106 finished (150k steps, 6.4 h); 558107 ran out of GPU memory because `sample_repa.py` left gradients
+on (REPA's `generate.py` switches them off; its sampler's last step does not). Fixed 30 Dec 2026, sampling resubmitted.
 
 Then the coarse and oracle rungs on test (3 seeds), and the cluster rungs if the oracle's E1 rises above DiT's (.81).
 
