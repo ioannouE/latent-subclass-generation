@@ -534,7 +534,10 @@ Results (30 Dec 2026; val only, seed 0, conflicting images excluded; `reports/ge
 - At 50k: FID 35.3, recall .417, G2 **.876**, G3 TV .290, G4 .784, G5 1.52, CAS .833 / .077. Against the DiT pilot (27.6 / .0060, recall .573, G2 .795, copies .035): the requested body type is drawn more often,
   image quality is worse and copying starts earlier. The later KID gain comes with memorisation. No flips and guidance 1.8 are part of the recipe, so alignment is not shown to be the cause.
 
-Then the coarse and oracle rungs on test (3 seeds), and the cluster rungs if the oracle's E1 rises above DiT's (.81).
+Coarse rung on test (30 Dec 2026): `configs/gen_repa_coarse_maskcon_new.yaml`, 50k steps, 3 seeds, 8,000 samples. **Seed 0 is the pilot's run**: `repa_coarse_s0` links to its
+50k checkpoint and `labels.json`; only seeds 1 and 2 are trained. Submitted 30 Dec 2026: 565004, 565005 (train, seeds 1 and 2, a100), 565006 (sample and score).
+
+Then the oracle rung, and the cluster rungs if the oracle's E1 rises above DiT's (.81).
 
 ### Official generators on CIFAR-100 (prepared 30 Dec 2026)
 
@@ -546,7 +549,8 @@ DiT, REPA and RCG as published, unmodified. The 32 px images are upsampled to 25
 .70, i.e. within about .02 of the UNet ladder's 64 px route (.7225; KID .0130; real val .8917). Otherwise the route loses subclass detail that the UNet keeps, and we stop and report.
 
 **Step 1, pilots** (seed 0, val, checkpoints every 25k steps to 150k): G-0c rule 2 for the budget; the RDM by `scripts/select_rdm.py`. The real copy rate is high on CIFAR-100 (about .71), so the copy limit
-binds less than on Cars. DiT first, then REPA and RCG. **Step 2**: coarse and oracle rungs on test, 3 seeds, at the budgets of step 1.
+binds less than on Cars. **Step 2**: coarse rungs on test, 3 seeds, at the budgets of step 1; the pilot is seed 0, so only seeds 1 and 2 are trained. Then the oracle rungs.
+The step 0 job fails below .70, so the pilots, which wait for its success, do not start.
 
 | Step | Command | Node |
 |---|---|---|
@@ -554,6 +558,8 @@ binds less than on Cars. DiT first, then REPA and RCG. **Step 2**: coarse and or
 | 1, DiT | `CONFIG=configs/gen_dit_pilot_cifar100.yaml sbatch slurm/train_dit.sh`, then `CONFIG=... sbatch --dependency=afterok:<job> slurm/sample_dit.sh` | 4 GPUs, then 1 |
 | 1, REPA | `CONFIG=configs/gen_repa_pilot_cifar100.yaml sbatch slurm/train_repa.sh`, then `slurm/sample_repa.sh` in the same way | 4 GPUs, then 1 |
 | 1, RCG | `CONFIG=configs/gen_rcg_pilot_cifar100.yaml sbatch slurm/train_rcg.sh` (resubmit after a time-out: it resumes), then `slurm/sample_rcg.sh` in the same way | 4 GPUs, then 1 |
+
+Submitted 30 Dec 2026: 565007 (step 0); then DiT 565008 (train), 565009 (score); REPA 565010, 565011; RCG 565012, 565013 (a100; the second resumes after a time-out), 565014.
 
 ### Encoder comparison on DiT (Cars `maskcon_new`, test, seeds 0-2)
 Does a better (or different) encoder give better subclass generation? Only the cluster file changes; true K_c on every rung, so K is held

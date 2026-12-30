@@ -1,0 +1,38 @@
+# REPA rung `coarse` (docs/EXPERIMENT_GENERATION.md, "REPA"): the published REPA, coarse class only, Stanford Cars maskcon_new. Budget fixed by the pilot on
+# val (configs/gen_repa_pilot_maskcon_new.yaml). Seed 0 is the pilot itself: repa_coarse_s0 links to its 50k checkpoint. Scored once on test.
+# Run: for s in 1 2; do CONFIG=configs/gen_repa_coarse_maskcon_new.yaml SEED=$s sbatch --parsable slurm/train_repa.sh; done
+#   CONFIG=configs/gen_repa_coarse_maskcon_new.yaml sbatch --dependency=afterok:<the two jobs> slurm/sample_repa.sh
+data_config: configs/data.yaml
+labels: maskcon_new
+crop: bbox15
+image_size: 128                # scored size: samples are resized to it
+seed: 0
+seeds: [0, 1, 2]               # one run per seed: <repa.name>_s<seed>
+out_root: /nvme/h/eioannou/lsgen_checkpoints   # not derived_root: the project volume is almost full
+
+repa:
+  name: repa_coarse            # output directory and set names
+  repo: external/REPA
+  model: SiT-B/2               # the size of the DiT ladder; the paper's best model is SiT-XL/2
+  image_size: 256              # the bbox15_256 crops, 32 x 32 x 4 SD-VAE latents, as the DiT ladder
+  enc_type: dinov2-vit-b       # official default: alignment target, DINOv2-B patch tokens
+  enc_dim: 768
+  uses: [dinov2_b]
+  proj_coeff: 0.5              # official default
+  encoder_depth: 8             # official default
+  global_batch_size: 256       # official default; so are AdamW 1e-4, fp16, EMA 0.9999 and label dropout 0.1
+  gpus: 4                      # = --gres in slurm/train_repa.sh
+  num_workers: 8               # per GPU
+  steps: 50000                 # REPA pilot, G-0c rule 2
+  ckpt_every: 50000            # one checkpoint: the budget
+
+autoencoders:                  # decoding of the samples (lsgen.methods.gen.ldm.Latents)
+  sd_vae: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
+
+sampling:
+  n: 8000                      # use case A, coarse labels in train prevalence, as the DiT ladder
+  ddim_steps: [250]            # the three below: REPA's evaluation command (--mode=sde --num-steps=250 --cfg-scale=1.8 --guidance-high=0.7)
+  guidance: 1.8
+  guidance_high: 0.7           # no guidance in the noisiest 30%
+  batch_size: 250
+  reference_split: test

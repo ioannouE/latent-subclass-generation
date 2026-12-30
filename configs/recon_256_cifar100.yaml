@@ -8,6 +8,8 @@ image_size: 32
 num_workers: 8
 seed: 0
 
+min_fine_acc: 0.70             # the job fails below this accuracy of the fine evaluator, so jobs that wait for it (afterok) do not start
+
 autoencoders:                  # the key names the set: recon_<key>
   sd_vae_256: {kind: sd_vae, weights: stabilityai/sd-vae-ft-ema, input_size: 256, uses: [sd_vae]}
 

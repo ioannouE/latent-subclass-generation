@@ -16,7 +16,7 @@ type, because its published embedding hardly carries it. On CIFAR-100 only our o
 | DiT-B/2 | official, unmodified (`ed81ce2`) | test, 3 seeds | prepared |
 | RCG (MoCo v3), DiT-B/2 | official, unmodified (`0c4433c`) | val pilot, seed 0; **test pending** | prepared |
 | RCG with DINOv3-L | same code, our variant | val pilot, seed 0 | not planned |
-| REPA, SiT-B/2 | official, unmodified (`67f7145`) | val pilot, seed 0; test not run | prepared |
+| REPA, SiT-B/2 | official, unmodified (`67f7145`) | val pilot, seed 0; **test pending** | prepared |
 | RAE | official code chosen (`a4d18c4`) | not started | not started |
 
 Training uses the authors' scripts; sampling uses their models and samplers with our labels, drawn in the proportions of the training set. Every image that appears under conflicting
@@ -90,7 +90,7 @@ One seed, scored on 803 images, so FID is higher than on test and small differen
 ## Open
 
 1. RCG on test (note at the top).
-2. REPA on test: not run. A val pilot with flips would first show whether they prevent the copying.
+2. REPA on test (Cars, coarse labels): seeds 1 and 2 are training, seed 0 is the pilot at 50k steps. When scored, add `reports/generation_maskcon_new/repa_coarse.md` to table 1.
 3. DiT on Cars with the authors' sampler: resampling only, no training.
 4. DiT, REPA and RCG on CIFAR-100: prepared (`docs/EXPERIMENT_GENERATION.md`, "Official generators on CIFAR-100").
 5. RAE: first check whether its ImageNet decoder reconstructs our images.
